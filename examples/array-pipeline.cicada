@@ -1,0 +1,8 @@
+:names
+using data:=I(6);
+data[0]=4;data[1]=-1;data[2]=8;data[3]=2;data[4]=-5;data[5]=3;
+first:=find j in l(data):data[j]<0;
+using good:I=filter j in l(data):data[j]>=0:data[j];
+using totals:I=scan acc=0,j in l(good):acc+good[j];
+!first,l(good);
+for j in l(totals){!good[j],totals[j];}

@@ -1,0 +1,3 @@
+:names
+@1:square(value:i)i=value*value
+!square(4);

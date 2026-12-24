@@ -1,0 +1,10 @@
+:names
+using readings:=I(4);
+readings[0]=-4;readings[1]=6;readings[2]=10;readings[3]=6;
+hottest:=top j in l(readings):readings[j];
+coldest:=bottom j in l(readings):readings[j];
+warm:=count j in l(readings):readings[j]>=6;
+alert:=any j in l(readings):readings[j]>8;
+noFrost:=all j in l(readings):readings[j]>=0;
+display:=clamp of readings[hottest],0,8;
+!hottest,coldest,warm,alert,noFrost,display;

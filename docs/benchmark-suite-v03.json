@@ -1,0 +1,141 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "c_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "runs_per_case": 7,
+  "cases": [
+    {
+      "workload": "modular recurrence",
+      "iterations": 40000000,
+      "output": "2130921808",
+      "median_ms": {
+        "niral_v03_O3": 92.17,
+        "niral_v03_O0": 184.56,
+        "niral_v02_O3": 202.28,
+        "c_O3": 159.21
+      },
+      "range_ms": {
+        "niral_v03_O3": [
+          89.84,
+          114.07
+        ],
+        "niral_v03_O0": [
+          178.36,
+          195.31
+        ],
+        "niral_v02_O3": [
+          193.96,
+          259.8
+        ],
+        "c_O3": [
+          156.91,
+          173.6
+        ]
+      },
+      "executable_bytes": {
+        "niral_v03_O3": 8640,
+        "niral_v03_O0": 8640,
+        "niral_v02_O3": 8640,
+        "c_O3": 15960
+      },
+      "optimizer_counts": {
+        "proven_loop_ranges": 1,
+        "removed_functions": 0,
+        "register_slots": 2,
+        "hoisted_constants": 0,
+        "fused_branches": 1,
+        "counted_loops": 1,
+        "strength_reductions": 3,
+        "range_modulo_reductions": 3,
+        "unrolled_loops": 1
+      }
+    },
+    {
+      "workload": "paired floating-point recurrence",
+      "iterations": 40000000,
+      "output": "30000001",
+      "median_ms": {
+        "niral_v03_O3": 36.22,
+        "niral_v03_O0": 116.69,
+        "niral_v02_O3": 117.22,
+        "c_O3": 38.25
+      },
+      "range_ms": {
+        "niral_v03_O3": [
+          34.37,
+          43.19
+        ],
+        "niral_v03_O0": [
+          114.12,
+          140.16
+        ],
+        "niral_v02_O3": [
+          112.72,
+          128.66
+        ],
+        "c_O3": [
+          34.76,
+          42.21
+        ]
+      },
+      "executable_bytes": {
+        "niral_v03_O3": 8640,
+        "niral_v03_O0": 8640,
+        "niral_v02_O3": 8640,
+        "c_O3": 15960
+      },
+      "optimizer_counts": {
+        "removed_functions": 0,
+        "register_slots": 3,
+        "hoisted_constants": 0,
+        "fused_branches": 1,
+        "simd_loops": 1,
+        "simd_lanes": 2
+      }
+    },
+    {
+      "workload": "function-call recurrence",
+      "iterations": 40000000,
+      "output": "-6971647023043909119",
+      "median_ms": {
+        "niral_v03_O3": 47.76,
+        "niral_v03_O0": 120.47,
+        "niral_v02_O3": 71.03,
+        "c_O3": 48.37
+      },
+      "range_ms": {
+        "niral_v03_O3": [
+          46.66,
+          54.28
+        ],
+        "niral_v03_O0": [
+          115.97,
+          126.43
+        ],
+        "niral_v02_O3": [
+          69.6,
+          76.69
+        ],
+        "c_O3": [
+          45.7,
+          56.57
+        ]
+      },
+      "executable_bytes": {
+        "niral_v03_O3": 8640,
+        "niral_v03_O0": 8640,
+        "niral_v02_O3": 8640,
+        "c_O3": 15968
+      },
+      "optimizer_counts": {
+        "inlined_calls": 1,
+        "removed_functions": 1,
+        "register_slots": 2,
+        "hoisted_constants": 0,
+        "fused_branches": 1,
+        "counted_loops": 1,
+        "unrolled_loops": 1
+      }
+    }
+  ],
+  "note": "Scalar and paired-loop microbenchmarks only; same outputs checked. Runtime includes process startup, excludes compilation. No claim of general C or Rust superiority."
+}

@@ -1,0 +1,108 @@
+{
+  "baseline_commit": "6b315dc4aab9cceba1c49ed0820edb115ef15aeb",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "full_suite": {
+    "command": "python3 -m unittest discover -s tests",
+    "tested": 198,
+    "passed": 198,
+    "skips": 0,
+    "existing_tests": 191,
+    "focused_tests": 7,
+    "seconds": 64.431,
+    "Vulkan_validation": true,
+    "software_adapter": "Mesa llvmpipe; CPU device; not a physical GPU timing"
+  },
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  },
+  "compatibility": {
+    "historical_native_cases_byte_identical": 28,
+    "direct_previous_checkout_comparison": true,
+    "unchanged_integer_spirv": {
+      "source": "benchmarks/compact-input/image.nr",
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+    },
+    "source_and_packed_volume_spirv": {
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+    },
+    "command": "python3 benchmarks/volume-rays/verify_compat.py --baseline ../niral-previous --output compatibility.json"
+  },
+  "single_worker_volume": {
+    "dimensions": [
+      256,
+      144
+    ],
+    "samples_per_pixel": 48,
+    "prior_calls_per_sample": 2,
+    "eliminated_dynamic_calls_per_frame": 3538944,
+    "machine_code": {
+      "old": {
+        "kernel_span_elf_file_offsets": [
+          "0x1088",
+          "0x158f"
+        ],
+        "direct_niral_call_sites": [
+          [
+            "0x125f",
+            "fn:7"
+          ],
+          [
+            "0x12e5",
+            "fn:7"
+          ]
+        ]
+      },
+      "new": {
+        "kernel_span_elf_file_offsets": [
+          "0x1022",
+          "0x1551"
+        ],
+        "direct_niral_call_sites": []
+      }
+    },
+    "note": "x86-64 Linux direct emitter. ELF file offsets of the pixel function and direct Niral calls, excluding external imports."
+  },
+  "final_build_hashes_matched_timed_binaries": {
+    "volume": {
+      "old": "094fd7a19ba9e8317383cb2a872e9c4b8b60e9c7bb55d92b616a1b23a358d3a9",
+      "new": "89823af724662c480c61f8f92a0a6c9008e8d1abf9047514e6b9a2c5119a4698"
+    },
+    "gradient": {
+      "old": "8bf7c799a573947bf8257147705b40d2626f4338a99f668723cfec6e195bdaac",
+      "new": "5a30ef81ed1fe0b833dd6eb42d33cf2a02b1e0b49b85920b820ec7954b4b0ad3"
+    },
+    "helmet": {
+      "old": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+      "new": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e"
+    },
+    "grayscale": {
+      "old": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556",
+      "new": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556"
+    },
+    "rays": {
+      "old": "c327034e52f44c3888afb155dbc4247ddfcddb26a8f61f8897cf356ef7765179",
+      "new": "c327034e52f44c3888afb155dbc4247ddfcddb26a8f61f8897cf356ef7765179"
+    }
+  },
+  "raw_timing_receipts": [
+    "primary.json",
+    "repeat.json"
+  ],
+  "verification_scope": "All volume pixels matched an independent integer geometry oracle at six seeds per implementation. Both variants matched the NASA image oracles, pinned historical ray digest, Rust real-helmet output, and independent small/wide raster fixtures. Windows PE compilation checked but not executed on Windows."
+}

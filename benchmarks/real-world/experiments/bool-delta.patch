@@ -1,0 +1,54 @@
+--- a/integer_registers.py
++++ b/integer_registers.py
+@@ -296,3 +296,40 @@
+         c.gsave(slot, reg)
+     c.hit('integer_conditional_selects')
+     return True
++
++
++def emit_boolean_delta(c, stmt):
++    """Replace a pure boolean-guarded +/-1 integer update with arithmetic."""
++    if stmt.op != 'if':
++        return False
++    cond, yes, no = stmt.a
++    if no.a[0] or len(yes.a[0]) != 1 or yes.a[0][0].op != 'set':
++        return False
++    negate = cond.op == 'not'
++    flag = cond.a[0] if negate else cond
++    if flag.op != 'var' or flag.typ != 'b':
++        return False
++    slot, val = yes.a[0][0].a
++    if val.typ != 'i' or val.op not in ('+', '-'):
++        return False
++    l, r = val.a
++    if l.op != 'var' or l.a[0] != slot or l.typ != 'i' or r.op != 'int' or r.a[0] != 1:
++        return False
++    dest = _slot(c, slot)
++    src = _slot(c, flag.a[0])
++    if dest is None or src is None:
++        return False
++    # A Niral boolean local is a normalized 0 or 1. Reading it and
++    # storing the unchanged integer on a false branch is unobservable.
++    if negate:
++        c.gload(flag.a[0], 1)
++        _group_imm(c, 6, 1, 1)  # xor rcx, 1
++        src = _reg(1)
++    reg = dest[1] if dest[0] else 0
++    if not dest[0]:
++        c.gload(slot, reg)
++    _ins(c, BIN[val.op], reg, src)
++    if not dest[0]:
++        c.gsave(slot, reg)
++    c.hit('boolean_delta_updates')
++    return True
+--- a/typed_x64.py
++++ b/typed_x64.py
+@@ -406,7 +406,7 @@
+                 if a[0].typ=='d':self.fexpr(a[0])
+                 else:self.expr(a[0])
+                 self.m.jump(self.inline_returns[-1])
+-            elif self.enable_integer_scheduling() and integer_registers.emit_conditional_select(self,s):
++            elif self.enable_integer_scheduling() and (integer_registers.emit_conditional_select(self,s) or integer_registers.emit_boolean_delta(self,s)):
+                 pass
+             elif (op in ('decl','set') and self.enable_integer_scheduling()
+                   and integer_registers.emit_assignment(self,a[0],a[-1])):

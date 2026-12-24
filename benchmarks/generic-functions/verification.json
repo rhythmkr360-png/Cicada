@@ -1,0 +1,131 @@
+{
+  "parent": "e82739b2e0057bafec40948a5a6eb8bd3cfdbd6d",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+  "old_native_and_packed_identical": 46,
+  "additional_eight_worker_images_identical": 16,
+  "validated_shaders": [
+    {
+      "source": "benchmarks/compact-input/image.nr",
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+    },
+    {
+      "source": "benchmarks/volume-rays/volume.nr",
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+    }
+  ],
+  "checked_programs": {
+    "typed-particles": {
+      "native_per_opt": {
+        "-O0": {
+          "bytes": 8792,
+          "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+        },
+        "-O2": {
+          "bytes": 8792,
+          "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+        },
+        "-O3": {
+          "bytes": 12888,
+          "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+        },
+        "-Os": {
+          "bytes": 8792,
+          "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+        }
+      },
+      "packed_bytes": 301,
+      "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+      "output": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.5",
+        "-4",
+        "1.5",
+        "-4",
+        "2.5",
+        "-4",
+        "4.5"
+      ],
+      "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+    },
+    "owned-meter": {
+      "native_per_opt": {
+        "-O0": {
+          "bytes": 8792,
+          "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+        },
+        "-O2": {
+          "bytes": 8792,
+          "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+        },
+        "-O3": {
+          "bytes": 8792,
+          "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+        },
+        "-Os": {
+          "bytes": 8792,
+          "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+        }
+      },
+      "packed_bytes": 186,
+      "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+      "output": [
+        "0",
+        "7",
+        "10",
+        "13",
+        "318"
+      ],
+      "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+    }
+  },
+  "native_stage1": {
+    "bytes": 79227,
+    "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "source_and_packed_match_shipped": true
+  },
+  "generic_lower_bound": {
+    "semantic_source_utf8_bytes_excluding_whitespace_and_comments": {
+      "template": 93,
+      "two_concrete_functions": 168
+    },
+    "source_byte_reduction_percent": 44.64,
+    "identical_packed_two_function_bytes": 111,
+    "generic_only_packed_sha256": "2c342a13c9533f7edc7d9a9e4f4ced7a3ada9a81ac117dad39d95b765c4eaf3f",
+    "direct_parent_handwritten_equals_current_template_and_current_packed": {
+      "-O0": {
+        "sha256": "d1c4b6ad6937af22d634fadd2ece3637a72b437a86f6ed8d529fdf11615284f2",
+        "bytes": 8792
+      },
+      "-O1": {
+        "sha256": "16e8214959ee3be39c567103e55bb78831445ac8a900573e2dd0d7eda9d8cb44",
+        "bytes": 8792
+      },
+      "-O2": {
+        "sha256": "42cba66817849cf21c7c30c796e585705d70c0ff4417b87fc9c3be08ed5e8211",
+        "bytes": 8792
+      },
+      "-O3": {
+        "sha256": "cfc0f4e0b918f892b70ceba4710c85c203963889cccfdcf42522b5bdf879347d",
+        "bytes": 12888
+      },
+      "-Os": {
+        "sha256": "4c05d046f554b4b79e8ca1914f5a34a6ff6ced660029b674cc6a1fd3f86d4572",
+        "bytes": 8792
+      }
+    },
+    "printed_insertion_indices": [
+      1,
+      3,
+      5,
+      0,
+      1,
+      4
+    ]
+  }
+}

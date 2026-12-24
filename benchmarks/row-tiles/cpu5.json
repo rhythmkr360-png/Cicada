@@ -1,0 +1,1080 @@
+{
+  "parent": "fb6df9a7ab4341dc352185331c89694479c87eec",
+  "cpu": 5,
+  "rounds": 32,
+  "reverse": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "flags": {
+    "cpp": [
+      "-O3",
+      "-std=c++17",
+      "-march=x86-64",
+      "-ffp-contract=off"
+    ],
+    "rust": [
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=x86-64",
+      "-C",
+      "codegen-units=1"
+    ]
+  },
+  "cpp": "c++ (Debian 14.2.0-19) 14.2.0",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "method": "One warmed forward/matrix pass, no BLAS, three warmups, process startup, allocation, weight loading and writing excluded. Interleaved eight builds, every output compared to exact independent integer oracle.",
+  "benchmarks": {
+    "dense1": {
+      "outputs": 8,
+      "oracle_sha256": "4b933ce309fd880b5589a9bc5d1fe8b76140bda19a7eb6949a9009737c1b1da1",
+      "input_sha256": "6ee0cf04c49f4c69666c51692cf45c1ffa66d8d72f97526508f12948671718cd",
+      "weights_sha256": "28f019c599d0f96dfc80e049b59b069df38220e28d7e3e6217ec150835b65d6c",
+      "exe_hashes": {
+        "old": "a4bab444b5013ab29a87a545a5c2ded5e0c4ca4b07fd21fae9cc922af2d6f6fb",
+        "new": "2e905fd3d6076531a1699f3851cce7a3d26d0bc2f074ab984cf182e19e28df23",
+        "cpp": "8ef1054522deec6676cb44162019738bf3958449430bcd6c08e0dafe6eaf19d8",
+        "rust": "7af0a63ddfec3a9a14686bcf59502a15b8df51f342fe4539ddc4f20098b75fac",
+        "cpp_tile4": "cf0a5055f7d16b2dd52bbab96e14bc57c826feb32a130b553b072343c64da590",
+        "rust_tile4": "ec2e3e3e1ae5332d5662ee9034826146e25ebf108cd907b3f60c943260fb6e0a",
+        "cpp_tile8": "477d8d271f571dd3ebc7bca6abda786f991fd640b578494ea276312d37d5b8fc",
+        "rust_tile8": "fb99c74b911aa4c8781b3a2f3ba3366ab2b0720825455a711f4340837601e479"
+      },
+      "raw_ns": [
+        {
+          "rust_tile8": 1692,
+          "cpp_tile8": 1502,
+          "rust_tile4": 2143,
+          "cpp_tile4": 2093,
+          "rust": 5068,
+          "cpp": 5017,
+          "new": 1763,
+          "old": 5609
+        },
+        {
+          "old": 5478,
+          "rust_tile8": 1753,
+          "cpp_tile8": 1503,
+          "rust_tile4": 2023,
+          "cpp_tile4": 2013,
+          "rust": 5108,
+          "cpp": 4997,
+          "new": 1753
+        },
+        {
+          "new": 1773,
+          "old": 5578,
+          "rust_tile8": 1703,
+          "cpp_tile8": 1522,
+          "rust_tile4": 2064,
+          "cpp_tile4": 2023,
+          "rust": 5078,
+          "cpp": 4998
+        },
+        {
+          "cpp": 4988,
+          "new": 1742,
+          "old": 5588,
+          "rust_tile8": 1712,
+          "cpp_tile8": 1542,
+          "rust_tile4": 2073,
+          "cpp_tile4": 1983,
+          "rust": 5067
+        },
+        {
+          "rust": 5077,
+          "cpp": 5178,
+          "new": 1792,
+          "old": 6570,
+          "rust_tile8": 1712,
+          "cpp_tile8": 1492,
+          "rust_tile4": 2043,
+          "cpp_tile4": 1963
+        },
+        {
+          "cpp_tile4": 2083,
+          "rust": 5118,
+          "cpp": 5098,
+          "new": 1752,
+          "old": 5569,
+          "rust_tile8": 2674,
+          "cpp_tile8": 1492,
+          "rust_tile4": 2083
+        },
+        {
+          "rust_tile4": 2043,
+          "cpp_tile4": 1983,
+          "rust": 6119,
+          "cpp": 5148,
+          "new": 1753,
+          "old": 5588,
+          "rust_tile8": 1722,
+          "cpp_tile8": 1522
+        },
+        {
+          "cpp_tile8": 1512,
+          "rust_tile4": 2063,
+          "cpp_tile4": 1973,
+          "rust": 5068,
+          "cpp": 144964,
+          "new": 1732,
+          "old": 6140,
+          "rust_tile8": 1733
+        },
+        {
+          "old": 5638,
+          "new": 1742,
+          "cpp": 4998,
+          "rust": 5077,
+          "cpp_tile4": 1983,
+          "rust_tile4": 2063,
+          "cpp_tile8": 1492,
+          "rust_tile8": 1792
+        },
+        {
+          "new": 1883,
+          "cpp": 4987,
+          "rust": 5127,
+          "cpp_tile4": 1983,
+          "rust_tile4": 2043,
+          "cpp_tile8": 1583,
+          "rust_tile8": 1742,
+          "old": 5598
+        },
+        {
+          "cpp": 4987,
+          "rust": 5177,
+          "cpp_tile4": 2363,
+          "rust_tile4": 2153,
+          "cpp_tile8": 1502,
+          "rust_tile8": 1752,
+          "old": 6520,
+          "new": 1743
+        },
+        {
+          "rust": 5158,
+          "cpp_tile4": 1983,
+          "rust_tile4": 2694,
+          "cpp_tile8": 1492,
+          "rust_tile8": 1722,
+          "old": 6430,
+          "new": 2624,
+          "cpp": 4988
+        },
+        {
+          "cpp_tile4": 1973,
+          "rust_tile4": 2103,
+          "cpp_tile8": 1562,
+          "rust_tile8": 1712,
+          "old": 6430,
+          "new": 1743,
+          "cpp": 5017,
+          "rust": 5137
+        },
+        {
+          "rust_tile4": 2023,
+          "cpp_tile8": 1513,
+          "rust_tile8": 1753,
+          "old": 6479,
+          "new": 1973,
+          "cpp": 4987,
+          "rust": 5118,
+          "cpp_tile4": 1973
+        },
+        {
+          "cpp_tile8": 1823,
+          "rust_tile8": 1752,
+          "old": 5588,
+          "new": 1753,
+          "cpp": 4977,
+          "rust": 5108,
+          "cpp_tile4": 1973,
+          "rust_tile4": 2033
+        },
+        {
+          "rust_tile8": 1693,
+          "old": 5788,
+          "new": 1772,
+          "cpp": 5068,
+          "rust": 5278,
+          "cpp_tile4": 1973,
+          "rust_tile4": 2063,
+          "cpp_tile8": 1512
+        },
+        {
+          "rust_tile8": 1693,
+          "cpp_tile8": 1503,
+          "rust_tile4": 2083,
+          "cpp_tile4": 2634,
+          "rust": 5048,
+          "cpp": 5007,
+          "new": 1752,
+          "old": 5588
+        },
+        {
+          "old": 7051,
+          "rust_tile8": 1733,
+          "cpp_tile8": 1823,
+          "rust_tile4": 2043,
+          "cpp_tile4": 1972,
+          "rust": 5078,
+          "cpp": 4977,
+          "new": 4937
+        },
+        {
+          "new": 1753,
+          "old": 5588,
+          "rust_tile8": 1712,
+          "cpp_tile8": 1493,
+          "rust_tile4": 2023,
+          "cpp_tile4": 1963,
+          "rust": 5108,
+          "cpp": 4977
+        },
+        {
+          "cpp": 4988,
+          "new": 1743,
+          "old": 5948,
+          "rust_tile8": 1743,
+          "cpp_tile8": 1512,
+          "rust_tile4": 2043,
+          "cpp_tile4": 1973,
+          "rust": 5298
+        },
+        {
+          "rust": 5118,
+          "cpp": 4957,
+          "new": 1752,
+          "old": 5739,
+          "rust_tile8": 1853,
+          "cpp_tile8": 1643,
+          "rust_tile4": 2083,
+          "cpp_tile4": 1973
+        },
+        {
+          "cpp_tile4": 1983,
+          "rust": 5098,
+          "cpp": 4997,
+          "new": 1722,
+          "old": 5588,
+          "rust_tile8": 1712,
+          "cpp_tile8": 1493,
+          "rust_tile4": 2083
+        },
+        {
+          "rust_tile4": 2033,
+          "cpp_tile4": 1983,
+          "rust": 5117,
+          "cpp": 4978,
+          "new": 1913,
+          "old": 5578,
+          "rust_tile8": 1753,
+          "cpp_tile8": 1502
+        },
+        {
+          "cpp_tile8": 1503,
+          "rust_tile4": 2053,
+          "cpp_tile4": 1983,
+          "rust": 5037,
+          "cpp": 5048,
+          "new": 1752,
+          "old": 5588,
+          "rust_tile8": 1703
+        },
+        {
+          "old": 5708,
+          "new": 1772,
+          "cpp": 5037,
+          "rust": 5117,
+          "cpp_tile4": 2043,
+          "rust_tile4": 2063,
+          "cpp_tile8": 1512,
+          "rust_tile8": 1713
+        },
+        {
+          "new": 1743,
+          "cpp": 5088,
+          "rust": 5117,
+          "cpp_tile4": 1963,
+          "rust_tile4": 2083,
+          "cpp_tile8": 1493,
+          "rust_tile8": 1712,
+          "old": 5599
+        },
+        {
+          "cpp": 5047,
+          "rust": 5068,
+          "cpp_tile4": 1973,
+          "rust_tile4": 2173,
+          "cpp_tile8": 1642,
+          "rust_tile8": 1922,
+          "old": 5589,
+          "new": 1743
+        },
+        {
+          "rust": 5138,
+          "cpp_tile4": 1973,
+          "rust_tile4": 2063,
+          "cpp_tile8": 1522,
+          "rust_tile8": 1722,
+          "old": 5638,
+          "new": 1893,
+          "cpp": 4997
+        },
+        {
+          "cpp_tile4": 1983,
+          "rust_tile4": 2063,
+          "cpp_tile8": 1513,
+          "rust_tile8": 1793,
+          "old": 5608,
+          "new": 1732,
+          "cpp": 4957,
+          "rust": 5068
+        },
+        {
+          "rust_tile4": 2053,
+          "cpp_tile8": 1523,
+          "rust_tile8": 1762,
+          "old": 5869,
+          "new": 1743,
+          "cpp": 4977,
+          "rust": 5068,
+          "cpp_tile4": 2033
+        },
+        {
+          "cpp_tile8": 1493,
+          "rust_tile8": 1723,
+          "old": 5588,
+          "new": 2263,
+          "cpp": 5218,
+          "rust": 5107,
+          "cpp_tile4": 1983,
+          "rust_tile4": 2254
+        },
+        {
+          "rust_tile8": 1702,
+          "old": 5678,
+          "new": 1732,
+          "cpp": 5037,
+          "rust": 5088,
+          "cpp_tile4": 2103,
+          "rust_tile4": 2033,
+          "cpp_tile8": 1613
+        }
+      ],
+      "median_us": {
+        "old": 5.6085,
+        "new": 1.7525,
+        "cpp": 4.9975,
+        "rust": 5.108,
+        "cpp_tile4": 1.983,
+        "rust_tile4": 2.063,
+        "cpp_tile8": 1.512,
+        "rust_tile8": 1.7225
+      },
+      "median_paired_speedup": 3.2071737828795914,
+      "new_wins": 32
+    },
+    "dense64": {
+      "outputs": 512,
+      "oracle_sha256": "bc208af3dce7a5a577b652fc643b70b14d87c9fb7616955cc50ffb941e665a1b",
+      "input_sha256": "ada23a7bac004f7133e69e307d5d9da7b9f50964b73512d08bf832d311495257",
+      "weights_sha256": "28f019c599d0f96dfc80e049b59b069df38220e28d7e3e6217ec150835b65d6c",
+      "exe_hashes": {
+        "old": "a4bab444b5013ab29a87a545a5c2ded5e0c4ca4b07fd21fae9cc922af2d6f6fb",
+        "new": "2e905fd3d6076531a1699f3851cce7a3d26d0bc2f074ab984cf182e19e28df23",
+        "cpp": "8ef1054522deec6676cb44162019738bf3958449430bcd6c08e0dafe6eaf19d8",
+        "rust": "7af0a63ddfec3a9a14686bcf59502a15b8df51f342fe4539ddc4f20098b75fac",
+        "cpp_tile4": "cf0a5055f7d16b2dd52bbab96e14bc57c826feb32a130b553b072343c64da590",
+        "rust_tile4": "ec2e3e3e1ae5332d5662ee9034826146e25ebf108cd907b3f60c943260fb6e0a",
+        "cpp_tile8": "477d8d271f571dd3ebc7bca6abda786f991fd640b578494ea276312d37d5b8fc",
+        "rust_tile8": "fb99c74b911aa4c8781b3a2f3ba3366ab2b0720825455a711f4340837601e479"
+      },
+      "raw_ns": [
+        {
+          "rust_tile8": 89813,
+          "cpp_tile8": 79017,
+          "rust_tile4": 115761,
+          "cpp_tile4": 207527,
+          "rust": 346292,
+          "cpp": 329197,
+          "new": 98616,
+          "old": 397197
+        },
+        {
+          "old": 359883,
+          "rust_tile8": 89732,
+          "cpp_tile8": 78837,
+          "rust_tile4": 112987,
+          "cpp_tile4": 110724,
+          "rust": 306243,
+          "cpp": 346893,
+          "new": 200236
+        },
+        {
+          "new": 144594,
+          "old": 392030,
+          "rust_tile8": 90073,
+          "cpp_tile8": 79037,
+          "rust_tile4": 112687,
+          "cpp_tile4": 110633,
+          "rust": 429966,
+          "cpp": 519038
+        },
+        {
+          "cpp": 436656,
+          "new": 94860,
+          "old": 430156,
+          "rust_tile8": 89803,
+          "cpp_tile8": 118446,
+          "rust_tile4": 112777,
+          "cpp_tile4": 168930,
+          "rust": 306374
+        },
+        {
+          "rust": 328026,
+          "cpp": 347093,
+          "new": 95271,
+          "old": 405410,
+          "rust_tile8": 113728,
+          "cpp_tile8": 78937,
+          "rust_tile4": 112656,
+          "cpp_tile4": 110594
+        },
+        {
+          "cpp_tile4": 110864,
+          "rust": 306143,
+          "cpp": 347234,
+          "new": 95842,
+          "old": 383007,
+          "rust_tile8": 116813,
+          "cpp_tile8": 79017,
+          "rust_tile4": 113027
+        },
+        {
+          "rust_tile4": 112697,
+          "cpp_tile4": 110664,
+          "rust": 407793,
+          "cpp": 329367,
+          "new": 95050,
+          "old": 356888,
+          "rust_tile8": 90123,
+          "cpp_tile8": 78887
+        },
+        {
+          "cpp_tile8": 82141,
+          "rust_tile4": 112727,
+          "cpp_tile4": 136912,
+          "rust": 307435,
+          "cpp": 304440,
+          "new": 95371,
+          "old": 402386,
+          "rust_tile8": 91426
+        },
+        {
+          "old": 429075,
+          "new": 95541,
+          "cpp": 304420,
+          "rust": 331210,
+          "cpp_tile4": 220416,
+          "rust_tile4": 112657,
+          "cpp_tile8": 78987,
+          "rust_tile8": 89813
+        },
+        {
+          "new": 95391,
+          "cpp": 378210,
+          "rust": 306464,
+          "cpp_tile4": 110854,
+          "rust_tile4": 207227,
+          "cpp_tile8": 110223,
+          "rust_tile8": 89703,
+          "old": 402226
+        },
+        {
+          "cpp": 304270,
+          "rust": 306724,
+          "cpp_tile4": 110704,
+          "rust_tile4": 112717,
+          "cpp_tile8": 79138,
+          "rust_tile8": 346723,
+          "old": 353373,
+          "new": 125726
+        },
+        {
+          "rust": 357008,
+          "cpp_tile4": 110693,
+          "rust_tile4": 113428,
+          "cpp_tile8": 78696,
+          "rust_tile8": 100168,
+          "old": 382746,
+          "new": 95451,
+          "cpp": 429465
+        },
+        {
+          "cpp_tile4": 134870,
+          "rust_tile4": 113929,
+          "cpp_tile8": 79107,
+          "rust_tile8": 90294,
+          "old": 450527,
+          "new": 95631,
+          "cpp": 304650,
+          "rust": 306804
+        },
+        {
+          "rust_tile4": 113327,
+          "cpp_tile8": 78857,
+          "rust_tile8": 89772,
+          "old": 366232,
+          "new": 95221,
+          "cpp": 304621,
+          "rust": 326132,
+          "cpp_tile4": 150884
+        },
+        {
+          "cpp_tile8": 99367,
+          "rust_tile8": 89993,
+          "old": 386952,
+          "new": 188068,
+          "cpp": 322477,
+          "rust": 306524,
+          "cpp_tile4": 110955,
+          "rust_tile4": 113118
+        },
+        {
+          "rust_tile8": 104905,
+          "old": 352952,
+          "new": 95241,
+          "cpp": 304160,
+          "rust": 414563,
+          "cpp_tile4": 110653,
+          "rust_tile4": 112657,
+          "cpp_tile8": 78917
+        },
+        {
+          "rust_tile8": 90173,
+          "cpp_tile8": 79227,
+          "rust_tile4": 139636,
+          "cpp_tile4": 110684,
+          "rust": 304821,
+          "cpp": 301967,
+          "new": 98967,
+          "old": 443847
+        },
+        {
+          "old": 425119,
+          "rust_tile8": 89612,
+          "cpp_tile8": 78937,
+          "rust_tile4": 112817,
+          "cpp_tile4": 110414,
+          "rust": 319393,
+          "cpp": 372701,
+          "new": 98936
+        },
+        {
+          "new": 96803,
+          "old": 439550,
+          "rust_tile8": 89702,
+          "cpp_tile8": 79067,
+          "rust_tile4": 113668,
+          "cpp_tile4": 110723,
+          "rust": 303289,
+          "cpp": 304520
+        },
+        {
+          "cpp": 304310,
+          "new": 100519,
+          "old": 427293,
+          "rust_tile8": 89833,
+          "cpp_tile8": 79117,
+          "rust_tile4": 112787,
+          "cpp_tile4": 110674,
+          "rust": 325341
+        },
+        {
+          "rust": 306243,
+          "cpp": 304210,
+          "new": 98095,
+          "old": 564996,
+          "rust_tile8": 89783,
+          "cpp_tile8": 79438,
+          "rust_tile4": 153978,
+          "cpp_tile4": 110784
+        },
+        {
+          "cpp_tile4": 110754,
+          "rust": 371850,
+          "cpp": 320785,
+          "new": 95532,
+          "old": 376928,
+          "rust_tile8": 90304,
+          "cpp_tile8": 78966,
+          "rust_tile4": 113378
+        },
+        {
+          "rust_tile4": 144004,
+          "cpp_tile4": 110663,
+          "rust": 587159,
+          "cpp": 327104,
+          "new": 95031,
+          "old": 369907,
+          "rust_tile8": 90023,
+          "cpp_tile8": 79077
+        },
+        {
+          "cpp_tile8": 79267,
+          "rust_tile4": 114319,
+          "cpp_tile4": 111034,
+          "rust": 306393,
+          "cpp": 304481,
+          "new": 115761,
+          "old": 496584,
+          "rust_tile8": 150933
+        },
+        {
+          "old": 362646,
+          "new": 95271,
+          "cpp": 304481,
+          "rust": 482564,
+          "cpp_tile4": 110774,
+          "rust_tile4": 113388,
+          "cpp_tile8": 79408,
+          "rust_tile8": 89732
+        },
+        {
+          "new": 94981,
+          "cpp": 428524,
+          "rust": 306333,
+          "cpp_tile4": 110754,
+          "rust_tile4": 112707,
+          "cpp_tile8": 79338,
+          "rust_tile8": 89843,
+          "old": 353613
+        },
+        {
+          "cpp": 373032,
+          "rust": 316979,
+          "cpp_tile4": 110814,
+          "rust_tile4": 161670,
+          "cpp_tile8": 79228,
+          "rust_tile8": 90424,
+          "old": 353894,
+          "new": 96012
+        },
+        {
+          "rust": 318732,
+          "cpp_tile4": 110934,
+          "rust_tile4": 112797,
+          "cpp_tile8": 78907,
+          "rust_tile8": 89703,
+          "old": 427022,
+          "new": 95411,
+          "cpp": 328005
+        },
+        {
+          "cpp_tile4": 110633,
+          "rust_tile4": 112747,
+          "cpp_tile8": 84455,
+          "rust_tile8": 91856,
+          "old": 354404,
+          "new": 95351,
+          "cpp": 304610,
+          "rust": 326313
+        },
+        {
+          "rust_tile4": 112667,
+          "cpp_tile8": 78766,
+          "rust_tile8": 90354,
+          "old": 367474,
+          "new": 95201,
+          "cpp": 577284,
+          "rust": 306384,
+          "cpp_tile4": 138065
+        },
+        {
+          "cpp_tile8": 79748,
+          "rust_tile8": 123723,
+          "old": 533159,
+          "new": 95652,
+          "cpp": 304490,
+          "rust": 306513,
+          "cpp_tile4": 110784,
+          "rust_tile4": 114610
+        },
+        {
+          "rust_tile8": 89984,
+          "old": 360303,
+          "new": 118656,
+          "cpp": 304621,
+          "rust": 311421,
+          "cpp_tile4": 111014,
+          "rust_tile4": 112777,
+          "cpp_tile8": 78737
+        }
+      ],
+      "median_us": {
+        "old": 389.491,
+        "new": 95.586,
+        "cpp": 321.631,
+        "rust": 314.2,
+        "cpp_tile4": 110.779,
+        "rust_tile4": 113.007,
+        "cpp_tile8": 79.072,
+        "rust_tile8": 90.048
+      },
+      "median_paired_speedup": 4.003051161050237,
+      "new_wins": 32
+    },
+    "matrix83x97x77": {
+      "outputs": 6391,
+      "oracle_sha256": "d85b3f95967a11b62fa82549adf5f2a6ad4785bd8876d673e8038afe86ded743",
+      "input_sha256": "646e9262db80f0ac6b739359d82f28e87c6f1e109fea897f2100a3ceb505d7b5",
+      "weights_sha256": "2d9f6f55466d4d62c1c309cb045d9278fb8642ef2c5a365e1184293eb3fa2b03",
+      "exe_hashes": {
+        "old": "8060291cdc59ae3afe0d77aa7f833b6b5306fa7986c9d4a55b918b3baf738bb1",
+        "new": "6f8865f8068ca68bae4ef768968403b9102b0afd040f86df71708c543bb00a09",
+        "cpp": "29cf498651066d1ffe0739cce0a93c6d641311aeeef67019ed7c68e012d18473",
+        "rust": "d8b8239cce3e2893dee3dc556ef9de217802cbcf9980e8b1074380018acf02fe",
+        "cpp_tile4": "b2bf2594138012df397773473fee8c6b8862677d27c6f0f48d95e99b8f173850",
+        "rust_tile4": "dfe86e45c538549d410ef4b03eb4e72fc073a44ec0040adb9e82eabd8f16b799",
+        "cpp_tile8": "55c32e4ecd60ac0fdb24881635c9391ec2bb10257564ab6b856d04a1d2282ebb",
+        "rust_tile8": "01d1352db936f96784aa443ee742a9e41df07109b59ed888ff9c3ccaf6743e0c"
+      },
+      "raw_ns": [
+        {
+          "rust_tile8": 113528,
+          "cpp_tile8": 145335,
+          "rust_tile4": 129301,
+          "cpp_tile4": 137443,
+          "rust": 334394,
+          "cpp": 302278,
+          "new": 118556,
+          "old": 338100
+        },
+        {
+          "old": 364359,
+          "rust_tile8": 113488,
+          "cpp_tile8": 152065,
+          "rust_tile4": 129141,
+          "cpp_tile4": 137734,
+          "rust": 357379,
+          "cpp": 312262,
+          "new": 117263
+        },
+        {
+          "new": 116872,
+          "old": 338020,
+          "rust_tile8": 113588,
+          "cpp_tile8": 129271,
+          "rust_tile4": 129111,
+          "cpp_tile4": 137393,
+          "rust": 330278,
+          "cpp": 567359
+        },
+        {
+          "cpp": 331941,
+          "new": 117224,
+          "old": 339081,
+          "rust_tile8": 131765,
+          "cpp_tile8": 129161,
+          "rust_tile4": 129081,
+          "cpp_tile4": 157293,
+          "rust": 314035
+        },
+        {
+          "rust": 312783,
+          "cpp": 314785,
+          "new": 181989,
+          "old": 351630,
+          "rust_tile8": 113808,
+          "cpp_tile8": 129111,
+          "rust_tile4": 129080,
+          "cpp_tile4": 137423
+        },
+        {
+          "cpp_tile4": 137474,
+          "rust": 819402,
+          "cpp": 301827,
+          "new": 117193,
+          "old": 338241,
+          "rust_tile8": 113698,
+          "cpp_tile8": 129091,
+          "rust_tile4": 129041
+        },
+        {
+          "rust_tile4": 129151,
+          "cpp_tile4": 137534,
+          "rust": 323849,
+          "cpp": 314696,
+          "new": 117103,
+          "old": 354575,
+          "rust_tile8": 113588,
+          "cpp_tile8": 143031
+        },
+        {
+          "cpp_tile8": 145646,
+          "rust_tile4": 249629,
+          "cpp_tile4": 159126,
+          "rust": 313094,
+          "cpp": 301687,
+          "new": 148840,
+          "old": 338100,
+          "rust_tile8": 114138
+        },
+        {
+          "old": 337860,
+          "new": 116873,
+          "cpp": 301256,
+          "rust": 313724,
+          "cpp_tile4": 155490,
+          "rust_tile4": 181378,
+          "cpp_tile8": 188299,
+          "rust_tile8": 181819
+        },
+        {
+          "new": 176841,
+          "cpp": 514230,
+          "rust": 312733,
+          "cpp_tile4": 137433,
+          "rust_tile4": 129161,
+          "cpp_tile8": 129091,
+          "rust_tile8": 113688,
+          "old": 337800
+        },
+        {
+          "cpp": 301786,
+          "rust": 468203,
+          "cpp_tile4": 172455,
+          "rust_tile4": 129011,
+          "cpp_tile8": 129061,
+          "rust_tile8": 113749,
+          "old": 338220,
+          "new": 117013
+        },
+        {
+          "rust": 313093,
+          "cpp_tile4": 227326,
+          "rust_tile4": 152866,
+          "cpp_tile8": 129091,
+          "rust_tile8": 114029,
+          "old": 423767,
+          "new": 118225,
+          "cpp": 315407
+        },
+        {
+          "cpp_tile4": 137764,
+          "rust_tile4": 129512,
+          "cpp_tile8": 129171,
+          "rust_tile8": 113638,
+          "old": 362576,
+          "new": 117364,
+          "cpp": 328997,
+          "rust": 312792
+        },
+        {
+          "rust_tile4": 129232,
+          "cpp_tile8": 129352,
+          "rust_tile8": 172495,
+          "old": 341795,
+          "new": 117404,
+          "cpp": 538226,
+          "rust": 526589,
+          "cpp_tile4": 137604
+        },
+        {
+          "cpp_tile8": 129482,
+          "rust_tile8": 134149,
+          "old": 338051,
+          "new": 138224,
+          "cpp": 380573,
+          "rust": 312733,
+          "cpp_tile4": 137384,
+          "rust_tile4": 129111
+        },
+        {
+          "rust_tile8": 113909,
+          "old": 341205,
+          "new": 117454,
+          "cpp": 386772,
+          "rust": 634889,
+          "cpp_tile4": 138035,
+          "rust_tile4": 129061,
+          "cpp_tile8": 129191
+        },
+        {
+          "rust_tile8": 138465,
+          "cpp_tile8": 129111,
+          "rust_tile4": 129291,
+          "cpp_tile4": 141840,
+          "rust": 312713,
+          "cpp": 301226,
+          "new": 117303,
+          "old": 357349
+        },
+        {
+          "old": 337950,
+          "rust_tile8": 113749,
+          "cpp_tile8": 198734,
+          "rust_tile4": 129282,
+          "cpp_tile4": 137824,
+          "rust": 313183,
+          "cpp": 423066,
+          "new": 156362
+        },
+        {
+          "new": 116923,
+          "old": 338131,
+          "rust_tile8": 128460,
+          "cpp_tile8": 164393,
+          "rust_tile4": 190062,
+          "cpp_tile4": 137894,
+          "rust": 321366,
+          "cpp": 303409
+        },
+        {
+          "cpp": 317069,
+          "new": 117043,
+          "old": 412951,
+          "rust_tile8": 113859,
+          "cpp_tile8": 136292,
+          "rust_tile4": 183091,
+          "cpp_tile4": 137824,
+          "rust": 312973
+        },
+        {
+          "rust": 313093,
+          "cpp": 345982,
+          "new": 117154,
+          "old": 354334,
+          "rust_tile8": 113548,
+          "cpp_tile8": 134008,
+          "rust_tile4": 129030,
+          "cpp_tile4": 137583
+        },
+        {
+          "cpp_tile4": 137914,
+          "rust": 334936,
+          "cpp": 318311,
+          "new": 117023,
+          "old": 340814,
+          "rust_tile8": 114239,
+          "cpp_tile8": 129051,
+          "rust_tile4": 129131
+        },
+        {
+          "rust_tile4": 129211,
+          "cpp_tile4": 232784,
+          "rust": 312833,
+          "cpp": 358921,
+          "new": 118565,
+          "old": 504386,
+          "rust_tile8": 113578,
+          "cpp_tile8": 194789
+        },
+        {
+          "cpp_tile8": 129542,
+          "rust_tile4": 129181,
+          "cpp_tile4": 189210,
+          "rust": 312782,
+          "cpp": 301296,
+          "new": 117103,
+          "old": 337990,
+          "rust_tile8": 226445
+        },
+        {
+          "old": 405260,
+          "new": 117273,
+          "cpp": 301667,
+          "rust": 325241,
+          "cpp_tile4": 137464,
+          "rust_tile4": 162200,
+          "cpp_tile8": 129181,
+          "rust_tile8": 196411
+        },
+        {
+          "new": 117003,
+          "cpp": 325401,
+          "rust": 312823,
+          "cpp_tile4": 137423,
+          "rust_tile4": 129021,
+          "cpp_tile8": 129061,
+          "rust_tile8": 132205,
+          "old": 337980
+        },
+        {
+          "cpp": 562092,
+          "rust": 348296,
+          "cpp_tile4": 137564,
+          "rust_tile4": 129322,
+          "cpp_tile8": 129341,
+          "rust_tile8": 113588,
+          "old": 688108,
+          "new": 117704
+        },
+        {
+          "rust": 1569532,
+          "cpp_tile4": 137563,
+          "rust_tile4": 129061,
+          "cpp_tile8": 129121,
+          "rust_tile8": 113899,
+          "old": 338000,
+          "new": 197512,
+          "cpp": 302418
+        },
+        {
+          "cpp_tile4": 176301,
+          "rust_tile4": 129151,
+          "cpp_tile8": 185655,
+          "rust_tile8": 113568,
+          "old": 466310,
+          "new": 117273,
+          "cpp": 301736,
+          "rust": 474602
+        },
+        {
+          "rust_tile4": 129111,
+          "cpp_tile8": 129231,
+          "rust_tile8": 113678,
+          "old": 342467,
+          "new": 117053,
+          "cpp": 301246,
+          "rust": 312842,
+          "cpp_tile4": 137594
+        },
+        {
+          "cpp_tile8": 238252,
+          "rust_tile8": 139506,
+          "old": 338411,
+          "new": 117614,
+          "cpp": 315056,
+          "rust": 335556,
+          "cpp_tile4": 226335,
+          "rust_tile4": 129061
+        },
+        {
+          "rust_tile8": 131935,
+          "old": 338341,
+          "new": 117214,
+          "cpp": 302007,
+          "rust": 312762,
+          "cpp_tile4": 137473,
+          "rust_tile4": 129502,
+          "cpp_tile8": 172515
+        }
+      ],
+      "median_us": {
+        "old": 339.9475,
+        "new": 117.273,
+        "cpp": 314.9205,
+        "rust": 313.8795,
+        "cpp_tile4": 137.749,
+        "rust_tile4": 129.156,
+        "cpp_tile8": 129.3465,
+        "rust_tile8": 113.879
+      },
+      "median_paired_speedup": 2.8924071130398916,
+      "new_wins": 32
+    }
+  }
+}

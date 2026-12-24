@@ -1,0 +1,672 @@
+{
+  "parent": "0e7087479b3dcc20d2011a6a8ff555763b43e3ac",
+  "prior_receipt_sha256": "80561fafbacb630ce726f04d6a151e207a658282cc96e1b0ba43f2e6ccc9e1da",
+  "tokenizer": "0.12.0",
+  "scope": "All 17 original meter fields, inputs and thresholds retained; both old/new linear demand scans, rolling updates subtract outgoing then add incoming instead of previous opposite order (identical integer wrap64), no extra buffer. Same shift min and chain bounds. Independent bounded integers, direct sliding-window oracle, no model inference. Cards and host selectors counted separately.",
+  "meter": {
+    "baseline": {
+      "counts": {
+        "o200k_base": {
+          "source": 758,
+          "legend": 288,
+          "full_input": 1087,
+          "edit_reply": 5,
+          "complete": 1092,
+          "compiler_context": {
+            "whole": {
+              "input": 1104,
+              "output": 5,
+              "complete": 1109
+            },
+            "focused": {
+              "input": 1104,
+              "output": 5,
+              "complete": 1109
+            },
+            "slice": {
+              "input": 1165,
+              "output": 5,
+              "complete": 1170
+            }
+          },
+          "host_selector_tokens": 95
+        },
+        "cl100k_base": {
+          "source": 750,
+          "legend": 286,
+          "full_input": 1077,
+          "edit_reply": 5,
+          "complete": 1082,
+          "compiler_context": {
+            "whole": {
+              "input": 1093,
+              "output": 5,
+              "complete": 1098
+            },
+            "focused": {
+              "input": 1093,
+              "output": 5,
+              "complete": 1098
+            },
+            "slice": {
+              "input": 1154,
+              "output": 5,
+              "complete": 1159
+            }
+          },
+          "host_selector_tokens": 94
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "packed": "6d944c3ce797856ed1859c80a53271704cc0ad38d19a48b499511005036ae5ed",
+          "images": {
+            "-O3": "8b036c6d875d8fcfabd2455ebb9f2dd4905708e1418a7e07e368c35e3bcd7ecd"
+          }
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "packed": "80341e57aa4e9ead16c6768c7c88472d6fa400c9c937e9e8200b50ada9f6d9b8",
+          "images": {
+            "-O3": "980b679278a5d7cd44798c71b0bdb15cf9f29a51e1158fab81e71c2e6f4761dd"
+          }
+        }
+      },
+      "source_sha256": "52f3b28eb501dd07393bd18a5e70402f56f800c1b03e0fc55fbc8cf359317784"
+    },
+    "reduced": {
+      "counts": {
+        "o200k_base": {
+          "source": 707,
+          "legend": 388,
+          "full_input": 1136,
+          "edit_reply": 5,
+          "complete": 1141,
+          "compiler_context": {
+            "whole": {
+              "input": 1143,
+              "output": 5,
+              "complete": 1148
+            },
+            "focused": {
+              "input": 1143,
+              "output": 5,
+              "complete": 1148
+            },
+            "slice": {
+              "input": 1204,
+              "output": 5,
+              "complete": 1209
+            }
+          },
+          "host_selector_tokens": 93
+        },
+        "cl100k_base": {
+          "source": 699,
+          "legend": 386,
+          "full_input": 1126,
+          "edit_reply": 5,
+          "complete": 1131,
+          "compiler_context": {
+            "whole": {
+              "input": 1132,
+              "output": 5,
+              "complete": 1137
+            },
+            "focused": {
+              "input": 1132,
+              "output": 5,
+              "complete": 1137
+            },
+            "slice": {
+              "input": 1193,
+              "output": 5,
+              "complete": 1198
+            }
+          },
+          "host_selector_tokens": 93
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "packed": "19154a489b6394cded245483fb6463a95391125e21745c0d97a0066a3de42aac",
+          "images": {
+            "-O3": "85eb7b9509215eac49fc28cdd6578c9df25fd5ff8d27b2372ef5af5814dfbac3"
+          }
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "packed": "d73ad4a4594a1f03f5a44ec8cffb788cf04f78aa7e7cd9d2cd308070539cc176",
+          "images": {
+            "-O3": "88d6a7cb2d57d6d25368b8c2e17905dd7d07d13bf9979d5a5d1449dc99af9fad"
+          }
+        }
+      },
+      "source_sha256": "dd424bd7853ac3b1442573ceb8e9b881f1f349fcfcb839f73bc4fe4c035c81cb"
+    },
+    "python": {
+      "counts": {
+        "o200k_base": {
+          "source": 807,
+          "legend": 0,
+          "full_input": 847,
+          "edit_reply": 5,
+          "complete": 852
+        },
+        "cl100k_base": {
+          "source": 804,
+          "legend": 0,
+          "full_input": 844,
+          "edit_reply": 5,
+          "complete": 849
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc"
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb"
+        }
+      },
+      "source_sha256": "955c8c76170fc299e8c146518f2d1da4e5abcd083aee3a9ebc8aaf62459f7a32"
+    },
+    "rust": {
+      "counts": {
+        "o200k_base": {
+          "source": 1089,
+          "legend": 0,
+          "full_input": 1129,
+          "edit_reply": 5,
+          "complete": 1134
+        },
+        "cl100k_base": {
+          "source": 1084,
+          "legend": 0,
+          "full_input": 1124,
+          "edit_reply": 5,
+          "complete": 1129
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc"
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb"
+        }
+      },
+      "source_sha256": "519b248f20fe95f32527870d2068d5d3603f149b28c95f4d1d08166b82bb4c01"
+    }
+  },
+  "independent": {
+    "samples": 40,
+    "seed": 20261224,
+    "languages": {
+      "baseline": {
+        "source": " :names\n@1:report(v:I,width:i)i{\n total,best,band,excess:=0;start:=-1;limit:=40;\n ?width>0&&width<=l(v){\n  for end in l(v){\n   total+=v[end];\n   ?end>=width{total-=v[end-width];}\n   ?end>=width-1{\n    ?start<0||total>best{best=total;start=end-width+1;}\n    ?10<=total&&total<limit{band+=1;}\n    ?total>=limit{excess+=total-limit;}\n   }\n  }\n }\n !start,best,band,excess;^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 142,
+            "legend": 91,
+            "full_input": 298,
+            "edit_reply": 5,
+            "complete": 303,
+            "compiler_context": {
+              "whole": {
+                "input": 385,
+                "output": 5,
+                "complete": 390
+              },
+              "focused": {
+                "input": 385,
+                "output": 5,
+                "complete": 390
+              },
+              "slice": {
+                "input": 446,
+                "output": 5,
+                "complete": 451
+              }
+            },
+            "host_selector_tokens": 96
+          },
+          "cl100k_base": {
+            "source": 142,
+            "legend": 90,
+            "full_input": 297,
+            "edit_reply": 5,
+            "complete": 302,
+            "compiler_context": {
+              "whole": {
+                "input": 383,
+                "output": 5,
+                "complete": 388
+              },
+              "focused": {
+                "input": 383,
+                "output": 5,
+                "complete": 388
+              },
+              "slice": {
+                "input": 444,
+                "output": 5,
+                "complete": 449
+              }
+            },
+            "host_selector_tokens": 96
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 1201,
+            "output_sha256": "6ff3781c9f6819bfac05d760fd6d4a30dc142e1a5f2f46b34c90e95fb1623b29",
+            "packed": "70d253090de62b2f19f942fe4a62f2889eef1be5dc90c2bbbd8f27df1f76257b",
+            "images": {
+              "-O3": "e23223971c1ce8aab3e56b9e621cfdcade9dbd0dcee4c66e92de117da44b03be"
+            }
+          },
+          "after": {
+            "outputs": 1201,
+            "output_sha256": "d4aa95ddb3f8838f24b0c2a6df2cb878e3ccb482c48616c8e50aee8c5b607a5e",
+            "packed": "3e5f3bcb2a287e755e7553602dea3b2ad5dc0612a1ff925cdeb8c2e146850662",
+            "images": {
+              "-O3": "9ef6d0d2a855d97d09c42e42384b70ce9876391b4799e2ded502163a1e1d152d"
+            }
+          }
+        }
+      },
+      "reduced": {
+        "source": " :names\n@1:report(v:I,width:i)i{\n best,band,excess:=0;start:=-1;limit:=40;\n for j,total in rolling(v,width){\n  ?start<0||total>best{best=total;start=j;}\n  ?10<=total<limit{band+=1;}\n  ?total>=limit{excess+=total-limit;}\n }\n !start,best,band,excess;^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 95,
+            "legend": 169,
+            "full_input": 329,
+            "edit_reply": 5,
+            "complete": 334,
+            "compiler_context": {
+              "whole": {
+                "input": 375,
+                "output": 5,
+                "complete": 380
+              },
+              "focused": {
+                "input": 375,
+                "output": 5,
+                "complete": 380
+              },
+              "slice": {
+                "input": 436,
+                "output": 5,
+                "complete": 441
+              }
+            },
+            "host_selector_tokens": 92
+          },
+          "cl100k_base": {
+            "source": 95,
+            "legend": 168,
+            "full_input": 328,
+            "edit_reply": 5,
+            "complete": 333,
+            "compiler_context": {
+              "whole": {
+                "input": 373,
+                "output": 5,
+                "complete": 378
+              },
+              "focused": {
+                "input": 373,
+                "output": 5,
+                "complete": 378
+              },
+              "slice": {
+                "input": 434,
+                "output": 5,
+                "complete": 439
+              }
+            },
+            "host_selector_tokens": 91
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 1201,
+            "output_sha256": "6ff3781c9f6819bfac05d760fd6d4a30dc142e1a5f2f46b34c90e95fb1623b29",
+            "packed": "c9f8d7e8fe42f244a551189f234770fc9c87e16c2a8f9b0018efef738c25a8df",
+            "images": {
+              "-O3": "3638b6ba0606ed0becced2058590d4f6da4337f45fdf379a797945d6d44c5ab7"
+            }
+          },
+          "after": {
+            "outputs": 1201,
+            "output_sha256": "d4aa95ddb3f8838f24b0c2a6df2cb878e3ccb482c48616c8e50aee8c5b607a5e",
+            "packed": "05f8c23d85a9ac93396704ed47720e3ddb0b5ad7c824fa73c7ad21da79795e98",
+            "images": {
+              "-O3": "f6fbe06ab504975df392d64b56aaa1148b3ba15ee79a65f282a94b1f106e681b"
+            }
+          }
+        }
+      },
+      "python": {
+        "source": "def report(v,w):\n    best=band=excess=0\n    start=-1\n    limit=40\n    if 0<w<=len(v):\n        total=sum(v[:w])\n        for j in range(len(v)-w+1):\n            if j: total+=v[j+w-1]-v[j-1]\n            if start<0 or total>best: best,start=total,j\n            if 10<=total<limit: band+=1\n            if total>=limit: excess+=total-limit\n    print(start,best,band,excess,sep=\"\\n\")\n",
+        "counts": {
+          "o200k_base": {
+            "source": 125,
+            "legend": 0,
+            "full_input": 189,
+            "edit_reply": 5,
+            "complete": 194
+          },
+          "cl100k_base": {
+            "source": 125,
+            "legend": 0,
+            "full_input": 189,
+            "edit_reply": 5,
+            "complete": 194
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 1201,
+            "output_sha256": "6ff3781c9f6819bfac05d760fd6d4a30dc142e1a5f2f46b34c90e95fb1623b29"
+          },
+          "after": {
+            "outputs": 1201,
+            "output_sha256": "d4aa95ddb3f8838f24b0c2a6df2cb878e3ccb482c48616c8e50aee8c5b607a5e"
+          }
+        }
+      },
+      "rust": {
+        "source": "fn report(v:&[i64],width:i64){\n let(mut best,mut band,mut excess,mut start)=(0,0,0,-1);\n let limit=40;\n if width>0 && width<=v.len() as i64{\n  let w=width as usize;let mut total=v[..w].iter().sum::<i64>();\n  for j in 0..=v.len()-w{\n   if j>0{total+=v[j+w-1]-v[j-1];}\n   if start<0||total>best{best=total;start=j as i64;}\n   if 10<=total&&total<limit{band+=1;}\n   if total>=limit{excess+=total-limit;}\n  }\n }\n println!(\"{}\\n{}\\n{}\\n{}\",start,best,band,excess);\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 177,
+            "legend": 0,
+            "full_input": 241,
+            "edit_reply": 5,
+            "complete": 246
+          },
+          "cl100k_base": {
+            "source": 176,
+            "legend": 0,
+            "full_input": 240,
+            "edit_reply": 5,
+            "complete": 245
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 1201,
+            "output_sha256": "6ff3781c9f6819bfac05d760fd6d4a30dc142e1a5f2f46b34c90e95fb1623b29"
+          },
+          "after": {
+            "outputs": 1201,
+            "output_sha256": "d4aa95ddb3f8838f24b0c2a6df2cb878e3ccb482c48616c8e50aee8c5b607a5e"
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "parent": "0e7087479b3dcc20d2011a6a8ff555763b43e3ac",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+    "old_native_and_packed_identical": 46,
+    "additional_eight_worker_images_identical": 16,
+    "validated_shaders": [
+      {
+        "source": "benchmarks/compact-input/image.nr",
+        "bytes": 5700,
+        "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+      },
+      {
+        "source": "benchmarks/volume-rays/volume.nr",
+        "bytes": 12368,
+        "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+      }
+    ],
+    "checked_programs": {
+      "typed-particles": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+          },
+          "-O3": {
+            "bytes": 12888,
+            "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+          }
+        },
+        "packed_bytes": 301,
+        "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.5",
+          "-4",
+          "1.5",
+          "-4",
+          "2.5",
+          "-4",
+          "4.5"
+        ],
+        "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+      },
+      "owned-meter": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+          },
+          "-O3": {
+            "bytes": 8792,
+            "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+          }
+        },
+        "packed_bytes": 186,
+        "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+        "output": [
+          "0",
+          "7",
+          "10",
+          "13",
+          "318"
+        ],
+        "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+      }
+    },
+    "native_stage1": {
+      "bytes": 79227,
+      "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+      "source_and_packed_match_shipped": true
+    }
+  },
+  "timing": {
+    "cpus": [
+      5,
+      8
+    ],
+    "rounds": 24,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "method": "Fresh processes, warm filesystem, same full 2176-field output, -O3 checked source. Interleave balanced alternating order on each pinned logical CPU. Include startup, computation, allocation and output capture; exclude compilation. Check each full stdout after timer. No other-language timing claim.",
+    "samples": {
+      "5": {
+        "baseline": [
+          4956425,
+          4189813,
+          5073101,
+          6191684,
+          6810221,
+          5142826,
+          4481845,
+          4237886,
+          4236384,
+          4705144,
+          4333161,
+          4269154,
+          4782291,
+          7517792,
+          4023863,
+          4089282,
+          6354280,
+          6589747,
+          4363987,
+          5173493,
+          18531247,
+          6598571,
+          12277058,
+          6078954
+        ],
+        "reduced": [
+          6090972,
+          5454388,
+          5625628,
+          5028283,
+          5187655,
+          5853031,
+          4795040,
+          4740828,
+          5368438,
+          5305052,
+          4953990,
+          5184861,
+          6818307,
+          7015842,
+          5563553,
+          8116198,
+          4861391,
+          5974786,
+          7485343,
+          5011657,
+          7373684,
+          4798956,
+          4684042,
+          4468596
+        ]
+      },
+      "8": {
+        "baseline": [
+          5282668,
+          4244606,
+          4713477,
+          4323335,
+          5461319,
+          4642158,
+          5738928,
+          4859197,
+          5382990,
+          4069812,
+          4673616,
+          4180519,
+          5104949,
+          4870364,
+          6550202,
+          4718985,
+          5000552,
+          6700234,
+          6547923,
+          4209173,
+          4206990,
+          4294782,
+          5278261,
+          4283816
+        ],
+        "reduced": [
+          5003596,
+          4680045,
+          5043887,
+          5056986,
+          5438905,
+          5894294,
+          6053756,
+          7519675,
+          5308106,
+          5232142,
+          5896357,
+          4807499,
+          5372995,
+          5913393,
+          6563888,
+          7625865,
+          6291356,
+          7769333,
+          5998422,
+          4700236,
+          4558322,
+          4787008,
+          4929494,
+          4723061
+        ]
+      }
+    },
+    "summary": {
+      "5": {
+        "baseline": {
+          "min_ms": 4.023863,
+          "q1_ms": 4.31715925,
+          "median_ms": 5.014763,
+          "q3_ms": 6.41314675,
+          "max_ms": 18.531247
+        },
+        "reduced": {
+          "min_ms": 4.468596,
+          "q1_ms": 4.93084025,
+          "median_ms": 5.3367450000000005,
+          "q3_ms": 6.0038325,
+          "max_ms": 8.116198
+        },
+        "paired_baseline_over_reduced": 0.8978482838003228,
+        "reduced_faster_pairs": 10
+      },
+      "8": {
+        "baseline": {
+          "min_ms": 4.069812,
+          "q1_ms": 4.2920405,
+          "median_ms": 4.789091,
+          "q3_ms": 5.3077485,
+          "max_ms": 6.700234
+        },
+        "reduced": {
+          "min_ms": 4.558322,
+          "q1_ms": 4.8989952500000005,
+          "median_ms": 5.340550500000001,
+          "q3_ms": 6.0122555,
+          "max_ms": 7.769333
+        },
+        "paired_baseline_over_reduced": 0.902066487927259,
+        "reduced_faster_pairs": 5
+      }
+    }
+  }
+}

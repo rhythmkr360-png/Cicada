@@ -1,0 +1,234 @@
+{
+  "scope": "Authored patches and deterministic checks; local input token counts, not model edits or API billing.",
+  "cases": [
+    {
+      "case": "fibonacci",
+      "source": "examples/demo.nr",
+      "target": 4,
+      "task": "Replace recursive Fibonacci with an iterative implementation. Preserve the signed input behavior and existing outputs.",
+      "direct_callers": [
+        0,
+        4,
+        103,
+        120,
+        121,
+        122,
+        123
+      ],
+      "affected_tests": [
+        {
+          "id": 103,
+          "path": [
+            103,
+            4
+          ]
+        },
+        {
+          "id": 120,
+          "path": [
+            120,
+            4
+          ]
+        },
+        {
+          "id": 121,
+          "path": [
+            121,
+            4
+          ]
+        },
+        {
+          "id": 122,
+          "path": [
+            122,
+            4
+          ]
+        },
+        {
+          "id": 123,
+          "path": [
+            123,
+            4
+          ]
+        }
+      ],
+      "unexpanded_calls": [],
+      "source_sha256": "ddea405ce2d300cb0b6c990d1c353228b2ec43c1c2d4abdef6e6145da39dfa42",
+      "patch_sha256": "140e846679e0b55e5ab4b6f72f1273fb6706dc7d32c0ef1c65b724489f93836a",
+      "tokens": {
+        "o200k_base": {
+          "whole": 370,
+          "compact_with_callers_tests": 319,
+          "runnable": 393
+        },
+        "cl100k_base": {
+          "whole": 367,
+          "compact_with_callers_tests": 317,
+          "runnable": 391
+        }
+      },
+      "verification": {
+        "gate": "full in-source test suite and exact demo stdout",
+        "summary": "11/11 passed"
+      }
+    },
+    {
+      "case": "repair_diamond",
+      "source": "examples/demo.nr",
+      "target": 1,
+      "task": "Repair wrapping addition; preserve its signature and all dependent behavior.",
+      "direct_callers": [
+        0,
+        20,
+        21,
+        100,
+        123
+      ],
+      "affected_tests": [
+        {
+          "id": 100,
+          "path": [
+            100,
+            1
+          ]
+        },
+        {
+          "id": 120,
+          "path": [
+            120,
+            22,
+            20,
+            1
+          ]
+        },
+        {
+          "id": 121,
+          "path": [
+            121,
+            20,
+            1
+          ]
+        },
+        {
+          "id": 123,
+          "path": [
+            123,
+            1
+          ]
+        }
+      ],
+      "unexpanded_calls": [
+        20,
+        22
+      ],
+      "source_sha256": "951b558d4fb638098e4a6d2591d9373e55acfce2202c265ef6559f26e0261b21",
+      "patch_sha256": "36a55f696b9322da6773d10413d8cefc8050810778181ebb4731cbd039bbcad9",
+      "tokens": {
+        "o200k_base": {
+          "whole": 410,
+          "compact_with_callers_tests": 308,
+          "runnable": 437
+        },
+        "cl100k_base": {
+          "whole": 408,
+          "compact_with_callers_tests": 307,
+          "runnable": 436
+        }
+      },
+      "verification": {
+        "gate": "full in-source test suite and exact demo stdout",
+        "summary": "11/11 passed"
+      }
+    },
+    {
+      "case": "ray_hit",
+      "source": "benchmarks/3d/scene/scene.nr",
+      "target": 3,
+      "task": "Reuse the negated dot product for both roots. Preserve root order, cutoff, rounding and miss sentinel.",
+      "direct_callers": [
+        9,
+        10
+      ],
+      "affected_tests": [],
+      "unexpanded_calls": [],
+      "source_sha256": "18496a86ef1c5d7d79677f3b7f55159c307b3db34272b8cd99d39e65ce901088",
+      "patch_sha256": "b0de09645d7e37629cb9bbb0c49ca960b31d803a89b43ded90ca579d884514aa",
+      "tokens": {
+        "o200k_base": {
+          "whole": 2227,
+          "compact_with_callers_tests": 712,
+          "runnable": 1919
+        },
+        "cl100k_base": {
+          "whole": 2213,
+          "compact_with_callers_tests": 710,
+          "runnable": 1915
+        }
+      },
+      "verification": {
+        "gate": "exact historical RGB24 and checksum in both square-root modes",
+        "pixels_per_mode": 230400,
+        "sha256": [
+          "03afa9d5ef61d2eb64f56138786169556027c6a8b4052ef1c314d1c0e639ddd6",
+          "03afa9d5ef61d2eb64f56138786169556027c6a8b4052ef1c314d1c0e639ddd6"
+        ]
+      }
+    },
+    {
+      "case": "terrain_edge",
+      "source": "benchmarks/terrain/terrain.nr",
+      "target": 4,
+      "task": "Rewrite top-left edge ownership with reversed comparison operands. Preserve winding, equality and existing pixel ownership.",
+      "direct_callers": [
+        5
+      ],
+      "affected_tests": [],
+      "unexpanded_calls": [],
+      "source_sha256": "1279f4f2cdbc5172f8edcc6717bafdf54083d3bc642c184da55431b81efe5ab0",
+      "patch_sha256": "552ec5f974380ae76b219b0b218c295f61f6cd09f9e1b98a98c17ef688e73cc6",
+      "tokens": {
+        "o200k_base": {
+          "whole": 1677,
+          "compact_with_callers_tests": 169,
+          "runnable": 970
+        },
+        "cl100k_base": {
+          "whole": 1649,
+          "compact_with_callers_tests": 170,
+          "runnable": 961
+        }
+      },
+      "verification": {
+        "gate": "independent 4\u00d74 depth/RGB oracle and unchanged seeded terrain frames",
+        "samples": 18448,
+        "sha256": "8fd628cde69a927524962e8a2815e412afb3459bfbbca38ad19007fdc0923044"
+      }
+    }
+  ],
+  "summary": {
+    "o200k_base": {
+      "compact_with_callers_tests": {
+        "median_reduction_pct": 46.45,
+        "smaller_cases": 4
+      },
+      "runnable": {
+        "median_reduction_pct": 3.81,
+        "smaller_cases": 2
+      }
+    },
+    "cl100k_base": {
+      "compact_with_callers_tests": {
+        "median_reduction_pct": 46.34,
+        "smaller_cases": 4
+      },
+      "runnable": {
+        "median_reduction_pct": 3.46,
+        "smaller_cases": 2
+      }
+    }
+  },
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.12.0"
+  }
+}

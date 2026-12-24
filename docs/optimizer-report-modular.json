@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "counted_loops": 1,
+    "fused_branches": 1,
+    "hoisted_constants": 0,
+    "proven_loop_ranges": 1,
+    "range_modulo_reductions": 3,
+    "register_slots": 2,
+    "removed_functions": 0,
+    "strength_reductions": 3,
+    "unrolled_loops": 1
+  },
+  "executable_bytes": 8640,
+  "optimization_level": "3"
+}

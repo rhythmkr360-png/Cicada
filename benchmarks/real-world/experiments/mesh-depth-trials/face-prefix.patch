@@ -1,0 +1,84 @@
+--- a/typed_x64.py
++++ b/typed_x64.py
+@@ -51,7 +51,8 @@
+             if self.prove_indexed_records:
+                 from indexed_records import emit as emit_indexed
+                 if emit_indexed(self,cond,body):return
+-            if emit_proved_buffer_loop(self,cond,body):return
++            from record_prefix import emit as emit_prefix
++            if emit_prefix(self,cond,body) or emit_proved_buffer_loop(self,cond,body):return
+         if self.slice_safe_functions is None:
+             self.slice_safe_functions=self.find_slice_safe_functions()
+         changed=writes(cond)|writes(body)
+--- /dev/null
++++ b/record_prefix.py
+@@ -0,0 +1,69 @@
++"""Prototype: checked record prefix across statically non-reallocating calls."""
++from native_x64 import A,L,NE,s32
++from optimizer import walk,writes,reads
++from buffer_ranges import _bump,_record_offset,_pure_limit,_Probe
++from typed_x64 import SLICE_SAFE_OPS
++
++
++def plan(c,cond,body):
++    if cond.op!='<' or cond.a[0].op!='var' or cond.a[0].typ!='i' or not _pure_limit(cond.a[1]):return None
++    idx=cond.a[0].a[0]; limit=cond.a[1]
++    st=body.a[0]
++    if not 3<=len(st)<=48:return None
++    step=_bump(st[-1],idx)
++    if step not in (2,4,8,16,32,64,128):return None
++    changed=writes(body)
++    if reads(limit)&changed or any(idx in writes(s) for s in st[:-1]):return None
++    h=None; fields=[]
++    for s in st[:-1]:
++        if s.op not in ('decl','set'):break
++        dest=s.a[0];expr=s.a[-1]
++        if expr.op!='sys' or expr.a[0] not in (2,7):break
++        op,args=expr.a
++        if args[0].op!='var':break
++        handle=args[0].a[0]; loc=_record_offset(args[1])
++        if handle in changed or loc is None or loc[0]!=idx or (h is not None and handle!=h):break
++        width=1 if op==2 else 8
++        if loc[1]+width>step:break
++        h=handle;fields.append((dest,op,loc[1]))
++    if len(fields)<2:return None
++    nodes=list(walk(body))
++    if len(nodes)>250 or not any(n.op=='call' for n in nodes):return None
++    if c.slice_safe_functions is None:c.slice_safe_functions=c.find_slice_safe_functions()
++    for n in nodes:
++        if n.op in ('bytes','while','print') or n.op=='call' and n.a[0] not in c.slice_safe_functions or n.op=='sys' and n.a[0] not in SLICE_SAFE_OPS:
++            return None
++    return idx,limit,h,step,fields
++
++
++def emit(c,cond,body):
++    if getattr(c,'_proved_span',None) or getattr(c,'_indexed_records',None):return False
++    p=plan(c,cond,body)
++    if p is None:return False
++    idx,limit,h,step,fields=p
++    m=c.m; end,slow,again=m.new(),m.new(),m.new()
++    c.compare_branch(cond,end,False)
++    slot=c.allocate(2)
++    c.gload(h,7);_Probe(c,slow).check_body()
++    c.reg_frame(0,slot,True);c.reg_frame(2,slot+1,True)
++    c.expr(limit);c.reg_frame(2,slot+1,False);m.code('48 39 d0');m.branch(A,slow)
++    c.gload(idx,6);m.code('48 85 f6');m.branch(L,slow)
++    m.code('48 29 f0 48 a9');m.raw(s32(step-1));m.branch(NE,slow)
++    # Only the proved base is stable across calls, and lives in the frame.
++    # Field *contents* are loaded afresh in source order, even for aliases.
++    m.label(again)
++    c.reg_frame(11,slot,False)
++    off=c.registers.get(idx)
++    if off is None:off=6;c.gload(idx,off)
++    for dest,op,disp in fields:
++        reg=c.registers.get(dest,0);byte=op==2
++        rex=(0x41 if byte else 0x49)|(4 if reg>=8 else 0)|(2 if off>=8 else 0)
++        m.raw(bytes((rex,*( (0x0f,0xb6) if byte else (0x8b,) ),(0x44 if disp else 4)|((reg&7)<<3),((off&7)<<3)|3)))
++        if disp:m.raw(bytes((disp,)))
++        if dest not in c.registers:c.gsave(dest,reg)
++    c.statements(body.a[0][len(fields):]);c.compare_branch(cond,again,True)
++    m.jump(end);m.label(slow);c._skip_span_proof=True
++    try:c.loop(cond,body)
++    finally:c._skip_span_proof=False
++    m.label(end);c.free(2);c.hit('checked_call_safe_record_prefixes');return True
++

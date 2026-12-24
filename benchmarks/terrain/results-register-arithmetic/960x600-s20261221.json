@@ -1,0 +1,326 @@
+{
+  "workload": "indexed orthographic terrain transform and depth-buffer rasterization",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "build_commands": {
+    "Niral -O3": [
+      "python3",
+      "niral.py",
+      "build",
+      "benchmarks/terrain/terrain.nr",
+      "-O",
+      "3",
+      "-o",
+      "<temp>/niral-terrain"
+    ],
+    "Rust -O3": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "target-cpu=x86-64",
+      "benchmarks/terrain/terrain.rs",
+      "-o",
+      "<temp>/rust-terrain"
+    ],
+    "Niral -O3 (classic integer scheduling)": [
+      "python3",
+      "niral.py",
+      "build",
+      "benchmarks/terrain/terrain.nr",
+      "-O",
+      "3",
+      "-o",
+      "<temp>/niral-terrain-classic-integer",
+      "--no-register-arithmetic"
+    ]
+  },
+  "source_sha256": {
+    "terrain.nr": "1279f4f2cdbc5172f8edcc6717bafdf54083d3bc642c184da55431b81efe5ab0",
+    "terrain.rs": "80df45cc5230c5aab0a1bf6d71a146fcc4de67d5af2f16f8fe523aae625ee816",
+    "bench_terrain.py": "6981f49751ac5785592236f7bfd7beca47a95845ade8b614484861ad23c4f520"
+  },
+  "compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_ranges.py": "fcf4ccd4b2ed45833b2b0e6f308ff4e178d940241c54a4645a4c9f08157370b1",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "integer_registers.py": "32008c5d9c1ed86fafbc276899b46296741f497aca863615e1ec6e5fe7f08da4",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "d25f850362f28fd63e5e2aa1b1a32a632ea256822f048167ebf11f84b2a174f4",
+    "niral.py": "de87f74d9ea46da92eac5a3be5177fd273cd8e6743dbeec3e400beb216b17b6a",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "6e02651da01d7951944d6f3c0532c979874cfc73b3942450a3720f2d0257fbbd",
+    "slot_reuse.py": "d10527c19ceb36c75d512629b7d6d4b9f3702e78bec72eccd85daa2b6b67d5b5",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "symbol_notes.py": "48a13dc32d246c42f33ccacab482000107d3876dd98d16f34b39530378cb4794",
+    "typed_x64.py": "1eb5fa259673fabe6fa71fedb01a93045c09acf59ceb60b8a119344757b4482f"
+  },
+  "threads": 1,
+  "gpu": false,
+  "width": 960,
+  "height": 600,
+  "grid": 128,
+  "seed": 20261221,
+  "vertices": 16641,
+  "triangles": 32768,
+  "cameras_q8": [
+    [
+      256,
+      0
+    ],
+    [
+      217,
+      136
+    ],
+    [
+      183,
+      -179
+    ]
+  ],
+  "camera_coverage": [
+    {
+      "visible_pixels": 164989,
+      "nearest_depth": 57060,
+      "farthest_depth": 74030
+    },
+    {
+      "visible_pixels": 165294,
+      "nearest_depth": 54073,
+      "farthest_depth": 76981
+    },
+    {
+      "visible_pixels": 165028,
+      "nearest_depth": 53785,
+      "farthest_depth": 77338
+    }
+  ],
+  "checked_fixture": "independent 4\u00d74 color/depth oracle",
+  "exact_color_and_depth_match": true,
+  "pixels_compared": 1728000,
+  "input_sha256": "819401b99e93bea14257a80d4a3449b76afbed87e4c6e6882bc0613e653fc1a2",
+  "packed_depth_rgb_sha256": "d2b901be577547a3c9124396e599e7e047d30961b25648f5eb9aa37b3dee1e99",
+  "checksum_i64": -1497535943774359307,
+  "paired_rounds": 24,
+  "render_ms_median": {
+    "Niral -O3": 20.053,
+    "Rust -O3": 16.303,
+    "Niral -O3 (classic integer scheduling)": 22.436
+  },
+  "measurements_ms": {
+    "Niral -O3": [
+      35.61,
+      26.746,
+      26.054,
+      19.726,
+      21.811,
+      18.677,
+      19.396,
+      23.157,
+      20.756,
+      19.843,
+      18.033,
+      18.051,
+      25.575,
+      29.205,
+      18.86,
+      19.446,
+      30.999,
+      20.264,
+      18.046,
+      19.518,
+      17.978,
+      18.695,
+      27.981,
+      25.088
+    ],
+    "Rust -O3": [
+      18.177,
+      18.095,
+      20.394,
+      19.78,
+      15.221,
+      13.65,
+      16.905,
+      16.138,
+      17.374,
+      19.794,
+      15.719,
+      16.468,
+      19.778,
+      14.822,
+      16.129,
+      15.742,
+      20.744,
+      16.129,
+      13.683,
+      15.914,
+      14.417,
+      15.072,
+      18.037,
+      18.214
+    ],
+    "Niral -O3 (classic integer scheduling)": [
+      27.347,
+      25.877,
+      27.857,
+      28.596,
+      18.433,
+      19.018,
+      24.399,
+      22.518,
+      23.128,
+      21.161,
+      22.355,
+      21.049,
+      22.582,
+      20.196,
+      20.28,
+      20.229,
+      26.841,
+      32.341,
+      18.924,
+      18.343,
+      23.947,
+      20.857,
+      21.563,
+      28.328
+    ]
+  },
+  "niral_over_rust_paired_median_ratio": 1.2669,
+  "round_orders": [
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (classic integer scheduling)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (classic integer scheduling)",
+      "Rust -O3",
+      "Niral -O3"
+    ]
+  ],
+  "executable_bytes": {
+    "Niral -O3": 17576,
+    "Rust -O3": 4522328,
+    "Niral -O3 (classic integer scheduling)": 17576
+  },
+  "scope": "One process per sample, with all views per process. Includes startup, shared input file read, viewport transforms, triangle rasterization, and checksum; excludes compilation, terrain input generation, framebuffer serialization, PNG writing and pixel/depth verification.",
+  "register_arithmetic_paired_median_ratio": 0.9456,
+  "register_arithmetic_faster_rounds": 15,
+  "capture_notes": "One pinned logical CPU (index 8). Tool paths shortened only."
+}

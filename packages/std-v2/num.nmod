@@ -1,0 +1,14 @@
+{
+  "id": 16003,
+  "file": "num.nr",
+  "exports": {
+    "min_i": 1,
+    "min_d": 2,
+    "max_i": 3,
+    "max_d": 4,
+    "clamp_i": 5,
+    "clamp_d": 6,
+    "checked_add": 7,
+    "checked_sum": 8
+  }
+}

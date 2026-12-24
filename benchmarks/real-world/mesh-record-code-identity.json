@@ -1,0 +1,41 @@
+{
+  "comparison": "Ordinary and phase-marked renderer at O3; compares files byte-for-byte via identical SHA-256 and size.",
+  "images": {
+    "ordinary": {
+      "e481092": [
+        "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+        17576
+      ],
+      "current_default": [
+        "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+        17576
+      ],
+      "earlier_projection": [
+        "cc1dbd0f92f35a0cbbd750802b21a3610afd0c33513150d59693546005ec744e",
+        17576
+      ],
+      "explicit_opt_in": [
+        "cc1dbd0f92f35a0cbbd750802b21a3610afd0c33513150d59693546005ec744e",
+        17576
+      ]
+    },
+    "instrumented": {
+      "e481092": [
+        "e2cb429c5b0b409d2f041993b6c8735e932dba00763142cf1774dd9f08deb16c",
+        17664
+      ],
+      "current_default": [
+        "e2cb429c5b0b409d2f041993b6c8735e932dba00763142cf1774dd9f08deb16c",
+        17664
+      ],
+      "earlier_projection": [
+        "351c256df755eb238ca47d6967fead9dd6576f4e8f59f82f4dde89d4fa237460",
+        17664
+      ],
+      "explicit_opt_in": [
+        "351c256df755eb238ca47d6967fead9dd6576f4e8f59f82f4dde89d4fa237460",
+        17664
+      ]
+    }
+  }
+}

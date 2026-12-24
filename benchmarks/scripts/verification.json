@@ -1,0 +1,928 @@
+{
+  "parent": "cf65b6bd2273ff85f4d7586a4753c46db42e975d",
+  "tokenizer": "0.12.0",
+  "scope": "Exact source text as shown (separate trailing-newline file count), complete model-facing context and authored successful fragment output, host guards separate. No model calls. Python uses familiar builtins/comprehensions or same loop; Niral retains typed ownership and lexical syntax.",
+  "cases": {
+    "counted_loop": {
+      "Niral_script": {
+        "source": "for j in 5{!j;}",
+        "source_sha256": "a40051697ec4aa127ecf27e9016c8f3e7d65aa0cee5bb535cf4bd7993756fccf",
+        "patch": "[\"5\",\"8\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 9,
+            "source_file": 9,
+            "replacement_output": 5,
+            "host_selector": 93,
+            "contexts": {
+              "whole": {
+                "input": 222,
+                "output": 5,
+                "total": 227
+              },
+              "focused": {
+                "input": 222,
+                "output": 5,
+                "total": 227
+              },
+              "slice": {
+                "input": 283,
+                "output": 5,
+                "total": 288
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 9,
+            "source_file": 9,
+            "replacement_output": 5,
+            "host_selector": 94,
+            "contexts": {
+              "whole": {
+                "input": 221,
+                "output": 5,
+                "total": 226
+              },
+              "focused": {
+                "input": 221,
+                "output": 5,
+                "total": 226
+              },
+              "slice": {
+                "input": 282,
+                "output": 5,
+                "total": 287
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "packed_sha256": "ad3e4b2366034325c54f67e4561dab5171c85998b4f78345ed7b3108dff3ec87",
+            "images": {
+              "-O0": "aff474f55ce81df3c0e9b9c95d403ae8144002df24a4c7c32810c8bb55a1fa2f",
+              "-O2": "1c7c915b5bc843a3f19f5f26311a40ba1c0cd28bddd3a369c7dedd86a292a35f",
+              "-O3": "bd4969a6e6412d4803e99ceef34e6e0ff0f6eb35475127efc033d74494a17505",
+              "-Os": "b20cdc97a43404ab02d829734bd34ab948dadff758df140c4883f2a46c92dbd0"
+            }
+          },
+          "edited": {
+            "stdout": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "packed_sha256": "60ce8c06bce2440b4749857e55c289aba55b01f0ab92dc73f40daaee3d131e25",
+            "images": {
+              "-O0": "0a62db2aa9307aa259f131ba71ae38d16ea33e2417d28e797bd106e572c8c28a",
+              "-O2": "5bab23e40dfe45d442c1f59cb61d594e5404fb64c6ac3775c268415f76292c85",
+              "-O3": "6dfc9d61c889a1c512d32f033458ed5a427cf94dd74e470b799e7e1a0a4cf88c",
+              "-Os": "bc265b6ede1a845e77291f77e3680920b33c57f471693019430cad2f07642905"
+            }
+          }
+        }
+      },
+      "Niral_explicit": {
+        "source": ":names\n@0()i{for j in 5{!j;}^0;}",
+        "source_sha256": "50738798cacd20b2a5a1f10ccffb6cbc2313d8ce6719b6eeae8ddef40df49c9b",
+        "patch": "[\"5\",\"8\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 20,
+            "source_file": 20,
+            "replacement_output": 5,
+            "host_selector": 93,
+            "contexts": {
+              "whole": {
+                "input": 219,
+                "output": 5,
+                "total": 224
+              },
+              "focused": {
+                "input": 219,
+                "output": 5,
+                "total": 224
+              },
+              "slice": {
+                "input": 280,
+                "output": 5,
+                "total": 285
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 20,
+            "source_file": 20,
+            "replacement_output": 5,
+            "host_selector": 94,
+            "contexts": {
+              "whole": {
+                "input": 218,
+                "output": 5,
+                "total": 223
+              },
+              "focused": {
+                "input": 218,
+                "output": 5,
+                "total": 223
+              },
+              "slice": {
+                "input": 279,
+                "output": 5,
+                "total": 284
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "packed_sha256": "ad3e4b2366034325c54f67e4561dab5171c85998b4f78345ed7b3108dff3ec87",
+            "images": {
+              "-O0": "aff474f55ce81df3c0e9b9c95d403ae8144002df24a4c7c32810c8bb55a1fa2f",
+              "-O2": "1c7c915b5bc843a3f19f5f26311a40ba1c0cd28bddd3a369c7dedd86a292a35f",
+              "-O3": "bd4969a6e6412d4803e99ceef34e6e0ff0f6eb35475127efc033d74494a17505",
+              "-Os": "b20cdc97a43404ab02d829734bd34ab948dadff758df140c4883f2a46c92dbd0"
+            }
+          },
+          "edited": {
+            "stdout": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "packed_sha256": "60ce8c06bce2440b4749857e55c289aba55b01f0ab92dc73f40daaee3d131e25",
+            "images": {
+              "-O0": "0a62db2aa9307aa259f131ba71ae38d16ea33e2417d28e797bd106e572c8c28a",
+              "-O2": "5bab23e40dfe45d442c1f59cb61d594e5404fb64c6ac3775c268415f76292c85",
+              "-O3": "6dfc9d61c889a1c512d32f033458ed5a427cf94dd74e470b799e7e1a0a4cf88c",
+              "-Os": "bc265b6ede1a845e77291f77e3680920b33c57f471693019430cad2f07642905"
+            }
+          }
+        }
+      },
+      "Python": {
+        "source": "for j in range(5):\n    print(j)",
+        "source_sha256": "c435bce330aaf00fefd6862dc2837cf2bb5d831c7f5efd72898290d6607541de",
+        "patch": "[\"5\",\"8\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 11,
+            "source_file": 11,
+            "replacement_output": 5,
+            "host_selector": 99,
+            "contexts": {
+              "whole": {
+                "input": 59,
+                "output": 5,
+                "total": 64
+              },
+              "focused": {
+                "input": 59,
+                "output": 5,
+                "total": 64
+              },
+              "slice": {
+                "input": 59,
+                "output": 5,
+                "total": 64
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 11,
+            "source_file": 11,
+            "replacement_output": 5,
+            "host_selector": 99,
+            "contexts": {
+              "whole": {
+                "input": 58,
+                "output": 5,
+                "total": 63
+              },
+              "focused": {
+                "input": 58,
+                "output": 5,
+                "total": 63
+              },
+              "slice": {
+                "input": 58,
+                "output": 5,
+                "total": 63
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "edited": {
+            "stdout": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "sensor_summary": {
+      "Niral_script": {
+        "source": "readings:I=map j in 8:j*3-5;\ncount:=0;total:=0;\nfor j in l(readings){?readings[j]>0{count+=1;total+=readings[j];}}\n!count;!total;f(readings);",
+        "source_sha256": "da87fbe448f51bc5b12cd370e39c3da02b985256b8f09909725d5928cffd4515",
+        "patch": "[\"readings[j]>0\",\"readings[j]>=4\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 58,
+            "source_file": 58,
+            "replacement_output": 13,
+            "host_selector": 91,
+            "contexts": {
+              "whole": {
+                "input": 307,
+                "output": 13,
+                "total": 320
+              },
+              "focused": {
+                "input": 307,
+                "output": 13,
+                "total": 320
+              },
+              "slice": {
+                "input": 368,
+                "output": 13,
+                "total": 381
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 57,
+            "source_file": 57,
+            "replacement_output": 13,
+            "host_selector": 90,
+            "contexts": {
+              "whole": {
+                "input": 305,
+                "output": 13,
+                "total": 318
+              },
+              "focused": {
+                "input": 305,
+                "output": 13,
+                "total": 318
+              },
+              "slice": {
+                "input": 366,
+                "output": 13,
+                "total": 379
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "6",
+              "51"
+            ],
+            "packed_sha256": "46897416821918e33a77a2fd6de5b7a78515e3ddd865910d858ed5f0ff9c2f3f",
+            "images": {
+              "-O0": "5f48ffa589008ecf731b49d1670785f1f6ab87cbe4a82bfe6295863cb4163357",
+              "-O2": "98b01c6962eb50592d310724cf5812ed340cfb3fa6530be6bb2d23b84c7e003a",
+              "-O3": "e974e04a8ecfe722c2e71236eb7fe9c5d127d557f578b058a29f6fef6d69ed10",
+              "-Os": "02bdeabcfeba642d5f661e9e73350cce09ef82858f51ed1583741ee2ac248d2d"
+            }
+          },
+          "edited": {
+            "stdout": [
+              "5",
+              "50"
+            ],
+            "packed_sha256": "548b88f22a854a27699a19783eb6d6cb1c3de5b2af03dddd89d75fc2405fce78",
+            "images": {
+              "-O0": "16d7b805548e6600db2efd4cf1f9bfc71b589552dee45c4bc719f19f61539196",
+              "-O2": "8748030de9088542a2becd72864e0d4a46a29eaac53ba8b5e9bc7aef562ccecf",
+              "-O3": "cacad681477266b13f7434088463b89566c3a6ec9d65b2d3ea436f1e8d31e7b8",
+              "-Os": "fa96668ded3a6437f9448bc640b57f6993ae4e0cf168fa56bee457be8c66522d"
+            }
+          }
+        }
+      },
+      "Niral_explicit": {
+        "source": ":names\n@0()i{readings:I=map j in 8:j*3-5;\ncount:=0;total:=0;\nfor j in l(readings){?readings[j]>0{count+=1;total+=readings[j];}}\n!count;!total;f(readings);^0;}",
+        "source_sha256": "1c0d421e2f559f20006579b62e936d4026ddadc705ec9a88586873e63655a2d6",
+        "patch": "[\"readings[j]>0\",\"readings[j]>=4\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 69,
+            "source_file": 69,
+            "replacement_output": 13,
+            "host_selector": 93,
+            "contexts": {
+              "whole": {
+                "input": 304,
+                "output": 13,
+                "total": 317
+              },
+              "focused": {
+                "input": 304,
+                "output": 13,
+                "total": 317
+              },
+              "slice": {
+                "input": 365,
+                "output": 13,
+                "total": 378
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 68,
+            "source_file": 68,
+            "replacement_output": 13,
+            "host_selector": 94,
+            "contexts": {
+              "whole": {
+                "input": 302,
+                "output": 13,
+                "total": 315
+              },
+              "focused": {
+                "input": 302,
+                "output": 13,
+                "total": 315
+              },
+              "slice": {
+                "input": 363,
+                "output": 13,
+                "total": 376
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "6",
+              "51"
+            ],
+            "packed_sha256": "46897416821918e33a77a2fd6de5b7a78515e3ddd865910d858ed5f0ff9c2f3f",
+            "images": {
+              "-O0": "5f48ffa589008ecf731b49d1670785f1f6ab87cbe4a82bfe6295863cb4163357",
+              "-O2": "98b01c6962eb50592d310724cf5812ed340cfb3fa6530be6bb2d23b84c7e003a",
+              "-O3": "e974e04a8ecfe722c2e71236eb7fe9c5d127d557f578b058a29f6fef6d69ed10",
+              "-Os": "02bdeabcfeba642d5f661e9e73350cce09ef82858f51ed1583741ee2ac248d2d"
+            }
+          },
+          "edited": {
+            "stdout": [
+              "5",
+              "50"
+            ],
+            "packed_sha256": "548b88f22a854a27699a19783eb6d6cb1c3de5b2af03dddd89d75fc2405fce78",
+            "images": {
+              "-O0": "16d7b805548e6600db2efd4cf1f9bfc71b589552dee45c4bc719f19f61539196",
+              "-O2": "8748030de9088542a2becd72864e0d4a46a29eaac53ba8b5e9bc7aef562ccecf",
+              "-O3": "cacad681477266b13f7434088463b89566c3a6ec9d65b2d3ea436f1e8d31e7b8",
+              "-Os": "fa96668ded3a6437f9448bc640b57f6993ae4e0cf168fa56bee457be8c66522d"
+            }
+          }
+        }
+      },
+      "Python": {
+        "source": "readings=[j*3-5 for j in range(8)]\npositive=[x for x in readings if x>0]\nprint(len(positive))\nprint(sum(positive))",
+        "source_sha256": "836eecfd03aa2a17f376247dbab3be288ac24bb55fb3c7bf50294d1892979cf7",
+        "patch": "[\"x>0\",\"x>=4\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 37,
+            "source_file": 37,
+            "replacement_output": 9,
+            "host_selector": 85,
+            "contexts": {
+              "whole": {
+                "input": 103,
+                "output": 9,
+                "total": 112
+              },
+              "focused": {
+                "input": 103,
+                "output": 9,
+                "total": 112
+              },
+              "slice": {
+                "input": 103,
+                "output": 9,
+                "total": 112
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 37,
+            "source_file": 37,
+            "replacement_output": 9,
+            "host_selector": 83,
+            "contexts": {
+              "whole": {
+                "input": 102,
+                "output": 9,
+                "total": 111
+              },
+              "focused": {
+                "input": 102,
+                "output": 9,
+                "total": 111
+              },
+              "slice": {
+                "input": 102,
+                "output": 9,
+                "total": 111
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "6",
+              "51"
+            ]
+          },
+          "edited": {
+            "stdout": [
+              "5",
+              "50"
+            ]
+          }
+        }
+      },
+      "Python_same_loop": {
+        "source": "readings=[j*3-5 for j in range(8)]\ncount=total=0\nfor x in readings:\n    if x>0:\n        count+=1\n        total+=x\nprint(count)\nprint(total)",
+        "source_sha256": "53354dbcd51de4d8a021b52c1337557f5cb603d11378e17f702f0c0e22da6dc1",
+        "patch": "[\"x>0\",\"x>=4\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 48,
+            "source_file": 48,
+            "replacement_output": 9,
+            "host_selector": 91,
+            "contexts": {
+              "whole": {
+                "input": 114,
+                "output": 9,
+                "total": 123
+              },
+              "focused": {
+                "input": 114,
+                "output": 9,
+                "total": 123
+              },
+              "slice": {
+                "input": 114,
+                "output": 9,
+                "total": 123
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 48,
+            "source_file": 48,
+            "replacement_output": 9,
+            "host_selector": 92,
+            "contexts": {
+              "whole": {
+                "input": 113,
+                "output": 9,
+                "total": 122
+              },
+              "focused": {
+                "input": 113,
+                "output": 9,
+                "total": 122
+              },
+              "slice": {
+                "input": 113,
+                "output": 9,
+                "total": 122
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "6",
+              "51"
+            ]
+          },
+          "edited": {
+            "stdout": [
+              "5",
+              "50"
+            ]
+          }
+        }
+      }
+    },
+    "helper_and_fold": {
+      "Niral_script": {
+        "source": ":names\n@1:adjust(v:i)i=v*2+7\ntotal:i=fold s=0,j in 10:s+adjust(j);\n!total;",
+        "source_sha256": "eeffe29f32765cf9d39fb37f51a5443c40da1b8275793c360d9e10521b5d8186",
+        "patch": "[\"v*2+7\",\"v*3+7\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 35,
+            "source_file": 35,
+            "replacement_output": 13,
+            "host_selector": 93,
+            "contexts": {
+              "whole": {
+                "input": 265,
+                "output": 13,
+                "total": 278
+              },
+              "focused": {
+                "input": 265,
+                "output": 13,
+                "total": 278
+              },
+              "slice": {
+                "input": 289,
+                "output": 13,
+                "total": 302
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 35,
+            "source_file": 35,
+            "replacement_output": 13,
+            "host_selector": 93,
+            "contexts": {
+              "whole": {
+                "input": 264,
+                "output": 13,
+                "total": 277
+              },
+              "focused": {
+                "input": 264,
+                "output": 13,
+                "total": 277
+              },
+              "slice": {
+                "input": 288,
+                "output": 13,
+                "total": 301
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "160"
+            ],
+            "packed_sha256": "7ba6ce48904713152bcd5c3ca0e6ddb0035a7c021e1ba4c46b4b4d7b4a446abb",
+            "images": {
+              "-O0": "9de11b8c7c87baaeadd502cc81d7e4dad1dc5e398ffb398fcee73cd67f37d0e0",
+              "-O2": "244167dff5a097df8aa5efac9b01f64338f53fe5e2b98508e538e3926b71da32",
+              "-O3": "a5fd042d9f7e6c6b2f0e2917a5790af38104ece13f19ac6c57a5dec309e65ef2",
+              "-Os": "a5cc298f11c208e130f65e5ce5b2d14376f8523f9e5f3e1cb657ff5bc7bdd96c"
+            }
+          },
+          "edited": {
+            "stdout": [
+              "205"
+            ],
+            "packed_sha256": "fa912a8842605e8e7ad383d6128659f739beddc046e94cec4fc2e8063b1642e8",
+            "images": {
+              "-O0": "78748b3918597cb1bc924051fcfbdab75d9292231f527160c4d7d35bac08b5bb",
+              "-O2": "3f89415ddc5e18ed17a99332ae157c0c0285a4f6c054b6a088f609e7e0839d98",
+              "-O3": "32105cb49607b0876e22629cb95d6956aae86ff81e08758365598a18175651ee",
+              "-Os": "ed35a11e6ab2d2ca6644efcb29f7b5d0207ba52ed06df258e464d4f7c71d3afe"
+            }
+          }
+        }
+      },
+      "Niral_explicit": {
+        "source": ":names\n@1:adjust(v:i)i=v*2+7\n@0()i{total:i=fold s=0,j in 10:s+adjust(j);\n!total;^0;}",
+        "source_sha256": "0e9e0a52a215ba7cb64f9ca547b30056629166d16145ef21acab935389c48067",
+        "patch": "[\"v*2+7\",\"v*3+7\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 43,
+            "source_file": 43,
+            "replacement_output": 13,
+            "host_selector": 92,
+            "contexts": {
+              "whole": {
+                "input": 259,
+                "output": 13,
+                "total": 272
+              },
+              "focused": {
+                "input": 259,
+                "output": 13,
+                "total": 272
+              },
+              "slice": {
+                "input": 289,
+                "output": 13,
+                "total": 302
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 43,
+            "source_file": 43,
+            "replacement_output": 13,
+            "host_selector": 93,
+            "contexts": {
+              "whole": {
+                "input": 258,
+                "output": 13,
+                "total": 271
+              },
+              "focused": {
+                "input": 258,
+                "output": 13,
+                "total": 271
+              },
+              "slice": {
+                "input": 288,
+                "output": 13,
+                "total": 301
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "160"
+            ],
+            "packed_sha256": "7ba6ce48904713152bcd5c3ca0e6ddb0035a7c021e1ba4c46b4b4d7b4a446abb",
+            "images": {
+              "-O0": "9de11b8c7c87baaeadd502cc81d7e4dad1dc5e398ffb398fcee73cd67f37d0e0",
+              "-O2": "244167dff5a097df8aa5efac9b01f64338f53fe5e2b98508e538e3926b71da32",
+              "-O3": "a5fd042d9f7e6c6b2f0e2917a5790af38104ece13f19ac6c57a5dec309e65ef2",
+              "-Os": "a5cc298f11c208e130f65e5ce5b2d14376f8523f9e5f3e1cb657ff5bc7bdd96c"
+            }
+          },
+          "edited": {
+            "stdout": [
+              "205"
+            ],
+            "packed_sha256": "fa912a8842605e8e7ad383d6128659f739beddc046e94cec4fc2e8063b1642e8",
+            "images": {
+              "-O0": "78748b3918597cb1bc924051fcfbdab75d9292231f527160c4d7d35bac08b5bb",
+              "-O2": "3f89415ddc5e18ed17a99332ae157c0c0285a4f6c054b6a088f609e7e0839d98",
+              "-O3": "32105cb49607b0876e22629cb95d6956aae86ff81e08758365598a18175651ee",
+              "-Os": "ed35a11e6ab2d2ca6644efcb29f7b5d0207ba52ed06df258e464d4f7c71d3afe"
+            }
+          }
+        }
+      },
+      "Python": {
+        "source": "def adjust(v):\n    return v*2+7\nprint(sum(adjust(j) for j in range(10)))",
+        "source_sha256": "bb4150c39deccbe804c6bafe86dd204152349f4c2ce76693ce5aeb29a7b136fc",
+        "patch": "[\"v*2+7\",\"v*3+7\"]",
+        "counts": {
+          "o200k_base": {
+            "source_exact": 25,
+            "source_file": 25,
+            "replacement_output": 13,
+            "host_selector": 84,
+            "contexts": {
+              "whole": {
+                "input": 79,
+                "output": 13,
+                "total": 92
+              },
+              "focused": {
+                "input": 79,
+                "output": 13,
+                "total": 92
+              },
+              "slice": {
+                "input": 79,
+                "output": 13,
+                "total": 92
+              }
+            }
+          },
+          "cl100k_base": {
+            "source_exact": 25,
+            "source_file": 25,
+            "replacement_output": 13,
+            "host_selector": 86,
+            "contexts": {
+              "whole": {
+                "input": 78,
+                "output": 13,
+                "total": 91
+              },
+              "focused": {
+                "input": 78,
+                "output": 13,
+                "total": 91
+              },
+              "slice": {
+                "input": 78,
+                "output": 13,
+                "total": 91
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout": [
+              "160"
+            ]
+          },
+          "edited": {
+            "stdout": [
+              "205"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "independent_practical": {
+    "seed": 641,
+    "cases": 24,
+    "scalar_outputs_per_language": 48,
+    "values_sha256": "0cc9d1431e76f9154bdba50c7183b44de1f0135c3cb1000d103b0918cce8a66f"
+  },
+  "totals": {
+    "o200k_base": {
+      "Niral_script": {
+        "source_exact": 102,
+        "source_file": 102,
+        "whole_model_total": 825,
+        "host_selector": 277
+      },
+      "Niral_explicit": {
+        "source_exact": 132,
+        "source_file": 132,
+        "whole_model_total": 813,
+        "host_selector": 278
+      },
+      "Python": {
+        "source_exact": 73,
+        "source_file": 73,
+        "whole_model_total": 268,
+        "host_selector": 268
+      }
+    },
+    "cl100k_base": {
+      "Niral_script": {
+        "source_exact": 101,
+        "source_file": 101,
+        "whole_model_total": 821,
+        "host_selector": 277
+      },
+      "Niral_explicit": {
+        "source_exact": 131,
+        "source_file": 131,
+        "whole_model_total": 809,
+        "host_selector": 281
+      },
+      "Python": {
+        "source_exact": 73,
+        "source_file": 73,
+        "whole_model_total": 265,
+        "host_selector": 268
+      }
+    }
+  },
+  "controls": {
+    "parent": "cf65b6bd2273ff85f4d7586a4753c46db42e975d",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+    "old_native_and_packed_identical": 46,
+    "additional_eight_worker_images_identical": 16,
+    "validated_shaders": [
+      {
+        "source": "benchmarks/compact-input/image.nr",
+        "bytes": 5700,
+        "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+      },
+      {
+        "source": "benchmarks/volume-rays/volume.nr",
+        "bytes": 12368,
+        "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+      }
+    ],
+    "checked_programs": {
+      "typed-particles": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+          },
+          "-O3": {
+            "bytes": 12888,
+            "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+          }
+        },
+        "packed_bytes": 301,
+        "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.5",
+          "-4",
+          "1.5",
+          "-4",
+          "2.5",
+          "-4",
+          "4.5"
+        ],
+        "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+      },
+      "owned-meter": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+          },
+          "-O3": {
+            "bytes": 8792,
+            "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+          }
+        },
+        "packed_bytes": 186,
+        "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+        "output": [
+          "0",
+          "7",
+          "10",
+          "13",
+          "318"
+        ],
+        "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+      }
+    },
+    "native_stage1": {
+      "bytes": 79227,
+      "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+      "source_and_packed_match_shipped": true
+    }
+  }
+}

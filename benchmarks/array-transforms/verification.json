@@ -1,0 +1,699 @@
+{
+  "method": "Measured raw source and actual snapshot-bound whole/focused/slice compiler prompts plus a successful scripted unique fragment replacement. Plain prompts no grammar cards. Oracles include unchanged input. Compiler grammar is the one under test; no AI calls/billing.",
+  "rank": {
+    "task": "Raise mirrored rank gap scaling from 2 to 3; preserve sorted and reversed values.",
+    "cases": 50,
+    "versions": {
+      "explicit": {
+        "source": ":names\n@1:ordered(v:I)I{\n n:=l(v);a:I=map j in n:v[j];\n ?n>1{\n  b:=I(n);width:=1;\n  ~width<n{\n   start:=0;\n   ~start<n{\n    mid:=min of start+width,n;end:=min of mid+width,n;\n    left:=start;right:=mid;k:=start;\n    ~left<mid&&right<end{\n     x:=a[left];y:=a[right];\n     ?x<=y{b[k]=x;left+=1;}:{b[k]=y;right+=1;}k+=1;\n    }\n    ~left<mid{b[k]=a[left];left+=1;k+=1;}\n    ~right<end{b[k]=a[right];right+=1;k+=1;}\n    start=end;\n   }\n   temp:=a;a=b;b=temp;\n   w:=min of width+width,n;width=w;\n  }\n  f(b);\n }\n ^a;\n}\n@3:report(v:I)i{\n scale:=2;using a:=ordered(v);\n using descending:I=map j in l(a):a[l(a)-1-j];\n using gaps:I=map j in l(a):(a[j]-descending[j])*scale;\n !l(a);for j in l(a){!a[j],descending[j],gaps[j];}\n ^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 295,
+            "plain_input": 337,
+            "edit": 9,
+            "plain_complete": 346,
+            "compiler_context": {
+              "whole": {
+                "input": 571,
+                "complete": 580,
+                "sha256": "7a7604c8e5798d4cce0434d5350b26624251500a7bfd2031c9fbaa0c8797e580"
+              },
+              "focused": {
+                "input": 571,
+                "complete": 580,
+                "sha256": "f0493abd43c6d45f03e78d2eafcd9310fc99680642f605251ece6d59c77b7680"
+              },
+              "slice": {
+                "input": 632,
+                "complete": 641,
+                "sha256": "2731b433c20a0184f405ca91729430a4683580a10fabe66fd1052f01c4683bd3"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 294,
+            "plain_input": 336,
+            "edit": 9,
+            "plain_complete": 345,
+            "compiler_context": {
+              "whole": {
+                "input": 569,
+                "complete": 578,
+                "sha256": "7a7604c8e5798d4cce0434d5350b26624251500a7bfd2031c9fbaa0c8797e580"
+              },
+              "focused": {
+                "input": 569,
+                "complete": 578,
+                "sha256": "f0493abd43c6d45f03e78d2eafcd9310fc99680642f605251ece6d59c77b7680"
+              },
+              "slice": {
+                "input": 630,
+                "complete": 639,
+                "sha256": "2731b433c20a0184f405ca91729430a4683580a10fabe66fd1052f01c4683bd3"
+              }
+            }
+          }
+        },
+        "exact_edit": [
+          "scale:=2",
+          "scale:=3"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "cba69bc83100f5b48bbf105a2ff1b0533e7c34ee9d49b045567641c502bc481e",
+            "output": "5c75d792cad5c51a4d988415d25f46a8556219e0a1cec4382e7894ce01bbb0f6",
+            "values": 3926,
+            "native": {
+              "-O0": "cb934bda5fe044983025d2edbc6d84f7db473c3f0264ec8602f9c3bd5b760b5c",
+              "-O2": "22ece961148556048c1d473d4a4f0627d262e148335cc8ca4a1e4ff8641ec847",
+              "-O3": "5b1e0297629ab1f146811b8fadf4e404afa8941c834c1dbff4a1aa30b30bdaa5",
+              "-Os": "7d7f21584331c3464c5ad8aa8341056d236fab21d2327dd39af313ccc4081f93"
+            }
+          },
+          "after": {
+            "wire": "9f8e9808d88f689267782c03d9921cb7120678127567e26af61cb90b882ca498",
+            "output": "8901eb41fa310be21bdf95bfe39e09210d191fb0b26dac5e16f8143147840418",
+            "values": 3926,
+            "native": {
+              "-O0": "0a1e82ef330e0ce82d5f112f13740377cbc3a80de0c6091deeb7bf83e66ac6a1",
+              "-O2": "856b8476de869dc9fa9f0f4de944540b64576ce0baebf44a9ef92f29606823d0",
+              "-O3": "623d948a35cc85b92e4970438703d4fb5dfd75003721f5d42859e1b6cf9f762b",
+              "-Os": "bcf598d9ba61b05f3ab72d11919a77e9bcbe26b016d002a5d24d56bebd2f14cf"
+            }
+          }
+        }
+      },
+      "queries": {
+        "source": ":names\n@1:ordered(v:I)I=sort of v\n@3:report(v:I)i{\n scale:=2;using a:=ordered(v);using descending:I=reverse of a;\n using gaps:I=zip x,y in a,descending:(x-y)*scale;\n !l(a);for j in l(a){!a[j],descending[j],gaps[j];}\n ^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 85,
+            "plain_input": 127,
+            "edit": 9,
+            "plain_complete": 136,
+            "compiler_context": {
+              "whole": {
+                "input": 377,
+                "complete": 386,
+                "sha256": "4422fdaa37bda9fc1bf128d3b0cf8e07889fe52a90e282ff3c871e9a2ba1631d"
+              },
+              "focused": {
+                "input": 377,
+                "complete": 386,
+                "sha256": "4a21b86a5b3bc512d7d5f44a1062fb8a4bd78a5ac388d2215c9b739b6d9ea3e3"
+              },
+              "slice": {
+                "input": 438,
+                "complete": 447,
+                "sha256": "345adf7ac0e65ae02ea0c5dd9e7093f25e5d83c47096e33408c3afb9665530e4"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 85,
+            "plain_input": 127,
+            "edit": 9,
+            "plain_complete": 136,
+            "compiler_context": {
+              "whole": {
+                "input": 376,
+                "complete": 385,
+                "sha256": "4422fdaa37bda9fc1bf128d3b0cf8e07889fe52a90e282ff3c871e9a2ba1631d"
+              },
+              "focused": {
+                "input": 376,
+                "complete": 385,
+                "sha256": "4a21b86a5b3bc512d7d5f44a1062fb8a4bd78a5ac388d2215c9b739b6d9ea3e3"
+              },
+              "slice": {
+                "input": 437,
+                "complete": 446,
+                "sha256": "345adf7ac0e65ae02ea0c5dd9e7093f25e5d83c47096e33408c3afb9665530e4"
+              }
+            }
+          }
+        },
+        "exact_edit": [
+          "scale:=2",
+          "scale:=3"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "93c256ff264cf0cae6d04f1b0de3f395ae839bd784d3bd97719b9a751a2903fb",
+            "output": "5c75d792cad5c51a4d988415d25f46a8556219e0a1cec4382e7894ce01bbb0f6",
+            "values": 3926,
+            "native": {
+              "-O0": "cc3084cb426ea0755de1baa13645e5e6760a51b25015cf05a4aa294302821f01",
+              "-O2": "06a262f9edc9a8d01e8992ca4dc5ac37f1f5f8e87c95fd3aef7df7ba1cedf0d1",
+              "-O3": "75b73e8f25600c9630ec6bc2cf7deb06eb7ade869743c7541d265096439fe5f1",
+              "-Os": "4f986e25c2fe9fe20884d6277f44db5de4fa147237b4d1fa3bb80d5a6a7ffd7a"
+            }
+          },
+          "after": {
+            "wire": "cafc20b05a619b5c6ae3074e21700699be6cdfd0deade2c7393e13b61dc56bca",
+            "output": "8901eb41fa310be21bdf95bfe39e09210d191fb0b26dac5e16f8143147840418",
+            "values": 3926,
+            "native": {
+              "-O0": "bbdcf682d4b73bcfe51a5326e4bdc1468e028216f7b06a87693db986f2d73336",
+              "-O2": "7caaf499b952cfa5ae417fb965f33227e666ad4ffeee3ba78fcb0e03431f6ca9",
+              "-O3": "a4300989be545749c24afdd4870741fc5aac822bf03f0697b459491a68cba7e4",
+              "-Os": "8d8268952dd7432bafe5285008e277e84c8bbe6ad2bbe9c838f202078d5f93b9"
+            }
+          }
+        }
+      },
+      "python": {
+        "source": "def report(v):\n    scale=2\n    a=sorted(v)\n    descending=a[::-1]\n    gaps=[(x-y)*scale for x,y in zip(a,descending)]\n    print(len(a))\n    for x,y,g in zip(a,descending,gaps): print(x,y,g,sep=\"\\n\")\n",
+        "counts": {
+          "o200k_base": {
+            "source": 65,
+            "plain_input": 106,
+            "edit": 9,
+            "plain_complete": 115,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 65,
+            "plain_input": 106,
+            "edit": 9,
+            "plain_complete": 115,
+            "compiler_context": {}
+          }
+        },
+        "exact_edit": [
+          "scale=2",
+          "scale=3"
+        ],
+        "evidence": {
+          "before": {
+            "values": 3926,
+            "output": "5c75d792cad5c51a4d988415d25f46a8556219e0a1cec4382e7894ce01bbb0f6"
+          },
+          "after": {
+            "values": 3926,
+            "output": "8901eb41fa310be21bdf95bfe39e09210d191fb0b26dac5e16f8143147840418"
+          }
+        }
+      },
+      "rust": {
+        "source": "fn report(v:&[i64]){\n    let scale=2;\n    let mut a=v.to_vec();a.sort();\n    let descending:Vec<_>=a.iter().rev().copied().collect();\n    let gaps=a.iter().zip(&descending).map(|(x,y)|(x-y)*scale);\n    println!(\"{}\",a.len());\n    for ((x,y),g) in a.iter().zip(&descending).zip(gaps){println!(\"{}\\n{}\\n{}\",x,y,g);}\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 101,
+            "plain_input": 142,
+            "edit": 9,
+            "plain_complete": 151,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 101,
+            "plain_input": 142,
+            "edit": 9,
+            "plain_complete": 151,
+            "compiler_context": {}
+          }
+        },
+        "exact_edit": [
+          "scale=2",
+          "scale=3"
+        ],
+        "evidence": {
+          "before": {
+            "values": 3926,
+            "output": "5c75d792cad5c51a4d988415d25f46a8556219e0a1cec4382e7894ce01bbb0f6"
+          },
+          "after": {
+            "values": 3926,
+            "output": "8901eb41fa310be21bdf95bfe39e09210d191fb0b26dac5e16f8143147840418"
+          }
+        }
+      }
+    }
+  },
+  "catalog": {
+    "task": "Raise display minimum unique ID from 2 to 4, keep full ID list.",
+    "cases": 50,
+    "versions": {
+      "explicit": {
+        "source": ":names\n@1:ordered(v:I)I{\n n:=l(v);a:I=map j in n:v[j];\n ?n>1{\n  b:=I(n);width:=1;\n  ~width<n{\n   start:=0;\n   ~start<n{\n    mid:=min of start+width,n;end:=min of mid+width,n;\n    left:=start;right:=mid;k:=start;\n    ~left<mid&&right<end{\n     x:=a[left];y:=a[right];\n     ?x<=y{b[k]=x;left+=1;}:{b[k]=y;right+=1;}k+=1;\n    }\n    ~left<mid{b[k]=a[left];left+=1;k+=1;}\n    ~right<end{b[k]=a[right];right+=1;k+=1;}\n    start=end;\n   }\n   temp:=a;a=b;b=temp;\n   w:=min of width+width,n;width=w;\n  }\n  f(b);\n }\n ^a;\n}\n@2:distinct(v:I)I{\n a:=ordered(v);k:=0;\n for j in l(a){x:=a[j];?k==0||x!=a[k-1]{a[k]=x;k+=1;}}\n result:I=map j in k:a[j];f(a);^result;\n}\n@3:report(v:I)i{\n cut:=2;using ids:=distinct(v);\n using shown:I=filter j in l(ids):ids[j]>=cut:ids[j];\n using desc:I=map j in l(shown):shown[l(shown)-1-j];\n !l(ids),l(desc);for j in l(ids){!ids[j];}for j in l(desc){!desc[j];}\n ^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 371,
+            "plain_input": 412,
+            "edit": 9,
+            "plain_complete": 421,
+            "compiler_context": {
+              "whole": {
+                "input": 686,
+                "complete": 695,
+                "sha256": "52f310e75749ab74776743466658f9a586a0651c6bd812f7746619281cb6eac4"
+              },
+              "focused": {
+                "input": 686,
+                "complete": 695,
+                "sha256": "122f93c1c08892a3b786dbd9591f7805dc4124bbe00919d50dbedc8b5b62751f"
+              },
+              "slice": {
+                "input": 747,
+                "complete": 756,
+                "sha256": "bc77e86d0026f0090b8d1eac18a2bc9ca4ae2c3e6c73fada4c23ac47cca2417c"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 370,
+            "plain_input": 411,
+            "edit": 9,
+            "plain_complete": 420,
+            "compiler_context": {
+              "whole": {
+                "input": 684,
+                "complete": 693,
+                "sha256": "52f310e75749ab74776743466658f9a586a0651c6bd812f7746619281cb6eac4"
+              },
+              "focused": {
+                "input": 684,
+                "complete": 693,
+                "sha256": "122f93c1c08892a3b786dbd9591f7805dc4124bbe00919d50dbedc8b5b62751f"
+              },
+              "slice": {
+                "input": 745,
+                "complete": 754,
+                "sha256": "bc77e86d0026f0090b8d1eac18a2bc9ca4ae2c3e6c73fada4c23ac47cca2417c"
+              }
+            }
+          }
+        },
+        "exact_edit": [
+          "cut:=2",
+          "cut:=4"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "3f1c217353a762d0e14fbf1986cb2d8dc3a487b956b30a9d1751dc258a13e33c",
+            "output": "fc0e50b98c17e63bf47c577bb19fdc9ffc02e7c066c148b89f9511ec0a60320d",
+            "values": 2297,
+            "native": {
+              "-O0": "727c40bffc3b56aa732010cd0246ed11833ad089d541ec1c992c45c183169031",
+              "-O2": "f96c48159096f1580c25a2d401f11140f29993c41b9f9a44c8d2ac3c910196b4",
+              "-O3": "ae84a28d7c5b16fc4ef22c39559f0e0e016c8fafcdbcdbb24a7a121419cf6e82",
+              "-Os": "3668c45cfcc0c3335a1bce87c279e17077cba075454363cc1a650d11ad766766"
+            }
+          },
+          "after": {
+            "wire": "6a8cb73630c55b06e987298caf9d296eb55bbfa436415710e7150670ee7ddcd4",
+            "output": "33a16da6048fabdbac1c77bfc04b42b81e0313b085da5668591120f259e04eab",
+            "values": 2281,
+            "native": {
+              "-O0": "171d8fe1cd14aad6a7da2af679f744cb5c9afda5f24481f6473fc082711992c2",
+              "-O2": "9dd82cd2940828793a483594ae7d313f90cd2fd2ece3fce366269a175ca0fdd7",
+              "-O3": "e49b0204dd330f9967b9e291483252a3d70287842fc0d6db995686b51326693b",
+              "-Os": "12fff92557c3ac6725a1242dfa68f257010f03d532b9fabaef95c3d29fa50d81"
+            }
+          }
+        }
+      },
+      "queries": {
+        "source": ":names\n@2:distinct(v:I)I=unique of v\n@3:report(v:I)i{\n cut:=2;using ids:=distinct(v);\n using shown:I=filter j in l(ids):ids[j]>=cut:ids[j];\n using desc:I=reverse of shown;\n !l(ids),l(desc);for j in l(ids){!ids[j];}for j in l(desc){!desc[j];}\n ^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 93,
+            "plain_input": 134,
+            "edit": 9,
+            "plain_complete": 143,
+            "compiler_context": {
+              "whole": {
+                "input": 400,
+                "complete": 409,
+                "sha256": "e207a07cfa1cb517d91f9a3a1811ba3c011521372efd3ce90abf9594aeff72fc"
+              },
+              "focused": {
+                "input": 400,
+                "complete": 409,
+                "sha256": "4d4b09dbcc50a33153acab5a1b7176f003c144b1b33db6179da05ac45fae7aa3"
+              },
+              "slice": {
+                "input": 461,
+                "complete": 470,
+                "sha256": "8b93a9ae7b57567d35fd7ec49e5c6ab7e8c0063472c2e5f4cb8120144844606e"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 93,
+            "plain_input": 134,
+            "edit": 9,
+            "plain_complete": 143,
+            "compiler_context": {
+              "whole": {
+                "input": 399,
+                "complete": 408,
+                "sha256": "e207a07cfa1cb517d91f9a3a1811ba3c011521372efd3ce90abf9594aeff72fc"
+              },
+              "focused": {
+                "input": 399,
+                "complete": 408,
+                "sha256": "4d4b09dbcc50a33153acab5a1b7176f003c144b1b33db6179da05ac45fae7aa3"
+              },
+              "slice": {
+                "input": 460,
+                "complete": 469,
+                "sha256": "8b93a9ae7b57567d35fd7ec49e5c6ab7e8c0063472c2e5f4cb8120144844606e"
+              }
+            }
+          }
+        },
+        "exact_edit": [
+          "cut:=2",
+          "cut:=4"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "0cd22284a284b33820fd0da059526b877844e0f108ea3f9d1c9fb11a7731e14a",
+            "output": "fc0e50b98c17e63bf47c577bb19fdc9ffc02e7c066c148b89f9511ec0a60320d",
+            "values": 2297,
+            "native": {
+              "-O0": "6b050b07342e5474c4bbcbe4c6bded336479cceac7da71de190ab7dcf0b941d4",
+              "-O2": "b30f0a32f49a4995275f2d6a4b80d0aa92bcdad922a735a05141b651d598d92a",
+              "-O3": "723476291a77016bad9ede5904994a29978c565e3a7e253fc362d4d8ad7f0f50",
+              "-Os": "afd7ccb808f8adb29b2516f1509e0ea03c92731660812707b623e2daf712abac"
+            }
+          },
+          "after": {
+            "wire": "d73500cbe9184385736127faeb46b30fc14692eee94f7def522358ff9c084f9d",
+            "output": "33a16da6048fabdbac1c77bfc04b42b81e0313b085da5668591120f259e04eab",
+            "values": 2281,
+            "native": {
+              "-O0": "45fb532f4b496a9eaa2097cf5a5788b8879722b29497408803c4c818fb57285d",
+              "-O2": "4dbeacc66ffe8bd7a5536ddd5db287fe607dd26d067fca976fa7e95c991055fc",
+              "-O3": "c1d8a6157ba0e795f5f88fac0fc79f9ba201570b07023b6802f11186db420ad0",
+              "-Os": "ea89675d247f88ce94868cb0dce28d3c059984310bbca718fa2a2674a8e86a1b"
+            }
+          }
+        }
+      },
+      "python": {
+        "source": "def report(v):\n    cut=2\n    ids=sorted(set(v))\n    desc=[x for x in reversed(ids) if x>=cut]\n    print(len(ids),len(desc),sep=\"\\n\")\n    for x in ids: print(x)\n    for x in desc: print(x)\n",
+        "counts": {
+          "o200k_base": {
+            "source": 61,
+            "plain_input": 101,
+            "edit": 9,
+            "plain_complete": 110,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 61,
+            "plain_input": 101,
+            "edit": 9,
+            "plain_complete": 110,
+            "compiler_context": {}
+          }
+        },
+        "exact_edit": [
+          "cut=2",
+          "cut=4"
+        ],
+        "evidence": {
+          "before": {
+            "values": 2297,
+            "output": "fc0e50b98c17e63bf47c577bb19fdc9ffc02e7c066c148b89f9511ec0a60320d"
+          },
+          "after": {
+            "values": 2281,
+            "output": "33a16da6048fabdbac1c77bfc04b42b81e0313b085da5668591120f259e04eab"
+          }
+        }
+      },
+      "rust": {
+        "source": "fn report(v:&[i64]){\n    let cut=2;\n    let mut ids=v.to_vec();ids.sort();ids.dedup();\n    let desc:Vec<_>=ids.iter().rev().copied().filter(|&x|x>=cut).collect();\n    println!(\"{}\\n{}\",ids.len(),desc.len());\n    for x in ids{println!(\"{}\",x);}\n    for x in desc{println!(\"{}\",x);}\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 89,
+            "plain_input": 129,
+            "edit": 9,
+            "plain_complete": 138,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 88,
+            "plain_input": 128,
+            "edit": 9,
+            "plain_complete": 137,
+            "compiler_context": {}
+          }
+        },
+        "exact_edit": [
+          "cut=2",
+          "cut=4"
+        ],
+        "evidence": {
+          "before": {
+            "values": 2297,
+            "output": "fc0e50b98c17e63bf47c577bb19fdc9ffc02e7c066c148b89f9511ec0a60320d"
+          },
+          "after": {
+            "values": 2281,
+            "output": "33a16da6048fabdbac1c77bfc04b42b81e0313b085da5668591120f259e04eab"
+          }
+        }
+      }
+    }
+  },
+  "timing": {
+    "n": 32768,
+    "output_sha256": "92a95bf67798e9bdadb7ba14c00d6c9f3742bdb71fae3879b0c981747ec297bd",
+    "rounds": 24,
+    "method": "Fresh process wall time including deterministic generation, allocation, sorting, checksum and output. Explicit/new Cicada use stable bottom-up mergesort. Rust/Python use standard stable sorts (different algorithms). Every execution checks the independent oracle; medians, paired randomized rounds. Not a compiler-only speed claim.",
+    "cpus": {
+      "5": {
+        "milliseconds": {
+          "explicit": [
+            5.607558,
+            6.088796,
+            5.488437,
+            5.286162,
+            5.887111,
+            7.226158,
+            5.611364,
+            9.470855,
+            9.661425,
+            5.65795,
+            5.982986,
+            5.588869,
+            5.993742,
+            5.560076,
+            6.008124,
+            5.891458,
+            5.849985,
+            8.303744,
+            6.087966,
+            6.484847,
+            6.08152,
+            6.386828,
+            6.944322,
+            7.003952
+          ],
+          "queries": [
+            5.733959,
+            5.513576,
+            6.293256,
+            5.593788,
+            5.728862,
+            6.636395,
+            5.702712,
+            5.494107,
+            5.904723,
+            5.598619,
+            6.065001,
+            5.858599,
+            6.380437,
+            6.046863,
+            5.462398,
+            7.317417,
+            7.648176,
+            8.090135,
+            6.894847,
+            5.916085,
+            7.091905,
+            5.800289,
+            6.649845,
+            7.085816
+          ],
+          "python": [
+            26.063081,
+            26.169942,
+            32.468006,
+            25.029946,
+            36.658208,
+            26.777662,
+            25.229069,
+            49.846746,
+            26.780837,
+            26.254586,
+            25.271417,
+            25.981378,
+            25.543835,
+            26.378438,
+            25.681553,
+            25.261243,
+            31.910777,
+            29.824154,
+            28.400359,
+            27.18877,
+            30.533788,
+            34.179516,
+            29.682208,
+            30.841804
+          ],
+          "rust": [
+            2.722741,
+            2.805046,
+            2.951949,
+            2.547857,
+            4.288901,
+            3.173554,
+            2.5301,
+            3.14127,
+            2.691745,
+            2.962129,
+            2.656762,
+            2.696411,
+            2.813078,
+            2.848762,
+            2.861672,
+            3.540139,
+            3.306815,
+            3.854209,
+            3.014663,
+            2.605734,
+            7.979809,
+            3.369105,
+            3.225287,
+            2.929675
+          ]
+        },
+        "medians": {
+          "explicit": 6.000933,
+          "queries": 5.981474,
+          "python": 26.7792495,
+          "rust": 2.940812
+        }
+      },
+      "8": {
+        "milliseconds": {
+          "explicit": [
+            6.001434,
+            6.469888,
+            6.106594,
+            5.948654,
+            5.518974,
+            6.062136,
+            8.978942,
+            10.65364,
+            5.914132,
+            5.915364,
+            6.331063,
+            6.791841,
+            6.119142,
+            5.494903,
+            5.580017,
+            5.581319,
+            5.822283,
+            5.662296,
+            5.777355,
+            5.758796,
+            5.951038,
+            5.689948,
+            5.901062,
+            6.172163
+          ],
+          "queries": [
+            6.390222,
+            5.822734,
+            6.353277,
+            6.33556,
+            5.779047,
+            5.854101,
+            7.774567,
+            6.228652,
+            6.276931,
+            8.055794,
+            7.397727,
+            6.683566,
+            7.334177,
+            5.764826,
+            5.558338,
+            5.66124,
+            5.57571,
+            6.023497,
+            5.85981,
+            6.200455,
+            6.22679,
+            6.537355,
+            5.639796,
+            5.573126
+          ],
+          "python": [
+            28.973176,
+            31.887497,
+            26.425569,
+            26.581856,
+            26.628426,
+            26.724702,
+            28.23909,
+            26.97059,
+            28.965083,
+            25.518011,
+            51.450433,
+            29.206789,
+            26.742028,
+            25.227131,
+            24.726348,
+            26.314481,
+            25.59683,
+            29.464284,
+            25.909028,
+            27.3242,
+            24.953561,
+            26.794799,
+            25.067053,
+            31.612781
+          ],
+          "rust": [
+            3.685628,
+            2.90679,
+            3.10479,
+            2.854731,
+            2.652125,
+            2.658308,
+            3.168276,
+            2.882583,
+            2.752206,
+            3.132106,
+            2.756067,
+            3.784198,
+            3.126602,
+            2.78776,
+            3.095936,
+            2.831445,
+            2.751595,
+            2.756933,
+            2.881447,
+            3.027853,
+            3.857489,
+            3.399286,
+            2.564913,
+            2.699957
+          ]
+        },
+        "medians": {
+          "explicit": 5.932009000000001,
+          "queries": 6.2136225,
+          "python": 26.733365,
+          "rust": 2.882015
+        }
+      }
+    }
+  }
+}

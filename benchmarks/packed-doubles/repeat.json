@@ -1,0 +1,1846 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 5,
+  "affinity": [
+    5
+  ],
+  "rounds": 48,
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "source_fixtures": {
+    "FlightHelmet.gltf": "c9c16c8b85749f62f38ec6069700e5388c6894d8e566f51a35cc270255402cd3",
+    "FlightHelmet.bin": "9e623a27f837e1cc995d1380da5fd3becf4d29586fefba882fc0ba76b49f94bf",
+    "blue-marble.jpg": "cd67492dc384a2516604b5b0e7432146424025832306b310336e123045900eba"
+  },
+  "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "flags": {
+    "cpp": [
+      "-std=c++17",
+      "-O3",
+      "-march=x86-64",
+      "-ffp-contract=off"
+    ],
+    "rust": [
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=x86-64",
+      "-C",
+      "codegen-units=1"
+    ]
+  },
+  "baseline_commit": "7b657549f767c6729c1ed146962c498114581ea0",
+  "reverse_order": true,
+  "method": "One transform per fresh process. Monotonic markers measure native kernel only; wall also includes process, I/O and writing full output. Each output read back and verified outside timings. Source asset preparation/decoding is outside both. Two warmups and balanced interleaving, one pinned logical CPU.",
+  "benchmarks": {
+    "uv": {
+      "median_ms": {
+        "old": {
+          "kernel": 0.1136655,
+          "wall": 2.1809095000000003
+        },
+        "new": {
+          "kernel": 0.0466395,
+          "wall": 2.1648110000000003
+        },
+        "cpp": {
+          "kernel": 0.046218999999999996,
+          "wall": 3.16032
+        },
+        "rust": {
+          "kernel": 0.035648,
+          "wall": 2.2104035
+        }
+      },
+      "paired_new_over_old": {
+        "kernel": 0.46081814425742906,
+        "wall": 0.9357218413609792
+      },
+      "measurements_ms": [
+        {
+          "rust": {
+            "kernel": 0.052088,
+            "wall": 2.317138
+          },
+          "cpp": {
+            "kernel": 0.063325,
+            "wall": 3.286089
+          },
+          "old": {
+            "kernel": 0.150125,
+            "wall": 2.067735
+          },
+          "new": {
+            "kernel": 0.056805,
+            "wall": 3.217476
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.060952,
+            "wall": 3.38706
+          },
+          "new": {
+            "kernel": 0.049504,
+            "wall": 2.181235
+          },
+          "rust": {
+            "kernel": 0.045999,
+            "wall": 2.17141
+          },
+          "old": {
+            "kernel": 0.125969,
+            "wall": 3.155633
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.056445,
+            "wall": 3.217135
+          },
+          "old": {
+            "kernel": 0.139569,
+            "wall": 1.982457
+          },
+          "cpp": {
+            "kernel": 0.063074,
+            "wall": 3.151206
+          },
+          "rust": {
+            "kernel": 0.043425,
+            "wall": 2.383978
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.107471,
+            "wall": 2.252582
+          },
+          "rust": {
+            "kernel": 0.11356,
+            "wall": 2.373022
+          },
+          "new": {
+            "kernel": 0.059008,
+            "wall": 2.194515
+          },
+          "cpp": {
+            "kernel": 0.038257,
+            "wall": 2.600282
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.031137,
+            "wall": 1.608638
+          },
+          "cpp": {
+            "kernel": 0.038197,
+            "wall": 2.2917
+          },
+          "old": {
+            "kernel": 0.075483,
+            "wall": 1.572764
+          },
+          "new": {
+            "kernel": 0.038397,
+            "wall": 1.353466
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.038307,
+            "wall": 2.822955
+          },
+          "new": {
+            "kernel": 0.038247,
+            "wall": 1.46967
+          },
+          "rust": {
+            "kernel": 0.031578,
+            "wall": 1.580746
+          },
+          "old": {
+            "kernel": 0.080009,
+            "wall": 1.366946
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.038537,
+            "wall": 1.491332
+          },
+          "old": {
+            "kernel": 0.075403,
+            "wall": 2.630127
+          },
+          "cpp": {
+            "kernel": 0.038288,
+            "wall": 2.613883
+          },
+          "rust": {
+            "kernel": 0.030866,
+            "wall": 1.795467
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.07977,
+            "wall": 1.447957
+          },
+          "rust": {
+            "kernel": 0.031057,
+            "wall": 1.461067
+          },
+          "new": {
+            "kernel": 0.038177,
+            "wall": 1.234298
+          },
+          "cpp": {
+            "kernel": 0.136665,
+            "wall": 2.288585
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.030806,
+            "wall": 1.702869
+          },
+          "cpp": {
+            "kernel": 0.037906,
+            "wall": 1.997149
+          },
+          "old": {
+            "kernel": 0.133269,
+            "wall": 1.603631
+          },
+          "new": {
+            "kernel": 0.055243,
+            "wall": 1.234017
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.038017,
+            "wall": 2.367724
+          },
+          "new": {
+            "kernel": 0.038448,
+            "wall": 1.213477
+          },
+          "rust": {
+            "kernel": 0.030656,
+            "wall": 1.464392
+          },
+          "old": {
+            "kernel": 0.075513,
+            "wall": 2.460453
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.038327,
+            "wall": 1.640325
+          },
+          "old": {
+            "kernel": 0.075383,
+            "wall": 1.353807
+          },
+          "cpp": {
+            "kernel": 0.038087,
+            "wall": 2.338971
+          },
+          "rust": {
+            "kernel": 0.030976,
+            "wall": 1.65718
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.075443,
+            "wall": 1.397331
+          },
+          "rust": {
+            "kernel": 0.031056,
+            "wall": 1.704131
+          },
+          "new": {
+            "kernel": 0.038858,
+            "wall": 2.794127
+          },
+          "cpp": {
+            "kernel": 0.038648,
+            "wall": 2.846501
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.041982,
+            "wall": 2.495951
+          },
+          "cpp": {
+            "kernel": 0.084536,
+            "wall": 3.746538
+          },
+          "old": {
+            "kernel": 0.136955,
+            "wall": 2.528215
+          },
+          "new": {
+            "kernel": 0.052198,
+            "wall": 2.371359
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.064707,
+            "wall": 3.337355
+          },
+          "new": {
+            "kernel": 0.049835,
+            "wall": 2.254144
+          },
+          "rust": {
+            "kernel": 0.041542,
+            "wall": 2.11079
+          },
+          "old": {
+            "kernel": 0.112659,
+            "wall": 3.055624
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.049725,
+            "wall": 2.042057
+          },
+          "old": {
+            "kernel": 0.136955,
+            "wall": 1.949057
+          },
+          "cpp": {
+            "kernel": 0.054151,
+            "wall": 3.275253
+          },
+          "rust": {
+            "kernel": 0.052879,
+            "wall": 2.538029
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.095853,
+            "wall": 2.174324
+          },
+          "rust": {
+            "kernel": 0.037416,
+            "wall": 2.293202
+          },
+          "new": {
+            "kernel": 0.046639,
+            "wall": 2.180043
+          },
+          "cpp": {
+            "kernel": 0.069855,
+            "wall": 4.08912
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.037957,
+            "wall": 2.535045
+          },
+          "cpp": {
+            "kernel": 0.050645,
+            "wall": 4.626124
+          },
+          "old": {
+            "kernel": 0.075393,
+            "wall": 1.651211
+          },
+          "new": {
+            "kernel": 0.046029,
+            "wall": 1.416951
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.058057,
+            "wall": 3.040821
+          },
+          "new": {
+            "kernel": 0.049525,
+            "wall": 2.020544
+          },
+          "rust": {
+            "kernel": 0.047922,
+            "wall": 2.132292
+          },
+          "old": {
+            "kernel": 0.124075,
+            "wall": 1.938852
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.038327,
+            "wall": 1.669319
+          },
+          "old": {
+            "kernel": 0.097867,
+            "wall": 1.418383
+          },
+          "cpp": {
+            "kernel": 0.058988,
+            "wall": 2.502665
+          },
+          "rust": {
+            "kernel": 0.031026,
+            "wall": 1.693625
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.116244,
+            "wall": 1.908387
+          },
+          "rust": {
+            "kernel": 0.030947,
+            "wall": 1.780164
+          },
+          "new": {
+            "kernel": 0.055674,
+            "wall": 3.112309
+          },
+          "cpp": {
+            "kernel": 0.057806,
+            "wall": 4.769599
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.050245,
+            "wall": 2.634153
+          },
+          "cpp": {
+            "kernel": 0.070065,
+            "wall": 4.830621
+          },
+          "old": {
+            "kernel": 0.132028,
+            "wall": 2.579851
+          },
+          "new": {
+            "kernel": 0.047281,
+            "wall": 2.070229
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.061042,
+            "wall": 3.51384
+          },
+          "new": {
+            "kernel": 0.051898,
+            "wall": 2.146233
+          },
+          "rust": {
+            "kernel": 0.049444,
+            "wall": 2.647363
+          },
+          "old": {
+            "kernel": 0.117145,
+            "wall": 2.303968
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.089624,
+            "wall": 2.199482
+          },
+          "old": {
+            "kernel": 0.127972,
+            "wall": 3.462393
+          },
+          "cpp": {
+            "kernel": 0.051807,
+            "wall": 3.704966
+          },
+          "rust": {
+            "kernel": 0.051076,
+            "wall": 3.862041
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.11997,
+            "wall": 2.306262
+          },
+          "rust": {
+            "kernel": 0.047191,
+            "wall": 2.372241
+          },
+          "new": {
+            "kernel": 0.053219,
+            "wall": 2.152863
+          },
+          "cpp": {
+            "kernel": 0.056054,
+            "wall": 3.306309
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.083875,
+            "wall": 2.322786
+          },
+          "cpp": {
+            "kernel": 0.060531,
+            "wall": 4.793434
+          },
+          "old": {
+            "kernel": 0.127351,
+            "wall": 2.55914
+          },
+          "new": {
+            "kernel": 0.048463,
+            "wall": 2.31803
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.057276,
+            "wall": 3.62795
+          },
+          "new": {
+            "kernel": 0.048683,
+            "wall": 2.147825
+          },
+          "rust": {
+            "kernel": 0.042133,
+            "wall": 2.281725
+          },
+          "old": {
+            "kernel": 0.116325,
+            "wall": 2.403277
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.050726,
+            "wall": 3.276704
+          },
+          "old": {
+            "kernel": 0.1405,
+            "wall": 3.398417
+          },
+          "cpp": {
+            "kernel": 0.039399,
+            "wall": 2.390559
+          },
+          "rust": {
+            "kernel": 0.03355,
+            "wall": 1.732783
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.132669,
+            "wall": 1.499384
+          },
+          "rust": {
+            "kernel": 0.031948,
+            "wall": 1.652984
+          },
+          "new": {
+            "kernel": 0.038948,
+            "wall": 1.361167
+          },
+          "cpp": {
+            "kernel": 0.038818,
+            "wall": 2.432801
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.035313,
+            "wall": 1.782028
+          },
+          "cpp": {
+            "kernel": 0.041793,
+            "wall": 2.453482
+          },
+          "old": {
+            "kernel": 0.078617,
+            "wall": 4.083862
+          },
+          "new": {
+            "kernel": 0.040981,
+            "wall": 1.613385
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.039069,
+            "wall": 2.595405
+          },
+          "new": {
+            "kernel": 0.040431,
+            "wall": 1.53009
+          },
+          "rust": {
+            "kernel": 0.032558,
+            "wall": 1.789248
+          },
+          "old": {
+            "kernel": 0.076184,
+            "wall": 2.058611
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.042063,
+            "wall": 4.083001
+          },
+          "old": {
+            "kernel": 0.187501,
+            "wall": 4.063352
+          },
+          "cpp": {
+            "kernel": 0.038617,
+            "wall": 3.114572
+          },
+          "rust": {
+            "kernel": 0.032549,
+            "wall": 2.128485
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.129764,
+            "wall": 2.159863
+          },
+          "rust": {
+            "kernel": 0.031478,
+            "wall": 2.580202
+          },
+          "new": {
+            "kernel": 0.099189,
+            "wall": 2.013334
+          },
+          "cpp": {
+            "kernel": 0.038046,
+            "wall": 2.853131
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.031677,
+            "wall": 2.479762
+          },
+          "cpp": {
+            "kernel": 0.06656,
+            "wall": 4.134038
+          },
+          "old": {
+            "kernel": 0.129223,
+            "wall": 2.39147
+          },
+          "new": {
+            "kernel": 0.050796,
+            "wall": 2.263448
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.057286,
+            "wall": 3.509664
+          },
+          "new": {
+            "kernel": 0.051787,
+            "wall": 2.176759
+          },
+          "rust": {
+            "kernel": 0.034511,
+            "wall": 2.279091
+          },
+          "old": {
+            "kernel": 0.075883,
+            "wall": 2.187495
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.039219,
+            "wall": 2.958609
+          },
+          "old": {
+            "kernel": 0.076184,
+            "wall": 1.629859
+          },
+          "cpp": {
+            "kernel": 0.038207,
+            "wall": 4.141008
+          },
+          "rust": {
+            "kernel": 0.03323,
+            "wall": 3.122594
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.164857,
+            "wall": 1.911842
+          },
+          "rust": {
+            "kernel": 0.032669,
+            "wall": 3.003896
+          },
+          "new": {
+            "kernel": 0.040701,
+            "wall": 1.5636
+          },
+          "cpp": {
+            "kernel": 0.039229,
+            "wall": 2.663967
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.031857,
+            "wall": 1.668347
+          },
+          "cpp": {
+            "kernel": 0.039309,
+            "wall": 2.492501
+          },
+          "old": {
+            "kernel": 0.077867,
+            "wall": 2.710838
+          },
+          "new": {
+            "kernel": 0.089414,
+            "wall": 3.475872
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.131477,
+            "wall": 3.686147
+          },
+          "new": {
+            "kernel": 0.049494,
+            "wall": 2.544098
+          },
+          "rust": {
+            "kernel": 0.047381,
+            "wall": 2.637818
+          },
+          "old": {
+            "kernel": 0.124376,
+            "wall": 4.070983
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.051537,
+            "wall": 2.368135
+          },
+          "old": {
+            "kernel": 0.12023,
+            "wall": 2.463657
+          },
+          "cpp": {
+            "kernel": 0.065879,
+            "wall": 3.4073
+          },
+          "rust": {
+            "kernel": 0.046299,
+            "wall": 2.796005
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.076164,
+            "wall": 4.747987
+          },
+          "rust": {
+            "kernel": 0.042493,
+            "wall": 2.470197
+          },
+          "new": {
+            "kernel": 0.04664,
+            "wall": 2.341294
+          },
+          "cpp": {
+            "kernel": 0.051797,
+            "wall": 3.511846
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.043265,
+            "wall": 2.814022
+          },
+          "cpp": {
+            "kernel": 0.057626,
+            "wall": 3.717755
+          },
+          "old": {
+            "kernel": 0.114672,
+            "wall": 2.422246
+          },
+          "new": {
+            "kernel": 0.039119,
+            "wall": 3.414471
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.041432,
+            "wall": 2.976516
+          },
+          "new": {
+            "kernel": 0.041091,
+            "wall": 2.533602
+          },
+          "rust": {
+            "kernel": 0.144987,
+            "wall": 2.165802
+          },
+          "old": {
+            "kernel": 0.077066,
+            "wall": 1.773495
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.04027,
+            "wall": 1.681006
+          },
+          "old": {
+            "kernel": 0.096505,
+            "wall": 2.688995
+          },
+          "cpp": {
+            "kernel": 0.041572,
+            "wall": 4.3298
+          },
+          "rust": {
+            "kernel": 0.035983,
+            "wall": 2.249397
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.077847,
+            "wall": 2.085271
+          },
+          "rust": {
+            "kernel": 0.03313,
+            "wall": 2.143098
+          },
+          "new": {
+            "kernel": 0.040681,
+            "wall": 1.90441
+          },
+          "cpp": {
+            "kernel": 0.038928,
+            "wall": 3.908
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.036024,
+            "wall": 3.161713
+          },
+          "cpp": {
+            "kernel": 0.039008,
+            "wall": 2.817878
+          },
+          "old": {
+            "kernel": 0.121301,
+            "wall": 2.947992
+          },
+          "new": {
+            "kernel": 0.042203,
+            "wall": 3.316794
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.038347,
+            "wall": 2.905288
+          },
+          "new": {
+            "kernel": 0.043505,
+            "wall": 1.804862
+          },
+          "rust": {
+            "kernel": 0.031307,
+            "wall": 1.629829
+          },
+          "old": {
+            "kernel": 0.075503,
+            "wall": 1.548758
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.038638,
+            "wall": 2.56534
+          },
+          "old": {
+            "kernel": 0.075883,
+            "wall": 2.137268
+          },
+          "cpp": {
+            "kernel": 0.037957,
+            "wall": 2.516196
+          },
+          "rust": {
+            "kernel": 0.030806,
+            "wall": 1.719684
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.075684,
+            "wall": 1.758823
+          },
+          "rust": {
+            "kernel": 0.055954,
+            "wall": 1.752994
+          },
+          "new": {
+            "kernel": 0.038438,
+            "wall": 1.561267
+          },
+          "cpp": {
+            "kernel": 0.038147,
+            "wall": 3.169434
+          }
+        }
+      ],
+      "records": 55392,
+      "input_bytes": 886272,
+      "output_bytes": 886272,
+      "input_sha256": "028c12f0d16a522855c6a5a46420dabba4c9f060080220e1f2f93f12f1ee2725",
+      "output_sha256": "39dc171dbe3052a06d01fa7c9488cc675af6c5998ee2c29f810f978d13857af2",
+      "params_hex": "000000000000c03f000000000000dc3f",
+      "binary_sha256": {
+        "old": "932be5f493c2d28bf27c9086e49b71b6ba696fdfb1c8c88f23aacae679181470",
+        "new": "e4503f0a0d529712db616a4a3df1450c6efd423fe6f24f7ab247d5aad65742d4",
+        "cpp": "52b4a3a82eb0040d0e93a853ea4b8e4f4b2de85c77a1c042ab4a5d7a627eb0fe",
+        "rust": "b6c559bbee9eb91fa0e464c8e1e7366015df26f9623f22c0da1887bb6f686bbc"
+      },
+      "niral_sha256": "dc6c516781a0ec7f0c030ba1fb5848aa916d6870c6cb3662dc6e53343db6b985",
+      "ablation_equal_to_actual_parent": true
+    },
+    "tone": {
+      "median_ms": {
+        "old": {
+          "kernel": 0.8101555,
+          "wall": 6.2903875
+        },
+        "new": {
+          "kernel": 0.403513,
+          "wall": 6.2237335
+        },
+        "cpp": {
+          "kernel": 0.3947845,
+          "wall": 7.0056864999999995
+        },
+        "rust": {
+          "kernel": 0.3998575,
+          "wall": 6.289482
+        }
+      },
+      "paired_new_over_old": {
+        "kernel": 0.49353796490305024,
+        "wall": 0.9470742694145715
+      },
+      "measurements_ms": [
+        {
+          "rust": {
+            "kernel": 0.375412,
+            "wall": 7.010183
+          },
+          "cpp": {
+            "kernel": 0.36768,
+            "wall": 7.727726
+          },
+          "old": {
+            "kernel": 0.808851,
+            "wall": 7.296872
+          },
+          "new": {
+            "kernel": 0.428381,
+            "wall": 7.545774
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.378567,
+            "wall": 5.82524
+          },
+          "new": {
+            "kernel": 0.378506,
+            "wall": 4.887415
+          },
+          "rust": {
+            "kernel": 0.463113,
+            "wall": 5.187014
+          },
+          "old": {
+            "kernel": 0.762291,
+            "wall": 6.184337
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.397696,
+            "wall": 4.653124
+          },
+          "old": {
+            "kernel": 0.737825,
+            "wall": 5.143528
+          },
+          "cpp": {
+            "kernel": 0.388471,
+            "wall": 5.593843
+          },
+          "rust": {
+            "kernel": 0.378626,
+            "wall": 4.639284
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.722801,
+            "wall": 5.092832
+          },
+          "rust": {
+            "kernel": 0.46744,
+            "wall": 5.385501
+          },
+          "new": {
+            "kernel": 0.40784,
+            "wall": 5.126272
+          },
+          "cpp": {
+            "kernel": 0.368041,
+            "wall": 7.681578
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.38061,
+            "wall": 8.333092
+          },
+          "cpp": {
+            "kernel": 0.462743,
+            "wall": 6.661241
+          },
+          "old": {
+            "kernel": 0.963722,
+            "wall": 5.801754
+          },
+          "new": {
+            "kernel": 0.40747,
+            "wall": 9.057988
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.393629,
+            "wall": 7.907435
+          },
+          "new": {
+            "kernel": 0.432818,
+            "wall": 6.904145
+          },
+          "rust": {
+            "kernel": 0.436914,
+            "wall": 6.913467
+          },
+          "old": {
+            "kernel": 0.781227,
+            "wall": 6.775857
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.406272,
+            "wall": 7.767585
+          },
+          "old": {
+            "kernel": 0.800567,
+            "wall": 6.05216
+          },
+          "cpp": {
+            "kernel": 0.394434,
+            "wall": 7.066749
+          },
+          "rust": {
+            "kernel": 0.480814,
+            "wall": 7.68484
+          }
+        },
+        {
+          "old": {
+            "kernel": 1.003112,
+            "wall": 7.707154
+          },
+          "rust": {
+            "kernel": 0.500354,
+            "wall": 7.855598
+          },
+          "new": {
+            "kernel": 0.460454,
+            "wall": 7.284117
+          },
+          "cpp": {
+            "kernel": 0.421735,
+            "wall": 8.202431
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.488667,
+            "wall": 7.677269
+          },
+          "cpp": {
+            "kernel": 0.430849,
+            "wall": 8.523124
+          },
+          "old": {
+            "kernel": 0.960478,
+            "wall": 7.625461
+          },
+          "new": {
+            "kernel": 0.443879,
+            "wall": 7.216645
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.418241,
+            "wall": 8.702804
+          },
+          "new": {
+            "kernel": 0.484981,
+            "wall": 7.008131
+          },
+          "rust": {
+            "kernel": 0.463639,
+            "wall": 6.635069
+          },
+          "old": {
+            "kernel": 0.824052,
+            "wall": 6.419754
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.37855,
+            "wall": 6.551072
+          },
+          "old": {
+            "kernel": 0.820627,
+            "wall": 6.730812
+          },
+          "cpp": {
+            "kernel": 0.392572,
+            "wall": 6.178811
+          },
+          "rust": {
+            "kernel": 0.397519,
+            "wall": 4.943349
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.763781,
+            "wall": 5.127166
+          },
+          "rust": {
+            "kernel": 0.373653,
+            "wall": 5.194698
+          },
+          "new": {
+            "kernel": 0.374664,
+            "wall": 4.591379
+          },
+          "cpp": {
+            "kernel": 0.397499,
+            "wall": 5.95931
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.473043,
+            "wall": 5.922786
+          },
+          "cpp": {
+            "kernel": 0.445872,
+            "wall": 6.047433
+          },
+          "old": {
+            "kernel": 0.788528,
+            "wall": 5.870416
+          },
+          "new": {
+            "kernel": 0.400754,
+            "wall": 6.578614
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.423678,
+            "wall": 7.619332
+          },
+          "new": {
+            "kernel": 0.419202,
+            "wall": 6.203849
+          },
+          "rust": {
+            "kernel": 0.439081,
+            "wall": 5.47465
+          },
+          "old": {
+            "kernel": 0.862119,
+            "wall": 6.041133
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.41157,
+            "wall": 6.7893
+          },
+          "old": {
+            "kernel": 1.053868,
+            "wall": 6.568387
+          },
+          "cpp": {
+            "kernel": 0.440954,
+            "wall": 9.136587
+          },
+          "rust": {
+            "kernel": 0.457119,
+            "wall": 7.566802
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.886806,
+            "wall": 7.195733
+          },
+          "rust": {
+            "kernel": 0.380794,
+            "wall": 7.059928
+          },
+          "new": {
+            "kernel": 0.387674,
+            "wall": 6.969542
+          },
+          "cpp": {
+            "kernel": 0.362586,
+            "wall": 7.479982
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.399001,
+            "wall": 6.805585
+          },
+          "cpp": {
+            "kernel": 0.436137,
+            "wall": 7.461613
+          },
+          "old": {
+            "kernel": 0.80986,
+            "wall": 7.148601
+          },
+          "new": {
+            "kernel": 0.982991,
+            "wall": 5.631395
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.369627,
+            "wall": 6.109516
+          },
+          "new": {
+            "kernel": 0.377078,
+            "wall": 4.490165
+          },
+          "rust": {
+            "kernel": 0.381344,
+            "wall": 5.278114
+          },
+          "old": {
+            "kernel": 0.718573,
+            "wall": 5.033124
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.386793,
+            "wall": 4.926262
+          },
+          "old": {
+            "kernel": 0.727406,
+            "wall": 5.197792
+          },
+          "cpp": {
+            "kernel": 0.373533,
+            "wall": 5.664635
+          },
+          "rust": {
+            "kernel": 0.432712,
+            "wall": 6.181935
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.727506,
+            "wall": 5.030219
+          },
+          "rust": {
+            "kernel": 0.390348,
+            "wall": 4.89747
+          },
+          "new": {
+            "kernel": 0.68326,
+            "wall": 6.304645
+          },
+          "cpp": {
+            "kernel": 0.372841,
+            "wall": 6.944624
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.372852,
+            "wall": 5.869054
+          },
+          "cpp": {
+            "kernel": 0.70331,
+            "wall": 6.844434
+          },
+          "old": {
+            "kernel": 0.744422,
+            "wall": 7.779443
+          },
+          "new": {
+            "kernel": 0.436007,
+            "wall": 6.660346
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.386192,
+            "wall": 8.399086
+          },
+          "new": {
+            "kernel": 0.407664,
+            "wall": 6.089355
+          },
+          "rust": {
+            "kernel": 0.430789,
+            "wall": 9.652125
+          },
+          "old": {
+            "kernel": 1.054459,
+            "wall": 5.366876
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.421334,
+            "wall": 4.638019
+          },
+          "old": {
+            "kernel": 0.833786,
+            "wall": 5.458715
+          },
+          "cpp": {
+            "kernel": 0.376718,
+            "wall": 5.653359
+          },
+          "rust": {
+            "kernel": 0.662108,
+            "wall": 6.643491
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.86958,
+            "wall": 6.158951
+          },
+          "rust": {
+            "kernel": 0.36451,
+            "wall": 5.658416
+          },
+          "new": {
+            "kernel": 0.370799,
+            "wall": 5.530814
+          },
+          "cpp": {
+            "kernel": 0.379342,
+            "wall": 5.915704
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.609258,
+            "wall": 6.592193
+          },
+          "cpp": {
+            "kernel": 0.535457,
+            "wall": 7.252258
+          },
+          "old": {
+            "kernel": 0.905855,
+            "wall": 5.666378
+          },
+          "new": {
+            "kernel": 0.440243,
+            "wall": 5.615642
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.383067,
+            "wall": 6.534877
+          },
+          "new": {
+            "kernel": 0.386062,
+            "wall": 4.675575
+          },
+          "rust": {
+            "kernel": 0.404389,
+            "wall": 6.500596
+          },
+          "old": {
+            "kernel": 0.815619,
+            "wall": 5.64116
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.415616,
+            "wall": 6.294064
+          },
+          "old": {
+            "kernel": 0.87621,
+            "wall": 7.060569
+          },
+          "cpp": {
+            "kernel": 0.403338,
+            "wall": 7.933154
+          },
+          "rust": {
+            "kernel": 0.519493,
+            "wall": 5.197862
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.744542,
+            "wall": 5.704556
+          },
+          "rust": {
+            "kernel": 0.405451,
+            "wall": 6.525412
+          },
+          "new": {
+            "kernel": 0.39144,
+            "wall": 6.654657
+          },
+          "cpp": {
+            "kernel": 0.376337,
+            "wall": 7.639141
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.390989,
+            "wall": 6.80258
+          },
+          "cpp": {
+            "kernel": 0.421455,
+            "wall": 6.785776
+          },
+          "old": {
+            "kernel": 0.991454,
+            "wall": 7.717248
+          },
+          "new": {
+            "kernel": 0.400444,
+            "wall": 6.831954
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.436728,
+            "wall": 8.557805
+          },
+          "new": {
+            "kernel": 0.41837,
+            "wall": 7.40635
+          },
+          "rust": {
+            "kernel": 0.37856,
+            "wall": 5.499657
+          },
+          "old": {
+            "kernel": 0.907858,
+            "wall": 6.396438
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.366503,
+            "wall": 6.243618
+          },
+          "old": {
+            "kernel": 0.893907,
+            "wall": 6.640937
+          },
+          "cpp": {
+            "kernel": 0.386392,
+            "wall": 7.184996
+          },
+          "rust": {
+            "kernel": 0.410839,
+            "wall": 6.397029
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.745333,
+            "wall": 7.549435
+          },
+          "rust": {
+            "kernel": 0.380623,
+            "wall": 7.018827
+          },
+          "new": {
+            "kernel": 0.386843,
+            "wall": 6.425151
+          },
+          "cpp": {
+            "kernel": 0.430819,
+            "wall": 8.950788
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.543439,
+            "wall": 8.104282
+          },
+          "cpp": {
+            "kernel": 0.363988,
+            "wall": 8.784145
+          },
+          "old": {
+            "kernel": 0.810451,
+            "wall": 5.296581
+          },
+          "new": {
+            "kernel": 0.377478,
+            "wall": 5.11661
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.500915,
+            "wall": 6.264209
+          },
+          "new": {
+            "kernel": 0.382386,
+            "wall": 5.045673
+          },
+          "rust": {
+            "kernel": 0.426563,
+            "wall": 5.33597
+          },
+          "old": {
+            "kernel": 0.832425,
+            "wall": 6.738053
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.3987,
+            "wall": 4.726091
+          },
+          "old": {
+            "kernel": 0.751172,
+            "wall": 5.140936
+          },
+          "cpp": {
+            "kernel": 0.382566,
+            "wall": 5.45452
+          },
+          "rust": {
+            "kernel": 0.384559,
+            "wall": 4.784739
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.756079,
+            "wall": 5.092624
+          },
+          "rust": {
+            "kernel": 0.419092,
+            "wall": 4.932803
+          },
+          "new": {
+            "kernel": 0.465181,
+            "wall": 8.789274
+          },
+          "cpp": {
+            "kernel": 0.376938,
+            "wall": 8.6143
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.377749,
+            "wall": 9.691082
+          },
+          "cpp": {
+            "kernel": 0.395135,
+            "wall": 12.203928
+          },
+          "old": {
+            "kernel": 1.809216,
+            "wall": 11.711657
+          },
+          "new": {
+            "kernel": 0.396137,
+            "wall": 9.492313
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.398781,
+            "wall": 13.508775
+          },
+          "new": {
+            "kernel": 0.408495,
+            "wall": 8.584936
+          },
+          "rust": {
+            "kernel": 0.381144,
+            "wall": 6.708298
+          },
+          "old": {
+            "kernel": 0.798383,
+            "wall": 6.541396
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.36494,
+            "wall": 6.071378
+          },
+          "old": {
+            "kernel": 0.835889,
+            "wall": 6.49107
+          },
+          "cpp": {
+            "kernel": 0.439202,
+            "wall": 5.935273
+          },
+          "rust": {
+            "kernel": 0.386703,
+            "wall": 4.675015
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.80276,
+            "wall": 4.972032
+          },
+          "rust": {
+            "kernel": 0.410368,
+            "wall": 5.392536
+          },
+          "new": {
+            "kernel": 0.500053,
+            "wall": 4.894085
+          },
+          "cpp": {
+            "kernel": 0.38486,
+            "wall": 6.080041
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.400714,
+            "wall": 4.981616
+          },
+          "cpp": {
+            "kernel": 0.469217,
+            "wall": 5.620929
+          },
+          "old": {
+            "kernel": 0.733155,
+            "wall": 4.904911
+          },
+          "new": {
+            "kernel": 0.434285,
+            "wall": 5.087896
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.512532,
+            "wall": 7.38594
+          },
+          "new": {
+            "kernel": 0.383889,
+            "wall": 4.974496
+          },
+          "rust": {
+            "kernel": 0.387804,
+            "wall": 5.054437
+          },
+          "old": {
+            "kernel": 0.721968,
+            "wall": 4.96461
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.376407,
+            "wall": 4.926583
+          },
+          "old": {
+            "kernel": 1.113148,
+            "wall": 6.6633
+          },
+          "cpp": {
+            "kernel": 0.457039,
+            "wall": 5.848132
+          },
+          "rust": {
+            "kernel": 0.375667,
+            "wall": 5.011301
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.816741,
+            "wall": 5.241708
+          },
+          "rust": {
+            "kernel": 0.384379,
+            "wall": 5.22991
+          },
+          "new": {
+            "kernel": 0.383518,
+            "wall": 4.688285
+          },
+          "cpp": {
+            "kernel": 0.376978,
+            "wall": 5.823505
+          }
+        },
+        {
+          "rust": {
+            "kernel": 0.387144,
+            "wall": 5.407738
+          },
+          "cpp": {
+            "kernel": 0.419012,
+            "wall": 6.666465
+          },
+          "old": {
+            "kernel": 0.772183,
+            "wall": 7.125698
+          },
+          "new": {
+            "kernel": 0.412942,
+            "wall": 5.473387
+          }
+        },
+        {
+          "cpp": {
+            "kernel": 0.420323,
+            "wall": 6.404871
+          },
+          "new": {
+            "kernel": 0.457018,
+            "wall": 6.112911
+          },
+          "rust": {
+            "kernel": 0.371229,
+            "wall": 6.745264
+          },
+          "old": {
+            "kernel": 0.799655,
+            "wall": 6.733176
+          }
+        },
+        {
+          "new": {
+            "kernel": 0.377789,
+            "wall": 6.743732
+          },
+          "old": {
+            "kernel": 0.827537,
+            "wall": 6.906948
+          },
+          "cpp": {
+            "kernel": 0.365441,
+            "wall": 7.656066
+          },
+          "rust": {
+            "kernel": 0.460634,
+            "wall": 6.935731
+          }
+        },
+        {
+          "old": {
+            "kernel": 0.803391,
+            "wall": 6.88834
+          },
+          "rust": {
+            "kernel": 0.385821,
+            "wall": 6.838014
+          },
+          "new": {
+            "kernel": 0.381314,
+            "wall": 6.405802
+          },
+          "cpp": {
+            "kernel": 0.376087,
+            "wall": 6.493574
+          }
+        }
+      ],
+      "records": 587776,
+      "input_bytes": 4702208,
+      "output_bytes": 4702208,
+      "input_sha256": "e416b59c83ac96240dfd03924bef0568c806c70441fe7b1018caccac173dc76e",
+      "output_sha256": "6123e83f651eb00d9557d81a324ad1b5ec68b228e6f325cea5b4918876348b18",
+      "params_hex": "000000000000d03f0000000000000000",
+      "binary_sha256": {
+        "old": "bf83802520a9b79cd24623223c202aee801f80324c33298424c009b21013ed69",
+        "new": "6bc493a4547ee3ad0da39f4ff237a10e60f422f0d79e0b9c3f17f02543cfd09d",
+        "cpp": "f57457d804dc8a2a0e9a4f9f7f078582502554b4073c3bf3a7e0917733eb6232",
+        "rust": "f2b32888d5a2f603328571d66b1232ebd2eb65c4210ecc6e35fc38d2775fc59b"
+      },
+      "niral_sha256": "a1f9eae103a05fb6711b184421761c04a5b3da9d25de3481efc87a78b8108669",
+      "ablation_equal_to_actual_parent": true
+    }
+  }
+}

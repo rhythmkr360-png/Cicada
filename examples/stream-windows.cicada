@@ -1,0 +1,5 @@
+using values:I=map j in 7:j*2;
+using differences:I=map prev,x in adjacent(values):x-prev;
+using sums:I=map lo,hi in blocks(values,3):sum of values[lo:hi];
+q,r:=divmod of -19,4;
+!q,r,l(differences),differences[0],l(sums),sums[0],sums[1];

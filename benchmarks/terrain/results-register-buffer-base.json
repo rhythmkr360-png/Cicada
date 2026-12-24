@@ -1,0 +1,440 @@
+{
+  "workload": "indexed orthographic terrain transform and depth-buffer rasterization",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "build_commands": {
+    "Niral -O3": [
+      "python3",
+      "niral.py",
+      "build",
+      "benchmarks/terrain/terrain.nr",
+      "-O",
+      "3",
+      "-o",
+      "<temp>/niral-terrain"
+    ],
+    "Rust -O3": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "target-cpu=x86-64",
+      "benchmarks/terrain/terrain.rs",
+      "-o",
+      "<temp>/rust-terrain"
+    ],
+    "Niral -O3 (reference compiler)": [
+      "python3",
+      "<reference-checkout>/niral.py",
+      "build",
+      "benchmarks/terrain/terrain.nr",
+      "-O",
+      "3",
+      "-o",
+      "<temp>/niral-terrain-reference"
+    ]
+  },
+  "source_sha256": {
+    "terrain.nr": "1279f4f2cdbc5172f8edcc6717bafdf54083d3bc642c184da55431b81efe5ab0",
+    "terrain.rs": "80df45cc5230c5aab0a1bf6d71a146fcc4de67d5af2f16f8fe523aae625ee816",
+    "bench_terrain.py": "6981f49751ac5785592236f7bfd7beca47a95845ade8b614484861ad23c4f520"
+  },
+  "compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_ranges.py": "57d892f04ddbffa7ae7ff860170d1ed8f2a1f25fca6b01fc1eb6107759b7176f",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "division_ranges.py": "badee5f85ed0b09fe6a03e6253d9f42999425bfb0ea915886ed2bf751f08ee75",
+    "edit_context.py": "b579c60382cc6abf44b852f46208117e4757f425deb78577e97be68408af4d08",
+    "integer_registers.py": "32008c5d9c1ed86fafbc276899b46296741f497aca863615e1ec6e5fe7f08da4",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "04606417b6c4b867c4b43d956defb603e9ec40674f8bbc9b26f158dc18b450fe",
+    "niral.py": "90b7f03fce15ed070f67cff8f5bafc77ffed4cd1cbd86d70a733c59c35a78278",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "6e02651da01d7951944d6f3c0532c979874cfc73b3942450a3720f2d0257fbbd",
+    "slot_reuse.py": "5a3825874c88db4b032f6538bcca994505f66cafec2bb358c20a96ffdee55585",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "symbol_notes.py": "83e2f02a933dcf152b2f8b8be6658e9c8c64ae8fab6dd3e546cf9feb47ef0ccf",
+    "typed_x64.py": "32221cb175d9d582d7c065bb0758b24694c61c81da45127ca2e2e5c24b57b3d8"
+  },
+  "threads": 1,
+  "gpu": false,
+  "width": 960,
+  "height": 600,
+  "grid": 128,
+  "seed": 20261221,
+  "vertices": 16641,
+  "triangles": 32768,
+  "cameras_q8": [
+    [
+      256,
+      0
+    ],
+    [
+      217,
+      136
+    ],
+    [
+      183,
+      -179
+    ]
+  ],
+  "camera_coverage": [
+    {
+      "visible_pixels": 164989,
+      "nearest_depth": 57060,
+      "farthest_depth": 74030
+    },
+    {
+      "visible_pixels": 165294,
+      "nearest_depth": 54073,
+      "farthest_depth": 76981
+    },
+    {
+      "visible_pixels": 165028,
+      "nearest_depth": 53785,
+      "farthest_depth": 77338
+    }
+  ],
+  "checked_fixture": "independent 4\u00d74 color/depth oracle",
+  "exact_color_and_depth_match": true,
+  "pixels_compared": 1728000,
+  "input_sha256": "819401b99e93bea14257a80d4a3449b76afbed87e4c6e6882bc0613e653fc1a2",
+  "packed_depth_rgb_sha256": "d2b901be577547a3c9124396e599e7e047d30961b25648f5eb9aa37b3dee1e99",
+  "checksum_i64": -1497535943774359307,
+  "paired_rounds": 36,
+  "render_ms_median": {
+    "Niral -O3": 20.196,
+    "Rust -O3": 16.96,
+    "Niral -O3 (reference compiler)": 21.453
+  },
+  "measurements_ms": {
+    "Niral -O3": [
+      17.711,
+      19.114,
+      18.333,
+      19.733,
+      32.457,
+      20.236,
+      20.537,
+      24.469,
+      26.844,
+      32.261,
+      22.691,
+      21.859,
+      21.63,
+      20.042,
+      26.831,
+      19.631,
+      18.558,
+      21.049,
+      20.155,
+      18.718,
+      19.484,
+      18.485,
+      21.54,
+      18.485,
+      20.337,
+      32.231,
+      26.389,
+      23.708,
+      19.91,
+      18.723,
+      18.51,
+      18.264,
+      19.663,
+      24.487,
+      25.873,
+      18.141
+    ],
+    "Rust -O3": [
+      24.094,
+      17.749,
+      15.5,
+      16.631,
+      19.101,
+      18.033,
+      18.232,
+      20.513,
+      27.819,
+      17.456,
+      19.922,
+      17.024,
+      18.073,
+      18.386,
+      19.331,
+      17.109,
+      15.889,
+      16.897,
+      15.693,
+      16.48,
+      15.557,
+      15.79,
+      22.242,
+      15.339,
+      15.98,
+      19.599,
+      18.448,
+      24.362,
+      16.05,
+      14.455,
+      14.992,
+      15.871,
+      15.213,
+      15.02,
+      15.215,
+      14.547
+    ],
+    "Niral -O3 (reference compiler)": [
+      27.534,
+      21.257,
+      19.01,
+      19.404,
+      30.305,
+      20.262,
+      28.547,
+      25.713,
+      30.476,
+      24.24,
+      23.748,
+      21.3,
+      35.266,
+      19.985,
+      22.792,
+      26.447,
+      21.327,
+      17.618,
+      18.623,
+      20.048,
+      19.403,
+      21.376,
+      19.239,
+      18.09,
+      25.731,
+      25.54,
+      21.841,
+      24.681,
+      33.92,
+      19.568,
+      19.506,
+      21.531,
+      17.638,
+      22.076,
+      29.52,
+      18.539
+    ]
+  },
+  "niral_over_rust_paired_median_ratio": 1.2009,
+  "round_orders": [
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (reference compiler)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (reference compiler)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (reference compiler)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (reference compiler)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (reference compiler)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (reference compiler)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (reference compiler)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (reference compiler)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (reference compiler)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (reference compiler)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (reference compiler)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (reference compiler)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (reference compiler)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (reference compiler)",
+      "Rust -O3",
+      "Niral -O3"
+    ]
+  ],
+  "executable_bytes": {
+    "Niral -O3": 17576,
+    "Rust -O3": 4522312,
+    "Niral -O3 (reference compiler)": 17576
+  },
+  "scope": "One process per sample, with all views per process. Includes startup, shared input file read, viewport transforms, triangle rasterization, and checksum; excludes compilation, terrain input generation, framebuffer serialization, PNG writing and pixel/depth verification.",
+  "candidate_vs_reference_paired_median_ratio": 0.9625,
+  "candidate_faster_rounds": 21,
+  "reference_compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_ranges.py": "61001a18abf8410fd2bc043b5935d4e0f45f24158f721013796860011de87777",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "division_ranges.py": "542cb66b808b24e6781c3e5556429976e2415cdcdf59ca9bc065146436419642",
+    "edit_context.py": "b579c60382cc6abf44b852f46208117e4757f425deb78577e97be68408af4d08",
+    "integer_registers.py": "32008c5d9c1ed86fafbc276899b46296741f497aca863615e1ec6e5fe7f08da4",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "b45080d5d8352a05edd71bf824ecd1bbfc7ba2db3bfbed0f1b1c0a98c3aeb2b6",
+    "niral.py": "90b7f03fce15ed070f67cff8f5bafc77ffed4cd1cbd86d70a733c59c35a78278",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "6e02651da01d7951944d6f3c0532c979874cfc73b3942450a3720f2d0257fbbd",
+    "slot_reuse.py": "5a3825874c88db4b032f6538bcca994505f66cafec2bb358c20a96ffdee55585",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "symbol_notes.py": "83e2f02a933dcf152b2f8b8be6658e9c8c64ae8fab6dd3e546cf9feb47ef0ccf",
+    "typed_x64.py": "32221cb175d9d582d7c065bb0758b24694c61c81da45127ca2e2e5c24b57b3d8"
+  },
+  "candidate_vs_reference_source_commit": "af6a8ece7dbe29711e95394f2daf2d1f74e1abd3"
+}

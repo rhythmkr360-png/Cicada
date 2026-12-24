@@ -1,0 +1,463 @@
+{
+  "method": "Two independent report pipelines, hidden deterministic inputs and complete scripted successful edit. Raw function source excludes fixed fixture driver, Python standard import included with its source. Complete compiler context includes its actual used-form grammar card. Plain envelopes have no syntax legend. No model calls, billing or speed claims. Each edit actually applied (Cicada snapshot-bound CLI patch).",
+  "ledger": {
+    "cases": 50,
+    "task": "Raise minimum accepted ledger entry from 3 to 5. Leave all report fields unchanged.",
+    "versions": {
+      "explicit": {
+        "counts": {
+          "o200k_base": {
+            "source": 151,
+            "plain_input": 193,
+            "edit": 9,
+            "plain_complete": 202,
+            "compiler_context": {
+              "whole": {
+                "input": 404,
+                "complete": 413,
+                "sha256": "b58e040423069320c1c2adbadbe2459f3f31f29184265845658b89b1bbb4525c"
+              },
+              "focused": {
+                "input": 404,
+                "complete": 413,
+                "sha256": "755cbfb50c65b49836ef49c6daceaea267b41d3f11b0693b9c650efbe9a17771"
+              },
+              "slice": {
+                "input": 465,
+                "complete": 474,
+                "sha256": "bc43908c4336758e47959e91b1ca449fb76b3b4df3fab36b977e179ca3817b75"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 148,
+            "plain_input": 190,
+            "edit": 9,
+            "plain_complete": 199,
+            "compiler_context": {
+              "whole": {
+                "input": 400,
+                "complete": 409,
+                "sha256": "b58e040423069320c1c2adbadbe2459f3f31f29184265845658b89b1bbb4525c"
+              },
+              "focused": {
+                "input": 400,
+                "complete": 409,
+                "sha256": "755cbfb50c65b49836ef49c6daceaea267b41d3f11b0693b9c650efbe9a17771"
+              },
+              "slice": {
+                "input": 461,
+                "complete": 470,
+                "sha256": "bc43908c4336758e47959e91b1ca449fb76b3b4df3fab36b977e179ca3817b75"
+              }
+            }
+          }
+        },
+        "source": ":names\n@1:report(v:I)i{\n floor:=3;first:=-1;k:=0;\n ~k<l(v)&&first==-1{?v[k]>=floor{first=k;}k+=1;}\n scratch:=I(l(v));n:=0;\n for j in l(v){?v[j]>=floor{scratch[n]=v[j];n+=1;}}\n using good:I=map j in n:scratch[j];f(scratch);\n using totals:=I(l(good));balance:=0;\n for j in l(good){balance+=good[j];totals[j]=balance;}\n !first,l(good);\n for j in l(good){!good[j],totals[j];}\n ^0;\n}\n",
+        "exact_edit": [
+          "floor:=3",
+          "floor:=5"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "5d151243b8ff2e6abc4b84cd53d443b917e49d9763e8afc084de993c86bad6b9",
+            "output": "253163bbc1a6e83069892a7cfc687c89496bd7c18d56108f45dea6412cb33250",
+            "values": 1656,
+            "native": {
+              "-O0": "be214db700751073c3fb20f7b819ce3c98483e18c3d1a9494a046834dfdf5214",
+              "-O2": "1c15aa2782becaaf6e2c59c3fae6f1b8ca422efc2450d77a62812019b5a43f50",
+              "-O3": "5dc6654b31b9a921a4e86475d7d4e5894f5c910a96fd6669d83043a67d613fc0",
+              "-Os": "bd9c4baff13c3df5bcce1b01e5c19cf8583b64c25072adbe2143389015cc69b2"
+            }
+          },
+          "after": {
+            "wire": "ba3d10f5413ffdab9084077429cb7498f2cc593f62d1f31a376963e682b2485e",
+            "output": "ef26d6e8e11acad95e361fb4ead5d5f780712c703ed3d6a24cb417dbf3a0f424",
+            "values": 1420,
+            "native": {
+              "-O0": "4ac1f631d1bc494d9aee705ce76cceb8a4e8c43fe6aeef6a32a5a69b047c5304",
+              "-O2": "89c1ebbfe9f4ff5a5226c447f4ece5f092f3e6416acd1ad62aa0d78bfbf8fbd3",
+              "-O3": "8a63409d9aadf412c90ddf1015eb220876f2430b9a3ac84f9d1dec8802121608",
+              "-Os": "81d3a7e3e7e05cfabbf26ba027031b8baa9485bc0402fabcb7b3b9c9c2802439"
+            }
+          }
+        }
+      },
+      "queries": {
+        "counts": {
+          "o200k_base": {
+            "source": 90,
+            "plain_input": 132,
+            "edit": 9,
+            "plain_complete": 141,
+            "compiler_context": {
+              "whole": {
+                "input": 416,
+                "complete": 425,
+                "sha256": "cbe22df4327651587be10a7bc546af16ac7b1ecfe53e024a173c4b517e43cb72"
+              },
+              "focused": {
+                "input": 416,
+                "complete": 425,
+                "sha256": "aee2e3a02b2139931f1e6a40a98693a70c8c04d5ab9329323fff1afce57c44d3"
+              },
+              "slice": {
+                "input": 477,
+                "complete": 486,
+                "sha256": "a9b54d47a356998c99a4b9bca1d983ecbc75be48fb8511d97e7df8201646e0e8"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 89,
+            "plain_input": 131,
+            "edit": 9,
+            "plain_complete": 140,
+            "compiler_context": {
+              "whole": {
+                "input": 413,
+                "complete": 422,
+                "sha256": "cbe22df4327651587be10a7bc546af16ac7b1ecfe53e024a173c4b517e43cb72"
+              },
+              "focused": {
+                "input": 413,
+                "complete": 422,
+                "sha256": "aee2e3a02b2139931f1e6a40a98693a70c8c04d5ab9329323fff1afce57c44d3"
+              },
+              "slice": {
+                "input": 474,
+                "complete": 483,
+                "sha256": "a9b54d47a356998c99a4b9bca1d983ecbc75be48fb8511d97e7df8201646e0e8"
+              }
+            }
+          }
+        },
+        "source": ":names\n@1:report(v:I)i{\n floor:=3;first:=find j in l(v):v[j]>=floor;\n using good:I=filter j in l(v):v[j]>=floor:v[j];\n using totals:I=scan balance=0,j in l(good):balance+good[j];\n !first,l(good);\n for j in l(good){!good[j],totals[j];}\n ^0;\n}\n",
+        "exact_edit": [
+          "floor:=3",
+          "floor:=5"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "a8fde1204cbce59183d3180e3e6121f71a169cc80deb98680f0cbf2c25eea070",
+            "output": "253163bbc1a6e83069892a7cfc687c89496bd7c18d56108f45dea6412cb33250",
+            "values": 1656,
+            "native": {
+              "-O0": "af5b0bba16d1e3ee531af56231db8c98b6313174f28de4e0bd9ee4dbc7a5e93c",
+              "-O2": "dbbb3480bd4201f812a1cc8dad7b43023b5a6bc78c480b2536c5b2cee5175483",
+              "-O3": "713e728282a11f0499360d5f5d431efb18093a655893bf474e588c51fc0ce839",
+              "-Os": "5367195e6b5231e37ca300fe580c2ae79ee65f819a2ac3bc3931642f6f8f27d9"
+            }
+          },
+          "after": {
+            "wire": "e4e503814f512aa46bfe87991a424ee0ac7e0e07bf392a3a6e9b64af052a8d39",
+            "output": "ef26d6e8e11acad95e361fb4ead5d5f780712c703ed3d6a24cb417dbf3a0f424",
+            "values": 1420,
+            "native": {
+              "-O0": "29a5d2198592cff7f7c862e14eed9c52ec32f53a29ca364b2008decc411051e4",
+              "-O2": "9e68b52a9bf414212639aff23971ce90c28f9981fb3e62e28c0b4dba7ab9ffb6",
+              "-O3": "267a3be1f932c372c6eb61fbfdf6b9333955c32f6cc6fc2632ad0711a9990ca2",
+              "-Os": "cca649118cddbb756d8811c1144add18ddd36c232d0ecd666c21238698461fc5"
+            }
+          }
+        }
+      },
+      "python": {
+        "counts": {
+          "o200k_base": {
+            "source": 87,
+            "plain_input": 128,
+            "edit": 9,
+            "plain_complete": 137,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 87,
+            "plain_input": 128,
+            "edit": 9,
+            "plain_complete": 137,
+            "compiler_context": {}
+          }
+        },
+        "source": "from itertools import accumulate\ndef report(v):\n    floor=3\n    first=next((j for j,x in enumerate(v) if x>=floor),-1)\n    good=[x for x in v if x>=floor]\n    totals=list(accumulate(good))\n    print(first,len(good),sep=\"\\n\")\n    for x,total in zip(good,totals): print(x,total,sep=\"\\n\")\n",
+        "exact_edit": [
+          "floor=3",
+          "floor=5"
+        ],
+        "evidence": {
+          "before": {
+            "values": 1656,
+            "output": "253163bbc1a6e83069892a7cfc687c89496bd7c18d56108f45dea6412cb33250"
+          },
+          "after": {
+            "values": 1420,
+            "output": "ef26d6e8e11acad95e361fb4ead5d5f780712c703ed3d6a24cb417dbf3a0f424"
+          }
+        }
+      },
+      "rust": {
+        "counts": {
+          "o200k_base": {
+            "source": 127,
+            "plain_input": 168,
+            "edit": 9,
+            "plain_complete": 177,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 124,
+            "plain_input": 165,
+            "edit": 9,
+            "plain_complete": 174,
+            "compiler_context": {}
+          }
+        },
+        "source": "fn report(v:&[i64]){\n    let floor=3;\n    let first=v.iter().position(|&x|x>=floor).map_or(-1,|j|j as i64);\n    let good:Vec<_>=v.iter().copied().filter(|&x|x>=floor).collect();\n    let totals=good.iter().scan(0,|acc,&x|{*acc+=x;Some(*acc)});\n    println!(\"{}\\n{}\",first,good.len());\n    for (x,total) in good.iter().zip(totals){println!(\"{}\\n{}\",x,total);}\n}\n",
+        "exact_edit": [
+          "floor=3",
+          "floor=5"
+        ],
+        "evidence": {
+          "before": {
+            "values": 1656,
+            "output": "253163bbc1a6e83069892a7cfc687c89496bd7c18d56108f45dea6412cb33250"
+          },
+          "after": {
+            "values": 1420,
+            "output": "ef26d6e8e11acad95e361fb4ead5d5f780712c703ed3d6a24cb417dbf3a0f424"
+          }
+        }
+      }
+    }
+  },
+  "alert": {
+    "cases": 50,
+    "task": "Raise alert trigger from value below 0 to below 2; keep the latched flag and returned positions.",
+    "versions": {
+      "explicit": {
+        "counts": {
+          "o200k_base": {
+            "source": 155,
+            "plain_input": 201,
+            "edit": 11,
+            "plain_complete": 212,
+            "compiler_context": {
+              "whole": {
+                "input": 412,
+                "complete": 423,
+                "sha256": "5d524ff2cb7b0c825c50e9624d5445c442b74ad2809bba3804cd442bd138a9da"
+              },
+              "focused": {
+                "input": 412,
+                "complete": 423,
+                "sha256": "71e3e3032a23e11b590a94939b29c075a0dcf90afcc459f10f7b6815c74b342e"
+              },
+              "slice": {
+                "input": 473,
+                "complete": 484,
+                "sha256": "19cd3ef2201e5def645afc32d47ed8b890b3cbe0fe677beb98f759b7eaa8ded0"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 154,
+            "plain_input": 200,
+            "edit": 11,
+            "plain_complete": 211,
+            "compiler_context": {
+              "whole": {
+                "input": 410,
+                "complete": 421,
+                "sha256": "5d524ff2cb7b0c825c50e9624d5445c442b74ad2809bba3804cd442bd138a9da"
+              },
+              "focused": {
+                "input": 410,
+                "complete": 421,
+                "sha256": "71e3e3032a23e11b590a94939b29c075a0dcf90afcc459f10f7b6815c74b342e"
+              },
+              "slice": {
+                "input": 471,
+                "complete": 482,
+                "sha256": "19cd3ef2201e5def645afc32d47ed8b890b3cbe0fe677beb98f759b7eaa8ded0"
+              }
+            }
+          }
+        },
+        "source": ":names\n@1:report(v:I)i{\n using flagged:=B(l(v));state:=F;\n for j in l(v){state=state||v[j]<0;flagged[j]=state;}\n scratch:=I(l(v));n:=0;\n for j in l(v){?flagged[j]{scratch[n]=j;n+=1;}}\n using positions:I=map j in n:scratch[j];f(scratch);\n first:=-1;k:=0;\n ~k<l(flagged)&&first==-1{?flagged[k]{first=k;}k+=1;}\n !first,l(positions);\n for j in l(flagged){!flagged[j];}\n for j in l(positions){!positions[j];}\n ^0;\n}\n",
+        "exact_edit": [
+          "v[j]<0",
+          "v[j]<2"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "521819d1a6a37bc8669122c0fddbffa46b142217904d8689c1aacf84b17008f8",
+            "output": "1014ee39cbd38a99d7d34adbc6f7f85d52742db84beb4c34ba677ff418e016b4",
+            "values": 2612,
+            "native": {
+              "-O0": "2a20a3360d25c54ac227f5d28c1676ae807e0e83a40189b417d7c9458706e6ef",
+              "-O2": "f132b1731443c746d80edbb9745286386f4805dfe392d01ed4359e791561ef5b",
+              "-O3": "c52db7c1e0da8d2bf436d81455306c23c7d8f9e3976a47a63956a3bb667ab188",
+              "-Os": "be088aecd690baa466a403a477350c538ca98296450e98ada6a5fc7efd0ef9cb"
+            }
+          },
+          "after": {
+            "wire": "c319294cf9db4831fb6d9753b6fd270396c2bb373b321cf98962ccf0a10f346e",
+            "output": "1b5f4f0c1ff69d81a2013e48e6a732c9bcb734b687b873b6cff69630e3456658",
+            "values": 2643,
+            "native": {
+              "-O0": "7bd20073621b0dadc9c1421e60f17fb3148360652a5a6fd5da7861eb881fe792",
+              "-O2": "8957763cd4eaee75b86729956986966f57d18580267bfb92edcf3e21a413c40c",
+              "-O3": "cd99884cb025ca3c0012a82bf4d48f06e1b549616753111b9afa54f158455550",
+              "-Os": "232e1ce89e23d6340a6fb2a07f3c2e1221fd118f2ccbdf5e454622bafda3264b"
+            }
+          }
+        }
+      },
+      "queries": {
+        "counts": {
+          "o200k_base": {
+            "source": 95,
+            "plain_input": 141,
+            "edit": 11,
+            "plain_complete": 152,
+            "compiler_context": {
+              "whole": {
+                "input": 425,
+                "complete": 436,
+                "sha256": "5cab5fabe17254ad38fba237a4b9775d59e81580227f84d64ad4a2d80c773bcb"
+              },
+              "focused": {
+                "input": 425,
+                "complete": 436,
+                "sha256": "6324363c70636406c69ca78ed687b712576209c19078b0a366209c656925c634"
+              },
+              "slice": {
+                "input": 486,
+                "complete": 497,
+                "sha256": "a2c6f90e3f8f36b973fa11b433a535d9a1d933b61767910dfd13d2f1c8bb6910"
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 94,
+            "plain_input": 140,
+            "edit": 11,
+            "plain_complete": 151,
+            "compiler_context": {
+              "whole": {
+                "input": 422,
+                "complete": 433,
+                "sha256": "5cab5fabe17254ad38fba237a4b9775d59e81580227f84d64ad4a2d80c773bcb"
+              },
+              "focused": {
+                "input": 422,
+                "complete": 433,
+                "sha256": "6324363c70636406c69ca78ed687b712576209c19078b0a366209c656925c634"
+              },
+              "slice": {
+                "input": 483,
+                "complete": 494,
+                "sha256": "a2c6f90e3f8f36b973fa11b433a535d9a1d933b61767910dfd13d2f1c8bb6910"
+              }
+            }
+          }
+        },
+        "source": ":names\n@1:report(v:I)i{\n using flagged:B=scan state=F,j in l(v):state||v[j]<0;\n using positions:I=filter j in l(v):flagged[j]:j;\n first:=find j in l(flagged):flagged[j];\n !first,l(positions);\n for j in l(flagged){!flagged[j];}\n for j in l(positions){!positions[j];}\n ^0;\n}\n",
+        "exact_edit": [
+          "v[j]<0",
+          "v[j]<2"
+        ],
+        "evidence": {
+          "before": {
+            "wire": "ae2e5ba14355827798be4a01c0fe83d0d7db8d57483ec8248ab748fc0d2644c8",
+            "output": "1014ee39cbd38a99d7d34adbc6f7f85d52742db84beb4c34ba677ff418e016b4",
+            "values": 2612,
+            "native": {
+              "-O0": "02e34b7effb04aacb6894818a57ef9a73fa73e50f691a59bd4a899bf26ce2015",
+              "-O2": "5faa2dac4770b1a00c36c3b9fb2eb259938e28f83d6f33df3853de3e7d24fde9",
+              "-O3": "46bb174dd4d27b3df23f20bbf1a083fee1e134782c6899c775489ce32d9d9018",
+              "-Os": "55b50614ec9c3fa8388b9dd4d6260739ea23b9e77e19caa32b20046e0fd64e88"
+            }
+          },
+          "after": {
+            "wire": "cf5c454a732c5dd54578a953aefef618aa4bbdfad232340afa27d99bbd1a0d10",
+            "output": "1b5f4f0c1ff69d81a2013e48e6a732c9bcb734b687b873b6cff69630e3456658",
+            "values": 2643,
+            "native": {
+              "-O0": "50a0e47be15b2cea5cb684438ec4a7253c562714701f5841b72898d63bfd508e",
+              "-O2": "1b966c3735ea81b2c1609d10b9625c38e8f706de13b851c47e67939c2e8460f1",
+              "-O3": "2c7f6ee697771315a8ee5a8916121d0046daaaba84f93571c251ea27d2aaa656",
+              "-Os": "ec458f289da240e034e9bf0209e1ec69ea8a0e369a712dfafb358ad0da6ed9ac"
+            }
+          }
+        }
+      },
+      "python": {
+        "counts": {
+          "o200k_base": {
+            "source": 88,
+            "plain_input": 133,
+            "edit": 9,
+            "plain_complete": 142,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 88,
+            "plain_input": 133,
+            "edit": 9,
+            "plain_complete": 142,
+            "compiler_context": {}
+          }
+        },
+        "source": "from itertools import accumulate\ndef report(v):\n    flagged=list(accumulate((x<0 for x in v),lambda a,b:a or b))\n    positions=[j for j,x in enumerate(flagged) if x]\n    first=next(iter(positions),-1)\n    print(first,len(positions),sep=\"\\n\")\n    for x in flagged: print(str(x).lower())\n    for j in positions: print(j)\n",
+        "exact_edit": [
+          "x<0",
+          "x<2"
+        ],
+        "evidence": {
+          "before": {
+            "values": 2612,
+            "output": "1014ee39cbd38a99d7d34adbc6f7f85d52742db84beb4c34ba677ff418e016b4"
+          },
+          "after": {
+            "values": 2643,
+            "output": "1b5f4f0c1ff69d81a2013e48e6a732c9bcb734b687b873b6cff69630e3456658"
+          }
+        }
+      },
+      "rust": {
+        "counts": {
+          "o200k_base": {
+            "source": 125,
+            "plain_input": 170,
+            "edit": 9,
+            "plain_complete": 179,
+            "compiler_context": {}
+          },
+          "cl100k_base": {
+            "source": 123,
+            "plain_input": 168,
+            "edit": 9,
+            "plain_complete": 177,
+            "compiler_context": {}
+          }
+        },
+        "source": "fn report(v:&[i64]){\n    let flagged:Vec<_>=v.iter().scan(false,|state,&x|{*state=*state||x<0;Some(*state)}).collect();\n    let positions:Vec<_>=flagged.iter().enumerate().filter_map(|(j,&x)|x.then_some(j)).collect();\n    let first=positions.first().map_or(-1,|&j|j as i64);\n    println!(\"{}\\n{}\",first,positions.len());\n    for x in flagged{println!(\"{}\",x);}\n    for j in positions{println!(\"{}\",j);}\n}\n",
+        "exact_edit": [
+          "x<0",
+          "x<2"
+        ],
+        "evidence": {
+          "before": {
+            "values": 2612,
+            "output": "1014ee39cbd38a99d7d34adbc6f7f85d52742db84beb4c34ba677ff418e016b4"
+          },
+          "after": {
+            "values": 2643,
+            "output": "1b5f4f0c1ff69d81a2013e48e6a732c9bcb734b687b873b6cff69630e3456658"
+          }
+        }
+      }
+    }
+  }
+}

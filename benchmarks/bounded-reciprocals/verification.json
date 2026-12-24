@@ -1,0 +1,1608 @@
+{
+  "parent": "1d41182ef43e9514e41f2065e139ffd238c0ea64",
+  "parent_frontend_sha256": "7b470ab8142dd10db30c5a38fb0bcf7ded122bbe0bb71ea55946da9451c073f3",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.16",
+  "pillow": "13.0.0",
+  "source": {
+    "fixed-audit.cicada": {
+      "sha256": "39ecc3c8e8db4f2ed297f49a682746749bb7b95bdaa0cb14dd95efe141562372",
+      "bytes": 288,
+      "tokens": {
+        "o200k_base": 116,
+        "cl100k_base": 114
+      }
+    },
+    "repeated-audit.cicada": {
+      "sha256": "86f05b07bf595a738a65844429879d37a09dc69b2ff75462ad159a4a25efd75d",
+      "bytes": 370,
+      "tokens": {
+        "o200k_base": 160,
+        "cl100k_base": 158
+      }
+    },
+    "repeated-audit.rs": {
+      "sha256": "06b1fd75f8b53d80978427c8ad6a976427d5880199074aee706941ecc67f71b7",
+      "bytes": 664,
+      "tokens": {
+        "o200k_base": 240,
+        "cl100k_base": 238
+      }
+    },
+    "repeated-audit.llm": {
+      "sha256": "680ee245dee6baa78c0de8294dfe49a8c186c4a04a952e0f2fb464be52c20b38",
+      "bytes": 852,
+      "tokens": {
+        "o200k_base": 351,
+        "cl100k_base": 351
+      }
+    },
+    "ordered-dither.cicada": {
+      "sha256": "03bcef6ba14b5289a7584079d37411805388c5492e0e744b2f6fa5542afedb18",
+      "bytes": 563,
+      "tokens": {
+        "o200k_base": 219,
+        "cl100k_base": 219
+      }
+    }
+  },
+  "compilers": {
+    "new": "direct source-unchanged Star Thought -O3",
+    "parent": "1d41182ef43e9514e41f2065e139ffd238c0ea64 -O3",
+    "rust": {
+      "sha256": "f866fce8dfd4a607a48ed4c21882b0ddf7730f7e17b1ba14243ce391dd953a7c",
+      "source": "repeated-audit.rs",
+      "command": "rustc 1.100.1 -C opt-level=3 -C overflow-checks=off repeated-audit.rs -o rust-repeated (no target-cpu=native)"
+    },
+    "llmlang": {
+      "sha256": "7e3801568b58adfa9c849f552e76ba83089b3b9d5c4a542518f8560832fb78e1",
+      "source": "repeated-audit.llm",
+      "release": "https://github.com/paulprogrammer/llmlang/releases/tag/v2.0.3",
+      "commit": "edec65a82833c92502cbeeb0447303b7ddc7d378",
+      "asset_sha256": "6d7b8fe95ddf6acfea508ff263b6c6ad006221825cb71447b0fb0ee592cee773",
+      "build": "LLM_CC=clang release/llm-clang repeated-audit.llm -O3 -o repeated; LLVM 22.1.8 default<O3> x86-64-v3"
+    }
+  },
+  "timing": "Interleaved seeded random order, same pinned logical CPU, full process startup/I/O included. Exact stdout and (dither) all output bytes validated per run.",
+  "photo": {
+    "jpeg_sha256": "cd67492dc384a2516604b5b0e7432146424025832306b310336e123045900eba",
+    "dimensions": [
+      1024,
+      574
+    ],
+    "grayscale_sha256": "c3302a8058006a4b79381be70c0feb6f6b7a6b8c368c945b0dfe43c74a55eb46",
+    "mask_sha256": "a3cac888ba4cf45428d975489df3128d676106722b69d0031fc266bb41014863",
+    "pixels_exact": 587776,
+    "mask_sum": 18162885
+  },
+  "fixed": {
+    "packed_sha256": "72eb02eacd8ab927a443773f76f83bc7a4f91334de5da28801fda89ce7a0dbae",
+    "packed_bytes": 198,
+    "generated_c_sha256": "b5cc188e723f2517f87e9d903701f6320fe8901192947295b3fe10914a2f6333",
+    "levels": {
+      "-O0": {
+        "parent_sha256": "abd91722932e8e0599f46107f157bc11349437718e6ebc46dfa0ef7fce03e137",
+        "new_sha256": "abd91722932e8e0599f46107f157bc11349437718e6ebc46dfa0ef7fce03e137",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-O1": {
+        "parent_sha256": "d41c3b190cb903f1c572656906f2c2ea649cf78c87cb6a1b79c643bd299b8995",
+        "new_sha256": "d41c3b190cb903f1c572656906f2c2ea649cf78c87cb6a1b79c643bd299b8995",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-O2": {
+        "parent_sha256": "a8730f4ef6102c617f7cf911fd0f926d5e637412df6e0876862614c38757393c",
+        "new_sha256": "ba886b941d5552327f9fbb853a9986599b220fc6802c7cdf43ce53c3856656ca",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-O3": {
+        "parent_sha256": "43e5d331c68d56ad34baa68e09b54f8066b8a46ddb6dc2b95c688d595c32d956",
+        "new_sha256": "0b8129c5db19e3a17fb059646de3be88c7e01620baf2eac4fb39a5205e0c64af",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-Os": {
+        "parent_sha256": "698a4a517e95cd5dd2586640ca63299bf488ffc6d3e0c7f6f2102d5ee2b62d71",
+        "new_sha256": "698a4a517e95cd5dd2586640ca63299bf488ffc6d3e0c7f6f2102d5ee2b62d71",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      }
+    },
+    "stdout": [
+      "51850",
+      "313",
+      "64",
+      "8",
+      "34513"
+    ],
+    "stdout_sha256": "57320537d9e577a763b0428244ffe836ce84a9c61f9da8882719a1230b58de90",
+    "report": {
+      "counts": {
+        "bounded_inductions_proven": 1,
+        "bounded_reciprocal_operations": 2,
+        "bounded_reciprocal_proofs": 2,
+        "constant_folds": 1,
+        "constant_propagations": 8,
+        "dead_stores": 2,
+        "direct_integer_assignments": 10,
+        "direct_integer_branches": 6,
+        "direct_integer_stack_updates": 1,
+        "eliminated_instructions": 1,
+        "external_float_preservations": 0,
+        "floating_register_slots": 0,
+        "fused_branches": 6,
+        "hoisted_constants": 0,
+        "integer_conditional_selects": 1,
+        "integer_scratch_subtrees": 3,
+        "interference_edges": 55,
+        "range_strength_reductions": 2,
+        "register_slots": 5,
+        "removed_functions": 0,
+        "removed_jumps": 2,
+        "rotated_loops": 1,
+        "scheduled_integer_expressions": 1,
+        "scheduled_operands": 1,
+        "shortened_branches": 7,
+        "strength_reductions": 2
+      },
+      "executable_bytes": 8640,
+      "optimization_level": "3"
+    }
+  },
+  "repeated": {
+    "packed_sha256": "a5336e18b4a58dc3c2f3431f5a10555029ff320ccca37811ca90ed9b1d692437",
+    "packed_bytes": 282,
+    "generated_c_sha256": "997f6ebe9b49fba40793b1440d98d78feb8a3817b90b36b320909183f4281ba7",
+    "levels": {
+      "-O0": {
+        "parent_sha256": "7da119172ac231f02e5741c812b5e4a8373ada53ac2cbf9f63a811fa5690b763",
+        "new_sha256": "7da119172ac231f02e5741c812b5e4a8373ada53ac2cbf9f63a811fa5690b763",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-O1": {
+        "parent_sha256": "f32cb8b704404e55881ec2e310d24cbfc474cf12ff47f01dd17ccfa61299941c",
+        "new_sha256": "f32cb8b704404e55881ec2e310d24cbfc474cf12ff47f01dd17ccfa61299941c",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-O2": {
+        "parent_sha256": "b08bb1e97bf06fd86f7ef5b71ca39342e678d755650a689c40ee5ecfbc3ebe9c",
+        "new_sha256": "3f9cdb00c4e51830413d6b3b748bb8f0301f62dd261738a15e2638cb7339d07c",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-O3": {
+        "parent_sha256": "568646d23977727c69d2a9ee9b819129d9ca36e0e42d1bab73c86e21785a0413",
+        "new_sha256": "6ce98e2b447d7105b727582813fcfd7bd2ce49abe83394b55974778e8314f87f",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      },
+      "-Os": {
+        "parent_sha256": "426a493a6c305b5965d4c622ee8e95188cefa3091f7b21e154025818b6ccf262",
+        "new_sha256": "426a493a6c305b5965d4c622ee8e95188cefa3091f7b21e154025818b6ccf262",
+        "parent_bytes": 8640,
+        "new_bytes": 8640
+      }
+    },
+    "stdout": [
+      "13109208",
+      "80567",
+      "24603",
+      "2441",
+      "8812374"
+    ],
+    "stdout_sha256": "cd3296ec2f12b4b762a64be071e49c1ac7559d673a0ef683cca3941ba091756c",
+    "report": {
+      "counts": {
+        "bounded_inductions_proven": 2,
+        "bounded_reciprocal_operations": 3,
+        "bounded_reciprocal_proofs": 3,
+        "constant_folds": 1,
+        "constant_propagations": 13,
+        "dead_stores": 3,
+        "direct_integer_assignments": 11,
+        "direct_integer_branches": 8,
+        "direct_integer_stack_updates": 2,
+        "eliminated_instructions": 1,
+        "external_float_preservations": 0,
+        "floating_register_slots": 0,
+        "fused_branches": 8,
+        "hoisted_constants": 0,
+        "integer_conditional_selects": 1,
+        "integer_scratch_subtrees": 3,
+        "interference_edges": 167,
+        "range_strength_reductions": 3,
+        "register_slots": 5,
+        "removed_functions": 0,
+        "removed_jumps": 2,
+        "reused_local_slots": 1,
+        "rotated_loops": 2,
+        "scheduled_integer_expressions": 7,
+        "scheduled_operands": 1,
+        "shortened_branches": 7,
+        "strength_reductions": 3
+      },
+      "executable_bytes": 8640,
+      "optimization_level": "3"
+    },
+    "paired_timing": [
+      {
+        "cpu": 5,
+        "runs": 60,
+        "warmups": 5,
+        "summary": {
+          "parent": {
+            "median_ms": 1.717957,
+            "paired_speedup_new": 1.112823702944117,
+            "new_faster": 49
+          },
+          "new": {
+            "median_ms": 1.5515845,
+            "paired_speedup_new": 1.0,
+            "new_faster": 0
+          },
+          "rust": {
+            "median_ms": 1.9146725,
+            "paired_speedup_new": 1.2209780487637607,
+            "new_faster": 50
+          },
+          "llmlang": {
+            "median_ms": 2.1338575,
+            "paired_speedup_new": 1.3002474584906798,
+            "new_faster": 50
+          }
+        },
+        "samples_ns": [
+          {
+            "rust": 1845254,
+            "new": 1505821,
+            "parent": 1675333,
+            "llmlang": 1886804
+          },
+          {
+            "new": 2746223,
+            "llmlang": 1831098,
+            "parent": 2766697,
+            "rust": 1870775
+          },
+          {
+            "parent": 1671602,
+            "new": 1490785,
+            "rust": 2842245,
+            "llmlang": 2134795
+          },
+          {
+            "parent": 1675812,
+            "llmlang": 1902879,
+            "rust": 1878074,
+            "new": 1478249
+          },
+          {
+            "new": 1659346,
+            "llmlang": 1882515,
+            "rust": 1922172,
+            "parent": 1829528
+          },
+          {
+            "parent": 2997727,
+            "new": 1641506,
+            "rust": 1986858,
+            "llmlang": 2944266
+          },
+          {
+            "parent": 2810479,
+            "new": 2803440,
+            "llmlang": 2010463,
+            "rust": 1907173
+          },
+          {
+            "parent": 1687940,
+            "new": 1485168,
+            "llmlang": 2953598,
+            "rust": 1924107
+          },
+          {
+            "parent": 1701995,
+            "llmlang": 1883180,
+            "rust": 1757322,
+            "new": 2811209
+          },
+          {
+            "new": 2530825,
+            "parent": 1668989,
+            "llmlang": 3014360,
+            "rust": 2864701
+          },
+          {
+            "parent": 1758248,
+            "new": 1599158,
+            "rust": 2907593,
+            "llmlang": 3002818
+          },
+          {
+            "parent": 2926445,
+            "new": 1496177,
+            "rust": 2834483,
+            "llmlang": 2133245
+          },
+          {
+            "new": 1677048,
+            "rust": 2809390,
+            "parent": 1875185,
+            "llmlang": 1873950
+          },
+          {
+            "rust": 1778451,
+            "parent": 1672963,
+            "new": 1507098,
+            "llmlang": 1840427
+          },
+          {
+            "llmlang": 2069883,
+            "new": 2575528,
+            "parent": 1688537,
+            "rust": 1752036
+          },
+          {
+            "new": 2544195,
+            "parent": 2983534,
+            "llmlang": 1971169,
+            "rust": 1783596
+          },
+          {
+            "rust": 1822942,
+            "new": 1492485,
+            "parent": 1665508,
+            "llmlang": 3189045
+          },
+          {
+            "new": 1676215,
+            "rust": 1838850,
+            "llmlang": 2649454,
+            "parent": 1836899
+          },
+          {
+            "rust": 2987145,
+            "parent": 1689184,
+            "llmlang": 1905372,
+            "new": 1483638
+          },
+          {
+            "rust": 1845014,
+            "llmlang": 1827427,
+            "parent": 1897065,
+            "new": 2924318
+          },
+          {
+            "new": 1554859,
+            "llmlang": 2942681,
+            "parent": 1757596,
+            "rust": 2902067
+          },
+          {
+            "rust": 2879412,
+            "new": 1563845,
+            "parent": 1726972,
+            "llmlang": 3019968
+          },
+          {
+            "rust": 1995158,
+            "parent": 1782305,
+            "new": 1634649,
+            "llmlang": 2134470
+          },
+          {
+            "parent": 3063806,
+            "rust": 2011124,
+            "llmlang": 3234060,
+            "new": 2578616
+          },
+          {
+            "rust": 2871412,
+            "llmlang": 3005597,
+            "new": 2577411,
+            "parent": 1688570
+          },
+          {
+            "rust": 1823301,
+            "parent": 1672728,
+            "llmlang": 2963380,
+            "new": 1514598
+          },
+          {
+            "rust": 2033112,
+            "parent": 1691261,
+            "llmlang": 2028418,
+            "new": 1593230
+          },
+          {
+            "new": 1380118,
+            "rust": 1895537,
+            "parent": 1671332,
+            "llmlang": 2945876
+          },
+          {
+            "new": 2564344,
+            "llmlang": 2964418,
+            "parent": 1799280,
+            "rust": 2836069
+          },
+          {
+            "new": 1493110,
+            "rust": 1773293,
+            "parent": 1675451,
+            "llmlang": 2895429
+          },
+          {
+            "new": 1542894,
+            "llmlang": 2932846,
+            "rust": 2868393,
+            "parent": 3004745
+          },
+          {
+            "new": 1542888,
+            "rust": 2861663,
+            "parent": 1717352,
+            "llmlang": 2934706
+          },
+          {
+            "new": 2601564,
+            "llmlang": 1843039,
+            "rust": 1859846,
+            "parent": 1890013
+          },
+          {
+            "parent": 1764219,
+            "rust": 1946655,
+            "llmlang": 3041690,
+            "new": 1515441
+          },
+          {
+            "parent": 1660907,
+            "rust": 1831790,
+            "new": 1578475,
+            "llmlang": 3003675
+          },
+          {
+            "new": 1478603,
+            "parent": 1659504,
+            "llmlang": 2996911,
+            "rust": 2975364
+          },
+          {
+            "new": 1469493,
+            "parent": 1792131,
+            "rust": 1771339,
+            "llmlang": 1997540
+          },
+          {
+            "rust": 1784954,
+            "new": 2767311,
+            "llmlang": 2949314,
+            "parent": 1717157
+          },
+          {
+            "llmlang": 2950291,
+            "rust": 1884991,
+            "new": 1660334,
+            "parent": 1696168
+          },
+          {
+            "rust": 2361325,
+            "parent": 2795144,
+            "new": 1848104,
+            "llmlang": 2140324
+          },
+          {
+            "new": 1544241,
+            "llmlang": 2017952,
+            "rust": 1870318,
+            "parent": 1652514
+          },
+          {
+            "rust": 1854835,
+            "new": 1454781,
+            "parent": 1621034,
+            "llmlang": 2948267
+          },
+          {
+            "rust": 2933478,
+            "llmlang": 1859062,
+            "parent": 1904926,
+            "new": 1573449
+          },
+          {
+            "new": 1500707,
+            "llmlang": 1866192,
+            "parent": 1640257,
+            "rust": 1778537
+          },
+          {
+            "rust": 1743399,
+            "parent": 1708559,
+            "llmlang": 2917348,
+            "new": 1495110
+          },
+          {
+            "new": 1404812,
+            "llmlang": 2918789,
+            "rust": 1809245,
+            "parent": 1946655
+          },
+          {
+            "parent": 1824930,
+            "new": 1535159,
+            "llmlang": 2901959,
+            "rust": 2918754
+          },
+          {
+            "new": 2299605,
+            "llmlang": 2072398,
+            "rust": 2875756,
+            "parent": 1626005
+          },
+          {
+            "llmlang": 1931536,
+            "new": 2577167,
+            "rust": 2889385,
+            "parent": 1678629
+          },
+          {
+            "llmlang": 3361984,
+            "rust": 2930045,
+            "new": 1502444,
+            "parent": 1655769
+          },
+          {
+            "rust": 1739982,
+            "new": 1504189,
+            "parent": 1762700,
+            "llmlang": 1947822
+          },
+          {
+            "parent": 1663560,
+            "llmlang": 2960973,
+            "rust": 2799325,
+            "new": 1503067
+          },
+          {
+            "llmlang": 2035436,
+            "parent": 2943508,
+            "new": 1544565,
+            "rust": 1902420
+          },
+          {
+            "llmlang": 1893228,
+            "parent": 1657909,
+            "rust": 1683163,
+            "new": 2629903
+          },
+          {
+            "rust": 2853493,
+            "parent": 1718562,
+            "llmlang": 2117431,
+            "new": 1604354
+          },
+          {
+            "parent": 1752848,
+            "llmlang": 1969340,
+            "new": 1580429,
+            "rust": 1763027
+          },
+          {
+            "rust": 2786216,
+            "llmlang": 1895042,
+            "new": 1451513,
+            "parent": 1720467
+          },
+          {
+            "rust": 1879752,
+            "parent": 1695133,
+            "llmlang": 1840485,
+            "new": 1483253
+          },
+          {
+            "llmlang": 1906562,
+            "rust": 1762223,
+            "parent": 1763001,
+            "new": 1548310
+          },
+          {
+            "rust": 1959998,
+            "llmlang": 1865175,
+            "parent": 2790687,
+            "new": 1461625
+          }
+        ]
+      },
+      {
+        "cpu": 8,
+        "runs": 60,
+        "warmups": 5,
+        "summary": {
+          "parent": {
+            "median_ms": 1.885271,
+            "paired_speedup_new": 1.1103451812451075,
+            "new_faster": 44
+          },
+          "new": {
+            "median_ms": 1.667345,
+            "paired_speedup_new": 1.0,
+            "new_faster": 0
+          },
+          "rust": {
+            "median_ms": 2.044543,
+            "paired_speedup_new": 1.1956926793607474,
+            "new_faster": 46
+          },
+          "llmlang": {
+            "median_ms": 2.21321,
+            "paired_speedup_new": 1.2972001288003896,
+            "new_faster": 47
+          }
+        },
+        "samples_ns": [
+          {
+            "parent": 3005543,
+            "rust": 2921546,
+            "llmlang": 1988590,
+            "new": 1511185
+          },
+          {
+            "parent": 3106137,
+            "new": 1641376,
+            "llmlang": 2983989,
+            "rust": 1926109
+          },
+          {
+            "parent": 1665974,
+            "new": 1600308,
+            "llmlang": 3027787,
+            "rust": 2944543
+          },
+          {
+            "rust": 2829301,
+            "new": 1491963,
+            "parent": 1811944,
+            "llmlang": 2368269
+          },
+          {
+            "parent": 2009517,
+            "new": 1517779,
+            "llmlang": 1980034,
+            "rust": 1863108
+          },
+          {
+            "parent": 1649084,
+            "new": 1518121,
+            "llmlang": 2943575,
+            "rust": 2944983
+          },
+          {
+            "rust": 2890124,
+            "parent": 1672167,
+            "new": 1503813,
+            "llmlang": 2894849
+          },
+          {
+            "rust": 1807165,
+            "new": 2856467,
+            "parent": 1982097,
+            "llmlang": 2233784
+          },
+          {
+            "new": 2596468,
+            "llmlang": 2142359,
+            "parent": 1701753,
+            "rust": 3077581
+          },
+          {
+            "rust": 3817021,
+            "new": 1676063,
+            "parent": 2788875,
+            "llmlang": 2106003
+          },
+          {
+            "parent": 1869825,
+            "rust": 1939517,
+            "llmlang": 1910498,
+            "new": 1885264
+          },
+          {
+            "llmlang": 1923623,
+            "rust": 1992543,
+            "new": 1606862,
+            "parent": 3066574
+          },
+          {
+            "new": 2053356,
+            "rust": 2235816,
+            "parent": 1892966,
+            "llmlang": 2067413
+          },
+          {
+            "rust": 2894521,
+            "llmlang": 3001619,
+            "new": 1705983,
+            "parent": 1740564
+          },
+          {
+            "new": 1637989,
+            "llmlang": 2019422,
+            "parent": 2763536,
+            "rust": 1899715
+          },
+          {
+            "llmlang": 3003917,
+            "parent": 1791160,
+            "new": 1738401,
+            "rust": 2030904
+          },
+          {
+            "rust": 2003616,
+            "parent": 3049159,
+            "llmlang": 1944741,
+            "new": 1663973
+          },
+          {
+            "rust": 2956232,
+            "new": 1565750,
+            "llmlang": 2934638,
+            "parent": 1736008
+          },
+          {
+            "llmlang": 2935172,
+            "new": 1621734,
+            "rust": 2682684,
+            "parent": 1962345
+          },
+          {
+            "parent": 1836991,
+            "rust": 1972898,
+            "new": 1702789,
+            "llmlang": 2084439
+          },
+          {
+            "rust": 1980235,
+            "parent": 2933905,
+            "llmlang": 3623672,
+            "new": 2911692
+          },
+          {
+            "llmlang": 2075933,
+            "parent": 1787874,
+            "new": 2567188,
+            "rust": 2928614
+          },
+          {
+            "parent": 2981219,
+            "rust": 1940719,
+            "llmlang": 3062950,
+            "new": 1731452
+          },
+          {
+            "new": 1599814,
+            "parent": 1945309,
+            "llmlang": 2129629,
+            "rust": 1992588
+          },
+          {
+            "llmlang": 3035851,
+            "new": 1493638,
+            "rust": 1763314,
+            "parent": 2956944
+          },
+          {
+            "rust": 3072554,
+            "parent": 2778707,
+            "llmlang": 3048528,
+            "new": 1614596
+          },
+          {
+            "llmlang": 2966616,
+            "parent": 1854241,
+            "rust": 1848017,
+            "new": 1618131
+          },
+          {
+            "rust": 1975516,
+            "llmlang": 2239647,
+            "parent": 1719835,
+            "new": 1581619
+          },
+          {
+            "llmlang": 3002727,
+            "new": 1506461,
+            "parent": 1657171,
+            "rust": 2842922
+          },
+          {
+            "parent": 1638621,
+            "new": 2539249,
+            "rust": 2081265,
+            "llmlang": 2143319
+          },
+          {
+            "rust": 2136368,
+            "llmlang": 2362777,
+            "new": 1670717,
+            "parent": 2952206
+          },
+          {
+            "parent": 1883840,
+            "rust": 2889623,
+            "new": 1513096,
+            "llmlang": 2007026
+          },
+          {
+            "new": 5117499,
+            "parent": 2986275,
+            "rust": 1988288,
+            "llmlang": 1921170
+          },
+          {
+            "new": 2702976,
+            "rust": 1943859,
+            "llmlang": 2050717,
+            "parent": 2864647
+          },
+          {
+            "new": 1529732,
+            "rust": 1937792,
+            "llmlang": 2297209,
+            "parent": 1988452
+          },
+          {
+            "parent": 1834877,
+            "new": 1602921,
+            "rust": 2987269,
+            "llmlang": 2111537
+          },
+          {
+            "parent": 1685910,
+            "llmlang": 1932932,
+            "new": 2528837,
+            "rust": 1971997
+          },
+          {
+            "new": 1493714,
+            "rust": 1969609,
+            "llmlang": 2982310,
+            "parent": 1743523
+          },
+          {
+            "parent": 1645771,
+            "rust": 2116093,
+            "new": 1990582,
+            "llmlang": 2278262
+          },
+          {
+            "llmlang": 2332581,
+            "rust": 1940554,
+            "new": 1481623,
+            "parent": 1847902
+          },
+          {
+            "llmlang": 2068168,
+            "new": 3123627,
+            "rust": 1911273,
+            "parent": 1694242
+          },
+          {
+            "parent": 2954395,
+            "llmlang": 2144709,
+            "rust": 1921657,
+            "new": 2862360
+          },
+          {
+            "rust": 2058416,
+            "parent": 2785107,
+            "llmlang": 1930556,
+            "new": 1459668
+          },
+          {
+            "llmlang": 3105814,
+            "rust": 2058182,
+            "parent": 4747410,
+            "new": 2655076
+          },
+          {
+            "rust": 1873794,
+            "new": 2960930,
+            "parent": 1951637,
+            "llmlang": 2183273
+          },
+          {
+            "llmlang": 2921292,
+            "parent": 1719475,
+            "rust": 1878517,
+            "new": 1692590
+          },
+          {
+            "llmlang": 2330282,
+            "rust": 3509194,
+            "new": 1704185,
+            "parent": 1674076
+          },
+          {
+            "llmlang": 2038115,
+            "new": 1469407,
+            "parent": 1768161,
+            "rust": 2904694
+          },
+          {
+            "rust": 3045153,
+            "llmlang": 2149957,
+            "new": 1709077,
+            "parent": 1683504
+          },
+          {
+            "new": 1500015,
+            "parent": 2992127,
+            "llmlang": 3045402,
+            "rust": 2924134
+          },
+          {
+            "new": 1522060,
+            "llmlang": 2205663,
+            "parent": 2078755,
+            "rust": 1921424
+          },
+          {
+            "parent": 2953025,
+            "llmlang": 2978128,
+            "new": 2787925,
+            "rust": 2219781
+          },
+          {
+            "new": 1786429,
+            "rust": 1963358,
+            "parent": 3342391,
+            "llmlang": 2092135
+          },
+          {
+            "llmlang": 2220757,
+            "rust": 2967021,
+            "parent": 1833965,
+            "new": 2634526
+          },
+          {
+            "llmlang": 2247001,
+            "parent": 3848296,
+            "rust": 1960793,
+            "new": 2746695
+          },
+          {
+            "parent": 1886702,
+            "rust": 1961639,
+            "llmlang": 2104547,
+            "new": 1652227
+          },
+          {
+            "llmlang": 2011366,
+            "rust": 2172168,
+            "new": 2713652,
+            "parent": 1750732
+          },
+          {
+            "llmlang": 3439776,
+            "rust": 2154339,
+            "parent": 1777551,
+            "new": 2788146
+          },
+          {
+            "parent": 1702951,
+            "new": 1588219,
+            "llmlang": 1910511,
+            "rust": 1912453
+          },
+          {
+            "rust": 2885878,
+            "llmlang": 2048595,
+            "new": 1588255,
+            "parent": 2165382
+          }
+        ]
+      }
+    ]
+  },
+  "dither": {
+    "packed_sha256": "113751a20c738f67a4513a0ae7d395763aa2a55847c41471f075b4a833df3700",
+    "packed_bytes": 246,
+    "generated_c_sha256": "5dcce47dd998d961b430dcb35861ee682f9b9fbb785751d31737ce47396c3f57",
+    "levels": {
+      "-O0": {
+        "parent_sha256": "c6a5a6a138385d52bd3d36dfc94d17f9f6e607e412363ba2e73141081f42117c",
+        "new_sha256": "c6a5a6a138385d52bd3d36dfc94d17f9f6e607e412363ba2e73141081f42117c",
+        "parent_bytes": 9384,
+        "new_bytes": 9384
+      },
+      "-O1": {
+        "parent_sha256": "27f1eec9e83828dbc2596b898cf654eb474311997269cddf128933e77cdc9503",
+        "new_sha256": "27f1eec9e83828dbc2596b898cf654eb474311997269cddf128933e77cdc9503",
+        "parent_bytes": 9384,
+        "new_bytes": 9384
+      },
+      "-O2": {
+        "parent_sha256": "d773f2f0df076e51cda2dcce37a5a046c0d8b1018668f88b4d4dbb7d4593dbda",
+        "new_sha256": "2386191d59728deb638ed7252c84d53d2002d5a892b6fa2938ee5ef2a2b8dfab",
+        "parent_bytes": 9384,
+        "new_bytes": 9384
+      },
+      "-O3": {
+        "parent_sha256": "dc7e3e6f63048abb96327730a8ed6d051e0e27b52847ab7e8d250a48b8e7a8b0",
+        "new_sha256": "506ff2be6f9e6b50c052377f68e19a628659ae85ffe95591ea01bac577386546",
+        "parent_bytes": 9384,
+        "new_bytes": 9384
+      },
+      "-Os": {
+        "parent_sha256": "77868a67ed062c6692ef667bf79c6bd257884325e6043d56e26f6b9034f4d9f7",
+        "new_sha256": "77868a67ed062c6692ef667bf79c6bd257884325e6043d56e26f6b9034f4d9f7",
+        "parent_bytes": 9384,
+        "new_bytes": 9384
+      }
+    },
+    "stdout": [
+      "18162885"
+    ],
+    "stdout_sha256": "5c8153f55af995cc6cedaba7e7cce5c8910759106b746ffcb2852f8d053dc0b7",
+    "report": {
+      "counts": {
+        "bounded_inductions_proven": 2,
+        "bounded_reciprocal_operations": 4,
+        "bounded_reciprocal_proofs": 4,
+        "buffer_slice_cache_loops": 1,
+        "buffer_slice_cached_accesses": 2,
+        "constant_propagations": 2,
+        "dead_stores": 2,
+        "direct_integer_assignments": 7,
+        "direct_integer_branches": 5,
+        "direct_integer_stack_updates": 1,
+        "eager_buffer_descriptors": 2,
+        "eager_descriptor_accesses": 2,
+        "external_float_preservations": 0,
+        "floating_register_slots": 0,
+        "fused_branches": 6,
+        "hoisted_constants": 0,
+        "inlined_checked_buffer_accesses": 4,
+        "interference_edges": 64,
+        "range_strength_reductions": 4,
+        "register_slots": 5,
+        "removed_functions": 0,
+        "removed_jumps": 2,
+        "reused_local_slots": 6,
+        "rotated_loops": 2,
+        "scheduled_integer_expressions": 3,
+        "shortened_branches": 13,
+        "strength_reductions": 4
+      },
+      "executable_bytes": 9384,
+      "optimization_level": "3"
+    },
+    "paired_timing": [
+      {
+        "cpu": 5,
+        "runs": 60,
+        "warmups": 5,
+        "summary": {
+          "parent": {
+            "median_ms": 4.30921,
+            "paired_speedup_new": 1.2029513626079267,
+            "new_faster": 57
+          },
+          "new": {
+            "median_ms": 3.5725255,
+            "paired_speedup_new": 1.0,
+            "new_faster": 0
+          }
+        },
+        "samples_ns": [
+          {
+            "new": 2523747,
+            "parent": 3157859
+          },
+          {
+            "new": 3631658,
+            "parent": 4363803
+          },
+          {
+            "parent": 3158172,
+            "new": 2443533
+          },
+          {
+            "parent": 4311373,
+            "new": 2561659
+          },
+          {
+            "new": 3559837,
+            "parent": 4326651
+          },
+          {
+            "new": 3573388,
+            "parent": 3185105
+          },
+          {
+            "parent": 4319978,
+            "new": 3592049
+          },
+          {
+            "parent": 4539468,
+            "new": 3950924
+          },
+          {
+            "parent": 4309313,
+            "new": 3609461
+          },
+          {
+            "new": 3696386,
+            "parent": 4230927
+          },
+          {
+            "parent": 4290073,
+            "new": 3704807
+          },
+          {
+            "parent": 4296970,
+            "new": 3603411
+          },
+          {
+            "new": 3584583,
+            "parent": 4466561
+          },
+          {
+            "new": 3608100,
+            "parent": 4245974
+          },
+          {
+            "parent": 4298087,
+            "new": 3436096
+          },
+          {
+            "parent": 12648588,
+            "new": 3837761
+          },
+          {
+            "new": 2560296,
+            "parent": 4316161
+          },
+          {
+            "parent": 4324209,
+            "new": 3543900
+          },
+          {
+            "new": 3567968,
+            "parent": 4248117
+          },
+          {
+            "new": 3606531,
+            "parent": 4324441
+          },
+          {
+            "parent": 4269789,
+            "new": 3536640
+          },
+          {
+            "parent": 4553921,
+            "new": 3871000
+          },
+          {
+            "parent": 4501824,
+            "new": 3597600
+          },
+          {
+            "parent": 4357625,
+            "new": 3726582
+          },
+          {
+            "parent": 4298333,
+            "new": 3595655
+          },
+          {
+            "parent": 4388706,
+            "new": 3569844
+          },
+          {
+            "new": 3584997,
+            "parent": 4321692
+          },
+          {
+            "parent": 4306552,
+            "new": 3686400
+          },
+          {
+            "parent": 4340988,
+            "new": 3514931
+          },
+          {
+            "new": 3654360,
+            "parent": 4317354
+          },
+          {
+            "parent": 4257971,
+            "new": 3579327
+          },
+          {
+            "parent": 4291249,
+            "new": 3571663
+          },
+          {
+            "parent": 4292705,
+            "new": 3557145
+          },
+          {
+            "parent": 4211127,
+            "new": 3605463
+          },
+          {
+            "parent": 4436634,
+            "new": 3509752
+          },
+          {
+            "new": 3615172,
+            "parent": 4306300
+          },
+          {
+            "new": 3537618,
+            "parent": 3733012
+          },
+          {
+            "parent": 4922598,
+            "new": 3617157
+          },
+          {
+            "parent": 4341855,
+            "new": 2545026
+          },
+          {
+            "new": 2480073,
+            "parent": 4229562
+          },
+          {
+            "parent": 4220304,
+            "new": 3574814
+          },
+          {
+            "new": 3726955,
+            "parent": 4341411
+          },
+          {
+            "parent": 4379904,
+            "new": 3551070
+          },
+          {
+            "parent": 4309107,
+            "new": 3556637
+          },
+          {
+            "new": 3556445,
+            "parent": 5027384
+          },
+          {
+            "parent": 3197792,
+            "new": 3544534
+          },
+          {
+            "new": 3590370,
+            "parent": 4631275
+          },
+          {
+            "parent": 4326648,
+            "new": 3548072
+          },
+          {
+            "new": 3531454,
+            "parent": 4189094
+          },
+          {
+            "new": 2723599,
+            "parent": 4421946
+          },
+          {
+            "new": 3617624,
+            "parent": 4307812
+          },
+          {
+            "new": 3589342,
+            "parent": 4236961
+          },
+          {
+            "parent": 4324999,
+            "new": 3594423
+          },
+          {
+            "new": 3529173,
+            "parent": 4213903
+          },
+          {
+            "new": 2513400,
+            "parent": 3229021
+          },
+          {
+            "new": 2488012,
+            "parent": 4331988
+          },
+          {
+            "parent": 4263161,
+            "new": 3691308
+          },
+          {
+            "parent": 4411179,
+            "new": 3570815
+          },
+          {
+            "new": 3565802,
+            "parent": 3214500
+          },
+          {
+            "new": 2716014,
+            "parent": 3382604
+          }
+        ]
+      },
+      {
+        "cpu": 8,
+        "runs": 60,
+        "warmups": 5,
+        "summary": {
+          "parent": {
+            "median_ms": 4.4658815,
+            "paired_speedup_new": 1.1997938690486993,
+            "new_faster": 49
+          },
+          "new": {
+            "median_ms": 3.7511575,
+            "paired_speedup_new": 1.0,
+            "new_faster": 0
+          }
+        },
+        "samples_ns": [
+          {
+            "new": 3695566,
+            "parent": 3716667
+          },
+          {
+            "new": 3750175,
+            "parent": 3514023
+          },
+          {
+            "new": 3633810,
+            "parent": 5046003
+          },
+          {
+            "new": 3752458,
+            "parent": 5557953
+          },
+          {
+            "new": 4641897,
+            "parent": 6581142
+          },
+          {
+            "new": 4323472,
+            "parent": 4589009
+          },
+          {
+            "parent": 4783481,
+            "new": 2578044
+          },
+          {
+            "parent": 4439909,
+            "new": 4070452
+          },
+          {
+            "new": 3854393,
+            "parent": 4438045
+          },
+          {
+            "parent": 5064873,
+            "new": 3923366
+          },
+          {
+            "parent": 4575730,
+            "new": 3810604
+          },
+          {
+            "parent": 3460537,
+            "new": 4626444
+          },
+          {
+            "parent": 4743914,
+            "new": 2754481
+          },
+          {
+            "parent": 4992562,
+            "new": 3797618
+          },
+          {
+            "parent": 4743037,
+            "new": 4409818
+          },
+          {
+            "parent": 4667822,
+            "new": 3799545
+          },
+          {
+            "new": 5615989,
+            "parent": 4556129
+          },
+          {
+            "parent": 4547880,
+            "new": 2960014
+          },
+          {
+            "parent": 4467479,
+            "new": 3733938
+          },
+          {
+            "parent": 4652873,
+            "new": 2803745
+          },
+          {
+            "parent": 3331020,
+            "new": 3655396
+          },
+          {
+            "parent": 4363542,
+            "new": 3714229
+          },
+          {
+            "parent": 4633444,
+            "new": 3770870
+          },
+          {
+            "parent": 3410660,
+            "new": 3855788
+          },
+          {
+            "new": 3883350,
+            "parent": 3732273
+          },
+          {
+            "parent": 4307004,
+            "new": 3661555
+          },
+          {
+            "new": 4497143,
+            "parent": 5399525
+          },
+          {
+            "parent": 5605755,
+            "new": 4024041
+          },
+          {
+            "parent": 7272341,
+            "new": 3725981
+          },
+          {
+            "new": 3988602,
+            "parent": 4367241
+          },
+          {
+            "new": 3786590,
+            "parent": 3377657
+          },
+          {
+            "parent": 4602743,
+            "new": 2676249
+          },
+          {
+            "new": 2629547,
+            "parent": 4366172
+          },
+          {
+            "parent": 3315034,
+            "new": 3583076
+          },
+          {
+            "new": 3832791,
+            "parent": 4454316
+          },
+          {
+            "parent": 4463561,
+            "new": 4121785
+          },
+          {
+            "parent": 4477582,
+            "new": 3519650
+          },
+          {
+            "new": 3628545,
+            "parent": 4464284
+          },
+          {
+            "parent": 4513767,
+            "new": 3904277
+          },
+          {
+            "parent": 4399777,
+            "new": 3691837
+          },
+          {
+            "parent": 5922921,
+            "new": 3612553
+          },
+          {
+            "new": 3929306,
+            "parent": 4437423
+          },
+          {
+            "new": 2612234,
+            "parent": 4353746
+          },
+          {
+            "new": 3571918,
+            "parent": 4252700
+          },
+          {
+            "parent": 4386721,
+            "new": 3707885
+          },
+          {
+            "new": 3579796,
+            "parent": 4398364
+          },
+          {
+            "parent": 3309287,
+            "new": 3780476
+          },
+          {
+            "new": 4177940,
+            "parent": 4669757
+          },
+          {
+            "new": 3026014,
+            "parent": 4388692
+          },
+          {
+            "parent": 4261308,
+            "new": 2766812
+          },
+          {
+            "parent": 4325571,
+            "new": 3564455
+          },
+          {
+            "new": 2827537,
+            "parent": 4618576
+          },
+          {
+            "new": 3694429,
+            "parent": 5107449
+          },
+          {
+            "parent": 4662794,
+            "new": 3765022
+          },
+          {
+            "new": 3752140,
+            "parent": 4498557
+          },
+          {
+            "new": 3681167,
+            "parent": 3482850
+          },
+          {
+            "new": 3702156,
+            "parent": 3874376
+          },
+          {
+            "parent": 5054421,
+            "new": 4121502
+          },
+          {
+            "new": 4067225,
+            "parent": 5635570
+          },
+          {
+            "parent": 3846840,
+            "new": 3956891
+          }
+        ]
+      }
+    ]
+  }
+}

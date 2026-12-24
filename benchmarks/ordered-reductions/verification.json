@@ -1,0 +1,744 @@
+{
+  "parent": "510e13041f4af12cfbf27786ddec7a2b2ca081aa",
+  "prior_receipt_sha256": "e528d063d04c70ee82f5ec2379f2d7fe514db9d2b95a56b1e853948a7e745398",
+  "tokenizer": "0.12.0",
+  "scope": "Exact same matched fused meter algorithm/reports. Demand/trend single scans preserved; shift extremum cache avoids reloading best (pure indexed reads), row total nested reduction evaluates bounds per row; separate optional same-meter timing only. No model calls. Complete prior matched task and replacement plus full required legend; separate actual ai-context packets. Independent non-meter row report exercises empty/tie/negative values and both algorithms.",
+  "meter": {
+    "baseline": {
+      "counts": {
+        "o200k_base": {
+          "source": 865,
+          "legend": 182,
+          "full_input": 1088,
+          "edit_reply": 5,
+          "complete": 1093,
+          "compiler_context": {
+            "whole": {
+              "input": 1121,
+              "output": 5,
+              "complete": 1126
+            },
+            "focused": {
+              "input": 1121,
+              "output": 5,
+              "complete": 1126
+            },
+            "slice": {
+              "input": 1182,
+              "output": 5,
+              "complete": 1187
+            }
+          },
+          "host_selector_tokens": 88
+        },
+        "cl100k_base": {
+          "source": 844,
+          "legend": 182,
+          "full_input": 1067,
+          "edit_reply": 5,
+          "complete": 1072,
+          "compiler_context": {
+            "whole": {
+              "input": 1100,
+              "output": 5,
+              "complete": 1105
+            },
+            "focused": {
+              "input": 1100,
+              "output": 5,
+              "complete": 1105
+            },
+            "slice": {
+              "input": 1161,
+              "output": 5,
+              "complete": 1166
+            }
+          },
+          "host_selector_tokens": 87
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "packed": "10d8e3eeb06482d3f18b61ff0d9f318964e260a42038e8533395bca571088260",
+          "images": {
+            "-O3": "908f9c0296840184657f3646213930535dc7df579edeea9d833211ff819ed351"
+          }
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "packed": "061f4c577c3ad41316b6159d4fc2902d014ba73f94f8b181f1340b3a030b225a",
+          "images": {
+            "-O3": "ccfaa3dc276f415befce6eaceffc41a10a1a1083d238e609b633a321728f6027"
+          }
+        }
+      },
+      "source_sha256": "6aaffed62ad2c0a5ba09f895851d83ff5ca601d87ec3f6ca44c7eab32366351e"
+    },
+    "reduced": {
+      "counts": {
+        "o200k_base": {
+          "source": 758,
+          "legend": 288,
+          "full_input": 1087,
+          "edit_reply": 5,
+          "complete": 1092,
+          "compiler_context": {
+            "whole": {
+              "input": 1104,
+              "output": 5,
+              "complete": 1109
+            },
+            "focused": {
+              "input": 1104,
+              "output": 5,
+              "complete": 1109
+            },
+            "slice": {
+              "input": 1165,
+              "output": 5,
+              "complete": 1170
+            }
+          },
+          "host_selector_tokens": 95
+        },
+        "cl100k_base": {
+          "source": 750,
+          "legend": 286,
+          "full_input": 1077,
+          "edit_reply": 5,
+          "complete": 1082,
+          "compiler_context": {
+            "whole": {
+              "input": 1093,
+              "output": 5,
+              "complete": 1098
+            },
+            "focused": {
+              "input": 1093,
+              "output": 5,
+              "complete": 1098
+            },
+            "slice": {
+              "input": 1154,
+              "output": 5,
+              "complete": 1159
+            }
+          },
+          "host_selector_tokens": 94
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "packed": "6d944c3ce797856ed1859c80a53271704cc0ad38d19a48b499511005036ae5ed",
+          "images": {
+            "-O3": "8b036c6d875d8fcfabd2455ebb9f2dd4905708e1418a7e07e368c35e3bcd7ecd"
+          }
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "packed": "80341e57aa4e9ead16c6768c7c88472d6fa400c9c937e9e8200b50ada9f6d9b8",
+          "images": {
+            "-O3": "980b679278a5d7cd44798c71b0bdb15cf9f29a51e1158fab81e71c2e6f4761dd"
+          }
+        }
+      },
+      "source_sha256": "52f3b28eb501dd07393bd18a5e70402f56f800c1b03e0fc55fbc8cf359317784"
+    },
+    "python": {
+      "counts": {
+        "o200k_base": {
+          "source": 807,
+          "legend": 0,
+          "full_input": 847,
+          "edit_reply": 5,
+          "complete": 852
+        },
+        "cl100k_base": {
+          "source": 804,
+          "legend": 0,
+          "full_input": 844,
+          "edit_reply": 5,
+          "complete": 849
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc"
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb"
+        }
+      },
+      "source_sha256": "955c8c76170fc299e8c146518f2d1da4e5abcd083aee3a9ebc8aaf62459f7a32"
+    },
+    "rust": {
+      "counts": {
+        "o200k_base": {
+          "source": 1089,
+          "legend": 0,
+          "full_input": 1129,
+          "edit_reply": 5,
+          "complete": 1134
+        },
+        "cl100k_base": {
+          "source": 1084,
+          "legend": 0,
+          "full_input": 1124,
+          "edit_reply": 5,
+          "complete": 1129
+        }
+      },
+      "oracle": {
+        "before": {
+          "outputs": 2176,
+          "output_sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc"
+        },
+        "after": {
+          "outputs": 2176,
+          "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb"
+        }
+      },
+      "source_sha256": "519b248f20fe95f32527870d2068d5d3603f149b28c95f4d1d08166b82bb4c01"
+    }
+  },
+  "independent": {
+    "samples": 22,
+    "seed": 8192,
+    "languages": {
+      "baseline": {
+        "source": " :names\n@1:rowTotals(v:I,width:i)I{\n using out:=I(l(v)/width);\n for row in l(out){\n  start:=row*width;\n  total:i=fold s=0,j in start,start+width:s+v[j];\n  out[row]=total;\n }\n ^out;\n}\n@2:report(v:I,width:i)i{\n using totals:=rowTotals(v,width);\n best:=-1;worst:=-1;\n ?l(totals)>0{\n  best=0;worst=0;\n  for j in 1,l(totals){\n   ?totals[j]>totals[best]{best=j;}\n   ?totals[j]<totals[worst]{worst=j;}\n  }\n }\n total:i=fold s=0,j in l(totals):s+totals[j];\n count:=0;excess:=0;limit:=40;\n for j in l(totals){\n  ?totals[j]>limit{count+=1;excess+=totals[j]-limit;}\n }\n !best;!worst;!total;!count;!excess;^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 242,
+            "edit_reply": 5,
+            "host_selector_tokens": 93,
+            "compiler_context": {
+              "whole": {
+                "input": 503,
+                "output": 5,
+                "complete": 508
+              },
+              "focused": {
+                "input": 503,
+                "output": 5,
+                "complete": 508
+              },
+              "slice": {
+                "input": 564,
+                "output": 5,
+                "complete": 569
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 230,
+            "edit_reply": 5,
+            "host_selector_tokens": 93,
+            "compiler_context": {
+              "whole": {
+                "input": 490,
+                "output": 5,
+                "complete": 495
+              },
+              "focused": {
+                "input": 490,
+                "output": 5,
+                "complete": 495
+              },
+              "slice": {
+                "input": 551,
+                "output": 5,
+                "complete": 556
+              }
+            }
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 519,
+            "output_sha256": "437b2d3325094c3390940741f5082f3f79c4879cd54b5dcbf87a3211a8c3d617",
+            "packed": "d13ef2ebbbb6a025665de05d14adf1ae41d8dd2c73afaea0f116d9d5dc76201e",
+            "images": {
+              "-O0": "ccf908b8dab14f6d692a5de7a08a326af7834a77deeb23056a5633a0ca030cf0",
+              "-O2": "d507479f478c446b9f180ead93179665870c18377878cca414e463414452be6f",
+              "-O3": "bec3fa0ac890afb0d3782598a1a8157f593e4ca27331c1f0603a014477f44068",
+              "-Os": "bde61043610d8081894b263e87603062fb399dae8462b06e78d6a364a3d964fc"
+            }
+          },
+          "after": {
+            "outputs": 519,
+            "output_sha256": "088cc291491bbc128a2b4283d9576834779f9823c9702a33be0e7752fc1b9762",
+            "packed": "c289ed07eaaf04b0749ccb3af7f2eec793ae4a69eab7be93012997c4ee6960a4",
+            "images": {
+              "-O0": "f5fded3fe91abf85121984fc855e333cef9803e86ae14c514251ff348efd1b4e",
+              "-O2": "ce90ccb366ffc7deb096ee1ab591f1cf0df46f4e132ab20abe524e8a78d0cfa4",
+              "-O3": "2ad3338c669908ad841a7eb56dd4f9efce8688a44dd7413c4c04b96bd9dd1904",
+              "-Os": "b3e9cf145b1da5b2913ad53188d3907e6fefb2817a08c730bc3516ea2c099432"
+            }
+          }
+        }
+      },
+      "reduced": {
+        "source": " :names\n@1:rowTotals(v:I,width:i)I{\n using out:I=map row in l(v)/width:sum j in row*width,(row+1)*width:v[j];\n ^out;\n}\n@2:report(v:I,width:i)i{\n using totals:=rowTotals(v,width);\n best:=argmax j in l(totals):totals[j];\n worst:=argmin j in l(totals):totals[j];\n total:i=sum j in l(totals):totals[j];\n count,excess:=0;limit:=40;\n for j in l(totals){\n  ?totals[j]>limit{count+=1;excess+=totals[j]-limit;}\n }\n !best,worst,total,count,excess;^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 163,
+            "edit_reply": 5,
+            "host_selector_tokens": 101,
+            "compiler_context": {
+              "whole": {
+                "input": 514,
+                "output": 5,
+                "complete": 519
+              },
+              "focused": {
+                "input": 514,
+                "output": 5,
+                "complete": 519
+              },
+              "slice": {
+                "input": 575,
+                "output": 5,
+                "complete": 580
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 159,
+            "edit_reply": 5,
+            "host_selector_tokens": 100,
+            "compiler_context": {
+              "whole": {
+                "input": 506,
+                "output": 5,
+                "complete": 511
+              },
+              "focused": {
+                "input": 506,
+                "output": 5,
+                "complete": 511
+              },
+              "slice": {
+                "input": 567,
+                "output": 5,
+                "complete": 572
+              }
+            }
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 519,
+            "output_sha256": "437b2d3325094c3390940741f5082f3f79c4879cd54b5dcbf87a3211a8c3d617",
+            "packed": "e5deb022546e12f9cb94c8480aee5be49c62b8502e1ff3f2c92da55011ff10fa",
+            "images": {
+              "-O0": "d7b817a8c18f44d6499fd1dc4a9e34e4c2872c09ab0c53e1ad4873df262570c6",
+              "-O2": "86848fbb387bba9d7a24a9f10560f91658ab0b356f5ea7f9d7e30a77e3a8f43c",
+              "-O3": "bfa483d81de686cbfb44931137d9d4ee6ac696430fd6ef30ca199f1580140309",
+              "-Os": "18f9f8c067d4ca5b523a432df8975be36ef9ba674d66103e0234bda9335df9db"
+            }
+          },
+          "after": {
+            "outputs": 519,
+            "output_sha256": "088cc291491bbc128a2b4283d9576834779f9823c9702a33be0e7752fc1b9762",
+            "packed": "85595618fad6ee0e6881debfbf52127a178d34f2f5410e4b048651b25a131eaa",
+            "images": {
+              "-O0": "7d4e6d4786a697defff950e5c9bb0a53b97c39ebe7ac6367bf550ad55562afd2",
+              "-O2": "2fba4974a8d06c4b195e856d9031f9c0e2e74b8894bf0f39ca5688cc16d4efff",
+              "-O3": "be8459a96f706e75046cf0b37330508f4ac67470da202ddae5c8d9ad8bd31f75",
+              "-Os": "74f84f8b718587ad9f04eff494d11996feb322231c454990f79ad26bf03fa02e"
+            }
+          }
+        }
+      },
+      "python": {
+        "source": "def row_totals(v,width):\n    return [sum(v[j:j+width]) for j in range(0,len(v),width)]\ndef report(v,width):\n    totals=row_totals(v,width)\n    best=max(range(len(totals)),key=totals.__getitem__,default=-1)\n    worst=min(range(len(totals)),key=totals.__getitem__,default=-1)\n    limit=40\n    high=[v for v in totals if v>limit]\n    print(best,worst,sum(totals),len(high),sum(v-limit for v in high),sep=\"\\n\")\n",
+        "counts": {
+          "o200k_base": {
+            "source": 124,
+            "legend": 0,
+            "full_input": 183,
+            "edit_reply": 5,
+            "complete": 188,
+            "compiler_context": {
+              "whole": {
+                "input": 183,
+                "output": 5,
+                "complete": 188
+              },
+              "focused": {
+                "input": 183,
+                "output": 5,
+                "complete": 188
+              },
+              "slice": {
+                "input": 183,
+                "output": 5,
+                "complete": 188
+              }
+            },
+            "host_selector_tokens": 88
+          },
+          "cl100k_base": {
+            "source": 122,
+            "legend": 0,
+            "full_input": 180,
+            "edit_reply": 5,
+            "complete": 185,
+            "compiler_context": {
+              "whole": {
+                "input": 180,
+                "output": 5,
+                "complete": 185
+              },
+              "focused": {
+                "input": 180,
+                "output": 5,
+                "complete": 185
+              },
+              "slice": {
+                "input": 180,
+                "output": 5,
+                "complete": 185
+              }
+            },
+            "host_selector_tokens": 89
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 519,
+            "output_sha256": "437b2d3325094c3390940741f5082f3f79c4879cd54b5dcbf87a3211a8c3d617"
+          },
+          "after": {
+            "outputs": 519,
+            "output_sha256": "088cc291491bbc128a2b4283d9576834779f9823c9702a33be0e7752fc1b9762"
+          }
+        }
+      },
+      "rust": {
+        "source": "fn row_totals(v:&[i64],width:usize)->Vec<i64>{v.chunks_exact(width).map(|r|r.iter().sum()).collect()}\nfn report(v:&[i64],width:usize){\n let totals=row_totals(v,width);\n let best=(0..totals.len()).rev().max_by_key(|&j|totals[j]).map(|j|j as i64).unwrap_or(-1);\n let worst=(0..totals.len()).min_by_key(|&j|totals[j]).map(|j|j as i64).unwrap_or(-1);\n let limit=40;let mut count=0;let mut excess=0;\n for x in &totals{if *x>limit{count+=1;excess+=*x-limit;}}\n println!(\"{}\\n{}\\n{}\\n{}\\n{}\",best,worst,totals.iter().sum::<i64>(),count,excess);\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 197,
+            "legend": 0,
+            "full_input": 256,
+            "edit_reply": 5,
+            "complete": 261,
+            "compiler_context": {
+              "whole": {
+                "input": 256,
+                "output": 5,
+                "complete": 261
+              },
+              "focused": {
+                "input": 256,
+                "output": 5,
+                "complete": 261
+              },
+              "slice": {
+                "input": 256,
+                "output": 5,
+                "complete": 261
+              }
+            },
+            "host_selector_tokens": 91
+          },
+          "cl100k_base": {
+            "source": 189,
+            "legend": 0,
+            "full_input": 247,
+            "edit_reply": 5,
+            "complete": 252,
+            "compiler_context": {
+              "whole": {
+                "input": 247,
+                "output": 5,
+                "complete": 252
+              },
+              "focused": {
+                "input": 247,
+                "output": 5,
+                "complete": 252
+              },
+              "slice": {
+                "input": 247,
+                "output": 5,
+                "complete": 252
+              }
+            },
+            "host_selector_tokens": 91
+          }
+        },
+        "oracle": {
+          "before": {
+            "outputs": 519,
+            "output_sha256": "437b2d3325094c3390940741f5082f3f79c4879cd54b5dcbf87a3211a8c3d617"
+          },
+          "after": {
+            "outputs": 519,
+            "output_sha256": "088cc291491bbc128a2b4283d9576834779f9823c9702a33be0e7752fc1b9762"
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "parent": "510e13041f4af12cfbf27786ddec7a2b2ca081aa",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+    "old_native_and_packed_identical": 46,
+    "additional_eight_worker_images_identical": 16,
+    "validated_shaders": [
+      {
+        "source": "benchmarks/compact-input/image.nr",
+        "bytes": 5700,
+        "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+      },
+      {
+        "source": "benchmarks/volume-rays/volume.nr",
+        "bytes": 12368,
+        "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+      }
+    ],
+    "checked_programs": {
+      "typed-particles": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+          },
+          "-O3": {
+            "bytes": 12888,
+            "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+          }
+        },
+        "packed_bytes": 301,
+        "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.5",
+          "-4",
+          "1.5",
+          "-4",
+          "2.5",
+          "-4",
+          "4.5"
+        ],
+        "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+      },
+      "owned-meter": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+          },
+          "-O3": {
+            "bytes": 8792,
+            "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+          }
+        },
+        "packed_bytes": 186,
+        "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+        "output": [
+          "0",
+          "7",
+          "10",
+          "13",
+          "318"
+        ],
+        "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+      }
+    },
+    "native_stage1": {
+      "bytes": 79227,
+      "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+      "source_and_packed_match_shipped": true
+    }
+  },
+  "timing": {
+    "cpus": [
+      5,
+      8
+    ],
+    "rounds": 24,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "method": "Fresh processes, warm filesystem, same full 2176-field output, -O3 checked source. Interleave balanced alternating order on each pinned logical CPU. Include startup, computation, allocation and output capture; exclude compilation. Check each full stdout after timer. No other-language timing claim.",
+    "samples": {
+      "5": {
+        "baseline": [
+          4699293,
+          4943873,
+          4883251,
+          5068011,
+          4691882,
+          5749347,
+          4469936,
+          4122711,
+          4284154,
+          4144944,
+          4302492,
+          4541123,
+          4872766,
+          8714801,
+          4019485,
+          4081919,
+          4148569,
+          4060005,
+          4030490,
+          4064202,
+          4131544,
+          4149301,
+          4422765,
+          4236914
+        ],
+        "reduced": [
+          4591400,
+          4025974,
+          4543027,
+          4612602,
+          4115820,
+          4591279,
+          4676889,
+          4291746,
+          4074487,
+          4557358,
+          4341431,
+          4114018,
+          4030000,
+          3907565,
+          3856607,
+          4091242,
+          4099004,
+          4101679,
+          3778369,
+          3776476,
+          3825771,
+          3791289,
+          3909077,
+          3872821
+        ]
+      },
+      "8": {
+        "baseline": [
+          4003379,
+          4038773,
+          7069109,
+          12176090,
+          5035522,
+          4423285,
+          4742748,
+          4466099,
+          4423816,
+          5507146,
+          4503056,
+          4158985,
+          4743350,
+          6332796,
+          5987222,
+          5454626,
+          4232927,
+          5644624,
+          4071683,
+          4328712,
+          4033024,
+          4275571,
+          4211565,
+          4045494
+        ],
+        "reduced": [
+          5147381,
+          4124763,
+          12463555,
+          24416087,
+          4241800,
+          4908109,
+          4569276,
+          4205345,
+          4784202,
+          5399973,
+          4380881,
+          3937390,
+          4234069,
+          4283494,
+          5060230,
+          3857099,
+          5532755,
+          5207492,
+          3996570,
+          4037651,
+          4139215,
+          4015518,
+          4059464,
+          4270634
+        ]
+      }
+    },
+    "summary": {
+      "5": {
+        "baseline": {
+          "min_ms": 4.019485,
+          "q1_ms": 4.12933575,
+          "median_ms": 4.293323,
+          "q3_ms": 4.742661249999999,
+          "max_ms": 8.714801
+        },
+        "reduced": {
+          "min_ms": 3.776476,
+          "q1_ms": 3.898879,
+          "median_ms": 4.095123,
+          "q3_ms": 4.391830000000001,
+          "max_ms": 4.676889
+        },
+        "paired_baseline_over_reduced": 1.075539146955867,
+        "reduced_faster_pairs": 18
+      },
+      "8": {
+        "baseline": {
+          "min_ms": 4.003379,
+          "q1_ms": 4.1984200000000005,
+          "median_ms": 4.4449575,
+          "q3_ms": 5.467756,
+          "max_ms": 12.17609
+        },
+        "reduced": {
+          "min_ms": 3.857099,
+          "q1_ms": 4.10843825,
+          "median_ms": 4.277064,
+          "q3_ms": 5.0820177499999994,
+          "max_ms": 24.416087
+        },
+        "paired_baseline_over_reduced": 1.0326782365874236,
+        "reduced_faster_pairs": 15
+      }
+    }
+  }
+}

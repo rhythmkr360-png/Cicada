@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "telemetry",
+  "version": "1.0.0",
+  "modules": {
+    "readings": "readings.nmod"
+  },
+  "requires": {
+    "std": "0.1.0"
+  }
+}

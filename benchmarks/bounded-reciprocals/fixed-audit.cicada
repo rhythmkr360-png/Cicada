@@ -1,0 +1,12 @@
+total,large,index,longest,diff,best,streak,prev:=0;
+best=-1;
+for j in 1024{
+ x:=(j*17+j*j%97)%101;
+ total+=x;
+ large+=i(x>=70);
+ top best,index:x,j;
+ ?x>=70{streak+=1;top longest:streak;}:{streak=0;}
+ ?j>0{?x>=prev:diff+=x-prev;:diff+=prev-x;}
+ prev=x;
+}
+!total,large,index,longest,diff;

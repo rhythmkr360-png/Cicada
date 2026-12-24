@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "modules": {
+    "report": {"id": 0, "file": "report.nr", "imports": {"10": "levels.mean", "11": "trends.maxRise"}},
+    "levels": "lib/levels.nmod",
+    "trends": "lib/trends.nmod",
+    "math": "lib/math.nmod"
+  }
+}

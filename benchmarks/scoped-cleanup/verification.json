@@ -1,0 +1,1205 @@
+{
+  "parent": "6a332fe65c137971cd6128e72159ffde67a5fd66",
+  "tokenizer": "0.12.0",
+  "scope": "Actual checked source, exact reference fragment, complete model-facing Niral grammar/contracts and whole/focused/slice prompts; Python/Rust familiar plain file context. Host guards counted separately. No actual model usage or speed claim. Manual early releases are retained in classifier; lexical cleanup may extend lifetime elsewhere. The larger case has fixed branch coverage and explicit input-preservation checks.",
+  "cases": {
+    "sensor_script": {
+      "manual": {
+        "source": "readings:I=map j in 8:j*3-5;\ncount:=0;total:=0;\nfor j in l(readings){?readings[j]>0{count+=1;total+=readings[j];}}\n!count;!total;f(readings);",
+        "counts": {
+          "o200k_base": {
+            "source": 58,
+            "replacement_output": 13,
+            "host_selector": 94,
+            "views": {
+              "whole": {
+                "input": 310,
+                "output": 13,
+                "total": 323
+              },
+              "focused": {
+                "input": 310,
+                "output": 13,
+                "total": 323
+              },
+              "slice": {
+                "input": 371,
+                "output": 13,
+                "total": 384
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 57,
+            "replacement_output": 13,
+            "host_selector": 93,
+            "views": {
+              "whole": {
+                "input": 308,
+                "output": 13,
+                "total": 321
+              },
+              "focused": {
+                "input": 308,
+                "output": 13,
+                "total": 321
+              },
+              "slice": {
+                "input": 369,
+                "output": 13,
+                "total": 382
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "packed_sha256": "46897416821918e33a77a2fd6de5b7a78515e3ddd865910d858ed5f0ff9c2f3f",
+            "native": {
+              "-O0": "5f48ffa589008ecf731b49d1670785f1f6ab87cbe4a82bfe6295863cb4163357",
+              "-O2": "98b01c6962eb50592d310724cf5812ed340cfb3fa6530be6bb2d23b84c7e003a",
+              "-O3": "e974e04a8ecfe722c2e71236eb7fe9c5d127d557f578b058a29f6fef6d69ed10",
+              "-Os": "02bdeabcfeba642d5f661e9e73350cce09ef82858f51ed1583741ee2ac248d2d"
+            },
+            "stdout_sha256": "ce653ecef08b3efb0616892537378e6fa6635ddf1e2a09fdc40643eeaded9fd3",
+            "outputs": 2
+          },
+          "edited": {
+            "packed_sha256": "548b88f22a854a27699a19783eb6d6cb1c3de5b2af03dddd89d75fc2405fce78",
+            "native": {
+              "-O0": "16d7b805548e6600db2efd4cf1f9bfc71b589552dee45c4bc719f19f61539196",
+              "-O2": "8748030de9088542a2becd72864e0d4a46a29eaac53ba8b5e9bc7aef562ccecf",
+              "-O3": "cacad681477266b13f7434088463b89566c3a6ec9d65b2d3ea436f1e8d31e7b8",
+              "-Os": "fa96668ded3a6437f9448bc640b57f6993ae4e0cf168fa56bee457be8c66522d"
+            },
+            "stdout_sha256": "db80d519f023be3ae9a498b8c7897a924c882069bcc4cc32d4956c736b69bad5",
+            "outputs": 2
+          }
+        }
+      },
+      "using": {
+        "source": "using readings:I=map j in 8:j*3-5;\ncount:=0;total:=0;\nfor j in l(readings){?readings[j]>0{count+=1;total+=readings[j];}}\n!count;!total;",
+        "counts": {
+          "o200k_base": {
+            "source": 54,
+            "replacement_output": 13,
+            "host_selector": 104,
+            "views": {
+              "whole": {
+                "input": 336,
+                "output": 13,
+                "total": 349
+              },
+              "focused": {
+                "input": 336,
+                "output": 13,
+                "total": 349
+              },
+              "slice": {
+                "input": 397,
+                "output": 13,
+                "total": 410
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 53,
+            "replacement_output": 13,
+            "host_selector": 104,
+            "views": {
+              "whole": {
+                "input": 334,
+                "output": 13,
+                "total": 347
+              },
+              "focused": {
+                "input": 334,
+                "output": 13,
+                "total": 347
+              },
+              "slice": {
+                "input": 395,
+                "output": 13,
+                "total": 408
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "packed_sha256": "46897416821918e33a77a2fd6de5b7a78515e3ddd865910d858ed5f0ff9c2f3f",
+            "native": {
+              "-O0": "5f48ffa589008ecf731b49d1670785f1f6ab87cbe4a82bfe6295863cb4163357",
+              "-O2": "98b01c6962eb50592d310724cf5812ed340cfb3fa6530be6bb2d23b84c7e003a",
+              "-O3": "e974e04a8ecfe722c2e71236eb7fe9c5d127d557f578b058a29f6fef6d69ed10",
+              "-Os": "02bdeabcfeba642d5f661e9e73350cce09ef82858f51ed1583741ee2ac248d2d"
+            },
+            "stdout_sha256": "ce653ecef08b3efb0616892537378e6fa6635ddf1e2a09fdc40643eeaded9fd3",
+            "outputs": 2
+          },
+          "edited": {
+            "packed_sha256": "548b88f22a854a27699a19783eb6d6cb1c3de5b2af03dddd89d75fc2405fce78",
+            "native": {
+              "-O0": "16d7b805548e6600db2efd4cf1f9bfc71b589552dee45c4bc719f19f61539196",
+              "-O2": "8748030de9088542a2becd72864e0d4a46a29eaac53ba8b5e9bc7aef562ccecf",
+              "-O3": "cacad681477266b13f7434088463b89566c3a6ec9d65b2d3ea436f1e8d31e7b8",
+              "-Os": "fa96668ded3a6437f9448bc640b57f6993ae4e0cf168fa56bee457be8c66522d"
+            },
+            "stdout_sha256": "db80d519f023be3ae9a498b8c7897a924c882069bcc4cc32d4956c736b69bad5",
+            "outputs": 2
+          }
+        }
+      },
+      "Python": {
+        "source": "readings=[j*3-5 for j in range(8)]\npositive=[x for x in readings if x>0]\nprint(len(positive))\nprint(sum(positive))",
+        "counts": {
+          "o200k_base": {
+            "source": 37,
+            "replacement_output": 9,
+            "host_selector": 85,
+            "views": {
+              "whole": {
+                "input": 106,
+                "output": 9,
+                "total": 115
+              },
+              "focused": {
+                "input": 106,
+                "output": 9,
+                "total": 115
+              },
+              "slice": {
+                "input": 106,
+                "output": 9,
+                "total": 115
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 37,
+            "replacement_output": 9,
+            "host_selector": 83,
+            "views": {
+              "whole": {
+                "input": 105,
+                "output": 9,
+                "total": 114
+              },
+              "focused": {
+                "input": 105,
+                "output": 9,
+                "total": 114
+              },
+              "slice": {
+                "input": 105,
+                "output": 9,
+                "total": 114
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout_sha256": "ce653ecef08b3efb0616892537378e6fa6635ddf1e2a09fdc40643eeaded9fd3",
+            "outputs": 2
+          },
+          "edited": {
+            "stdout_sha256": "db80d519f023be3ae9a498b8c7897a924c882069bcc4cc32d4956c736b69bad5",
+            "outputs": 2
+          }
+        }
+      },
+      "Rust": {
+        "source": "fn main(){\n let readings:Vec<i64>=(0..8).map(|j|j*3-5).collect();\n let positive:Vec<i64>=readings.iter().copied().filter(|&x|x>0).collect();\n println!(\"{}\",positive.len());\n println!(\"{}\",positive.iter().sum::<i64>());\n}",
+        "counts": {
+          "o200k_base": {
+            "source": 68,
+            "replacement_output": 9,
+            "host_selector": 86,
+            "views": {
+              "whole": {
+                "input": 137,
+                "output": 9,
+                "total": 146
+              },
+              "focused": {
+                "input": 137,
+                "output": 9,
+                "total": 146
+              },
+              "slice": {
+                "input": 137,
+                "output": 9,
+                "total": 146
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 67,
+            "replacement_output": 9,
+            "host_selector": 86,
+            "views": {
+              "whole": {
+                "input": 135,
+                "output": 9,
+                "total": 144
+              },
+              "focused": {
+                "input": 135,
+                "output": 9,
+                "total": 144
+              },
+              "slice": {
+                "input": 135,
+                "output": 9,
+                "total": 144
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "stdout_sha256": "ce653ecef08b3efb0616892537378e6fa6635ddf1e2a09fdc40643eeaded9fd3",
+            "outputs": 2
+          },
+          "edited": {
+            "stdout_sha256": "db80d519f023be3ae9a498b8c7897a924c882069bcc4cc32d4956c736b69bad5",
+            "outputs": 2
+          }
+        }
+      }
+    },
+    "signal_project": {
+      "manual": {
+        "source": ":names\n:use seq;\n:use num;\n\n@1:clip(v:i,cap:i)i=num.clamp.i(v,0,cap)\n\n@2:normalize(v:I,cap:i)I=seq.clamp.i(v,0,cap)\n\n@4:rolling(v:I,cap:i,width:i)I{\n clean:=normalize(v,cap);out:=I(l(clean));total:=0;\n for j in l(clean){\n  total+=clean[j];?j>=width{total-=clean[j-width];}\n  out[j]=total/num.min.i(j+1,width);\n }f(clean);^out;\n}\n\n@5:total(v:I,cap:i,width:i)i{out:=rolling(v,cap,width);sum:=seq.sum.i(out);f(out);^sum;}\n\n@3:positive(v:I,cap:i)i{out:=normalize(v,cap);n:=seq.count_above.i(out,0);f(out);^n;}\n",
+        "oracle": {
+          "baseline": {
+            "outputs": 784,
+            "sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918",
+            "native_images": {
+              "signal": "ad2c17a729b300deadd0d9a29b72146aeef0c66623698dd380cb6610b7506976"
+            }
+          },
+          "edited": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152",
+            "native_images": {
+              "signal": "42f151214b8e0e72401a24f0aedbfa6f6965004b8a7dfd4c0825e905cf526821"
+            }
+          }
+        },
+        "counts": {
+          "o200k_base": {
+            "source": 199,
+            "replacement_output": 34,
+            "host_selector": 104,
+            "views": {
+              "whole": {
+                "input": 643,
+                "output": 34,
+                "total": 677
+              },
+              "focused": {
+                "input": 586,
+                "output": 34,
+                "total": 620
+              },
+              "slice": {
+                "input": 606,
+                "output": 34,
+                "total": 640
+              }
+            },
+            "source_with_project_config": 240
+          },
+          "cl100k_base": {
+            "source": 198,
+            "replacement_output": 33,
+            "host_selector": 103,
+            "views": {
+              "whole": {
+                "input": 635,
+                "output": 33,
+                "total": 668
+              },
+              "focused": {
+                "input": 581,
+                "output": 33,
+                "total": 614
+              },
+              "slice": {
+                "input": 601,
+                "output": 33,
+                "total": 634
+              }
+            },
+            "source_with_project_config": 239
+          }
+        }
+      },
+      "using": {
+        "source": ":names\n:use seq;\n:use num;\n\n@1:clip(v:i,cap:i)i=num.clamp.i(v,0,cap)\n\n@2:normalize(v:I,cap:i)I=seq.clamp.i(v,0,cap)\n\n@4:rolling(v:I,cap:i,width:i)I{\n using clean:=normalize(v,cap);out:=I(l(clean));total:=0;\n for j in l(clean){\n  total+=clean[j];?j>=width{total-=clean[j-width];}\n  out[j]=total/num.min.i(j+1,width);\n }^out;\n}\n\n@5:total(v:I,cap:i,width:i)i{using out:=rolling(v,cap,width);^seq.sum.i(out);}\n\n@3:positive(v:I,cap:i)i{using out:=normalize(v,cap);^seq.count_above.i(out,0);}\n",
+        "oracle": {
+          "baseline": {
+            "outputs": 784,
+            "sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918",
+            "native_images": {
+              "signal": "91abebc2fe5441b6cab084006dc9453ec817e5926ce8bf1578cb0d0a885e493c"
+            }
+          },
+          "edited": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152",
+            "native_images": {
+              "signal": "dbdea55b403c1c9c05d9a4c728c4cfe3c880c751237d1df9212f42d3abd0a4b7"
+            }
+          }
+        },
+        "counts": {
+          "o200k_base": {
+            "source": 186,
+            "replacement_output": 34,
+            "host_selector": 97,
+            "views": {
+              "whole": {
+                "input": 660,
+                "output": 34,
+                "total": 694
+              },
+              "focused": {
+                "input": 608,
+                "output": 34,
+                "total": 642
+              },
+              "slice": {
+                "input": 634,
+                "output": 34,
+                "total": 668
+              }
+            },
+            "source_with_project_config": 228
+          },
+          "cl100k_base": {
+            "source": 184,
+            "replacement_output": 33,
+            "host_selector": 97,
+            "views": {
+              "whole": {
+                "input": 651,
+                "output": 33,
+                "total": 684
+              },
+              "focused": {
+                "input": 603,
+                "output": 33,
+                "total": 636
+              },
+              "slice": {
+                "input": 629,
+                "output": 33,
+                "total": 662
+              }
+            },
+            "source_with_project_config": 225
+          }
+        }
+      },
+      "Python": {
+        "source": "def clip(value, cap):\n    return max(0, min(value, cap))\n\ndef normalize(values, cap):\n    return [clip(v, cap) for v in values]\n\ndef rolling_mean(values, cap, width):\n    cleaned = normalize(values, cap)\n    result = []\n    running = 0\n    for i, v in enumerate(cleaned):\n        running += v\n        if i >= width:\n            running -= cleaned[i - width]\n        result.append(running // min(i + 1, width))\n    return result\n\ndef smoothed_total(values, cap, width):\n    return sum(rolling_mean(values, cap, width))\n\ndef count_positive(values, cap):\n    return sum(v > 0 for v in normalize(values, cap))\n",
+        "counts": {
+          "o200k_base": {
+            "source": 154,
+            "replacement_output": 35,
+            "host_selector": 92,
+            "views": {
+              "whole": {
+                "input": 273,
+                "output": 35,
+                "total": 308
+              },
+              "focused": {
+                "input": 251,
+                "output": 35,
+                "total": 286
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 153,
+            "replacement_output": 34,
+            "host_selector": 93,
+            "views": {
+              "whole": {
+                "input": 270,
+                "output": 34,
+                "total": 304
+              },
+              "focused": {
+                "input": 248,
+                "output": 34,
+                "total": 282
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "outputs": 784,
+            "sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918"
+          },
+          "whole": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          },
+          "fragment": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          },
+          "diff": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          },
+          "diff0": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          }
+        }
+      },
+      "Rust": {
+        "source": "pub fn clip(value: i64, cap: i64) -> i64 {\n    value.clamp(0, cap)\n}\n\npub fn normalize(values: &[i64], cap: i64) -> Vec<i64> {\n    values.iter().map(|&v| clip(v, cap)).collect()\n}\n\npub fn rolling_mean(values: &[i64], cap: i64, width: usize) -> Vec<i64> {\n    let cleaned = normalize(values, cap);\n    let mut running = 0;\n    cleaned.iter().enumerate().map(|(i, &v)| {\n        running += v;\n        if i >= width { running -= cleaned[i - width]; }\n        running / (i + 1).min(width) as i64\n    }).collect()\n}\n\npub fn smoothed_total(values: &[i64], cap: i64, width: usize) -> i64 {\n    rolling_mean(values, cap, width).iter().sum()\n}\n\npub fn count_positive(values: &[i64], cap: i64) -> usize {\n    normalize(values, cap).iter().filter(|&&v| v > 0).count()\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 239,
+            "replacement_output": 49,
+            "host_selector": 91,
+            "views": {
+              "whole": {
+                "input": 358,
+                "output": 49,
+                "total": 407
+              },
+              "focused": {
+                "input": 319,
+                "output": 49,
+                "total": 368
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 237,
+            "replacement_output": 49,
+            "host_selector": 91,
+            "views": {
+              "whole": {
+                "input": 354,
+                "output": 49,
+                "total": 403
+              },
+              "focused": {
+                "input": 315,
+                "output": 49,
+                "total": 364
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "outputs": 784,
+            "sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918"
+          },
+          "whole": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          },
+          "fragment": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          },
+          "diff": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          },
+          "diff0": {
+            "outputs": 784,
+            "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152"
+          }
+        }
+      }
+    },
+    "classifier": {
+      "manual": {
+        "counts": {
+          "o200k_base": {
+            "source": 284,
+            "replacement_output": 17,
+            "host_selector": 99,
+            "views": {
+              "whole": {
+                "input": 549,
+                "output": 17,
+                "total": 566
+              },
+              "focused": {
+                "input": 549,
+                "output": 17,
+                "total": 566
+              },
+              "slice": {
+                "input": 368,
+                "output": 17,
+                "total": 385
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 281,
+            "replacement_output": 17,
+            "host_selector": 99,
+            "views": {
+              "whole": {
+                "input": 545,
+                "output": 17,
+                "total": 562
+              },
+              "focused": {
+                "input": 545,
+                "output": 17,
+                "total": 562
+              },
+              "slice": {
+                "input": 369,
+                "output": 17,
+                "total": 386
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "output_sha256": "cee2d7267dd37f88bc9400c68a8e8161e4812dccb3cc7fc73c5dffeed7ff78ba",
+            "outputs": 405,
+            "ties": 5,
+            "native_sha256": "eed54cb2373d49835a6998b28bc81fd098544810d5f5cd4762f08bb0e05db9b0"
+          },
+          "edited": {
+            "output_sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "outputs": 405,
+            "ties": 5,
+            "native_sha256": "ae78809ec83924d4dfe322f06441f04c2571b4edd41e6af086cf16e81e7f593d"
+          }
+        },
+        "source": ":names\n@1:prepare(v:I,center:I,scale:I)I=map j in l(v):(v[j]-center[j])*scale[j]\n@2:dotRow(v:I,w:I,base:i)i=fold acc=0,k in l(v):acc+v[k]*w[base+k]\n@3:activate(value:i,hidden:b)i{?hidden&&value<0{^0;}^value;}\n@4:dense(v:I,w:I,bias:I,hidden:b)I=map j in l(bias):activate(dotRow(v,w,j*l(v))+bias[j],hidden)\n@5:merge(v:I,skip:I)I=map j in l(v):v[j]+skip[j]\n@6:winner(v:I)i{?l(v)==0{^-1;}best:=0;for j in 1,l(v){?v[j]>v[best]{best=j;}}^best;}\n@7:predict(v:I,center:I,scale:I,w1:I,b1:I,w2:I,b2:I,skip:I)i{p:=prepare(v,center,scale);h:=dense(p,w1,b1,T);f(p);q:=dense(h,w2,b2,F);f(h);logits:=merge(q,skip);f(q);answer:=winner(logits);f(logits);^answer;}\n"
+      },
+      "using": {
+        "counts": {
+          "o200k_base": {
+            "source": 276,
+            "replacement_output": 17,
+            "host_selector": 99,
+            "views": {
+              "whole": {
+                "input": 571,
+                "output": 17,
+                "total": 588
+              },
+              "focused": {
+                "input": 571,
+                "output": 17,
+                "total": 588
+              },
+              "slice": {
+                "input": 368,
+                "output": 17,
+                "total": 385
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 274,
+            "replacement_output": 17,
+            "host_selector": 99,
+            "views": {
+              "whole": {
+                "input": 568,
+                "output": 17,
+                "total": 585
+              },
+              "focused": {
+                "input": 568,
+                "output": 17,
+                "total": 585
+              },
+              "slice": {
+                "input": 369,
+                "output": 17,
+                "total": 386
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "output_sha256": "cee2d7267dd37f88bc9400c68a8e8161e4812dccb3cc7fc73c5dffeed7ff78ba",
+            "outputs": 405,
+            "ties": 5,
+            "native_sha256": "eed54cb2373d49835a6998b28bc81fd098544810d5f5cd4762f08bb0e05db9b0"
+          },
+          "edited": {
+            "output_sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "outputs": 405,
+            "ties": 5,
+            "native_sha256": "ae78809ec83924d4dfe322f06441f04c2571b4edd41e6af086cf16e81e7f593d"
+          }
+        },
+        "source": ":names\n@1:prepare(v:I,center:I,scale:I)I=map j in l(v):(v[j]-center[j])*scale[j]\n@2:dotRow(v:I,w:I,base:i)i=fold acc=0,k in l(v):acc+v[k]*w[base+k]\n@3:activate(value:i,hidden:b)i{?hidden&&value<0{^0;}^value;}\n@4:dense(v:I,w:I,bias:I,hidden:b)I=map j in l(bias):activate(dotRow(v,w,j*l(v))+bias[j],hidden)\n@5:merge(v:I,skip:I)I=map j in l(v):v[j]+skip[j]\n@6:winner(v:I)i{?l(v)==0{^-1;}best:=0;for j in 1,l(v){?v[j]>v[best]{best=j;}}^best;}\n@7:predict(v:I,center:I,scale:I,w1:I,b1:I,w2:I,b2:I,skip:I)i{p:=prepare(v,center,scale);h:=dense(p,w1,b1,T);f(p);q:=dense(h,w2,b2,F);f(h);using logits:=merge(q,skip);f(q);^winner(logits);}\n"
+      },
+      "Python": {
+        "source": "def prepare(v, center, scale):\n    return [(x - c) * s for x,c,s in zip(v,center,scale)]\n\ndef dotRow(v, w, base):\n    return sum(x * w[base+k] for k,x in enumerate(v))\n\ndef activate(value, hidden):\n    return max(0,value) if hidden else value\n\ndef dense(v, w, bias, hidden):\n    return [activate(dotRow(v,w,j*len(v))+b,hidden) for j,b in enumerate(bias)]\n\ndef merge(v, skip):\n    return [x + y for x,y in zip(v,skip)]\n\ndef winner(v):\n    if not v: return -1\n    best = 0\n    for j in range(1, len(v)):\n        if v[j] > v[best]: best = j\n    return best\n\ndef predict(v,center,scale,w1,b1,w2,b2,skip):\n    p=prepare(v,center,scale)\n    h=dense(p,w1,b1,True)\n    q=dense(h,w2,b2,False)\n    return winner(merge(q,skip))\n",
+        "counts": {
+          "o200k_base": {
+            "source": 238,
+            "replacement_output": 19,
+            "host_selector": 91,
+            "views": {
+              "whole": {
+                "input": 316,
+                "output": 19,
+                "total": 335
+              },
+              "focused": {
+                "input": 316,
+                "output": 19,
+                "total": 335
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 236,
+            "replacement_output": 19,
+            "host_selector": 90,
+            "views": {
+              "whole": {
+                "input": 313,
+                "output": 19,
+                "total": 332
+              },
+              "focused": {
+                "input": 313,
+                "output": 19,
+                "total": 332
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "outputs": 405,
+            "sha256": "cee2d7267dd37f88bc9400c68a8e8161e4812dccb3cc7fc73c5dffeed7ff78ba",
+            "tie_edits": 5
+          },
+          "whole": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          },
+          "fragment": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          },
+          "diff": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          },
+          "diff0": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          }
+        }
+      },
+      "Rust": {
+        "source": "fn prepare(v:&[i64], center:&[i64], scale:&[i64])->Vec<i64>{v.iter().zip(center).zip(scale).map(|((x,c),s)|(x-c)*s).collect()}\n\nfn dot_row(v:&[i64],w:&[i64],base:usize)->i64{v.iter().zip(&w[base..base+v.len()]).map(|(x,y)|x*y).sum()}\n\nfn activate(value:i64,hidden:bool)->i64{if hidden {value.max(0)} else {value}}\n\nfn dense(v:&[i64],w:&[i64],bias:&[i64],hidden:bool)->Vec<i64>{bias.iter().enumerate().map(|(j,b)|activate(dot_row(v,w,j*v.len())+b,hidden)).collect()}\n\nfn merge(v:&[i64],skip:&[i64])->Vec<i64>{v.iter().zip(skip).map(|(x,y)|x+y).collect()}\n\nfn winner(v:&[i64])->i64{if v.is_empty(){return -1;}let mut best=0;for j in 1..v.len(){if v[j] > v[best]{best=j;}}best as i64}\n\nfn predict(v:&[i64],center:&[i64],scale:&[i64],w1:&[i64],b1:&[i64],w2:&[i64],b2:&[i64],skip:&[i64])->i64{let p=prepare(v,center,scale);let h=dense(&p,w1,b1,true);let q=dense(&h,w2,b2,false);winner(&merge(&q,skip))}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 368,
+            "replacement_output": 19,
+            "host_selector": 93,
+            "views": {
+              "whole": {
+                "input": 446,
+                "output": 19,
+                "total": 465
+              },
+              "focused": {
+                "input": 446,
+                "output": 19,
+                "total": 465
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 366,
+            "replacement_output": 19,
+            "host_selector": 92,
+            "views": {
+              "whole": {
+                "input": 443,
+                "output": 19,
+                "total": 462
+              },
+              "focused": {
+                "input": 443,
+                "output": 19,
+                "total": 462
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "outputs": 405,
+            "sha256": "cee2d7267dd37f88bc9400c68a8e8161e4812dccb3cc7fc73c5dffeed7ff78ba",
+            "tie_edits": 5
+          },
+          "whole": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          },
+          "fragment": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          },
+          "diff": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          },
+          "diff0": {
+            "outputs": 405,
+            "sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "tie_edits": 5
+          }
+        }
+      }
+    },
+    "multi_exit": {
+      "manual": {
+        "source": " :names\n@1:transform(v:I,limit:i)I{\n out:I=map j in l(v):v[j]*2+1;\n stats:=r(ii)(l(v),0);\n ?l(v)==0{f(stats);^out;}\n ?limit<=0{out[0]=0;f(stats);^out;}\n for j in l(out){?out[j]>limit{stats[1]=stats[1]+1;}}\n ?stats[1]==0{f(stats);^out;}\n for j in l(out){?out[j]>limit{out[j]=limit;}}\n f(stats);^out;\n}\n@2:summarize(v:I,limit:i)i{\n out:=transform(v,limit);\n ?l(out)==0{f(out);^0;}\n ?out[0]<0{f(out);^-1;}\n total:i=fold s=0,j in l(out):s+out[j];\n f(out);^total;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 199,
+            "replacement_output": 13,
+            "host_selector": 100,
+            "views": {
+              "whole": {
+                "input": 469,
+                "output": 13,
+                "total": 482
+              },
+              "focused": {
+                "input": 469,
+                "output": 13,
+                "total": 482
+              },
+              "slice": {
+                "input": 478,
+                "output": 13,
+                "total": 491
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 200,
+            "replacement_output": 13,
+            "host_selector": 100,
+            "views": {
+              "whole": {
+                "input": 469,
+                "output": 13,
+                "total": 482
+              },
+              "focused": {
+                "input": 469,
+                "output": 13,
+                "total": 482
+              },
+              "slice": {
+                "input": 477,
+                "output": 13,
+                "total": 490
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "packed_sha256": "b378e9fbf5569bde564e5ce8cd2d41b3b553fb28bac2af990628cf205519a71f",
+            "native": {
+              "-O0": "987fca9671364dfd6243186da5198086a690573ea55b467aa069c00294b5c6fb",
+              "-O2": "167e8553f44ae76e810c039b0fd32903466902a1d562283aa2ebf07806b03017",
+              "-O3": "97b34d068bbe94063a5f343ab345a48fe2f46881c900146267d8db020d39fb1d",
+              "-Os": "477ae1ad473b4aa8d8c5ca1ec1f44b0d8c08a2b21400fe20450ae2415a882a41"
+            },
+            "stdout_sha256": "effbe152c9160efe2cb10b0431523ed744f69648b892519bb143e2b4959eb316",
+            "outputs": 542
+          },
+          "edited": {
+            "packed_sha256": "f821f107fd8056632cd8f0d13a6e50e049c3b00d590a504bb3ff7d1b6a2bb862",
+            "native": {
+              "-O0": "5f2b9c6c03e3dc6dca8fcec671d4bb9380b92fd6be5896079b90b1a94c789df6",
+              "-O2": "a5fb2c11a617082a797226fd9409b9556ed5f28f037d5b2ec001f6179d653d68",
+              "-O3": "f0f55e096244b33f9db5f587fff99864d269793784978baf7488f105a170342b",
+              "-Os": "40e324820218ae0785489c4199768e7c346070a4806c14bb6b68cbb399273df3"
+            },
+            "stdout_sha256": "4bea7fb46e2e5f57965ce7136fa1cc161b615161a7742a2329e2abfb37ec982c",
+            "outputs": 542
+          }
+        }
+      },
+      "using": {
+        "source": " :names\n@1:transform(v:I,limit:i)I{\n using out:I=map j in l(v):v[j]*2+1;\n using stats:=r(ii)(l(v),0);\n ?l(v)==0{^out;}\n ?limit<=0{out[0]=0;^out;}\n for j in l(out){?out[j]>limit{stats[1]=stats[1]+1;}}\n ?stats[1]==0{^out;}\n for j in l(out){?out[j]>limit{out[j]=limit;}}\n ^out;\n}\n@2:summarize(v:I,limit:i)i{\n using out:=transform(v,limit);\n ?l(out)==0{^0;}\n ?out[0]<0{^-1;}\n ^fold s=0,j in l(out):s+out[j];\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 176,
+            "replacement_output": 13,
+            "host_selector": 103,
+            "views": {
+              "whole": {
+                "input": 476,
+                "output": 13,
+                "total": 489
+              },
+              "focused": {
+                "input": 476,
+                "output": 13,
+                "total": 489
+              },
+              "slice": {
+                "input": 498,
+                "output": 13,
+                "total": 511
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 177,
+            "replacement_output": 13,
+            "host_selector": 103,
+            "views": {
+              "whole": {
+                "input": 476,
+                "output": 13,
+                "total": 489
+              },
+              "focused": {
+                "input": 476,
+                "output": 13,
+                "total": 489
+              },
+              "slice": {
+                "input": 497,
+                "output": 13,
+                "total": 510
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "packed_sha256": "178e618be63285956b9123d7e6050c32860c9cd96485aeb09d6c360ad55c701f",
+            "native": {
+              "-O0": "91ad4f4aa7499eb22bf43c2c7500cf6cc7624968c1a96a149bebe59accb5b348",
+              "-O2": "6fe5f62b602411b69b33059a03f5c77f21dce0d30b8947e5536f4bfde2d0a83f",
+              "-O3": "58429520d68629fd9a5a39690ae5ae13c438f783a0c9cbc0b92ba6617524fef2",
+              "-Os": "dc8365309f991f07909327737be90bf72897039fc9f850d56e2edb5a46efd3fd"
+            },
+            "stdout_sha256": "effbe152c9160efe2cb10b0431523ed744f69648b892519bb143e2b4959eb316",
+            "outputs": 542
+          },
+          "edited": {
+            "packed_sha256": "2c83fc6841be9b97395ddf3ac70f8c670796f272a7dfcd054ed57791926f5963",
+            "native": {
+              "-O0": "9d3e01f92ff16c720d848ebc5f2ac1f955e84a05447a6f8a5e33ae4e6c9beab3",
+              "-O2": "ab7c9624a7290eb9b74e08074dd9ac818a0452afe964f8e3ab361da81a57c061",
+              "-O3": "8112fe1730c1a968772fa1240423a006abba2f359bf4d49d42d7f3bd76ac078f",
+              "-Os": "141deefcdc9a5095f425c65a03ed75c369fb61c08a07f311d4f2418490adef9c"
+            },
+            "stdout_sha256": "4bea7fb46e2e5f57965ce7136fa1cc161b615161a7742a2329e2abfb37ec982c",
+            "outputs": 542
+          }
+        }
+      },
+      "Python": {
+        "source": "def transform(v,limit):\n    out=[x*2+1 for x in v]\n    stats=[len(v),0]\n    if not v: return out\n    if limit<=0:\n        out[0]=0\n        return out\n    for x in out:\n        if x>limit: stats[1]+=1\n    if stats[1]==0: return out\n    for j,x in enumerate(out):\n        if x>limit: out[j]=limit\n    return out\n\ndef summarize(v,limit):\n    out=transform(v,limit)\n    if not out: return 0\n    if out[0]<0: return -1\n    return sum(out)\n",
+        "counts": {
+          "o200k_base": {
+            "source": 144,
+            "replacement_output": 13,
+            "host_selector": 92,
+            "views": {
+              "whole": {
+                "input": 225,
+                "output": 13,
+                "total": 238
+              },
+              "focused": {
+                "input": 225,
+                "output": 13,
+                "total": 238
+              },
+              "slice": {
+                "input": 225,
+                "output": 13,
+                "total": 238
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 144,
+            "replacement_output": 13,
+            "host_selector": 90,
+            "views": {
+              "whole": {
+                "input": 224,
+                "output": 13,
+                "total": 237
+              },
+              "focused": {
+                "input": 224,
+                "output": 13,
+                "total": 237
+              },
+              "slice": {
+                "input": 224,
+                "output": 13,
+                "total": 237
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "output_sha256": "07303c92dc90362491b0b63976adaf1d63616f127c09bd3f768f156b5f94ac01",
+            "outputs": 542
+          },
+          "edited": {
+            "output_sha256": "f7d0f8a8ca4189ff4b588ece0b3a5ebc609cd379cfc11511be8983bfe5559325",
+            "outputs": 542
+          }
+        }
+      },
+      "Rust": {
+        "source": "fn transform(v:&[i64],limit:i64)->Vec<i64>{\n    let mut out:Vec<i64>=v.iter().map(|x|x*2+1).collect();\n    let mut stats=[v.len() as i64,0];\n    if v.is_empty(){return out;}\n    if limit<=0{out[0]=0;return out;}\n    for x in &out{if *x>limit{stats[1]+=1;}}\n    if stats[1]==0{return out;}\n    for j in 0..out.len(){if out[j]>limit{out[j]=limit;}}\n    out\n}\nfn summarize(v:&[i64],limit:i64)->i64{\n    let out=transform(v,limit);\n    if out.is_empty(){return 0;}\n    if out[0]<0{return -1;}\n    out.iter().sum()\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 186,
+            "replacement_output": 13,
+            "host_selector": 95,
+            "views": {
+              "whole": {
+                "input": 267,
+                "output": 13,
+                "total": 280
+              },
+              "focused": {
+                "input": 267,
+                "output": 13,
+                "total": 280
+              },
+              "slice": {
+                "input": 267,
+                "output": 13,
+                "total": 280
+              }
+            }
+          },
+          "cl100k_base": {
+            "source": 185,
+            "replacement_output": 13,
+            "host_selector": 94,
+            "views": {
+              "whole": {
+                "input": 265,
+                "output": 13,
+                "total": 278
+              },
+              "focused": {
+                "input": 265,
+                "output": 13,
+                "total": 278
+              },
+              "slice": {
+                "input": 265,
+                "output": 13,
+                "total": 278
+              }
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "output_sha256": "07303c92dc90362491b0b63976adaf1d63616f127c09bd3f768f156b5f94ac01",
+            "outputs": 542
+          },
+          "edited": {
+            "output_sha256": "f7d0f8a8ca4189ff4b588ece0b3a5ebc609cd379cfc11511be8983bfe5559325",
+            "outputs": 542
+          }
+        }
+      }
+    }
+  },
+  "multi_exit_dataset": {
+    "cases": 31,
+    "seed": 64192,
+    "paths": [
+      "empty",
+      "nonpositive",
+      "in-range",
+      "clipped"
+    ]
+  },
+  "totals": {
+    "o200k_base": {
+      "manual": {
+        "source": 740,
+        "whole_input_output": 2048,
+        "host_selector": 397
+      },
+      "using": {
+        "source": 692,
+        "whole_input_output": 2120,
+        "host_selector": 403
+      },
+      "Python": {
+        "source": 573,
+        "whole_input_output": 996,
+        "host_selector": 360
+      },
+      "Rust": {
+        "source": 861,
+        "whole_input_output": 1298,
+        "host_selector": 365
+      }
+    },
+    "cl100k_base": {
+      "manual": {
+        "source": 736,
+        "whole_input_output": 2033,
+        "host_selector": 395
+      },
+      "using": {
+        "source": 688,
+        "whole_input_output": 2105,
+        "host_selector": 403
+      },
+      "Python": {
+        "source": 570,
+        "whole_input_output": 987,
+        "host_selector": 356
+      },
+      "Rust": {
+        "source": 855,
+        "whole_input_output": 1287,
+        "host_selector": 363
+      }
+    }
+  },
+  "controls": {
+    "parent": "6a332fe65c137971cd6128e72159ffde67a5fd66",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+    "old_native_and_packed_identical": 46,
+    "additional_eight_worker_images_identical": 16,
+    "validated_shaders": [
+      {
+        "source": "benchmarks/compact-input/image.nr",
+        "bytes": 5700,
+        "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+      },
+      {
+        "source": "benchmarks/volume-rays/volume.nr",
+        "bytes": 12368,
+        "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+      }
+    ],
+    "checked_programs": {
+      "typed-particles": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+          },
+          "-O3": {
+            "bytes": 12888,
+            "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+          }
+        },
+        "packed_bytes": 301,
+        "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.5",
+          "-4",
+          "1.5",
+          "-4",
+          "2.5",
+          "-4",
+          "4.5"
+        ],
+        "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+      },
+      "owned-meter": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+          },
+          "-O3": {
+            "bytes": 8792,
+            "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+          }
+        },
+        "packed_bytes": 186,
+        "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+        "output": [
+          "0",
+          "7",
+          "10",
+          "13",
+          "318"
+        ],
+        "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+      }
+    },
+    "native_stage1": {
+      "bytes": 79227,
+      "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+      "source_and_packed_match_shipped": true
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "full_suite": "...............................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 191 tests in 68.493s\n\nOK",
+  "tailored_tests": "test_all_native_optimization_levels_exact_on_edges (test_volume_kernel.PortableKernelExecution.test_all_native_optimization_levels_exact_on_edges) ... ok\ntest_real_float_dispatch_partial_groups_and_feature_gate (test_volume_kernel.PortableKernelExecution.test_real_float_dispatch_partial_groups_and_feature_gate) ... ok\ntest_rejects_unbounded_skipped_or_mutated_induction (test_volume_kernel.PortableShaderProof.test_rejects_unbounded_skipped_or_mutated_induction) ... ok\ntest_sign_range_narrowing_precision_overflow_and_effects_fail_closed (test_volume_kernel.PortableShaderProof.test_sign_range_narrowing_precision_overflow_and_effects_fail_closed) ... ok\ntest_spirv_has_actual_fp64_bounded_loops_no_f32_fastmath_or_contractions (test_volume_kernel.PortableShaderProof.test_spirv_has_actual_fp64_bounded_loops_no_f32_fastmath_or_contractions) ... ok\ntest_valid_typed_source_packed_ast_and_integer_loop (test_volume_kernel.PortableShaderProof.test_valid_typed_source_packed_ast_and_integer_loop) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 2.872s\n\nOK",
+  "native_bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  },
+  "compatibility": "compatibility.json",
+  "manifest": "28 old native artifacts and old NASA integer SPIR-V were directly compared to the previous checkout and prior recorded digests; new source/packed SPIR-V also matched",
+  "base_commit": "6b2c5a0ff9fa9431123110c2edf1af4d7a98a412",
+  "precision_checks": {
+    "module_has_float64": true,
+    "has_float32_type": false,
+    "relaxed_precision_decorations": false,
+    "no_contraction_on_all_float_add_sub_mul": true,
+    "spirv_structured_loop_merge_count": 1,
+    "shader_float64_unavailable_fail_closed": "Masking the advertised optional feature made the float shader ineligible and the runner failed without output; an integer-only shader still ran on the same adapter."
+  },
+  "validation_layer_name": "VK_LAYER_KHRONOS_validation",
+  "validation_layer_inserted_each_run": true,
+  "validation_clean_no_reported_VUID_error_or_warning": true,
+  "validation_runs": [
+    {
+      "kernel": 2,
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "device_type": "cpu",
+      "hardware_class": false,
+      "shader_int64": true,
+      "shader_float64_enabled": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "count": 36864,
+      "vk_dispatch_commands": 2,
+      "device_pipeline_setup_ms": 70.172957,
+      "buffer_setup_ms": 0.346494,
+      "host_upload_ms": 0.483551,
+      "record_submit_wait_ms": [
+        3.845881,
+        2.487229
+      ],
+      "host_readback_ms": 0.40386,
+      "file_write_ms": 0.508749
+    },
+    {
+      "kernel": 2,
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "device_type": "cpu",
+      "hardware_class": false,
+      "shader_int64": true,
+      "shader_float64_enabled": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "count": 36864,
+      "vk_dispatch_commands": 2,
+      "device_pipeline_setup_ms": 41.320394,
+      "buffer_setup_ms": 0.195816,
+      "host_upload_ms": 0.090527,
+      "record_submit_wait_ms": [
+        4.316773,
+        2.044328
+      ],
+      "host_readback_ms": 0.043386,
+      "file_write_ms": 0.089946
+    },
+    {
+      "kernel": 2,
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "device_type": "cpu",
+      "hardware_class": false,
+      "shader_int64": true,
+      "shader_float64_enabled": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "count": 36864,
+      "vk_dispatch_commands": 2,
+      "device_pipeline_setup_ms": 49.843508,
+      "buffer_setup_ms": 0.244429,
+      "host_upload_ms": 0.071789,
+      "record_submit_wait_ms": [
+        9.287654,
+        2.279665
+      ],
+      "host_readback_ms": 0.048594,
+      "file_write_ms": 0.083406
+    }
+  ],
+  "validated_output_rgba_sha256": "fdf7259db27e1b9ccb4f973879fd6ffb4d4398fecb367a0bb82cd5d5ddcef7bb",
+  "physical_gpu_tested": false
+}

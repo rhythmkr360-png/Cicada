@@ -1,0 +1,8 @@
+{
+  "0": {"name": "main", "params": [], "summary": "Print the demo results and exit.", "returns": "process status (0 on success)"},
+  "1": {"name": "add", "params": ["left", "right"], "summary": "Add two i64 integers with wraparound.", "returns": "signed i64 sum", "example": "@1(20,22) = 42"},
+  "2": {"name": "triangular", "params": ["n"], "summary": "Sum the integers from 1 to n for nonnegative n.", "returns": "signed i64 sum", "example": "@2(3) = 6"},
+  "3": {"name": "gcd", "params": ["a", "b"], "summary": "Use the Euclidean algorithm for positive inputs.", "returns": "greatest common divisor"},
+  "4": {"name": "fibonacci", "params": ["n"], "summary": "Recursive Fibonacci for small nonnegative n.", "returns": "nth Fibonacci number"},
+  "5": {"name": "multiply", "params": ["left", "right"], "summary": "Multiply two binary64 values.", "returns": "binary64 product"}
+}

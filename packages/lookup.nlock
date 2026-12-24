@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "packages": {
+    "std": {
+      "files": {
+        "std/arrays.nmod": "07395c7c1989a8f76b138739a9478db0cbe6896a1d7efe80037d9e73462b1b50",
+        "std/arrays.nr": "b4d6a6153100279f0ef117c0ed02c2af2b8449bd267e984b4eb05d95cdff0bd8",
+        "std/numbers.nmod": "4483a0d8b4e96251a6c6905a2632fe6204c853c816e7158e611985ea3c22ed53",
+        "std/numbers.nr": "109f16b715929196af51478ff90c1975d8949e31c40b3b6c926b96fc676e1787",
+        "std/std.npkg": "988a2400a0f7d0ad3b241f64e07a113b330a7a72e9392fe514e20dd108a2201a"
+      },
+      "path": "std/std.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    },
+    "telemetry": {
+      "files": {
+        "telemetry/readings.nmod": "c4578d7d4a09acced7d6df460e74ba2834544a5a828800939f89932d73a659aa",
+        "telemetry/readings.nr": "b98ab59b970836d605e3ad2e12eb66ff12c7d2ba2d09b1665f45d76be70fe957",
+        "telemetry/telemetry.npkg": "cdf30a0cdcc5cf719de8b8e0da5c90b0237fe3426dbc9367d0b6bb910fc58643"
+      },
+      "path": "telemetry/telemetry.npkg",
+      "requires": {
+        "std": "0.1.0"
+      },
+      "version": "1.0.0"
+    }
+  }
+}

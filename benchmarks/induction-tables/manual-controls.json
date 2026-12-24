@@ -1,0 +1,276 @@
+{
+ "note": "Manually tabled C++ and Rust: only the four induction-only values were changed to handcrafted compile-time tables. Niral source unchanged. Same renderer, six oracle frames, single worker. Median of five post-first frames per timed process. Three contenders rotate through all positions/directions, plus two warmups. Demonstrates that table lookup is not a language-exclusive capability.",
+ "rounds": 24,
+ "runs": {
+  "8": {
+   "median_ms_per_frame": {
+    "niral_auto": 5.57191,
+    "cpp_manual": 4.9153024,
+    "rust_manual": 7.8444483
+   },
+   "paired_raw": [
+    {
+     "niral_auto": 5.5299298,
+     "cpp_manual": 4.522094200000001,
+     "rust_manual": 7.7931604000000005
+    },
+    {
+     "cpp_manual": 4.9707064,
+     "rust_manual": 6.775108599999999,
+     "niral_auto": 4.8570322
+    },
+    {
+     "rust_manual": 6.7862612,
+     "niral_auto": 5.2181004,
+     "cpp_manual": 4.5328122
+    },
+    {
+     "rust_manual": 7.0655926,
+     "cpp_manual": 4.5394722000000005,
+     "niral_auto": 4.9888532
+    },
+    {
+     "niral_auto": 4.8636798,
+     "rust_manual": 7.8788,
+     "cpp_manual": 4.7661016
+    },
+    {
+     "cpp_manual": 5.7872888,
+     "niral_auto": 5.0397164000000005,
+     "rust_manual": 8.0140884
+    },
+    {
+     "niral_auto": 4.8594116,
+     "cpp_manual": 4.736764,
+     "rust_manual": 7.826703
+    },
+    {
+     "cpp_manual": 4.5948802,
+     "rust_manual": 6.7813178,
+     "niral_auto": 4.861102
+    },
+    {
+     "rust_manual": 8.086688,
+     "niral_auto": 5.988470599999999,
+     "cpp_manual": 4.9802886
+    },
+    {
+     "rust_manual": 7.2688094,
+     "cpp_manual": 5.2895542,
+     "niral_auto": 5.2759302
+    },
+    {
+     "niral_auto": 6.606168599999999,
+     "rust_manual": 9.234392199999998,
+     "cpp_manual": 5.190547400000001
+    },
+    {
+     "cpp_manual": 6.9214364,
+     "niral_auto": 6.5108356,
+     "rust_manual": 7.5763284
+    },
+    {
+     "niral_auto": 5.051704,
+     "cpp_manual": 5.015432400000001,
+     "rust_manual": 7.9019164
+    },
+    {
+     "cpp_manual": 4.9085504,
+     "rust_manual": 8.5513526,
+     "niral_auto": 6.0670307999999995
+    },
+    {
+     "rust_manual": 7.1053736,
+     "niral_auto": 5.0883284,
+     "cpp_manual": 4.716376
+    },
+    {
+     "rust_manual": 7.9037312,
+     "cpp_manual": 4.7552294,
+     "niral_auto": 5.6378276
+    },
+    {
+     "niral_auto": 5.717431400000001,
+     "rust_manual": 7.399663,
+     "cpp_manual": 4.8715236
+    },
+    {
+     "cpp_manual": 4.9665682,
+     "niral_auto": 5.749857400000001,
+     "rust_manual": 7.8621935999999994
+    },
+    {
+     "niral_auto": 5.6138902,
+     "cpp_manual": 6.0373548,
+     "rust_manual": 8.2099902
+    },
+    {
+     "cpp_manual": 5.0455772,
+     "rust_manual": 7.6996952,
+     "niral_auto": 5.4550352
+    },
+    {
+     "rust_manual": 7.9174692,
+     "niral_auto": 5.9407318,
+     "cpp_manual": 5.4483612
+    },
+    {
+     "rust_manual": 10.172098,
+     "cpp_manual": 4.9091714,
+     "niral_auto": 6.0059304000000004
+    },
+    {
+     "niral_auto": 5.9418976,
+     "rust_manual": 7.5457512,
+     "cpp_manual": 4.819789
+    },
+    {
+     "cpp_manual": 4.921433400000001,
+     "niral_auto": 5.738420400000001,
+     "rust_manual": 7.9661194
+    }
+   ]
+  },
+  "5": {
+   "median_ms_per_frame": {
+    "niral_auto": 5.800410100000001,
+    "cpp_manual": 4.7876455,
+    "rust_manual": 7.5959606
+   },
+   "paired_raw": [
+    {
+     "rust_manual": 8.976608800000001,
+     "cpp_manual": 4.7447078,
+     "niral_auto": 5.3619314000000005
+    },
+    {
+     "niral_auto": 5.895795400000001,
+     "rust_manual": 9.5670906,
+     "cpp_manual": 5.047291599999999
+    },
+    {
+     "cpp_manual": 4.9149378,
+     "niral_auto": 5.2606652,
+     "rust_manual": 8.968731199999999
+    },
+    {
+     "niral_auto": 6.3306588,
+     "cpp_manual": 4.7340822000000005,
+     "rust_manual": 7.1568955999999995
+    },
+    {
+     "cpp_manual": 4.419074,
+     "rust_manual": 7.5237726,
+     "niral_auto": 5.719198
+    },
+    {
+     "rust_manual": 7.7565372,
+     "niral_auto": 6.306371,
+     "cpp_manual": 4.728472
+    },
+    {
+     "rust_manual": 7.725004599999999,
+     "cpp_manual": 4.8114246,
+     "niral_auto": 5.1411466
+    },
+    {
+     "niral_auto": 5.9487358,
+     "rust_manual": 9.3074002,
+     "cpp_manual": 5.620827599999999
+    },
+    {
+     "cpp_manual": 4.6842544,
+     "niral_auto": 4.9974698,
+     "rust_manual": 7.5190176
+    },
+    {
+     "niral_auto": 5.440758,
+     "cpp_manual": 4.9067598,
+     "rust_manual": 7.702323
+    },
+    {
+     "cpp_manual": 4.6344486,
+     "rust_manual": 7.5999555999999995,
+     "niral_auto": 5.887775400000001
+    },
+    {
+     "rust_manual": 6.9469992000000005,
+     "niral_auto": 5.6425605999999995,
+     "cpp_manual": 4.800450400000001
+    },
+    {
+     "rust_manual": 7.2365818,
+     "cpp_manual": 4.8450582,
+     "niral_auto": 5.337529
+    },
+    {
+     "niral_auto": 6.2166342000000006,
+     "rust_manual": 7.485486,
+     "cpp_manual": 4.6107458
+    },
+    {
+     "cpp_manual": 4.8998776,
+     "niral_auto": 6.042164,
+     "rust_manual": 7.5919656
+    },
+    {
+     "niral_auto": 5.1021366,
+     "cpp_manual": 4.7059224,
+     "rust_manual": 7.8176736
+    },
+    {
+     "cpp_manual": 4.9180684,
+     "rust_manual": 7.8255154000000005,
+     "niral_auto": 5.797784200000001
+    },
+    {
+     "rust_manual": 7.3612382,
+     "niral_auto": 5.9737246,
+     "cpp_manual": 4.7195208
+    },
+    {
+     "rust_manual": 7.283825599999999,
+     "cpp_manual": 4.6782596,
+     "niral_auto": 5.894161
+    },
+    {
+     "niral_auto": 5.803036,
+     "rust_manual": 7.6298236,
+     "cpp_manual": 4.6585424
+    },
+    {
+     "cpp_manual": 4.774840599999999,
+     "niral_auto": 6.6549698,
+     "rust_manual": 7.2763012
+    },
+    {
+     "niral_auto": 5.3919182,
+     "cpp_manual": 5.0096524,
+     "rust_manual": 7.964007
+    },
+    {
+     "cpp_manual": 4.8136304,
+     "rust_manual": 7.465563400000001,
+     "niral_auto": 6.8770784
+    },
+    {
+     "rust_manual": 7.5906746,
+     "niral_auto": 5.470855,
+     "cpp_manual": 4.9111606
+    }
+   ]
+  }
+ },
+ "tabled_source_sha256": {
+  "cpp": "16745f5d2538bb621f8c7b0394e6e226b89234ac9b74d9b87568c62367718e85",
+  "rust": "43477fb7f301006a31a1992b78da4da2ab57c3ca8cf3b092c67c5cc8872cfb46"
+ },
+ "integer_reference_sha256": {
+  "0": "41b6ebcdef846d1cf70a0173d9b8e43825523d80e8c12d096d1d457fa585c87f",
+  "5": "daaea7d9fcd0604f6bc87055e5fa6ec0b413acd2539cf81bc225aa48064aa939",
+  "-7": "ca7693c33aa3db75d8d8ed1fb37755fad57fea516daa2ec6b5fcc70bb2dd703e",
+  "12": "c2a37854ce345cff14580ccd585cad4b555d1d5f9f6a4e66f893f8e408199e8f",
+  "-9223372036854775808": "9f4337fdb6ac1f73322c93485d7f80c884209af1c33be3e108e3cb17446b3c67",
+  "9223372036854775807": "fdf7259db27e1b9ccb4f973879fd6ffb4d4398fecb367a0bb82cd5d5ddcef7bb"
+ }
+}

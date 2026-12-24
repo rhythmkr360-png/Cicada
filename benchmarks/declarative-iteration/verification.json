@@ -1,0 +1,711 @@
+{
+  "parent": "b6e6c476693d01bc426d512c794bddbe90af5a53",
+  "tokenizer_version": "0.12.0",
+  "scope": "Deterministic source, context and oracle measurements only; no model calls, tokens per independently successful model edit, or new runtime-speed claim.",
+  "fixed": {
+    "search": {
+      "counts": {
+        "o200k_base": {
+          "before": {
+            "whole_model": 512,
+            "focused_model": 472,
+            "whole_full": 648,
+            "focused_full": 603,
+            "application": 101,
+            "application_and_manifests": 142
+          },
+          "after": {
+            "whole_model": 512,
+            "focused_model": 472,
+            "whole_full": 648,
+            "focused_full": 603,
+            "application": 101,
+            "application_and_manifests": 142
+          },
+          "comparable_plain": {
+            "Niral": 388,
+            "Python": 275,
+            "JavaScript": 336,
+            "Rust": 334,
+            "C++": 373,
+            "C": 526,
+            "Go": 336,
+            "new_Niral": 311
+          }
+        },
+        "cl100k_base": {
+          "before": {
+            "whole_model": 509,
+            "focused_model": 470,
+            "whole_full": 645,
+            "focused_full": 602,
+            "application": 102,
+            "application_and_manifests": 143
+          },
+          "after": {
+            "whole_model": 509,
+            "focused_model": 470,
+            "whole_full": 645,
+            "focused_full": 602,
+            "application": 102,
+            "application_and_manifests": 143
+          },
+          "comparable_plain": {
+            "Niral": 386,
+            "Python": 274,
+            "JavaScript": 332,
+            "Rust": 332,
+            "C++": 370,
+            "C": 521,
+            "Go": 335,
+            "new_Niral": 311
+          }
+        }
+      },
+      "before_image_oracle": {
+        "scalar_outputs": 900,
+        "output_sha256": "f763a4182940efaf8b199f1d4bacc1b87b2dabc9f105465a902dfacead363591",
+        "source_packed_images": {
+          "search": {
+            "bytes": 107096,
+            "sha256": "b2e29f5113aa20dc2c685a6e48d43eb2cf07a67829f036600a8df698bbcf06db"
+          }
+        }
+      },
+      "oracle": {
+        "scalar_outputs": 900,
+        "output_sha256": "f763a4182940efaf8b199f1d4bacc1b87b2dabc9f105465a902dfacead363591",
+        "source_packed_images": {
+          "search": {
+            "bytes": 107096,
+            "sha256": "b2e29f5113aa20dc2c685a6e48d43eb2cf07a67829f036600a8df698bbcf06db"
+          }
+        }
+      },
+      "focused_ids": [
+        "app.@21",
+        "app.@22",
+        "app.@31",
+        "app.@32",
+        "app.@51",
+        "app.@52"
+      ],
+      "source_packed_relocation": {
+        "file_count": 12,
+        "snapshot_sha256": "450b18bb6048f2e3c532fcb3092f88c97951be8665619bfbf446cac8215a00ad",
+        "packed_sha256": {
+          "search.nproj": "d7f110bc22f94137f2e2227fd2044d29bace707d5e1e056791b26b70661cb5d4"
+        }
+      }
+    },
+    "signal": {
+      "counts": {
+        "o200k_base": {
+          "before": {
+            "whole_model": 645,
+            "focused_model": 588,
+            "whole_full": 814,
+            "focused_full": 758,
+            "application": 207,
+            "application_and_manifests": 248
+          },
+          "after": {
+            "whole_model": 667,
+            "focused_model": 610,
+            "whole_full": 834,
+            "focused_full": 778,
+            "application": 199,
+            "application_and_manifests": 240
+          },
+          "comparable_plain": {
+            "Niral": 488,
+            "Python": 333,
+            "JavaScript": 375,
+            "Rust": 419,
+            "C++": 531,
+            "C": 634,
+            "Go": 439,
+            "new_Niral": 425
+          }
+        },
+        "cl100k_base": {
+          "before": {
+            "whole_model": 636,
+            "focused_model": 582,
+            "whole_full": 805,
+            "focused_full": 753,
+            "application": 205,
+            "application_and_manifests": 246
+          },
+          "after": {
+            "whole_model": 659,
+            "focused_model": 605,
+            "whole_full": 826,
+            "focused_full": 774,
+            "application": 198,
+            "application_and_manifests": 239
+          },
+          "comparable_plain": {
+            "Niral": 481,
+            "Python": 331,
+            "JavaScript": 371,
+            "Rust": 415,
+            "C++": 524,
+            "C": 631,
+            "Go": 436,
+            "new_Niral": 421
+          }
+        }
+      },
+      "before_image_oracle": {
+        "scalar_outputs": 784,
+        "output_sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918",
+        "source_packed_images": {
+          "signal": {
+            "bytes": 45656,
+            "sha256": "f3f2ebebec4a1e8e68b47ea375f26f2cbe2fcb6e75c7369e16ac82d31081970d"
+          }
+        }
+      },
+      "oracle": {
+        "scalar_outputs": 784,
+        "output_sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918",
+        "source_packed_images": {
+          "signal": {
+            "bytes": 45656,
+            "sha256": "ad2c17a729b300deadd0d9a29b72146aeef0c66623698dd380cb6610b7506976"
+          }
+        }
+      },
+      "focused_ids": [
+        "app.@1",
+        "app.@2",
+        "app.@4",
+        "app.@5"
+      ],
+      "source_packed_relocation": {
+        "file_count": 12,
+        "snapshot_sha256": "e13a37f786dbdbacd2aa4b3cf850be68230dd7e2075ae9fbb46f267f551c890b",
+        "packed_sha256": {
+          "signal.nproj": "0938ef026883c08a58c9cfb00b8e043f8e1380c0a7f9cdb52e432097e0d4dc08"
+        }
+      }
+    },
+    "air": {
+      "counts": {
+        "o200k_base": {
+          "before": {
+            "whole_model": 619,
+            "focused_model": 611,
+            "whole_full": 783,
+            "focused_full": 780,
+            "application": 209,
+            "application_and_manifests": 388
+          },
+          "after": {
+            "whole_model": 640,
+            "focused_model": 632,
+            "whole_full": 802,
+            "focused_full": 799,
+            "application": 194,
+            "application_and_manifests": 373
+          },
+          "comparable_plain": {
+            "Niral": 563,
+            "Python": 352,
+            "JavaScript": 411,
+            "Rust": 468,
+            "C++": 525,
+            "C": 560,
+            "Go": 424,
+            "new_Niral": 573
+          }
+        },
+        "cl100k_base": {
+          "before": {
+            "whole_model": 616,
+            "focused_model": 608,
+            "whole_full": 780,
+            "focused_full": 778,
+            "application": 206,
+            "application_and_manifests": 384
+          },
+          "after": {
+            "whole_model": 642,
+            "focused_model": 634,
+            "whole_full": 804,
+            "focused_full": 802,
+            "application": 195,
+            "application_and_manifests": 373
+          },
+          "comparable_plain": {
+            "Niral": 565,
+            "Python": 350,
+            "JavaScript": 412,
+            "Rust": 469,
+            "C++": 524,
+            "C": 559,
+            "Go": 425,
+            "new_Niral": 574
+          }
+        }
+      },
+      "before_image_oracle": {
+        "scalar_outputs": 64,
+        "output_sha256": "f326934bace10cd5d1a3a864d696749311afee291ae9318de1ea63cd7ff0c32f",
+        "source_packed_images": {
+          "report": {
+            "bytes": 12888,
+            "sha256": "66480ea741d535b9436696330e0f219090220de4e571b7d7fd58ba08f89f5411"
+          },
+          "calibrate": {
+            "bytes": 12888,
+            "sha256": "dc945f96d4664b44bdf7bee29bf0d912745019621949c3cca28241c913657a5b"
+          }
+        }
+      },
+      "oracle": {
+        "scalar_outputs": 64,
+        "output_sha256": "f326934bace10cd5d1a3a864d696749311afee291ae9318de1ea63cd7ff0c32f",
+        "source_packed_images": {
+          "report": {
+            "bytes": 12888,
+            "sha256": "55f964a29d3617066d0337db38d9d22a59e581303fd4d18590bf8fd4baf2cf45"
+          },
+          "calibrate": {
+            "bytes": 12888,
+            "sha256": "abd843e0e28480ac258c4f5b45001a2d3d279cf7a380fea93d93182a5e79f39e"
+          }
+        }
+      },
+      "focused_ids": [
+        "calibrate.@1",
+        "levels.@1",
+        "levels.@2",
+        "math.@1",
+        "report.@1",
+        "report.@2",
+        "trends.@1",
+        "trends.@2"
+      ],
+      "source_packed_relocation": {
+        "file_count": 18,
+        "snapshot_sha256": "5f95fb50c8b89580e97f05a6392ebb876c26b7fb975bb15d338c88b57c55fe67",
+        "packed_sha256": {
+          "report.nproj": "e6184a35c58c2657dc9fddefd293e4246bb39dca3bf9fae5bc1848d0f250759c",
+          "calibrate.nproj": "46169f36515260027211019370c1b07d9dc8a16e4262b2064d9e442af8691589"
+        }
+      },
+      "capped_oracle": {
+        "scalar_outputs": 64,
+        "output_sha256": "ec4442ffea29cb7895673f692b1f52bb061638024fd99a7aa52724ed9b699931",
+        "source_packed_images": {
+          "report": {
+            "bytes": 12888,
+            "sha256": "4cd0e72eb2e32ac01ba6719989155f52fe41906e7daebc4fc4c17dfc449457d3"
+          },
+          "calibrate": {
+            "bytes": 12888,
+            "sha256": "86837fcd6859a86e20e10c536421862a5824d4e6eee3b3d3e56d03549f57a338"
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "o200k_base": {
+      "before": {
+        "whole_model": 1776,
+        "focused_model": 1671,
+        "whole_full": 2245,
+        "focused_full": 2141,
+        "application": 517,
+        "application_and_manifests": 778
+      },
+      "after": {
+        "whole_model": 1819,
+        "focused_model": 1714,
+        "whole_full": 2284,
+        "focused_full": 2180,
+        "application": 494,
+        "application_and_manifests": 755
+      },
+      "comparable_plain": {
+        "Niral": 1439,
+        "Python": 960,
+        "JavaScript": 1122,
+        "Rust": 1221,
+        "C++": 1429,
+        "C": 1720,
+        "Go": 1199,
+        "new_Niral": 1309
+      }
+    },
+    "cl100k_base": {
+      "before": {
+        "whole_model": 1761,
+        "focused_model": 1660,
+        "whole_full": 2230,
+        "focused_full": 2133,
+        "application": 513,
+        "application_and_manifests": 773
+      },
+      "after": {
+        "whole_model": 1810,
+        "focused_model": 1709,
+        "whole_full": 2275,
+        "focused_full": 2178,
+        "application": 495,
+        "application_and_manifests": 755
+      },
+      "comparable_plain": {
+        "Niral": 1432,
+        "Python": 955,
+        "JavaScript": 1115,
+        "Rust": 1216,
+        "C++": 1418,
+        "C": 1711,
+        "Go": 1196,
+        "new_Niral": 1306
+      }
+    }
+  },
+  "independent": {
+    "task": "Edit calibrate so bias is added before gain is applied. Keep both function signatures and weighted unchanged. Return a complete replacement declaration only. Inputs are equal-length signed integer readings and weights; all inputs and intermediates fit exactly in 32 signed bits. Empty arrays are valid. Return a fresh array; do not mutate inputs.\n",
+    "dataset_seed": 60401,
+    "cases": 24,
+    "counts": {
+      "loop": {
+        "o200k_base": {
+          "application": 91,
+          "whole_input": 287,
+          "focused_input": 248,
+          "edited_declaration_output": 49,
+          "whole_plus_scripted_edit": 338,
+          "focused_plus_scripted_edit": 299,
+          "same_plain_whole": 161,
+          "same_plain_focused": 122
+        },
+        "cl100k_base": {
+          "application": 88,
+          "whole_input": 284,
+          "focused_input": 247,
+          "edited_declaration_output": 48,
+          "whole_plus_scripted_edit": 334,
+          "focused_plus_scripted_edit": 297,
+          "same_plain_whole": 158,
+          "same_plain_focused": 121
+        }
+      },
+      "new": {
+        "o200k_base": {
+          "application": 59,
+          "whole_input": 305,
+          "focused_input": 260,
+          "edited_declaration_output": 28,
+          "whole_plus_scripted_edit": 335,
+          "focused_plus_scripted_edit": 290,
+          "same_plain_whole": 129,
+          "same_plain_focused": 102
+        },
+        "cl100k_base": {
+          "application": 58,
+          "whole_input": 304,
+          "focused_input": 260,
+          "edited_declaration_output": 28,
+          "whole_plus_scripted_edit": 334,
+          "focused_plus_scripted_edit": 290,
+          "same_plain_whole": 128,
+          "same_plain_focused": 102
+        }
+      },
+      "Python": {
+        "o200k_base": {
+          "application": 44,
+          "whole_input": 113,
+          "focused_input": 91,
+          "edited_declaration_output": 23,
+          "whole_plus_scripted_edit": 138,
+          "focused_plus_scripted_edit": 116,
+          "same_plain_whole": 113,
+          "same_plain_focused": 91
+        },
+        "cl100k_base": {
+          "application": 44,
+          "whole_input": 113,
+          "focused_input": 91,
+          "edited_declaration_output": 23,
+          "whole_plus_scripted_edit": 138,
+          "focused_plus_scripted_edit": 116,
+          "same_plain_whole": 113,
+          "same_plain_focused": 91
+        }
+      },
+      "Rust": {
+        "o200k_base": {
+          "application": 81,
+          "whole_input": 150,
+          "focused_input": 111,
+          "edited_declaration_output": 44,
+          "whole_plus_scripted_edit": 196,
+          "focused_plus_scripted_edit": 157,
+          "same_plain_whole": 150,
+          "same_plain_focused": 111
+        },
+        "cl100k_base": {
+          "application": 81,
+          "whole_input": 150,
+          "focused_input": 111,
+          "edited_declaration_output": 44,
+          "whole_plus_scripted_edit": 196,
+          "focused_plus_scripted_edit": 157,
+          "same_plain_whole": 150,
+          "same_plain_focused": 111
+        }
+      },
+      "JavaScript": {
+        "o200k_base": {
+          "application": 53,
+          "whole_input": 123,
+          "focused_input": 93,
+          "edited_declaration_output": 25,
+          "whole_plus_scripted_edit": 150,
+          "focused_plus_scripted_edit": 120,
+          "same_plain_whole": 123,
+          "same_plain_focused": 93
+        },
+        "cl100k_base": {
+          "application": 53,
+          "whole_input": 122,
+          "focused_input": 92,
+          "edited_declaration_output": 25,
+          "whole_plus_scripted_edit": 149,
+          "focused_plus_scripted_edit": 119,
+          "same_plain_whole": 122,
+          "same_plain_focused": 92
+        }
+      }
+    },
+    "oracles": {
+      "loop": [
+        {
+          "outputs": 520,
+          "output_sha256": "13278cd066ed31ebcae3bcb07303aea6a5695bbfbd52e0754e6ef5d0b18d0400"
+        },
+        {
+          "outputs": 520,
+          "output_sha256": "f85025fb6303b5bb3076938551a581e67cfddfd2f2c3ee891b96f7a7d8282cc9"
+        }
+      ],
+      "new": [
+        {
+          "outputs": 520,
+          "output_sha256": "13278cd066ed31ebcae3bcb07303aea6a5695bbfbd52e0754e6ef5d0b18d0400"
+        },
+        {
+          "outputs": 520,
+          "output_sha256": "f85025fb6303b5bb3076938551a581e67cfddfd2f2c3ee891b96f7a7d8282cc9"
+        }
+      ],
+      "Python": [
+        {
+          "outputs": 520,
+          "output_sha256": "13278cd066ed31ebcae3bcb07303aea6a5695bbfbd52e0754e6ef5d0b18d0400"
+        },
+        {
+          "outputs": 520,
+          "output_sha256": "f85025fb6303b5bb3076938551a581e67cfddfd2f2c3ee891b96f7a7d8282cc9"
+        }
+      ],
+      "Rust": [
+        {
+          "outputs": 520,
+          "output_sha256": "13278cd066ed31ebcae3bcb07303aea6a5695bbfbd52e0754e6ef5d0b18d0400"
+        },
+        {
+          "outputs": 520,
+          "output_sha256": "f85025fb6303b5bb3076938551a581e67cfddfd2f2c3ee891b96f7a7d8282cc9"
+        }
+      ],
+      "JavaScript": [
+        {
+          "outputs": 520,
+          "output_sha256": "13278cd066ed31ebcae3bcb07303aea6a5695bbfbd52e0754e6ef5d0b18d0400"
+        },
+        {
+          "outputs": 520,
+          "output_sha256": "f85025fb6303b5bb3076938551a581e67cfddfd2f2c3ee891b96f7a7d8282cc9"
+        }
+      ]
+    },
+    "scope": "Each hidden driver executed before/after; CLI guarded patch for Niral. Other languages assume known syntax; no language-specific card. Scripted full declaration size is NOT measured model output."
+  },
+  "classifier": {
+    "task": "Edit winner so tied maximum logits choose the last index instead of the first. Preserve empty output -1, all stages, function signatures and callers. Return the entire replacement declaration. Inputs have matching dimensions and bounded integer values; all intermediates fit signed 64-bit.\n",
+    "samples": 24,
+    "seed": 673,
+    "modes": {
+      "loop": {
+        "counts": {
+          "o200k_base": {
+            "application": 360,
+            "whole_input": 541,
+            "focused_input": 541,
+            "edited_declaration_output": 48,
+            "whole_input_plus_edit": 589,
+            "focused_input_plus_edit": 589
+          },
+          "cl100k_base": {
+            "application": 353,
+            "whole_input": 534,
+            "focused_input": 534,
+            "edited_declaration_output": 47,
+            "whole_input_plus_edit": 581,
+            "focused_input_plus_edit": 581
+          }
+        },
+        "oracle": {
+          "original": {
+            "outputs": 405,
+            "output_sha256": "cee2d7267dd37f88bc9400c68a8e8161e4812dccb3cc7fc73c5dffeed7ff78ba",
+            "image_sha256": "e48157109a0f81170ad08cb4a93f8512c0e7cf3ffcca484cf9462669010fd5aa",
+            "changed_tied_samples": 5
+          },
+          "edited": {
+            "outputs": 405,
+            "output_sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "image_sha256": "7d4475a5d2ab0c806d658db3a6d3021afe5bfac28bfd233f51877308dc92823e",
+            "changed_tied_samples": 5
+          }
+        }
+      },
+      "new": {
+        "counts": {
+          "o200k_base": {
+            "application": 284,
+            "whole_input": 529,
+            "focused_input": 529,
+            "edited_declaration_output": 44,
+            "whole_input_plus_edit": 573,
+            "focused_input_plus_edit": 573
+          },
+          "cl100k_base": {
+            "application": 281,
+            "whole_input": 526,
+            "focused_input": 526,
+            "edited_declaration_output": 44,
+            "whole_input_plus_edit": 570,
+            "focused_input_plus_edit": 570
+          }
+        },
+        "oracle": {
+          "original": {
+            "outputs": 405,
+            "output_sha256": "cee2d7267dd37f88bc9400c68a8e8161e4812dccb3cc7fc73c5dffeed7ff78ba",
+            "image_sha256": "eed54cb2373d49835a6998b28bc81fd098544810d5f5cd4762f08bb0e05db9b0",
+            "changed_tied_samples": 5
+          },
+          "edited": {
+            "outputs": 405,
+            "output_sha256": "edfae7d328587458b17b72aa2842d7ae8ecb483e0bcd656ea0d3565ee50a067e",
+            "image_sha256": "ae78809ec83924d4dfe322f06441f04c2571b4edd41e6af086cf16e81e7f593d",
+            "changed_tied_samples": 5
+          }
+        }
+      }
+    },
+    "scope": "Integer inference stages plus one scripted CLI patch. Not a training, accuracy, runtime, physical GPU or model-token benchmark."
+  },
+  "controls": {
+    "parent": "b6e6c476693d01bc426d512c794bddbe90af5a53",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+    "old_native_and_packed_identical": 46,
+    "additional_eight_worker_images_identical": 16,
+    "validated_shaders": [
+      {
+        "source": "benchmarks/compact-input/image.nr",
+        "bytes": 5700,
+        "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+      },
+      {
+        "source": "benchmarks/volume-rays/volume.nr",
+        "bytes": 12368,
+        "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+      }
+    ],
+    "checked_programs": {
+      "typed-particles": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+          },
+          "-O3": {
+            "bytes": 12888,
+            "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+          }
+        },
+        "packed_bytes": 301,
+        "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.5",
+          "-4",
+          "1.5",
+          "-4",
+          "2.5",
+          "-4",
+          "4.5"
+        ],
+        "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+      },
+      "owned-meter": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+          },
+          "-O3": {
+            "bytes": 8792,
+            "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+          }
+        },
+        "packed_bytes": 186,
+        "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+        "output": [
+          "0",
+          "7",
+          "10",
+          "13",
+          "318"
+        ],
+        "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+      }
+    },
+    "native_stage1": {
+      "bytes": 79227,
+      "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+      "source_and_packed_match_shipped": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+a,b,c,d,e:=0;
+for r in 256{
+ total,large,index,longest,diff,best,streak,prev:=0;
+ best=-1;seed:=r%101;
+ for j in 1024{
+  x:=(j*17+j*j%97+seed)%101;
+  total+=x;large+=i(x>=70);
+  top best,index:x,j;
+  ?x>=70{streak+=1;top longest:streak;}:{streak=0;}
+  ?j>0{?x>=prev:diff+=x-prev;:diff+=prev-x;}
+  prev=x;
+ }
+ a+=total;b+=large;c+=index;d+=longest;e+=diff;
+}
+!a,b,c,d,e;

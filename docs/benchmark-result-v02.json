@@ -1,0 +1,35 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "c_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "rust_compiler": null,
+  "steps": 40000000,
+  "same_output": "2130921808",
+  "runs_per_language": 7,
+  "median_runtime_ms": {
+    "niral": 210.49,
+    "c": 170.13
+  },
+  "source_storage": {
+    "niral_text": {
+      "bytes": 97,
+      "gzip_bytes": 103
+    },
+    "niral_binary_ast": {
+      "bytes": 65,
+      "gzip_bytes": 86
+    },
+    "c_source": {
+      "bytes": 345,
+      "gzip_bytes": 226
+    },
+    "rust_source": {
+      "bytes": 239,
+      "gzip_bytes": 173
+    }
+  },
+  "native_executable_bytes": {
+    "niral": 8640,
+    "c": 15960
+  },
+  "note": "Single scalar workload. Includes process startup, excludes compilation. No claim about other programs or LLM tokens."
+}

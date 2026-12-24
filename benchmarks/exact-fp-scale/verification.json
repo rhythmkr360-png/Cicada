@@ -1,0 +1,175 @@
+{
+  "baseline_commit": "8b81181989fec68d389c298b35738340976cd626",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "full_suite": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "initial": {
+      "pass": 214,
+      "skip": 0,
+      "elapsed_seconds": 71.04
+    },
+    "final": {
+      "pass": 214,
+      "skip": 0,
+      "elapsed_seconds": 73.406
+    },
+    "prior_tests": 206,
+    "new_tests": 8,
+    "validation_enabled": true,
+    "Vulkan_adapter": "software Mesa llvmpipe; no physical GPU timed"
+  },
+  "focused": {
+    "command": "python3 -m unittest discover -s tests -p test_exact_fp_scales.py -v",
+    "result": {
+      "pass": 8,
+      "skip": 0,
+      "elapsed_seconds": 1.096
+    },
+    "eligible_divisor_words_checked": 4090,
+    "dynamic_results_compared_to_independent_integer_oracle": 24984,
+    "rounding_modes_at_runtime": 4,
+    "denormal_modes_at_runtime": 2,
+    "direct_comparison": "Native optimized vs disabled, raw IEEE bytes. Additional round-mode witnesses distinguish upward, downward, nearest and flush settings where relevant."
+  },
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  },
+  "compatibility": {
+    "historical_native_binaries_byte_identical": 28,
+    "historical_groups": [
+      "mixed_x21_x22_x23_identity",
+      "ordinary_identity",
+      "x21_identity",
+      "x22_identity",
+      "x23_identity"
+    ],
+    "direct_previous_checkout": true,
+    "unchanged_integer_spirv": {
+      "source": "benchmarks/compact-input/image.nr",
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+    },
+    "unchanged_source_and_packed_volume_spirv": {
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+    },
+    "command": "python3 benchmarks/volume-rays/verify_compat.py --baseline ../niral-previous --output compat.json"
+  },
+  "benchmarks": {
+    "two_affinities": [
+      [
+        8
+      ],
+      [
+        5
+      ]
+    ],
+    "paired_rounds_each": 36,
+    "all_six_ablation_executables_match_previous_compiler": true,
+    "controls_with_identical_binaries": [
+      "gradient",
+      "grayscale",
+      "helmet"
+    ],
+    "verified_volume_poses": 6,
+    "verified_volume_pixels_per_implementation": 221184,
+    "verified_exposure_bytes": 587776,
+    "verified_sphere_floor_ray_pixels": 230400,
+    "matched_helmet_synthetic_depth_edge_controls": true,
+    "static_lowering_counts": {
+      "volume": 4,
+      "gradient": 0,
+      "grayscale": 0,
+      "helmet": 0,
+      "rays": 22,
+      "row_tone": 1
+    }
+  },
+  "separate_rejected_or_deferred_pilots": {
+    "rematerialized_operands": {
+      "description": "Codegen around clobbering floating operands: rematerialize literal or non-overwritten variable lhs; otherwise save lhs only; use register rhs. Candidate not shipped.",
+      "prior_static_sample_loop_frame_reference_instructions": 9,
+      "candidate_static_sample_loop_frame_reference_instructions": 1,
+      "paired_new_over_old_volume": [
+        0.9799269485240528,
+        0.9191597215744943
+      ],
+      "paired_new_over_old_row_exposure": [
+        0.9837113487076535,
+        0.987488550813614
+      ],
+      "paired_new_over_old_sphere_floor_rays": [
+        1.0146874578105212,
+        0.9891691847599859
+      ],
+      "interpretation": "Smaller, variable timing change relative to exact scales. No default alteration of clobber or evaluation policy."
+    },
+    "zero_before_integer_to_double": {
+      "method": "12 shuffled process samples after two warmups per contender on CPU 8 and CPU 5. Values are median ms [volume frame, exposure whole process]. Exploratory only.",
+      "variants": {
+        "00": "previous",
+        "10": "exact scales only",
+        "01": "zero XMM before conversion only",
+        "11": "both"
+      },
+      "medians": {
+        "8": {
+          "00": [
+            12.4165,
+            3.7509
+          ],
+          "10": [
+            10.1635,
+            3.2706
+          ],
+          "01": [
+            12.1479,
+            3.8746
+          ],
+          "11": [
+            10.4663,
+            3.669
+          ]
+        },
+        "5": {
+          "00": [
+            12.4461,
+            3.8426
+          ],
+          "10": [
+            10.8516,
+            3.5524
+          ],
+          "01": [
+            12.8528,
+            4.0664
+          ],
+          "11": [
+            11.706,
+            3.5516
+          ]
+        }
+      },
+      "interpretation": "Zero-before-conversion was not a repeatable standalone benefit. It is not part of the change."
+    }
+  },
+  "limitations": [
+    "CPU measurements on one Linux x86-64 host. No physical GPU or Windows execution.",
+    "Ordinary ray-tracer speed changed little in the repeat. Rust and C++ remain faster on the volume workload.",
+    "Only the Python-hosted optimizing native compiler changed. Stage1 and shader codegen are untouched. No end-to-end AI edit/token claim."
+  ]
+}

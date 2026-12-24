@@ -1,0 +1,15 @@
+{
+  "0":"entry point: print examples and exit",
+  "1":"add two signed 64-bit integers",
+  "2":"triangular sum for a nonnegative integer",
+  "3":"Euclidean greatest common divisor for positive inputs",
+  "4":"recursive Fibonacci for small nonnegative inputs",
+  "5":"multiply two doubles",
+  "100":"addition regression",
+  "101":"triangular sum regression",
+  "102":"GCD regression",
+  "103":"Fibonacci regression",
+  "104":"floating multiplication regression",
+  "105":"boolean short-circuit regression",
+  "106":"integer wrapping regression"
+}

@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "name": "std",
+  "version": "0.1.0",
+  "modules": {
+    "std_arrays": "arrays.nmod",
+    "std_numbers": "numbers.nmod"
+  }
+}

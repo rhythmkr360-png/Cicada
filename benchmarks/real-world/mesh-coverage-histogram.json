@@ -1,0 +1,67 @@
+{
+  "helmet": {
+    "mesh_sha256": "330120bacc92124591937dbbd21446e5e3c3d1576f7d584d2b3efc427d9b2e9f",
+    "kinds": {
+      "triangles": 284166,
+      "empty": 51429,
+      "multi": 202886,
+      "single": 28569,
+      "single_covered": 8888,
+      "single_uncovered": 19681,
+      "degenerate": 1282
+    },
+    "width_buckets": {
+      "1": {
+        "triangles": 85049,
+        "candidate_pixels": 223997,
+        "rows": 223997
+      },
+      "2": {
+        "triangles": 92859,
+        "candidate_pixels": 713406,
+        "rows": 296419
+      },
+      "4": {
+        "triangles": 46861,
+        "candidate_pixels": 854898,
+        "rows": 176233
+      },
+      "8": {
+        "triangles": 4977,
+        "candidate_pixels": 357852,
+        "rows": 35911
+      },
+      "16": {
+        "triangles": 1029,
+        "candidate_pixels": 325752,
+        "rows": 14359
+      },
+      "32": {
+        "triangles": 680,
+        "candidate_pixels": 1556539,
+        "rows": 20021
+      }
+    }
+  },
+  "terrain": {
+    "mesh_sha256": "819401b99e93bea14257a80d4a3449b76afbed87e4c6e6882bc0613e653fc1a2",
+    "kinds": {
+      "triangles": 98304,
+      "multi": 96740,
+      "empty": 1515,
+      "degenerate": 49
+    },
+    "width_buckets": {
+      "2": {
+        "triangles": 14895,
+        "candidate_pixels": 174390,
+        "rows": 58130
+      },
+      "4": {
+        "triangles": 81845,
+        "candidate_pixels": 1302087,
+        "rows": 276073
+      }
+    }
+  }
+}

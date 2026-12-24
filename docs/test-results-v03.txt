@@ -1,0 +1,38 @@
+test_c_backend_comparison (test_native_x64.NativeTest.test_c_backend_comparison) ... ok
+test_float_and_cast_edges (test_native_x64.NativeTest.test_float_and_cast_edges) ... ok
+test_freestanding (test_native_x64.NativeTest.test_freestanding) ... ok
+test_linux_elf_header (test_native_x64.NativeTest.test_linux_elf_header) ... ok
+test_no_toolchain (test_native_x64.NativeTest.test_no_toolchain) ... ok
+test_optimized_integer_division (test_native_x64.NativeTest.test_optimized_integer_division) ... ok
+test_registers_across_calls (test_native_x64.NativeTest.test_registers_across_calls) ... ok
+test_windows_pe_header (test_native_x64.NativeTest.test_windows_pe_header) ... ok
+test_compilation_output_protection (test_niral.NiralTest.test_compilation_output_protection) ... ok
+test_demo_native (test_niral.NiralTest.test_demo_native) ... ok
+test_failure_test_exit (test_niral.NiralTest.test_failure_test_exit) ... ok
+test_index_and_dependencies (test_niral.NiralTest.test_index_and_dependencies) ... ok
+test_invalid_binary (test_niral.NiralTest.test_invalid_binary) ... ok
+test_lexical_scopes_and_casts (test_niral.NiralTest.test_lexical_scopes_and_casts) ... ok
+test_many_args (test_niral.NiralTest.test_many_args) ... ok
+test_order_short_circuit (test_niral.NiralTest.test_order_short_circuit) ... ok
+test_pack_roundtrip_exact (test_niral.NiralTest.test_pack_roundtrip_exact) ... ok
+test_packed_patch (test_niral.NiralTest.test_packed_patch) ... ok
+test_scope_and_types (test_niral.NiralTest.test_scope_and_types) ... ok
+test_targeted_patch (test_niral.NiralTest.test_targeted_patch) ... ok
+test_wrap_and_traps (test_niral.NiralTest.test_wrap_and_traps) ... ok
+test_constant_folding_and_dead_store (test_optimizer.OptimizeTest.test_constant_folding_and_dead_store) ... ok
+test_cse_and_invalidation (test_optimizer.OptimizeTest.test_cse_and_invalidation) ... ok
+test_inlining_does_not_duplicate_or_remove_effects (test_optimizer.OptimizeTest.test_inlining_does_not_duplicate_or_remove_effects) ... ok
+test_loop_counts_and_rotation (test_optimizer.OptimizeTest.test_loop_counts_and_rotation) ... ok
+test_optimizer_reports_machine_scheduling (test_optimizer.OptimizeTest.test_optimizer_reports_machine_scheduling) ... ok
+test_random_differential (test_optimizer.OptimizeTest.test_random_differential) ... ok
+test_range_invariant_and_fallback (test_optimizer.OptimizeTest.test_range_invariant_and_fallback) ... ok
+test_scope_known_values_and_branches (test_optimizer.OptimizeTest.test_scope_known_values_and_branches) ... ok
+test_signed_magic_math (test_optimizer.OptimizeTest.test_signed_magic_math) ... ok
+test_simd_float_and_integer_machine_code (test_optimizer.OptimizeTest.test_simd_float_and_integer_machine_code) ... ok
+test_simd_rejects_dependencies (test_optimizer.OptimizeTest.test_simd_rejects_dependencies) ... ok
+test_traps_and_shortcircuit_preserved (test_optimizer.OptimizeTest.test_traps_and_shortcircuit_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 4.488s
+
+OK

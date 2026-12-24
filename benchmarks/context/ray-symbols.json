@@ -1,0 +1,12 @@
+{
+  "1": {"name": "clamp", "params": ["value"], "returns": "value clamped to [0,1]"},
+  "2": {"name": "sqrt", "params": ["value"], "summary": "Scaled Newton square root; nonpositive input returns zero."},
+  "3": {"name": "sphere_hit", "params": ["origin_x", "origin_y", "origin_z", "dir_x", "dir_y", "dir_z", "center_x", "center_y", "center_z", "radius"], "returns": "closest positive hit distance, or 10000 for a miss"},
+  "4": {"name": "floor_to_int", "params": ["value"], "returns": "integer floor"},
+  "5": {"name": "pack_rgb", "params": ["red", "green", "blue"], "returns": "RGB24 with rounded, clamped channels"},
+  "9": {"name": "in_shadow", "params": ["x", "y", "z"], "returns": "true when a sphere blocks the fixed directional light"},
+  "10": {"name": "trace", "params": ["origin_x", "origin_y", "origin_z", "dir_x", "dir_y", "dir_z", "bounces"], "returns": "shaded RGB24 including optional reflection"},
+  "11": {"name": "camera_sample", "params": ["x", "y", "width", "height"], "returns": "one ray sample"},
+  "12": {"name": "pixel", "params": ["x", "y", "width", "height"], "returns": "four averaged subpixel samples as RGB24"},
+  "13": {"name": "render", "params": ["width", "height", "emit_pixels"], "returns": "rolling i64 framebuffer checksum"}
+}

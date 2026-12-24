@@ -1,0 +1,400 @@
+{
+  "schema": 2,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "host": {
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "logical_cpus_reported": 9,
+    "available_cpu_count": 1
+  },
+  "workload": "four spheres and checker plane, shadows, specular light, fog, one reflection bounce",
+  "sqrt_algorithm": "hardware",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "samples_per_pixel": 4,
+  "primary_rays": 3686400,
+  "threads": 1,
+  "gpu": false,
+  "timing_runs": 12,
+  "warmup_rounds": 2,
+  "compiler_versions": {
+    "Niral": "current checkout, Python-hosted direct x86-64 compiler",
+    "CC": "gcc (Debian 14.2.0-19) 14.2.0",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  },
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": {
+    "Niral_O3": [
+      "-O",
+      "3"
+    ],
+    "C_O3": [
+      "-std=c11",
+      "-O3",
+      "-march=x86-64",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-DNR_HW_SQRT",
+      "-fno-math-errno",
+      "-lm"
+    ],
+    "Rust_O3": [
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "target-cpu=x86-64",
+      "--cfg",
+      "nr_hw_sqrt"
+    ]
+  },
+  "compiler_commands": {
+    "C_O3": [
+      "gcc"
+    ],
+    "Rust_O3": [
+      "rustc"
+    ]
+  },
+  "compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "aa287df0fb758c4a9664330af657bd2791dc7f0ccca8247694aa9f12e58e0daf",
+    "niral.py": "8f062ee11ac50dca2074ac60e11ef7747a6101a398fe29089ea111ea6dec964e",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "2e54f1d9f1ba6f52686b04aa1650e18ab95fe881f06db313505cb34ca45b77c5",
+    "slot_reuse.py": "d10527c19ceb36c75d512629b7d6d4b9f3702e78bec72eccd85daa2b6b67d5b5",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "typed_x64.py": "2c4b8008daf1e474f75b8b58fbec8211ca36007d76ebd87380e2ef8a0f39eac0"
+  },
+  "source_sha256": {
+    "benchmark_harness": "8a84238ed19f48453d165941d3e6166117883b3fc4aac56a2a226461c9ba2422",
+    "niral_scene": "18496a86ef1c5d7d79677f3b7f55159c307b3db34272b8cd99d39e65ce901088",
+    "c_scene": "ae5763f7fa58c0372345001d3668f8766ebae41938a63e6bd233349dc0c82fed",
+    "niral_timed_entry": "4ba3cca95d73b740b760ea18cc5fe724be8d55aeb96e1df9f52dc724692f3409",
+    "rust_scene": "bee0721a5c341fa41e5ae6303f598d413ee0beafffdb9cddbd404ac72ff5e420"
+  },
+  "source_bytes": {
+    "Niral_text_with_entry": 4689,
+    "Niral_packed_ast": 3302,
+    "C_source_with_main": 5399,
+    "Rust_source_with_main": 6104
+  },
+  "exact_pixel_match": true,
+  "pixels_compared": 921600,
+  "verified_configurations": [
+    "Niral_O3",
+    "C_O3",
+    "Rust_O3"
+  ],
+  "baseline_exact_pixel_match": null,
+  "rgb24_sha256": "237928e6cd2e064ce8c410cc8cd05742c00f62310a87d3f7d2f636d76255b653",
+  "checksum_signed_i64": -7261908114201644051,
+  "historical_640x360_digest_checked": false,
+  "median_ms": {
+    "Niral_O3": 328.52259000000004,
+    "C_O3": 216.2723025,
+    "Rust_O3": 252.1906095
+  },
+  "measurements_ms": {
+    "Niral_O3": [
+      290.169244,
+      328.740965,
+      338.960895,
+      318.038997,
+      328.586138,
+      328.459042,
+      332.076932,
+      346.045895,
+      320.585198,
+      327.0707,
+      347.849637,
+      308.931342
+    ],
+    "C_O3": [
+      216.392079,
+      228.854373,
+      194.872943,
+      199.661772,
+      224.108169,
+      239.34579,
+      205.525884,
+      226.620904,
+      206.321392,
+      194.486244,
+      219.916857,
+      216.152526
+    ],
+    "Rust_O3": [
+      216.134605,
+      254.598156,
+      233.028277,
+      260.43964,
+      253.061875,
+      251.371424,
+      264.296859,
+      253.009795,
+      250.121659,
+      249.831863,
+      260.032051,
+      235.468091
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "Niral_O3",
+        "C_O3",
+        "Rust_O3"
+      ],
+      "ms": {
+        "Niral_O3": 290.169244,
+        "C_O3": 216.392079,
+        "Rust_O3": 216.134605
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "C_O3",
+        "Rust_O3",
+        "Niral_O3"
+      ],
+      "ms": {
+        "C_O3": 228.854373,
+        "Rust_O3": 254.598156,
+        "Niral_O3": 328.740965
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "Rust_O3",
+        "Niral_O3",
+        "C_O3"
+      ],
+      "ms": {
+        "Rust_O3": 233.028277,
+        "Niral_O3": 338.960895,
+        "C_O3": 194.872943
+      }
+    },
+    {
+      "round": 4,
+      "order": [
+        "Rust_O3",
+        "C_O3",
+        "Niral_O3"
+      ],
+      "ms": {
+        "Rust_O3": 260.43964,
+        "C_O3": 199.661772,
+        "Niral_O3": 318.038997
+      }
+    },
+    {
+      "round": 5,
+      "order": [
+        "Niral_O3",
+        "Rust_O3",
+        "C_O3"
+      ],
+      "ms": {
+        "Niral_O3": 328.586138,
+        "Rust_O3": 253.061875,
+        "C_O3": 224.108169
+      }
+    },
+    {
+      "round": 6,
+      "order": [
+        "C_O3",
+        "Niral_O3",
+        "Rust_O3"
+      ],
+      "ms": {
+        "C_O3": 239.34579,
+        "Niral_O3": 328.459042,
+        "Rust_O3": 251.371424
+      }
+    },
+    {
+      "round": 7,
+      "order": [
+        "Niral_O3",
+        "C_O3",
+        "Rust_O3"
+      ],
+      "ms": {
+        "Niral_O3": 332.076932,
+        "C_O3": 205.525884,
+        "Rust_O3": 264.296859
+      }
+    },
+    {
+      "round": 8,
+      "order": [
+        "C_O3",
+        "Rust_O3",
+        "Niral_O3"
+      ],
+      "ms": {
+        "C_O3": 226.620904,
+        "Rust_O3": 253.009795,
+        "Niral_O3": 346.045895
+      }
+    },
+    {
+      "round": 9,
+      "order": [
+        "Rust_O3",
+        "Niral_O3",
+        "C_O3"
+      ],
+      "ms": {
+        "Rust_O3": 250.121659,
+        "Niral_O3": 320.585198,
+        "C_O3": 206.321392
+      }
+    },
+    {
+      "round": 10,
+      "order": [
+        "Rust_O3",
+        "C_O3",
+        "Niral_O3"
+      ],
+      "ms": {
+        "Rust_O3": 249.831863,
+        "C_O3": 194.486244,
+        "Niral_O3": 327.0707
+      }
+    },
+    {
+      "round": 11,
+      "order": [
+        "Niral_O3",
+        "Rust_O3",
+        "C_O3"
+      ],
+      "ms": {
+        "Niral_O3": 347.849637,
+        "Rust_O3": 260.032051,
+        "C_O3": 219.916857
+      }
+    },
+    {
+      "round": 12,
+      "order": [
+        "C_O3",
+        "Niral_O3",
+        "Rust_O3"
+      ],
+      "ms": {
+        "C_O3": 216.152526,
+        "Niral_O3": 308.931342,
+        "Rust_O3": 235.468091
+      }
+    }
+  ],
+  "min_ms": {
+    "Niral_O3": 290.169244,
+    "C_O3": 194.486244,
+    "Rust_O3": 216.134605
+  },
+  "max_ms": {
+    "Niral_O3": 347.849637,
+    "C_O3": 239.34579,
+    "Rust_O3": 264.296859
+  },
+  "median_absolute_deviation_ms": {
+    "Niral_O3": 9.187848500000001,
+    "C_O3": 10.547510000000003,
+    "Rust_O3": 5.124494000000013
+  },
+  "equivalent_frames_per_second": {
+    "Niral_O3": 3.043930708083118,
+    "C_O3": 4.623800590461648,
+    "Rust_O3": 3.96525470152369
+  },
+  "to_C_runtime_ratio": {
+    "Niral_O3": 1.51902294562199,
+    "Rust_O3": 1.1660790891149828
+  },
+  "build_ms_single_run_including_startup": {
+    "Niral_O3": 257.364991,
+    "C_O3": 187.055121,
+    "Rust_O3": 233.428826
+  },
+  "executable_bytes": {
+    "Niral_O3": 21216,
+    "C_O3": 20184,
+    "Rust_O3": 4509104
+  },
+  "optimizer_report": {
+    "counts": {
+      "block_inlined_calls": 92,
+      "branchless_float_bounds": 22,
+      "constant_folds": 175,
+      "constant_propagations": 428,
+      "dead_stores": 223,
+      "direct_float_assignments": 197,
+      "direct_float_operations": 586,
+      "direct_register_comparisons": 36,
+      "external_float_preservations": 0,
+      "floating_register_slots": 25,
+      "floating_spills": 5,
+      "fused_branches": 38,
+      "fused_float_branches": 96,
+      "hardware_square_roots": 18,
+      "hoisted_constants": 0,
+      "hoisted_invariant_expressions": 3,
+      "inline_parameter_aliases": 162,
+      "inlined_calls": 3,
+      "interference_edges": 2556,
+      "ordered_compare_reversals": 46,
+      "register_abi_calls": 10,
+      "register_slots": 14,
+      "removed_branches": 2,
+      "removed_functions": 13,
+      "removed_jumps": 116,
+      "reused_invariant_expressions": 12,
+      "reused_local_slots": 183,
+      "rotated_loops": 4,
+      "shortened_branches": 254,
+      "specialized_calls": 2,
+      "specialized_functions": 2,
+      "specialized_literal_arguments": 6,
+      "strength_reductions": 25,
+      "zero_register_loads": 76
+    },
+    "executable_bytes": 21216,
+    "optimization_level": "3"
+  },
+  "measurement_scope": "Single-thread native render wall time including child process start, runtime CLI, checksum, one output line and exit; excludes compile, full RGB printing, validation and PNG encoding. Median build is not measured. All primary entries read dimensions and output mode at runtime. The optional historical baseline bakes them into separate binaries; not used in the Niral/Rust comparison. Source-byte figures are not token counts.",
+  "niral_to_rust_elapsed_ratio": 1.3026757445542398,
+  "paired_niral_to_rust_elapsed_ratios": [
+    1.342539497550612,
+    1.2912150274961145,
+    1.4545912597551411,
+    1.2211620204973406,
+    1.2984418850132997,
+    1.3066681835720517,
+    1.2564543266100638,
+    1.3677173842222194,
+    1.2817170623356533,
+    1.3091632751423705,
+    1.3377183145780747,
+    1.3119881368554518
+  ],
+  "paired_niral_faster_rounds": 0,
+  "capture_notes": "One CPU affinity (CPU index 8); local absolute rustc path replaced by its executable name. See compiler flags and pinned toolchain version."
+}

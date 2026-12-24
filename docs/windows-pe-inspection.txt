@@ -1,0 +1,79 @@
+
+bin/demo-win-x64.exe:     file format pei-x86-64
+
+Characteristics 0x23
+	relocations stripped
+	executable
+	large address aware
+
+Time/Date		Thu Jan  1 05:30:00 1970
+Magic			020b	(PE32+)
+MajorLinkerVersion	0
+MinorLinkerVersion	1
+SizeOfCode		0000000000000400
+SizeOfInitializedData	0000000000000200
+SizeOfUninitializedData	0000000000000000
+AddressOfEntryPoint	0000000000001281
+BaseOfCode		0000000000001000
+ImageBase		0000000140000000
+SectionAlignment	00001000
+FileAlignment		00000200
+MajorOSystemVersion	6
+MinorOSystemVersion	0
+MajorImageVersion	0
+MinorImageVersion	0
+MajorSubsystemVersion	6
+MinorSubsystemVersion	0
+Win32Version		00000000
+SizeOfImage		00003000
+SizeOfHeaders		00000200
+CheckSum		00000000
+Subsystem		00000003	(Windows CUI)
+DllCharacteristics	00000100
+					NX_COMPAT
+SizeOfStackReserve	0000000000400000
+SizeOfStackCommit	0000000000001000
+SizeOfHeapReserve	0000000000100000
+SizeOfHeapCommit	0000000000001000
+LoaderFlags		00000000
+NumberOfRvaAndSizes	00000010
+
+The Data Directory
+Entry 0 0000000000000000 00000000 Export Directory [.edata (or where ever we found it)]
+Entry 1 0000000000002000 0000003c Import Directory [parts of .idata]
+Entry 2 0000000000000000 00000000 Resource Directory [.rsrc]
+Entry 3 0000000000000000 00000000 Exception Directory [.pdata]
+Entry 4 0000000000000000 00000000 Security Directory
+Entry 5 0000000000000000 00000000 Base Relocation Directory [.reloc]
+Entry 6 0000000000000000 00000000 Debug Directory
+Entry 7 0000000000000000 00000000 Description Directory
+Entry 8 0000000000000000 00000000 Special Directory
+Entry 9 0000000000000000 00000000 Thread Storage Directory [.tls]
+Entry a 0000000000000000 00000000 Load Configuration Directory
+Entry b 0000000000000000 00000000 Bound Import Directory
+Entry c 00000000000020b8 00000030 Import Address Table Directory
+Entry d 0000000000000000 00000000 Delay Import Directory
+Entry e 0000000000000000 00000000 CLR Runtime Header
+Entry f 0000000000000000 00000000 Reserved
+
+There is an import table in .data at 0x140002000
+
+The Import Tables (interpreted .data section contents)
+ vma:            Hint    Time      Forward  DLL       First
+                 Table   Stamp     Chain    Name      Thunk
+ 00002000	00002078 00000000 00000000 0000206a 000020b8
+
+	DLL Name: msvcrt.dll
+	vma:     Ordinal  Hint  Member-Name  Bound-To
+	000020b8  <none>  0000  printf
+	000020c0  <none>  0000  exit
+
+ 00002014	000020a0 00000000 00000000 00002090 000020d0
+
+	DLL Name: kernel32.dll
+	vma:     Ordinal  Hint  Member-Name  Bound-To
+	000020d0  <none>  0000  GetStdHandle
+	000020d8  <none>  0000  WriteFile
+
+ 00002028	00000000 00000000 00000000 00000000 00000000
+

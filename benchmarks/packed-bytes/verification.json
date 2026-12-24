@@ -1,0 +1,499 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "comparison": "Matching whole CPU executable bytes against the actual prior native compiler, both with ablation and with default options. New SIMD intentionally changes the eligible grayscale executable; unchanged controls do not establish faster runtime. SPIR-V bytes/validation checked separately, not GPU timing.",
+  "baseline_commit": "4a928846f156338dcf3fe2df3af2cc1dc5a63c63",
+  "cpu_cases": [
+    {
+      "group": "ordinary_identity",
+      "source": "benchmarks/terrain/terrain.nr",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+      "disabled_matches_old": true,
+      "new_sha256": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+      "default_changed": false,
+      "old_bytes": 17576,
+      "new_bytes": 17576
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "benchmarks/alpha/unpremultiply.nr",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "daa370b53bb2f71eb8b937dcc2fec1a5e534c2a95381588977e135243d04c848",
+      "disabled_matches_old": true,
+      "new_sha256": "daa370b53bb2f71eb8b937dcc2fec1a5e534c2a95381588977e135243d04c848",
+      "default_changed": false,
+      "old_bytes": 13480,
+      "new_bytes": 13480
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "benchmarks/real-world/grayscale.nr",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556",
+      "disabled_matches_old": true,
+      "new_sha256": "576110f5a7b6bfc1326cd984264b870a7e18682868170195217e4b0b66b18531",
+      "default_changed": true,
+      "old_bytes": 9384,
+      "new_bytes": 9384
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/demo.nr",
+      "options": [
+        "-O",
+        "0"
+      ],
+      "old_sha256": "06bdd51fb0deefbf9fd741da163d2dec916b8b143dc0a9566c64a90d610799bd",
+      "disabled_matches_old": true,
+      "new_sha256": "06bdd51fb0deefbf9fd741da163d2dec916b8b143dc0a9566c64a90d610799bd",
+      "default_changed": false,
+      "old_bytes": 8640,
+      "new_bytes": 8640
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/exit42.nr",
+      "options": [
+        "-O",
+        "3",
+        "--freestanding"
+      ],
+      "old_sha256": "a3075234a66a4a0efc703b5e93591a337cee41854503cdf840257f1b829295be",
+      "disabled_matches_old": true,
+      "new_sha256": "a3075234a66a4a0efc703b5e93591a337cee41854503cdf840257f1b829295be",
+      "default_changed": false,
+      "old_bytes": 318,
+      "new_bytes": 318
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/benchmark-simd.nr",
+      "options": [
+        "-O",
+        "3",
+        "--target",
+        "windows-x64"
+      ],
+      "old_sha256": "a8a2442c6654c01c84a5ecd03b913e39c09a59e83809419a9fe846553ccc181f",
+      "disabled_matches_old": true,
+      "new_sha256": "a8a2442c6654c01c84a5ecd03b913e39c09a59e83809419a9fe846553ccc181f",
+      "default_changed": false,
+      "old_bytes": 1536,
+      "new_bytes": 1536
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "bootstrap/stage1.nr",
+      "options": [
+        "-O",
+        "2"
+      ],
+      "old_sha256": "4958b4004dc9fbdb005a599e9639921914a95b05b497b77298f79bab486c28db",
+      "disabled_matches_old": true,
+      "new_sha256": "4958b4004dc9fbdb005a599e9639921914a95b05b497b77298f79bab486c28db",
+      "default_changed": false,
+      "old_bytes": 42424,
+      "new_bytes": 42424
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/demo.nb",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "3cfbe05d348b20fd5781a53a1b26e05cb62067722838a432e9cbc0a4121de9cd",
+      "disabled_matches_old": true,
+      "new_sha256": "3cfbe05d348b20fd5781a53a1b26e05cb62067722838a432e9cbc0a4121de9cd",
+      "default_changed": false,
+      "old_bytes": 8640,
+      "new_bytes": 8640
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "options": [
+        "-O",
+        "0"
+      ],
+      "old_sha256": "d02d0233d1adc7527f6821c0211db35e4052f9b20f692b8fad22c8c7a317f435",
+      "disabled_matches_old": true,
+      "new_sha256": "d02d0233d1adc7527f6821c0211db35e4052f9b20f692b8fad22c8c7a317f435",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "options": [
+        "-O",
+        "1"
+      ],
+      "old_sha256": "ec18d91ef8d2a8e41c74fb4f1bef7d6895e80db207e329c1f434f07afa2856ae",
+      "disabled_matches_old": true,
+      "new_sha256": "ec18d91ef8d2a8e41c74fb4f1bef7d6895e80db207e329c1f434f07afa2856ae",
+      "default_changed": false,
+      "old_bytes": 14128,
+      "new_bytes": 14128
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "options": [
+        "-O",
+        "2"
+      ],
+      "old_sha256": "300bcf81174be30222ddaeb5a3440425c52e9722f007b20723a663c06ba8c3d8",
+      "disabled_matches_old": true,
+      "new_sha256": "300bcf81174be30222ddaeb5a3440425c52e9722f007b20723a663c06ba8c3d8",
+      "default_changed": false,
+      "old_bytes": 14128,
+      "new_bytes": 14128
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "ad54d633ec6378d20d15fcc1de88114a58ae7026776546c24e6b7bea60ec1166",
+      "disabled_matches_old": true,
+      "new_sha256": "ad54d633ec6378d20d15fcc1de88114a58ae7026776546c24e6b7bea60ec1166",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "options": [
+        "-O",
+        "s"
+      ],
+      "old_sha256": "ea02b536317465945888cc3f397d6524e5a6dc8ac6691041c1383b30578bdd28",
+      "disabled_matches_old": true,
+      "new_sha256": "ea02b536317465945888cc3f397d6524e5a6dc8ac6691041c1383b30578bdd28",
+      "default_changed": false,
+      "old_bytes": 14128,
+      "new_bytes": 14128
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "options": [
+        "-O",
+        "0"
+      ],
+      "old_sha256": "af5557f78d65d7c9157cf6b0588ff33f7a9a386416563955508f7b49e7e49504",
+      "disabled_matches_old": true,
+      "new_sha256": "af5557f78d65d7c9157cf6b0588ff33f7a9a386416563955508f7b49e7e49504",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "options": [
+        "-O",
+        "1"
+      ],
+      "old_sha256": "b7fb954b907ef0681209b763175a2079556628b20874952eef23a3f5567dea3e",
+      "disabled_matches_old": true,
+      "new_sha256": "b7fb954b907ef0681209b763175a2079556628b20874952eef23a3f5567dea3e",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "options": [
+        "-O",
+        "2"
+      ],
+      "old_sha256": "1a676652af64bdbfa68af59f83c35759848bb0d5493a19396dcd9a86a27e4dbd",
+      "disabled_matches_old": true,
+      "new_sha256": "1a676652af64bdbfa68af59f83c35759848bb0d5493a19396dcd9a86a27e4dbd",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "9a7c8de3268e291ebd88d85bb9e46d3160a7c42b4db2df09033a30ba81765ef7",
+      "disabled_matches_old": true,
+      "new_sha256": "9a7c8de3268e291ebd88d85bb9e46d3160a7c42b4db2df09033a30ba81765ef7",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "options": [
+        "-O",
+        "s"
+      ],
+      "old_sha256": "ddb09b9799c1b1b0744380ec8b43faf9cb9d3817e8ee714626adad566a5249ac",
+      "disabled_matches_old": true,
+      "new_sha256": "ddb09b9799c1b1b0744380ec8b43faf9cb9d3817e8ee714626adad566a5249ac",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "options": [
+        "-O",
+        "0"
+      ],
+      "old_sha256": "1fa292cd04fde85aaf9c1e99901c469ae2bc05e6ec8583cc0373a56a7d2e9f7b",
+      "disabled_matches_old": true,
+      "new_sha256": "1fa292cd04fde85aaf9c1e99901c469ae2bc05e6ec8583cc0373a56a7d2e9f7b",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "options": [
+        "-O",
+        "1"
+      ],
+      "old_sha256": "d907aeb5a964fface91432408cfaaff5d7905e06f75e70570414ea1f7cce3f06",
+      "disabled_matches_old": true,
+      "new_sha256": "d907aeb5a964fface91432408cfaaff5d7905e06f75e70570414ea1f7cce3f06",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "options": [
+        "-O",
+        "2"
+      ],
+      "old_sha256": "c891e8e973ac2f3d17623f2e30bf572ddfb64d5b73eeaf85464c66057115eff1",
+      "disabled_matches_old": true,
+      "new_sha256": "c891e8e973ac2f3d17623f2e30bf572ddfb64d5b73eeaf85464c66057115eff1",
+      "default_changed": false,
+      "old_bytes": 14128,
+      "new_bytes": 14128
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "3d5ffd85d6be6b98535648f4bd90f235d4f0ec91259950bd58d507a553777a2c",
+      "disabled_matches_old": true,
+      "new_sha256": "3d5ffd85d6be6b98535648f4bd90f235d4f0ec91259950bd58d507a553777a2c",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "options": [
+        "-O",
+        "s"
+      ],
+      "old_sha256": "28c22de12032cf6a78999dfc3e88ae63f1f4107a4a3d1974ced404133419054a",
+      "disabled_matches_old": true,
+      "new_sha256": "28c22de12032cf6a78999dfc3e88ae63f1f4107a4a3d1974ced404133419054a",
+      "default_changed": false,
+      "old_bytes": 18224,
+      "new_bytes": 18224
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "options": [
+        "-O",
+        "0"
+      ],
+      "old_sha256": "da98e434b5a25f520fd525b6a23daa54874e00ae4cf6d10a9702bed970a8e05d",
+      "disabled_matches_old": true,
+      "new_sha256": "da98e434b5a25f520fd525b6a23daa54874e00ae4cf6d10a9702bed970a8e05d",
+      "default_changed": false,
+      "old_bytes": 13464,
+      "new_bytes": 13464
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "options": [
+        "-O",
+        "1"
+      ],
+      "old_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1",
+      "disabled_matches_old": true,
+      "new_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1",
+      "default_changed": false,
+      "old_bytes": 13464,
+      "new_bytes": 13464
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "options": [
+        "-O",
+        "2"
+      ],
+      "old_sha256": "7d50a036358374f16444fb491677e59cf832e1544853390dda92023c604e056a",
+      "disabled_matches_old": true,
+      "new_sha256": "7d50a036358374f16444fb491677e59cf832e1544853390dda92023c604e056a",
+      "default_changed": false,
+      "old_bytes": 13464,
+      "new_bytes": 13464
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "options": [
+        "-O",
+        "3"
+      ],
+      "old_sha256": "bb693a64af1c96a6643e85797e334abd10b3990f8414b094589dd498861ba063",
+      "disabled_matches_old": true,
+      "new_sha256": "bb693a64af1c96a6643e85797e334abd10b3990f8414b094589dd498861ba063",
+      "default_changed": false,
+      "old_bytes": 9368,
+      "new_bytes": 9368
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "options": [
+        "-O",
+        "s"
+      ],
+      "old_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1",
+      "disabled_matches_old": true,
+      "new_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1",
+      "default_changed": false,
+      "old_bytes": 13464,
+      "new_bytes": 13464
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/volume-rays/volume.nr",
+      "options": [
+        "-O3"
+      ],
+      "old_sha256": "d5234fbf8d356386a7a4bf86e97e36a515e87e371807705da583614d8333d945",
+      "disabled_matches_old": true,
+      "new_sha256": "d5234fbf8d356386a7a4bf86e97e36a515e87e371807705da583614d8333d945",
+      "default_changed": false,
+      "old_bytes": 14128,
+      "new_bytes": 14128
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/bound-inlining/gradient.nr",
+      "options": [
+        "-O3"
+      ],
+      "old_sha256": "fb29e06c7b196fa31c312ff7e3de6effdfb134632426ebf895e5547b8a816f07",
+      "disabled_matches_old": true,
+      "new_sha256": "fb29e06c7b196fa31c312ff7e3de6effdfb134632426ebf895e5547b8a816f07",
+      "default_changed": false,
+      "old_bytes": 9384,
+      "new_bytes": 9384
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/typed-slots/row_tone.nr",
+      "options": [
+        "-O3"
+      ],
+      "old_sha256": "31ea644f3146b325dd35a4bcf5388b8fa7d88982ba9f2564c9c2a13b976802a2",
+      "disabled_matches_old": true,
+      "new_sha256": "31ea644f3146b325dd35a4bcf5388b8fa7d88982ba9f2564c9c2a13b976802a2",
+      "default_changed": false,
+      "old_bytes": 9384,
+      "new_bytes": 9384
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/loop-values/find-bytes.nr",
+      "options": [
+        "-O3"
+      ],
+      "old_sha256": "25902d428c7605d939ee9cb59b12c033ab394ceb1828c7073a6596edbf8c0041",
+      "disabled_matches_old": true,
+      "new_sha256": "25902d428c7605d939ee9cb59b12c033ab394ceb1828c7073a6596edbf8c0041",
+      "default_changed": false,
+      "old_bytes": 9384,
+      "new_bytes": 9384
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/real-world/earthquakes.nr",
+      "options": [
+        "-O3"
+      ],
+      "old_sha256": "e72919d747f88d674f0cc2b7a55f85df226e7d47cf5dff17e5aaecbf12f69c1e",
+      "disabled_matches_old": true,
+      "new_sha256": "e72919d747f88d674f0cc2b7a55f85df226e7d47cf5dff17e5aaecbf12f69c1e",
+      "default_changed": false,
+      "old_bytes": 9384,
+      "new_bytes": 9384
+    },
+    {
+      "group": "real_controls",
+      "source": "ray_scene_runtime_source",
+      "options": [
+        "-O3"
+      ],
+      "old_sha256": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c",
+      "disabled_matches_old": true,
+      "new_sha256": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c",
+      "default_changed": false,
+      "old_bytes": 21216,
+      "new_bytes": 21216
+    }
+  ],
+  "shaders": [
+    {
+      "source": "benchmarks/compact-input/image.nr",
+      "kernel": 2,
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299",
+      "identical_to_previous": true,
+      "spirv_val": "vulkan1.1"
+    },
+    {
+      "source": "benchmarks/volume-rays/volume.nr",
+      "kernel": 2,
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3",
+      "identical_to_previous": true,
+      "spirv_val": "vulkan1.1"
+    }
+  ],
+  "legacy_matrix_cases": 28
+}

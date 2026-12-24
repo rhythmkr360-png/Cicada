@@ -1,0 +1,9 @@
+{
+  "id": 16001,
+  "file": "numbers.nr",
+  "exports": {
+    "min_i64": 1,
+    "max_i64": 2,
+    "clamp_i64": 3
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "comparison": "same Niral -O3 compiler, reference vs optimized renderer",
+  "sqrt": "hardware",
+  "host": {
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "logical_cpus_reported": 9,
+    "available_cpu_count": 1
+  },
+  "width": 1280,
+  "height": 720,
+  "pixels_compared": 921600,
+  "samples_per_pixel": 4,
+  "exact_pixel_match": true,
+  "rgb24_sha256": "237928e6cd2e064ce8c410cc8cd05742c00f62310a87d3f7d2f636d76255b653",
+  "checksum_signed_i64": -7261908114201644051,
+  "compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "aa287df0fb758c4a9664330af657bd2791dc7f0ccca8247694aa9f12e58e0daf",
+    "niral.py": "8f062ee11ac50dca2074ac60e11ef7747a6101a398fe29089ea111ea6dec964e",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "2e54f1d9f1ba6f52686b04aa1650e18ab95fe881f06db313505cb34ca45b77c5",
+    "slot_reuse.py": "d10527c19ceb36c75d512629b7d6d4b9f3702e78bec72eccd85daa2b6b67d5b5",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "typed_x64.py": "2c4b8008daf1e474f75b8b58fbec8211ca36007d76ebd87380e2ef8a0f39eac0"
+  },
+  "scene_sources_sha256": {
+    "reference": "18496a86ef1c5d7d79677f3b7f55159c307b3db34272b8cd99d39e65ce901088",
+    "optimized": "8b3bdbd6b42506172cc5bbabbd18ba4905834bec0bcb8f8f1ca8681398ea53d5"
+  },
+  "warmup_rounds": 2,
+  "measurement": "single-thread native render including process start, arguments, checksum and exit; excludes builds, pixel verification and image I/O",
+  "median_ms": {
+    "reference": 366.73819849999995,
+    "optimized": 334.2037435
+  },
+  "optimized_elapsed_reduction_pct": 8.871302507638834,
+  "optimized_faster_rounds": 18,
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 344.741414,
+        "optimized": 304.317482
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 310.85487,
+        "reference": 331.071141
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 329.435226,
+        "optimized": 301.705258
+      }
+    },
+    {
+      "round": 4,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 309.27076,
+        "reference": 322.123562
+      }
+    },
+    {
+      "round": 5,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 346.692725,
+        "optimized": 316.807481
+      }
+    },
+    {
+      "round": 6,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 343.767268,
+        "reference": 375.188925
+      }
+    },
+    {
+      "round": 7,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 352.534331,
+        "optimized": 321.821747
+      }
+    },
+    {
+      "round": 8,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 301.678987,
+        "reference": 358.287472
+      }
+    },
+    {
+      "round": 9,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 350.667526,
+        "optimized": 309.678993
+      }
+    },
+    {
+      "round": 10,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 390.978012,
+        "reference": 343.012547
+      }
+    },
+    {
+      "round": 11,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 383.249334,
+        "optimized": 320.402231
+      }
+    },
+    {
+      "round": 12,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 356.585182,
+        "reference": 394.724155
+      }
+    },
+    {
+      "round": 13,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 459.91715,
+        "optimized": 389.409096
+      }
+    },
+    {
+      "round": 14,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 374.66444,
+        "reference": 421.018626
+      }
+    },
+    {
+      "round": 15,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 388.392909,
+        "optimized": 410.638944
+      }
+    },
+    {
+      "round": 16,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 421.28636,
+        "reference": 443.394899
+      }
+    },
+    {
+      "round": 17,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 330.712226,
+        "optimized": 324.640219
+      }
+    },
+    {
+      "round": 18,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 412.164169,
+        "reference": 423.744753
+      }
+    },
+    {
+      "round": 19,
+      "order": [
+        "reference",
+        "optimized"
+      ],
+      "ms": {
+        "reference": 419.395571,
+        "optimized": 404.057633
+      }
+    },
+    {
+      "round": 20,
+      "order": [
+        "optimized",
+        "reference"
+      ],
+      "ms": {
+        "optimized": 400.737268,
+        "reference": 446.263984
+      }
+    }
+  ]
+}

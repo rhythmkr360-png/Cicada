@@ -1,0 +1,2214 @@
+{
+  "parent": "05c8e3199ec99281248ac30860a680ab29e70f8b",
+  "tokenizer": "0.12.0",
+  "method": "Exact old compact whole/focused/slice/catalog packets retrieved from pinned parent and required equal current legacy packets. Literal scope explicitly selected only for scalar tasks; exact guarded fragment edit, then full native/packed oracle compared to parent compiler or previous artifact. Broad edits deliberately attempt literal guard (must fail) and then retrieve full focused context and apply exact edit. All model-visible prompts and successful scripted reference replies counted; prior catalog selection, fallback requests, full follow-up task and retained catalog history charged. Adaptive minima compare sufficient explicit views; no inference, billing, automatic target selection or proof that omitted bodies are unnecessary for arbitrary tasks. No hidden task-dependent edits to source.",
+  "tasks": {
+    "meter_previous": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "a0d2e262109a9ed8c08fec637f1a00a1d9d30c89b8b00712aa67a59a2a6662be",
+      "after_sha256": "58d383ac549f98300e9ecd92ed30c70f77006c9f77f60c98a797c5141a92339a",
+      "retained": [
+        "@0"
+      ],
+      "summarized": [
+        "@1",
+        "@2",
+        "@7",
+        "@8",
+        "@10"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 1091,
+            "output": 9,
+            "total": 1100
+          },
+          "focused": {
+            "input": 1091,
+            "output": 9,
+            "total": 1100
+          },
+          "slice": {
+            "input": 1151,
+            "output": 9,
+            "total": 1160
+          },
+          "literal": {
+            "input": 510,
+            "output": 9,
+            "total": 519
+          },
+          "discovery": {
+            "input": 131,
+            "output": 1,
+            "total": 132
+          },
+          "cold_whole_no_target": {
+            "input": 1094,
+            "output": 12,
+            "total": 1106
+          },
+          "parent_warm_adaptive": 1100,
+          "parent_cold_adaptive": 1106,
+          "parent_cold_catalog_then_best": 1232,
+          "parent_cold_catalog_retained": 1364,
+          "literal_cold_catalog_then_edit": 651,
+          "literal_cold_catalog_retained": 783,
+          "new_warm_adaptive": 519,
+          "new_cold_adaptive": 651,
+          "literal_fallback_request": {
+            "input": 510,
+            "output": 6,
+            "total": 516
+          },
+          "literal_then_focused_fallback": 1616,
+          "literal_cold_then_focused_fallback": 1748,
+          "literal_cold_then_focused_retained_catalog": 1880,
+          "literal_then_focused_retained_history": 2132,
+          "literal_cold_then_focused_retained_history": 2528,
+          "host_selector_tokens": 105
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 1083,
+            "output": 9,
+            "total": 1092
+          },
+          "focused": {
+            "input": 1083,
+            "output": 9,
+            "total": 1092
+          },
+          "slice": {
+            "input": 1142,
+            "output": 9,
+            "total": 1151
+          },
+          "literal": {
+            "input": 507,
+            "output": 9,
+            "total": 516
+          },
+          "discovery": {
+            "input": 130,
+            "output": 1,
+            "total": 131
+          },
+          "cold_whole_no_target": {
+            "input": 1085,
+            "output": 12,
+            "total": 1097
+          },
+          "parent_warm_adaptive": 1092,
+          "parent_cold_adaptive": 1097,
+          "parent_cold_catalog_then_best": 1223,
+          "parent_cold_catalog_retained": 1354,
+          "literal_cold_catalog_then_edit": 647,
+          "literal_cold_catalog_retained": 778,
+          "new_warm_adaptive": 516,
+          "new_cold_adaptive": 647,
+          "literal_fallback_request": {
+            "input": 507,
+            "output": 6,
+            "total": 513
+          },
+          "literal_then_focused_fallback": 1605,
+          "literal_cold_then_focused_fallback": 1736,
+          "literal_cold_then_focused_retained_catalog": 1867,
+          "literal_then_focused_retained_history": 2118,
+          "literal_cold_then_focused_retained_history": 2511,
+          "host_selector_tokens": 105
+        }
+      },
+      "oracle": {
+        "outputs": 2176,
+        "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+        "packed": "a38fba25b946451b7c83920f521c510197c5a5749c58443ef8de16519fe78144",
+        "images": {
+          "-O2": "40e92a85fcbecdbb9d6d59f2e4d1e355d0aafd48e5acf0dd3873472fd2b2a34a"
+        }
+      }
+    },
+    "meter_combined": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "a32b1ab3e25e0f2c546b6335af2175e509b9ca39fd499bd69b121314b483c0d0",
+      "after_sha256": "9c95f6a1ce2937a65c9a479e9da9ccd1661a5fbdaf9b1f88b260401badcfa32b",
+      "retained": [
+        "@0"
+      ],
+      "summarized": [
+        "@1",
+        "@2",
+        "@7",
+        "@8",
+        "@10"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 1104,
+            "output": 9,
+            "total": 1113
+          },
+          "focused": {
+            "input": 1104,
+            "output": 9,
+            "total": 1113
+          },
+          "slice": {
+            "input": 1164,
+            "output": 9,
+            "total": 1173
+          },
+          "literal": {
+            "input": 533,
+            "output": 9,
+            "total": 542
+          },
+          "discovery": {
+            "input": 131,
+            "output": 1,
+            "total": 132
+          },
+          "cold_whole_no_target": {
+            "input": 1107,
+            "output": 12,
+            "total": 1119
+          },
+          "parent_warm_adaptive": 1113,
+          "parent_cold_adaptive": 1119,
+          "parent_cold_catalog_then_best": 1245,
+          "parent_cold_catalog_retained": 1377,
+          "literal_cold_catalog_then_edit": 674,
+          "literal_cold_catalog_retained": 806,
+          "new_warm_adaptive": 542,
+          "new_cold_adaptive": 674,
+          "literal_fallback_request": {
+            "input": 533,
+            "output": 6,
+            "total": 539
+          },
+          "literal_then_focused_fallback": 1652,
+          "literal_cold_then_focused_fallback": 1784,
+          "literal_cold_then_focused_retained_catalog": 1916,
+          "literal_then_focused_retained_history": 2191,
+          "literal_cold_then_focused_retained_history": 2587,
+          "host_selector_tokens": 102
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 1096,
+            "output": 9,
+            "total": 1105
+          },
+          "focused": {
+            "input": 1096,
+            "output": 9,
+            "total": 1105
+          },
+          "slice": {
+            "input": 1155,
+            "output": 9,
+            "total": 1164
+          },
+          "literal": {
+            "input": 530,
+            "output": 9,
+            "total": 539
+          },
+          "discovery": {
+            "input": 130,
+            "output": 1,
+            "total": 131
+          },
+          "cold_whole_no_target": {
+            "input": 1098,
+            "output": 12,
+            "total": 1110
+          },
+          "parent_warm_adaptive": 1105,
+          "parent_cold_adaptive": 1110,
+          "parent_cold_catalog_then_best": 1236,
+          "parent_cold_catalog_retained": 1367,
+          "literal_cold_catalog_then_edit": 670,
+          "literal_cold_catalog_retained": 801,
+          "new_warm_adaptive": 539,
+          "new_cold_adaptive": 670,
+          "literal_fallback_request": {
+            "input": 530,
+            "output": 6,
+            "total": 536
+          },
+          "literal_then_focused_fallback": 1641,
+          "literal_cold_then_focused_fallback": 1772,
+          "literal_cold_then_focused_retained_catalog": 1903,
+          "literal_then_focused_retained_history": 2177,
+          "literal_cold_then_focused_retained_history": 2570,
+          "host_selector_tokens": 103
+        }
+      },
+      "oracle": {
+        "outputs": 2176,
+        "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+        "packed": "a1e543456f207ec8f8334e9044c1a463335daba7419cdc5c49b4c075f8394b4b",
+        "images": {
+          "-O2": "d5f724f8bfa55cf60487b1f202e5fda063b6a920d7a795a74d47b0855280463c"
+        }
+      }
+    },
+    "meter_combined_minified": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "71a53f37b2f7b69b24009025cbf5a22f99ae618519b09ad7305bc3cc7c64ea52",
+      "after_sha256": "675fe34f5fb8abd54145deb8dcd60a7ee4349f26bce9f3aeb0e637de86650007",
+      "retained": [
+        "@0"
+      ],
+      "summarized": [
+        "@1",
+        "@2",
+        "@7",
+        "@8",
+        "@10"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 1070,
+            "output": 9,
+            "total": 1079
+          },
+          "focused": {
+            "input": 1070,
+            "output": 9,
+            "total": 1079
+          },
+          "slice": {
+            "input": 1130,
+            "output": 9,
+            "total": 1139
+          },
+          "literal": {
+            "input": 530,
+            "output": 9,
+            "total": 539
+          },
+          "discovery": {
+            "input": 131,
+            "output": 1,
+            "total": 132
+          },
+          "cold_whole_no_target": {
+            "input": 1073,
+            "output": 12,
+            "total": 1085
+          },
+          "parent_warm_adaptive": 1079,
+          "parent_cold_adaptive": 1085,
+          "parent_cold_catalog_then_best": 1211,
+          "parent_cold_catalog_retained": 1343,
+          "literal_cold_catalog_then_edit": 671,
+          "literal_cold_catalog_retained": 803,
+          "new_warm_adaptive": 539,
+          "new_cold_adaptive": 671,
+          "literal_fallback_request": {
+            "input": 530,
+            "output": 6,
+            "total": 536
+          },
+          "literal_then_focused_fallback": 1615,
+          "literal_cold_then_focused_fallback": 1747,
+          "literal_cold_then_focused_retained_catalog": 1879,
+          "literal_then_focused_retained_history": 2151,
+          "literal_cold_then_focused_retained_history": 2547,
+          "host_selector_tokens": 92
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 1062,
+            "output": 9,
+            "total": 1071
+          },
+          "focused": {
+            "input": 1062,
+            "output": 9,
+            "total": 1071
+          },
+          "slice": {
+            "input": 1121,
+            "output": 9,
+            "total": 1130
+          },
+          "literal": {
+            "input": 526,
+            "output": 9,
+            "total": 535
+          },
+          "discovery": {
+            "input": 130,
+            "output": 1,
+            "total": 131
+          },
+          "cold_whole_no_target": {
+            "input": 1064,
+            "output": 12,
+            "total": 1076
+          },
+          "parent_warm_adaptive": 1071,
+          "parent_cold_adaptive": 1076,
+          "parent_cold_catalog_then_best": 1202,
+          "parent_cold_catalog_retained": 1333,
+          "literal_cold_catalog_then_edit": 666,
+          "literal_cold_catalog_retained": 797,
+          "new_warm_adaptive": 535,
+          "new_cold_adaptive": 666,
+          "literal_fallback_request": {
+            "input": 526,
+            "output": 6,
+            "total": 532
+          },
+          "literal_then_focused_fallback": 1603,
+          "literal_cold_then_focused_fallback": 1734,
+          "literal_cold_then_focused_retained_catalog": 1865,
+          "literal_then_focused_retained_history": 2135,
+          "literal_cold_then_focused_retained_history": 2528,
+          "host_selector_tokens": 92
+        }
+      },
+      "oracle": {
+        "outputs": 2176,
+        "output_sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+        "packed": "a1e543456f207ec8f8334e9044c1a463335daba7419cdc5c49b4c075f8394b4b",
+        "images": {
+          "-O2": "d5f724f8bfa55cf60487b1f202e5fda063b6a920d7a795a74d47b0855280463c"
+        }
+      }
+    },
+    "sensor_previous": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "a28cd320f011adc497b65fb451a62937b98b28257c6bd8d4a01c055d6ed0edc1",
+      "after_sha256": "0e085c360f34d59f266e97faba513f47781aac0f7ef1e1bd117b210f55220157",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 461,
+            "output": 9,
+            "total": 470
+          },
+          "focused": {
+            "input": 461,
+            "output": 9,
+            "total": 470
+          },
+          "slice": {
+            "input": 521,
+            "output": 9,
+            "total": 530
+          },
+          "literal": {
+            "input": 505,
+            "output": 9,
+            "total": 514
+          },
+          "discovery": {
+            "input": 103,
+            "output": 1,
+            "total": 104
+          },
+          "cold_whole_no_target": {
+            "input": 464,
+            "output": 12,
+            "total": 476
+          },
+          "parent_warm_adaptive": 470,
+          "parent_cold_adaptive": 476,
+          "parent_cold_catalog_then_best": 574,
+          "parent_cold_catalog_retained": 678,
+          "literal_cold_catalog_then_edit": 618,
+          "literal_cold_catalog_retained": 722,
+          "new_warm_adaptive": 470,
+          "new_cold_adaptive": 476,
+          "literal_fallback_request": {
+            "input": 505,
+            "output": 6,
+            "total": 511
+          },
+          "literal_then_focused_fallback": 981,
+          "literal_cold_then_focused_fallback": 1085,
+          "literal_cold_then_focused_retained_catalog": 1189,
+          "literal_then_focused_retained_history": 1492,
+          "literal_cold_then_focused_retained_history": 1804,
+          "host_selector_tokens": 102
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 457,
+            "output": 9,
+            "total": 466
+          },
+          "focused": {
+            "input": 457,
+            "output": 9,
+            "total": 466
+          },
+          "slice": {
+            "input": 516,
+            "output": 9,
+            "total": 525
+          },
+          "literal": {
+            "input": 499,
+            "output": 9,
+            "total": 508
+          },
+          "discovery": {
+            "input": 102,
+            "output": 1,
+            "total": 103
+          },
+          "cold_whole_no_target": {
+            "input": 459,
+            "output": 12,
+            "total": 471
+          },
+          "parent_warm_adaptive": 466,
+          "parent_cold_adaptive": 471,
+          "parent_cold_catalog_then_best": 569,
+          "parent_cold_catalog_retained": 672,
+          "literal_cold_catalog_then_edit": 611,
+          "literal_cold_catalog_retained": 714,
+          "new_warm_adaptive": 466,
+          "new_cold_adaptive": 471,
+          "literal_fallback_request": {
+            "input": 499,
+            "output": 6,
+            "total": 505
+          },
+          "literal_then_focused_fallback": 971,
+          "literal_cold_then_focused_fallback": 1074,
+          "literal_cold_then_focused_retained_catalog": 1177,
+          "literal_then_focused_retained_history": 1476,
+          "literal_cold_then_focused_retained_history": 1785,
+          "host_selector_tokens": 101
+        }
+      },
+      "oracle": {
+        "outputs": 3314,
+        "output_sha256": "c251808ba55194caa9dca7912224a8cb7a1ce857ca68a7310f60739ad8c274c4",
+        "packed": "77e1a9d62fed2a4d7aabf0f5b95a406b484c8e6d283d178cd2bf9b46369e33f1",
+        "images": {
+          "-O2": "582e5aeca1d504ef52b3ff6560b2830a1dae0fa1d75d9ac0534ccc8156ec1c07"
+        }
+      }
+    },
+    "sensor_compact": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "7e983ba8245d0e34b6aedffc31cb69968f816c3fe4d30e2db2041a585e41e9da",
+      "after_sha256": "8fd3192bf4ab4e551935a44d895e0ee76ded6a6494dbcd266263d60afca7b1bb",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 499,
+            "output": 9,
+            "total": 508
+          },
+          "focused": {
+            "input": 499,
+            "output": 9,
+            "total": 508
+          },
+          "slice": {
+            "input": 559,
+            "output": 9,
+            "total": 568
+          },
+          "literal": {
+            "input": 543,
+            "output": 9,
+            "total": 552
+          },
+          "discovery": {
+            "input": 103,
+            "output": 1,
+            "total": 104
+          },
+          "cold_whole_no_target": {
+            "input": 502,
+            "output": 12,
+            "total": 514
+          },
+          "parent_warm_adaptive": 508,
+          "parent_cold_adaptive": 514,
+          "parent_cold_catalog_then_best": 612,
+          "parent_cold_catalog_retained": 716,
+          "literal_cold_catalog_then_edit": 656,
+          "literal_cold_catalog_retained": 760,
+          "new_warm_adaptive": 508,
+          "new_cold_adaptive": 514,
+          "literal_fallback_request": {
+            "input": 543,
+            "output": 6,
+            "total": 549
+          },
+          "literal_then_focused_fallback": 1057,
+          "literal_cold_then_focused_fallback": 1161,
+          "literal_cold_then_focused_retained_catalog": 1265,
+          "literal_then_focused_retained_history": 1606,
+          "literal_cold_then_focused_retained_history": 1918,
+          "host_selector_tokens": 97
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 496,
+            "output": 9,
+            "total": 505
+          },
+          "focused": {
+            "input": 496,
+            "output": 9,
+            "total": 505
+          },
+          "slice": {
+            "input": 555,
+            "output": 9,
+            "total": 564
+          },
+          "literal": {
+            "input": 538,
+            "output": 9,
+            "total": 547
+          },
+          "discovery": {
+            "input": 102,
+            "output": 1,
+            "total": 103
+          },
+          "cold_whole_no_target": {
+            "input": 498,
+            "output": 12,
+            "total": 510
+          },
+          "parent_warm_adaptive": 505,
+          "parent_cold_adaptive": 510,
+          "parent_cold_catalog_then_best": 608,
+          "parent_cold_catalog_retained": 711,
+          "literal_cold_catalog_then_edit": 650,
+          "literal_cold_catalog_retained": 753,
+          "new_warm_adaptive": 505,
+          "new_cold_adaptive": 510,
+          "literal_fallback_request": {
+            "input": 538,
+            "output": 6,
+            "total": 544
+          },
+          "literal_then_focused_fallback": 1049,
+          "literal_cold_then_focused_fallback": 1152,
+          "literal_cold_then_focused_retained_catalog": 1255,
+          "literal_then_focused_retained_history": 1593,
+          "literal_cold_then_focused_retained_history": 1902,
+          "host_selector_tokens": 98
+        }
+      },
+      "oracle": {
+        "outputs": 3314,
+        "output_sha256": "c251808ba55194caa9dca7912224a8cb7a1ce857ca68a7310f60739ad8c274c4",
+        "packed": "fa8ee07e014affaec20791d8e03105ee3bcd6e7c841348a2123bf8083b8fbadb",
+        "images": {
+          "-O2": "2ed84059175bdd662bf518659dbe405744aa574225ee9d75235c5da1ac11ae0b"
+        }
+      }
+    },
+    "ledger_explicit": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "44251efb8524642de75bc8f21f3b4b4f17ca65bbb21ea2be3fcc0a3886b587e1",
+      "after_sha256": "665aaf33e00629e92fd0a1d8ba0d3fc30705129f60d153caba12852a145ada0e",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 389,
+            "output": 9,
+            "total": 398
+          },
+          "focused": {
+            "input": 389,
+            "output": 9,
+            "total": 398
+          },
+          "slice": {
+            "input": 449,
+            "output": 9,
+            "total": 458
+          },
+          "literal": {
+            "input": 433,
+            "output": 9,
+            "total": 442
+          },
+          "discovery": {
+            "input": 97,
+            "output": 1,
+            "total": 98
+          },
+          "cold_whole_no_target": {
+            "input": 393,
+            "output": 12,
+            "total": 405
+          },
+          "parent_warm_adaptive": 398,
+          "parent_cold_adaptive": 405,
+          "parent_cold_catalog_then_best": 496,
+          "parent_cold_catalog_retained": 594,
+          "literal_cold_catalog_then_edit": 540,
+          "literal_cold_catalog_retained": 638,
+          "new_warm_adaptive": 398,
+          "new_cold_adaptive": 405,
+          "literal_fallback_request": {
+            "input": 433,
+            "output": 6,
+            "total": 439
+          },
+          "literal_then_focused_fallback": 837,
+          "literal_cold_then_focused_fallback": 935,
+          "literal_cold_then_focused_retained_catalog": 1033,
+          "literal_then_focused_retained_history": 1276,
+          "literal_cold_then_focused_retained_history": 1570,
+          "host_selector_tokens": 105
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 387,
+            "output": 9,
+            "total": 396
+          },
+          "focused": {
+            "input": 387,
+            "output": 9,
+            "total": 396
+          },
+          "slice": {
+            "input": 446,
+            "output": 9,
+            "total": 455
+          },
+          "literal": {
+            "input": 429,
+            "output": 9,
+            "total": 438
+          },
+          "discovery": {
+            "input": 96,
+            "output": 1,
+            "total": 97
+          },
+          "cold_whole_no_target": {
+            "input": 390,
+            "output": 12,
+            "total": 402
+          },
+          "parent_warm_adaptive": 396,
+          "parent_cold_adaptive": 402,
+          "parent_cold_catalog_then_best": 493,
+          "parent_cold_catalog_retained": 590,
+          "literal_cold_catalog_then_edit": 535,
+          "literal_cold_catalog_retained": 632,
+          "new_warm_adaptive": 396,
+          "new_cold_adaptive": 402,
+          "literal_fallback_request": {
+            "input": 429,
+            "output": 6,
+            "total": 435
+          },
+          "literal_then_focused_fallback": 831,
+          "literal_cold_then_focused_fallback": 928,
+          "literal_cold_then_focused_retained_catalog": 1025,
+          "literal_then_focused_retained_history": 1266,
+          "literal_cold_then_focused_retained_history": 1557,
+          "host_selector_tokens": 104
+        }
+      },
+      "oracle": {
+        "outputs": 1420,
+        "output_sha256": "ef26d6e8e11acad95e361fb4ead5d5f780712c703ed3d6a24cb417dbf3a0f424",
+        "packed": "ba3d10f5413ffdab9084077429cb7498f2cc593f62d1f31a376963e682b2485e",
+        "images": {
+          "-O2": "89c1ebbfe9f4ff5a5226c447f4ece5f092f3e6416acd1ad62aa0d78bfbf8fbd3"
+        }
+      }
+    },
+    "ledger_queries": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "e59100e1ddd2bed94f17fcb92a53e96a2383ce37ff6e6234bf9fefe16b25e65d",
+      "after_sha256": "39b27e3ac0ea17975a858cba0f2f049cbfa7135c4738db6bd4d0de40e38af85b",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 352,
+            "output": 9,
+            "total": 361
+          },
+          "focused": {
+            "input": 352,
+            "output": 9,
+            "total": 361
+          },
+          "slice": {
+            "input": 412,
+            "output": 9,
+            "total": 421
+          },
+          "literal": {
+            "input": 396,
+            "output": 9,
+            "total": 405
+          },
+          "discovery": {
+            "input": 97,
+            "output": 1,
+            "total": 98
+          },
+          "cold_whole_no_target": {
+            "input": 356,
+            "output": 12,
+            "total": 368
+          },
+          "parent_warm_adaptive": 361,
+          "parent_cold_adaptive": 368,
+          "parent_cold_catalog_then_best": 459,
+          "parent_cold_catalog_retained": 557,
+          "literal_cold_catalog_then_edit": 503,
+          "literal_cold_catalog_retained": 601,
+          "new_warm_adaptive": 361,
+          "new_cold_adaptive": 368,
+          "literal_fallback_request": {
+            "input": 396,
+            "output": 6,
+            "total": 402
+          },
+          "literal_then_focused_fallback": 763,
+          "literal_cold_then_focused_fallback": 861,
+          "literal_cold_then_focused_retained_catalog": 959,
+          "literal_then_focused_retained_history": 1165,
+          "literal_cold_then_focused_retained_history": 1459,
+          "host_selector_tokens": 97
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 352,
+            "output": 9,
+            "total": 361
+          },
+          "focused": {
+            "input": 352,
+            "output": 9,
+            "total": 361
+          },
+          "slice": {
+            "input": 411,
+            "output": 9,
+            "total": 420
+          },
+          "literal": {
+            "input": 394,
+            "output": 9,
+            "total": 403
+          },
+          "discovery": {
+            "input": 96,
+            "output": 1,
+            "total": 97
+          },
+          "cold_whole_no_target": {
+            "input": 355,
+            "output": 12,
+            "total": 367
+          },
+          "parent_warm_adaptive": 361,
+          "parent_cold_adaptive": 367,
+          "parent_cold_catalog_then_best": 458,
+          "parent_cold_catalog_retained": 555,
+          "literal_cold_catalog_then_edit": 500,
+          "literal_cold_catalog_retained": 597,
+          "new_warm_adaptive": 361,
+          "new_cold_adaptive": 367,
+          "literal_fallback_request": {
+            "input": 394,
+            "output": 6,
+            "total": 400
+          },
+          "literal_then_focused_fallback": 761,
+          "literal_cold_then_focused_fallback": 858,
+          "literal_cold_then_focused_retained_catalog": 955,
+          "literal_then_focused_retained_history": 1161,
+          "literal_cold_then_focused_retained_history": 1452,
+          "host_selector_tokens": 97
+        }
+      },
+      "oracle": {
+        "outputs": 1420,
+        "output_sha256": "ef26d6e8e11acad95e361fb4ead5d5f780712c703ed3d6a24cb417dbf3a0f424",
+        "packed": "e4e503814f512aa46bfe87991a424ee0ac7e0e07bf392a3a6e9b64af052a8d39",
+        "images": {
+          "-O2": "9e68b52a9bf414212639aff23971ce90c28f9981fb3e62e28c0b4dba7ab9ffb6"
+        }
+      }
+    },
+    "alert_explicit": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "d16d872816bc92b329d5d06f6d505eb2f7724a8d94669c8d0aa2c437cdb717d8",
+      "after_sha256": "da367e1f5b31b3b3cd0371d4ae656f9cac62ae4526e3b94c4498fadf639db1ac",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 401,
+            "output": 11,
+            "total": 412
+          },
+          "focused": {
+            "input": 401,
+            "output": 11,
+            "total": 412
+          },
+          "slice": {
+            "input": 461,
+            "output": 11,
+            "total": 472
+          },
+          "literal": {
+            "input": 445,
+            "output": 11,
+            "total": 456
+          },
+          "discovery": {
+            "input": 101,
+            "output": 1,
+            "total": 102
+          },
+          "cold_whole_no_target": {
+            "input": 405,
+            "output": 14,
+            "total": 419
+          },
+          "parent_warm_adaptive": 412,
+          "parent_cold_adaptive": 419,
+          "parent_cold_catalog_then_best": 514,
+          "parent_cold_catalog_retained": 616,
+          "literal_cold_catalog_then_edit": 558,
+          "literal_cold_catalog_retained": 660,
+          "new_warm_adaptive": 412,
+          "new_cold_adaptive": 419,
+          "literal_fallback_request": {
+            "input": 445,
+            "output": 6,
+            "total": 451
+          },
+          "literal_then_focused_fallback": 863,
+          "literal_cold_then_focused_fallback": 965,
+          "literal_cold_then_focused_retained_catalog": 1067,
+          "literal_then_focused_retained_history": 1314,
+          "literal_cold_then_focused_retained_history": 1620,
+          "host_selector_tokens": 101
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 401,
+            "output": 11,
+            "total": 412
+          },
+          "focused": {
+            "input": 401,
+            "output": 11,
+            "total": 412
+          },
+          "slice": {
+            "input": 460,
+            "output": 11,
+            "total": 471
+          },
+          "literal": {
+            "input": 443,
+            "output": 11,
+            "total": 454
+          },
+          "discovery": {
+            "input": 100,
+            "output": 1,
+            "total": 101
+          },
+          "cold_whole_no_target": {
+            "input": 404,
+            "output": 14,
+            "total": 418
+          },
+          "parent_warm_adaptive": 412,
+          "parent_cold_adaptive": 418,
+          "parent_cold_catalog_then_best": 513,
+          "parent_cold_catalog_retained": 614,
+          "literal_cold_catalog_then_edit": 555,
+          "literal_cold_catalog_retained": 656,
+          "new_warm_adaptive": 412,
+          "new_cold_adaptive": 418,
+          "literal_fallback_request": {
+            "input": 443,
+            "output": 6,
+            "total": 449
+          },
+          "literal_then_focused_fallback": 861,
+          "literal_cold_then_focused_fallback": 962,
+          "literal_cold_then_focused_retained_catalog": 1063,
+          "literal_then_focused_retained_history": 1310,
+          "literal_cold_then_focused_retained_history": 1613,
+          "host_selector_tokens": 101
+        }
+      },
+      "oracle": {
+        "outputs": 2643,
+        "output_sha256": "1b5f4f0c1ff69d81a2013e48e6a732c9bcb734b687b873b6cff69630e3456658",
+        "packed": "c319294cf9db4831fb6d9753b6fd270396c2bb373b321cf98962ccf0a10f346e",
+        "images": {
+          "-O2": "8957763cd4eaee75b86729956986966f57d18580267bfb92edcf3e21a413c40c"
+        }
+      }
+    },
+    "alert_queries": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "8f70fe96b48885b7e6fd8c1b5bb00fa0779308f71d0939386680fd32ecf7df20",
+      "after_sha256": "a1360a0622ca95e5eae74faf5914b88fce0290f2652e3fb263f002fa0214ebc7",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 364,
+            "output": 11,
+            "total": 375
+          },
+          "focused": {
+            "input": 364,
+            "output": 11,
+            "total": 375
+          },
+          "slice": {
+            "input": 424,
+            "output": 11,
+            "total": 435
+          },
+          "literal": {
+            "input": 408,
+            "output": 11,
+            "total": 419
+          },
+          "discovery": {
+            "input": 101,
+            "output": 1,
+            "total": 102
+          },
+          "cold_whole_no_target": {
+            "input": 368,
+            "output": 14,
+            "total": 382
+          },
+          "parent_warm_adaptive": 375,
+          "parent_cold_adaptive": 382,
+          "parent_cold_catalog_then_best": 477,
+          "parent_cold_catalog_retained": 579,
+          "literal_cold_catalog_then_edit": 521,
+          "literal_cold_catalog_retained": 623,
+          "new_warm_adaptive": 375,
+          "new_cold_adaptive": 382,
+          "literal_fallback_request": {
+            "input": 408,
+            "output": 6,
+            "total": 414
+          },
+          "literal_then_focused_fallback": 789,
+          "literal_cold_then_focused_fallback": 891,
+          "literal_cold_then_focused_retained_catalog": 993,
+          "literal_then_focused_retained_history": 1203,
+          "literal_cold_then_focused_retained_history": 1509,
+          "host_selector_tokens": 104
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 364,
+            "output": 11,
+            "total": 375
+          },
+          "focused": {
+            "input": 364,
+            "output": 11,
+            "total": 375
+          },
+          "slice": {
+            "input": 423,
+            "output": 11,
+            "total": 434
+          },
+          "literal": {
+            "input": 406,
+            "output": 11,
+            "total": 417
+          },
+          "discovery": {
+            "input": 100,
+            "output": 1,
+            "total": 101
+          },
+          "cold_whole_no_target": {
+            "input": 367,
+            "output": 14,
+            "total": 381
+          },
+          "parent_warm_adaptive": 375,
+          "parent_cold_adaptive": 381,
+          "parent_cold_catalog_then_best": 476,
+          "parent_cold_catalog_retained": 577,
+          "literal_cold_catalog_then_edit": 518,
+          "literal_cold_catalog_retained": 619,
+          "new_warm_adaptive": 375,
+          "new_cold_adaptive": 381,
+          "literal_fallback_request": {
+            "input": 406,
+            "output": 6,
+            "total": 412
+          },
+          "literal_then_focused_fallback": 787,
+          "literal_cold_then_focused_fallback": 888,
+          "literal_cold_then_focused_retained_catalog": 989,
+          "literal_then_focused_retained_history": 1199,
+          "literal_cold_then_focused_retained_history": 1502,
+          "host_selector_tokens": 103
+        }
+      },
+      "oracle": {
+        "outputs": 2643,
+        "output_sha256": "1b5f4f0c1ff69d81a2013e48e6a732c9bcb734b687b873b6cff69630e3456658",
+        "packed": "cf5c454a732c5dd54578a953aefef618aa4bbdfad232340afa27d99bbd1a0d10",
+        "images": {
+          "-O2": "1b966c3735ea81b2c1609d10b9625c38e8f706de13b851c47e67939c2e8460f1"
+        }
+      }
+    },
+    "rank_explicit": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "c502247f68c56148aafcf125c393f52d66b855211433b9f65845efab8cd36978",
+      "after_sha256": "7750b6188905d6849310535566119c288e4dcf6df7b397ff36e0f13ccdd0af20",
+      "retained": [
+        "@3"
+      ],
+      "summarized": [
+        "@1"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 561,
+            "output": 9,
+            "total": 570
+          },
+          "focused": {
+            "input": 561,
+            "output": 9,
+            "total": 570
+          },
+          "slice": {
+            "input": 621,
+            "output": 9,
+            "total": 630
+          },
+          "literal": {
+            "input": 375,
+            "output": 9,
+            "total": 384
+          },
+          "discovery": {
+            "input": 104,
+            "output": 1,
+            "total": 105
+          },
+          "cold_whole_no_target": {
+            "input": 565,
+            "output": 12,
+            "total": 577
+          },
+          "parent_warm_adaptive": 570,
+          "parent_cold_adaptive": 577,
+          "parent_cold_catalog_then_best": 675,
+          "parent_cold_catalog_retained": 780,
+          "literal_cold_catalog_then_edit": 489,
+          "literal_cold_catalog_retained": 594,
+          "new_warm_adaptive": 384,
+          "new_cold_adaptive": 489,
+          "literal_fallback_request": {
+            "input": 375,
+            "output": 6,
+            "total": 381
+          },
+          "literal_then_focused_fallback": 951,
+          "literal_cold_then_focused_fallback": 1056,
+          "literal_cold_then_focused_retained_catalog": 1161,
+          "literal_then_focused_retained_history": 1332,
+          "literal_cold_then_focused_retained_history": 1647,
+          "host_selector_tokens": 98
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 561,
+            "output": 9,
+            "total": 570
+          },
+          "focused": {
+            "input": 561,
+            "output": 9,
+            "total": 570
+          },
+          "slice": {
+            "input": 620,
+            "output": 9,
+            "total": 629
+          },
+          "literal": {
+            "input": 374,
+            "output": 9,
+            "total": 383
+          },
+          "discovery": {
+            "input": 103,
+            "output": 1,
+            "total": 104
+          },
+          "cold_whole_no_target": {
+            "input": 564,
+            "output": 12,
+            "total": 576
+          },
+          "parent_warm_adaptive": 570,
+          "parent_cold_adaptive": 576,
+          "parent_cold_catalog_then_best": 674,
+          "parent_cold_catalog_retained": 778,
+          "literal_cold_catalog_then_edit": 487,
+          "literal_cold_catalog_retained": 591,
+          "new_warm_adaptive": 383,
+          "new_cold_adaptive": 487,
+          "literal_fallback_request": {
+            "input": 374,
+            "output": 6,
+            "total": 380
+          },
+          "literal_then_focused_fallback": 950,
+          "literal_cold_then_focused_fallback": 1054,
+          "literal_cold_then_focused_retained_catalog": 1158,
+          "literal_then_focused_retained_history": 1330,
+          "literal_cold_then_focused_retained_history": 1642,
+          "host_selector_tokens": 97
+        }
+      },
+      "oracle": {
+        "outputs": 3926,
+        "output_sha256": "8901eb41fa310be21bdf95bfe39e09210d191fb0b26dac5e16f8143147840418",
+        "packed": "9f8e9808d88f689267782c03d9921cb7120678127567e26af61cb90b882ca498",
+        "images": {
+          "-O2": "856b8476de869dc9fa9f0f4de944540b64576ce0baebf44a9ef92f29606823d0"
+        }
+      }
+    },
+    "rank_queries": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "248c59ef4ffa220c73435f70b0719e50cfd86b5b700e05426f4b77b78cf778fb",
+      "after_sha256": "ab6486dc3c1c38a1d8ba706cef44b4eb3e0b5f89b73fcfe23b0b73d379b7a6ff",
+      "retained": [
+        "@3"
+      ],
+      "summarized": [
+        "@1"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 370,
+            "output": 9,
+            "total": 379
+          },
+          "focused": {
+            "input": 370,
+            "output": 9,
+            "total": 379
+          },
+          "slice": {
+            "input": 430,
+            "output": 9,
+            "total": 439
+          },
+          "literal": {
+            "input": 392,
+            "output": 9,
+            "total": 401
+          },
+          "discovery": {
+            "input": 104,
+            "output": 1,
+            "total": 105
+          },
+          "cold_whole_no_target": {
+            "input": 374,
+            "output": 12,
+            "total": 386
+          },
+          "parent_warm_adaptive": 379,
+          "parent_cold_adaptive": 386,
+          "parent_cold_catalog_then_best": 484,
+          "parent_cold_catalog_retained": 589,
+          "literal_cold_catalog_then_edit": 506,
+          "literal_cold_catalog_retained": 611,
+          "new_warm_adaptive": 379,
+          "new_cold_adaptive": 386,
+          "literal_fallback_request": {
+            "input": 392,
+            "output": 6,
+            "total": 398
+          },
+          "literal_then_focused_fallback": 777,
+          "literal_cold_then_focused_fallback": 882,
+          "literal_cold_then_focused_retained_catalog": 987,
+          "literal_then_focused_retained_history": 1175,
+          "literal_cold_then_focused_retained_history": 1490,
+          "host_selector_tokens": 98
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 371,
+            "output": 9,
+            "total": 380
+          },
+          "focused": {
+            "input": 371,
+            "output": 9,
+            "total": 380
+          },
+          "slice": {
+            "input": 430,
+            "output": 9,
+            "total": 439
+          },
+          "literal": {
+            "input": 391,
+            "output": 9,
+            "total": 400
+          },
+          "discovery": {
+            "input": 103,
+            "output": 1,
+            "total": 104
+          },
+          "cold_whole_no_target": {
+            "input": 374,
+            "output": 12,
+            "total": 386
+          },
+          "parent_warm_adaptive": 380,
+          "parent_cold_adaptive": 386,
+          "parent_cold_catalog_then_best": 484,
+          "parent_cold_catalog_retained": 588,
+          "literal_cold_catalog_then_edit": 504,
+          "literal_cold_catalog_retained": 608,
+          "new_warm_adaptive": 380,
+          "new_cold_adaptive": 386,
+          "literal_fallback_request": {
+            "input": 391,
+            "output": 6,
+            "total": 397
+          },
+          "literal_then_focused_fallback": 777,
+          "literal_cold_then_focused_fallback": 881,
+          "literal_cold_then_focused_retained_catalog": 985,
+          "literal_then_focused_retained_history": 1174,
+          "literal_cold_then_focused_retained_history": 1486,
+          "host_selector_tokens": 97
+        }
+      },
+      "oracle": {
+        "outputs": 3926,
+        "output_sha256": "8901eb41fa310be21bdf95bfe39e09210d191fb0b26dac5e16f8143147840418",
+        "packed": "cafc20b05a619b5c6ae3074e21700699be6cdfd0deade2c7393e13b61dc56bca",
+        "images": {
+          "-O2": "7caaf499b952cfa5ae417fb965f33227e666ad4ffeee3ba78fcb0e03431f6ca9"
+        }
+      }
+    },
+    "catalog_explicit": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "62245622732c8808f72c020492cc883c4ec9d67e08216028f630d82a40a3cdeb",
+      "after_sha256": "e7617644978f7016709a5e4ee102cc4c301bf52552e400e7c8f961e533bdf7b9",
+      "retained": [
+        "@3"
+      ],
+      "summarized": [
+        "@2"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 656,
+            "output": 9,
+            "total": 665
+          },
+          "focused": {
+            "input": 656,
+            "output": 9,
+            "total": 665
+          },
+          "slice": {
+            "input": 716,
+            "output": 9,
+            "total": 725
+          },
+          "literal": {
+            "input": 400,
+            "output": 9,
+            "total": 409
+          },
+          "discovery": {
+            "input": 110,
+            "output": 1,
+            "total": 111
+          },
+          "cold_whole_no_target": {
+            "input": 660,
+            "output": 12,
+            "total": 672
+          },
+          "parent_warm_adaptive": 665,
+          "parent_cold_adaptive": 672,
+          "parent_cold_catalog_then_best": 776,
+          "parent_cold_catalog_retained": 887,
+          "literal_cold_catalog_then_edit": 520,
+          "literal_cold_catalog_retained": 631,
+          "new_warm_adaptive": 409,
+          "new_cold_adaptive": 520,
+          "literal_fallback_request": {
+            "input": 400,
+            "output": 6,
+            "total": 406
+          },
+          "literal_then_focused_fallback": 1071,
+          "literal_cold_then_focused_fallback": 1182,
+          "literal_cold_then_focused_retained_catalog": 1293,
+          "literal_then_focused_retained_history": 1477,
+          "literal_cold_then_focused_retained_history": 1810,
+          "host_selector_tokens": 93
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 656,
+            "output": 9,
+            "total": 665
+          },
+          "focused": {
+            "input": 656,
+            "output": 9,
+            "total": 665
+          },
+          "slice": {
+            "input": 715,
+            "output": 9,
+            "total": 724
+          },
+          "literal": {
+            "input": 399,
+            "output": 9,
+            "total": 408
+          },
+          "discovery": {
+            "input": 109,
+            "output": 1,
+            "total": 110
+          },
+          "cold_whole_no_target": {
+            "input": 659,
+            "output": 12,
+            "total": 671
+          },
+          "parent_warm_adaptive": 665,
+          "parent_cold_adaptive": 671,
+          "parent_cold_catalog_then_best": 775,
+          "parent_cold_catalog_retained": 885,
+          "literal_cold_catalog_then_edit": 518,
+          "literal_cold_catalog_retained": 628,
+          "new_warm_adaptive": 408,
+          "new_cold_adaptive": 518,
+          "literal_fallback_request": {
+            "input": 399,
+            "output": 6,
+            "total": 405
+          },
+          "literal_then_focused_fallback": 1070,
+          "literal_cold_then_focused_fallback": 1180,
+          "literal_cold_then_focused_retained_catalog": 1290,
+          "literal_then_focused_retained_history": 1475,
+          "literal_cold_then_focused_retained_history": 1805,
+          "host_selector_tokens": 92
+        }
+      },
+      "oracle": {
+        "outputs": 2281,
+        "output_sha256": "33a16da6048fabdbac1c77bfc04b42b81e0313b085da5668591120f259e04eab",
+        "packed": "6a8cb73630c55b06e987298caf9d296eb55bbfa436415710e7150670ee7ddcd4",
+        "images": {
+          "-O2": "9dd82cd2940828793a483594ae7d313f90cd2fd2ece3fce366269a175ca0fdd7"
+        }
+      }
+    },
+    "catalog_queries": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "c537eecb397e569d1480a16fcf453df2bce7c7315f2ccf93bf7ff162e9e04224",
+      "after_sha256": "f4bd99b2a0319575a763a76dbf4f7f3f0c86c7118f28e6b0400de051c08d2f97",
+      "retained": [
+        "@3"
+      ],
+      "summarized": [
+        "@2"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 375,
+            "output": 9,
+            "total": 384
+          },
+          "focused": {
+            "input": 375,
+            "output": 9,
+            "total": 384
+          },
+          "slice": {
+            "input": 435,
+            "output": 9,
+            "total": 444
+          },
+          "literal": {
+            "input": 405,
+            "output": 9,
+            "total": 414
+          },
+          "discovery": {
+            "input": 103,
+            "output": 1,
+            "total": 104
+          },
+          "cold_whole_no_target": {
+            "input": 379,
+            "output": 12,
+            "total": 391
+          },
+          "parent_warm_adaptive": 384,
+          "parent_cold_adaptive": 391,
+          "parent_cold_catalog_then_best": 488,
+          "parent_cold_catalog_retained": 592,
+          "literal_cold_catalog_then_edit": 518,
+          "literal_cold_catalog_retained": 622,
+          "new_warm_adaptive": 384,
+          "new_cold_adaptive": 391,
+          "literal_fallback_request": {
+            "input": 405,
+            "output": 6,
+            "total": 411
+          },
+          "literal_then_focused_fallback": 795,
+          "literal_cold_then_focused_fallback": 899,
+          "literal_cold_then_focused_retained_catalog": 1003,
+          "literal_then_focused_retained_history": 1206,
+          "literal_cold_then_focused_retained_history": 1518,
+          "host_selector_tokens": 96
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 376,
+            "output": 9,
+            "total": 385
+          },
+          "focused": {
+            "input": 376,
+            "output": 9,
+            "total": 385
+          },
+          "slice": {
+            "input": 435,
+            "output": 9,
+            "total": 444
+          },
+          "literal": {
+            "input": 404,
+            "output": 9,
+            "total": 413
+          },
+          "discovery": {
+            "input": 102,
+            "output": 1,
+            "total": 103
+          },
+          "cold_whole_no_target": {
+            "input": 379,
+            "output": 12,
+            "total": 391
+          },
+          "parent_warm_adaptive": 385,
+          "parent_cold_adaptive": 391,
+          "parent_cold_catalog_then_best": 488,
+          "parent_cold_catalog_retained": 591,
+          "literal_cold_catalog_then_edit": 516,
+          "literal_cold_catalog_retained": 619,
+          "new_warm_adaptive": 385,
+          "new_cold_adaptive": 391,
+          "literal_fallback_request": {
+            "input": 404,
+            "output": 6,
+            "total": 410
+          },
+          "literal_then_focused_fallback": 795,
+          "literal_cold_then_focused_fallback": 898,
+          "literal_cold_then_focused_retained_catalog": 1001,
+          "literal_then_focused_retained_history": 1205,
+          "literal_cold_then_focused_retained_history": 1514,
+          "host_selector_tokens": 96
+        }
+      },
+      "oracle": {
+        "outputs": 2281,
+        "output_sha256": "33a16da6048fabdbac1c77bfc04b42b81e0313b085da5668591120f259e04eab",
+        "packed": "d73500cbe9184385736127faeb46b30fc14692eee94f7def522358ff9c084f9d",
+        "images": {
+          "-O2": "4dbeacc66ffe8bd7a5536ddd5db287fe607dd26d067fca976fa7e95c991055fc"
+        }
+      }
+    },
+    "window": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "9900e48ceb8289327fa092d635cbaacc58a71f291e399d4807193c1eb5f2ecf9",
+      "after_sha256": "f49d0149091cbec211951d4c1cae3568983624ee50d3d9556c8892e96b745a9e",
+      "retained": [
+        "@1"
+      ],
+      "summarized": [],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 325,
+            "output": 5,
+            "total": 330
+          },
+          "focused": {
+            "input": 325,
+            "output": 5,
+            "total": 330
+          },
+          "slice": {
+            "input": 385,
+            "output": 5,
+            "total": 390
+          },
+          "literal": {
+            "input": 369,
+            "output": 5,
+            "total": 374
+          },
+          "discovery": {
+            "input": 117,
+            "output": 1,
+            "total": 118
+          },
+          "cold_whole_no_target": {
+            "input": 329,
+            "output": 8,
+            "total": 337
+          },
+          "parent_warm_adaptive": 330,
+          "parent_cold_adaptive": 337,
+          "parent_cold_catalog_then_best": 448,
+          "parent_cold_catalog_retained": 566,
+          "literal_cold_catalog_then_edit": 492,
+          "literal_cold_catalog_retained": 610,
+          "new_warm_adaptive": 330,
+          "new_cold_adaptive": 337,
+          "literal_fallback_request": {
+            "input": 369,
+            "output": 6,
+            "total": 375
+          },
+          "literal_then_focused_fallback": 705,
+          "literal_cold_then_focused_fallback": 823,
+          "literal_cold_then_focused_retained_catalog": 941,
+          "literal_then_focused_retained_history": 1080,
+          "literal_cold_then_focused_retained_history": 1434,
+          "host_selector_tokens": 95
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 326,
+            "output": 5,
+            "total": 331
+          },
+          "focused": {
+            "input": 326,
+            "output": 5,
+            "total": 331
+          },
+          "slice": {
+            "input": 385,
+            "output": 5,
+            "total": 390
+          },
+          "literal": {
+            "input": 368,
+            "output": 5,
+            "total": 373
+          },
+          "discovery": {
+            "input": 116,
+            "output": 1,
+            "total": 117
+          },
+          "cold_whole_no_target": {
+            "input": 329,
+            "output": 8,
+            "total": 337
+          },
+          "parent_warm_adaptive": 331,
+          "parent_cold_adaptive": 337,
+          "parent_cold_catalog_then_best": 448,
+          "parent_cold_catalog_retained": 565,
+          "literal_cold_catalog_then_edit": 490,
+          "literal_cold_catalog_retained": 607,
+          "new_warm_adaptive": 331,
+          "new_cold_adaptive": 337,
+          "literal_fallback_request": {
+            "input": 368,
+            "output": 6,
+            "total": 374
+          },
+          "literal_then_focused_fallback": 705,
+          "literal_cold_then_focused_fallback": 822,
+          "literal_cold_then_focused_retained_catalog": 939,
+          "literal_then_focused_retained_history": 1079,
+          "literal_cold_then_focused_retained_history": 1430,
+          "host_selector_tokens": 94
+        }
+      },
+      "oracle": {
+        "outputs": 1201,
+        "output_sha256": "d4aa95ddb3f8838f24b0c2a6df2cb878e3ccb482c48616c8e50aee8c5b607a5e",
+        "packed": "f376b5dec55128181860ac298fab7b85d6e1efc0865a621a6d859b8bbe0c3913",
+        "images": {
+          "-O2": "1d413c73248f0734287cdfe61bb4c3a4273eec4cb51547e550db300242cff3f1"
+        }
+      }
+    },
+    "rows": {
+      "literal_edit": true,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "4fd167b52195f82764054c85491bdfcc580179cd649a07a8327e6c161cfb67bb",
+      "after_sha256": "f2ddadab108a0e0beaeb2b08a1a68101b52a7806e9b1b9277c85df59dc913e5d",
+      "retained": [
+        "@2"
+      ],
+      "summarized": [
+        "@1"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 470,
+            "output": 5,
+            "total": 475
+          },
+          "focused": {
+            "input": 470,
+            "output": 5,
+            "total": 475
+          },
+          "slice": {
+            "input": 530,
+            "output": 5,
+            "total": 535
+          },
+          "literal": {
+            "input": 473,
+            "output": 5,
+            "total": 478
+          },
+          "discovery": {
+            "input": 121,
+            "output": 1,
+            "total": 122
+          },
+          "cold_whole_no_target": {
+            "input": 474,
+            "output": 8,
+            "total": 482
+          },
+          "parent_warm_adaptive": 475,
+          "parent_cold_adaptive": 482,
+          "parent_cold_catalog_then_best": 597,
+          "parent_cold_catalog_retained": 719,
+          "literal_cold_catalog_then_edit": 600,
+          "literal_cold_catalog_retained": 722,
+          "new_warm_adaptive": 475,
+          "new_cold_adaptive": 482,
+          "literal_fallback_request": {
+            "input": 473,
+            "output": 6,
+            "total": 479
+          },
+          "literal_then_focused_fallback": 954,
+          "literal_cold_then_focused_fallback": 1076,
+          "literal_cold_then_focused_retained_catalog": 1198,
+          "literal_then_focused_retained_history": 1433,
+          "literal_cold_then_focused_retained_history": 1799,
+          "host_selector_tokens": 104
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 465,
+            "output": 5,
+            "total": 470
+          },
+          "focused": {
+            "input": 465,
+            "output": 5,
+            "total": 470
+          },
+          "slice": {
+            "input": 524,
+            "output": 5,
+            "total": 529
+          },
+          "literal": {
+            "input": 467,
+            "output": 5,
+            "total": 472
+          },
+          "discovery": {
+            "input": 120,
+            "output": 1,
+            "total": 121
+          },
+          "cold_whole_no_target": {
+            "input": 468,
+            "output": 8,
+            "total": 476
+          },
+          "parent_warm_adaptive": 470,
+          "parent_cold_adaptive": 476,
+          "parent_cold_catalog_then_best": 591,
+          "parent_cold_catalog_retained": 712,
+          "literal_cold_catalog_then_edit": 593,
+          "literal_cold_catalog_retained": 714,
+          "new_warm_adaptive": 470,
+          "new_cold_adaptive": 476,
+          "literal_fallback_request": {
+            "input": 467,
+            "output": 6,
+            "total": 473
+          },
+          "literal_then_focused_fallback": 943,
+          "literal_cold_then_focused_fallback": 1064,
+          "literal_cold_then_focused_retained_catalog": 1185,
+          "literal_then_focused_retained_history": 1416,
+          "literal_cold_then_focused_retained_history": 1779,
+          "host_selector_tokens": 103
+        }
+      },
+      "oracle": {
+        "outputs": 519,
+        "output_sha256": "088cc291491bbc128a2b4283d9576834779f9823c9702a33be0e7752fc1b9762",
+        "packed": "85595618fad6ee0e6881debfbf52127a178d34f2f5410e4b048651b25a131eaa",
+        "images": {
+          "-O2": "2fba4974a8d06c4b195e856d9031f9c0e2e74b8894bf0f39ca5688cc16d4efff"
+        }
+      }
+    },
+    "search": {
+      "literal_edit": false,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "2598070573983dea2611c02ef08809a6c783c9459f7d904b7292440aeba6f28e",
+      "after_sha256": "41c28c2d5d45efdaa360c1f75ba17bcbd0c2f97ebfe16879cf49206e6028a824",
+      "retained": [
+        "app.@31",
+        "app.@32"
+      ],
+      "summarized": [
+        "app.@51",
+        "app.@52"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 454,
+            "output": 24,
+            "total": 478
+          },
+          "focused": {
+            "input": 414,
+            "output": 24,
+            "total": 438
+          },
+          "slice": {
+            "input": 431,
+            "output": 24,
+            "total": 455
+          },
+          "literal": null,
+          "discovery": {
+            "input": 205,
+            "output": 3,
+            "total": 208
+          },
+          "cold_whole_no_target": {
+            "input": 433,
+            "output": 29,
+            "total": 462
+          },
+          "parent_warm_adaptive": 438,
+          "parent_cold_adaptive": 462,
+          "parent_cold_catalog_then_best": 646,
+          "parent_cold_catalog_retained": 854,
+          "literal_fallback_request": {
+            "input": 405,
+            "output": 6,
+            "total": 411
+          },
+          "literal_then_focused_fallback": 849,
+          "literal_cold_then_focused_fallback": 1057,
+          "literal_cold_then_focused_retained_catalog": 1265,
+          "literal_then_focused_retained_history": 1260,
+          "literal_cold_then_focused_retained_history": 1884,
+          "host_selector_tokens": 104
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 452,
+            "output": 23,
+            "total": 475
+          },
+          "focused": {
+            "input": 413,
+            "output": 23,
+            "total": 436
+          },
+          "slice": {
+            "input": 429,
+            "output": 23,
+            "total": 452
+          },
+          "literal": null,
+          "discovery": {
+            "input": 204,
+            "output": 3,
+            "total": 207
+          },
+          "cold_whole_no_target": {
+            "input": 431,
+            "output": 28,
+            "total": 459
+          },
+          "parent_warm_adaptive": 436,
+          "parent_cold_adaptive": 459,
+          "parent_cold_catalog_then_best": 643,
+          "parent_cold_catalog_retained": 850,
+          "literal_fallback_request": {
+            "input": 402,
+            "output": 6,
+            "total": 408
+          },
+          "literal_then_focused_fallback": 844,
+          "literal_cold_then_focused_fallback": 1051,
+          "literal_cold_then_focused_retained_catalog": 1258,
+          "literal_then_focused_retained_history": 1252,
+          "literal_cold_then_focused_retained_history": 1873,
+          "host_selector_tokens": 104
+        }
+      },
+      "oracle": {
+        "outputs": 900,
+        "sha256": "3e334f12c7c82fc024e9efa9b8b59fe5a29c74569368560e95ec0cb4dd7ba99b",
+        "native_images": {
+          "search": "715ea0532a118cb145de6bd74e8fab3361ac82fab25afe1e8d200e1bb1ece3bc"
+        }
+      }
+    },
+    "signal": {
+      "literal_edit": false,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "dbca393ae2a2f5c58ade004754474cb2b9e717345b5b8881c5d60f56a227799b",
+      "after_sha256": "9b673518df1f6c285da53cf09438925855dd0488f67ce74a28668f4d07192526",
+      "retained": [
+        "app.@4"
+      ],
+      "summarized": [
+        "app.@2",
+        "app.@5"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 636,
+            "output": 34,
+            "total": 670
+          },
+          "focused": {
+            "input": 579,
+            "output": 34,
+            "total": 613
+          },
+          "slice": {
+            "input": 545,
+            "output": 34,
+            "total": 579
+          },
+          "literal": null,
+          "discovery": {
+            "input": 190,
+            "output": 3,
+            "total": 193
+          },
+          "cold_whole_no_target": {
+            "input": 621,
+            "output": 39,
+            "total": 660
+          },
+          "parent_warm_adaptive": 579,
+          "parent_cold_adaptive": 660,
+          "parent_cold_catalog_then_best": 772,
+          "parent_cold_catalog_retained": 965,
+          "literal_fallback_request": {
+            "input": 499,
+            "output": 6,
+            "total": 505
+          },
+          "literal_then_focused_fallback": 1118,
+          "literal_cold_then_focused_fallback": 1311,
+          "literal_cold_then_focused_retained_catalog": 1504,
+          "literal_then_focused_retained_history": 1623,
+          "literal_cold_then_focused_retained_history": 2202,
+          "host_selector_tokens": 104
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 628,
+            "output": 33,
+            "total": 661
+          },
+          "focused": {
+            "input": 574,
+            "output": 33,
+            "total": 607
+          },
+          "slice": {
+            "input": 541,
+            "output": 33,
+            "total": 574
+          },
+          "literal": null,
+          "discovery": {
+            "input": 188,
+            "output": 3,
+            "total": 191
+          },
+          "cold_whole_no_target": {
+            "input": 613,
+            "output": 38,
+            "total": 651
+          },
+          "parent_warm_adaptive": 574,
+          "parent_cold_adaptive": 651,
+          "parent_cold_catalog_then_best": 765,
+          "parent_cold_catalog_retained": 956,
+          "literal_fallback_request": {
+            "input": 495,
+            "output": 6,
+            "total": 501
+          },
+          "literal_then_focused_fallback": 1108,
+          "literal_cold_then_focused_fallback": 1299,
+          "literal_cold_then_focused_retained_catalog": 1490,
+          "literal_then_focused_retained_history": 1609,
+          "literal_cold_then_focused_retained_history": 2182,
+          "host_selector_tokens": 103
+        }
+      },
+      "oracle": {
+        "outputs": 784,
+        "sha256": "b842fb957f1a01d327fe2226caf85bc3c9e6dcec259da0fe9b3d5b45eda88152",
+        "native_images": {
+          "signal": "42f151214b8e0e72401a24f0aedbfa6f6965004b8a7dfd4c0825e905cf526821"
+        }
+      }
+    },
+    "air": {
+      "literal_edit": false,
+      "snapshot_bound": true,
+      "legacy_packets_equal_parent": true,
+      "source_sha256": "d50b35c770704efacb8275935ec8b1be73c3a024184166d3a8e8325bf4e0d7ed",
+      "after_sha256": "f93308b5663f7f4fb393ec4accd62a1b2c56d3e93885e429b6e4946659857dab",
+      "retained": [
+        "math.@1"
+      ],
+      "summarized": [
+        "calibrate.@1",
+        "levels.@1",
+        "levels.@2",
+        "report.@1",
+        "report.@2",
+        "trends.@1",
+        "trends.@2"
+      ],
+      "counts": {
+        "o200k_base": {
+          "whole": {
+            "input": 597,
+            "output": 20,
+            "total": 617
+          },
+          "focused": {
+            "input": 589,
+            "output": 20,
+            "total": 609
+          },
+          "slice": {
+            "input": 454,
+            "output": 20,
+            "total": 474
+          },
+          "literal": null,
+          "discovery": {
+            "input": 251,
+            "output": 3,
+            "total": 254
+          },
+          "cold_whole_no_target": {
+            "input": 571,
+            "output": 25,
+            "total": 596
+          },
+          "parent_warm_adaptive": 474,
+          "parent_cold_adaptive": 596,
+          "parent_cold_catalog_then_best": 728,
+          "parent_cold_catalog_retained": 982,
+          "literal_fallback_request": {
+            "input": 435,
+            "output": 6,
+            "total": 441
+          },
+          "literal_then_focused_fallback": 1050,
+          "literal_cold_then_focused_fallback": 1304,
+          "literal_cold_then_focused_retained_catalog": 1558,
+          "literal_then_focused_retained_history": 1491,
+          "literal_cold_then_focused_retained_history": 2253,
+          "host_selector_tokens": 108
+        },
+        "cl100k_base": {
+          "whole": {
+            "input": 598,
+            "output": 19,
+            "total": 617
+          },
+          "focused": {
+            "input": 590,
+            "output": 19,
+            "total": 609
+          },
+          "slice": {
+            "input": 453,
+            "output": 19,
+            "total": 472
+          },
+          "literal": null,
+          "discovery": {
+            "input": 251,
+            "output": 4,
+            "total": 255
+          },
+          "cold_whole_no_target": {
+            "input": 572,
+            "output": 25,
+            "total": 597
+          },
+          "parent_warm_adaptive": 472,
+          "parent_cold_adaptive": 597,
+          "parent_cold_catalog_then_best": 727,
+          "parent_cold_catalog_retained": 982,
+          "literal_fallback_request": {
+            "input": 433,
+            "output": 6,
+            "total": 439
+          },
+          "literal_then_focused_fallback": 1048,
+          "literal_cold_then_focused_fallback": 1303,
+          "literal_cold_then_focused_retained_catalog": 1558,
+          "literal_then_focused_retained_history": 1487,
+          "literal_cold_then_focused_retained_history": 2252,
+          "host_selector_tokens": 106
+        }
+      },
+      "oracle": {
+        "outputs": 64,
+        "sha256": "ec4442ffea29cb7895673f692b1f52bb061638024fd99a7aa52724ed9b699931",
+        "native_images": {
+          "report": "4cd0e72eb2e32ac01ba6719989155f52fe41906e7daebc4fc4c17dfc449457d3",
+          "calibrate": "86837fcd6859a86e20e10c536421862a5824d4e6eee3b3d3e56d03549f57a338"
+        }
+      }
+    }
+  }
+}

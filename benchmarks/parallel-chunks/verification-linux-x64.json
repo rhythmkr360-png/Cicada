@@ -1,0 +1,116 @@
+{
+  "baseline": "3708816a486d0079f4bb718e07770200ff7e8c27",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "ordinary_binary_equivalence": [
+    {
+      "source": "benchmarks/terrain/terrain.nr",
+      "build_options": [
+        "-O",
+        "3"
+      ],
+      "bytes": 17576,
+      "sha256_before_and_after": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "benchmarks/alpha/unpremultiply.nr",
+      "build_options": [
+        "-O",
+        "3"
+      ],
+      "bytes": 13480,
+      "sha256_before_and_after": "daa370b53bb2f71eb8b937dcc2fec1a5e534c2a95381588977e135243d04c848",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "benchmarks/real-world/grayscale.nr",
+      "build_options": [
+        "-O",
+        "3"
+      ],
+      "bytes": 9384,
+      "sha256_before_and_after": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "examples/demo.nr",
+      "build_options": [
+        "-O",
+        "0"
+      ],
+      "bytes": 8640,
+      "sha256_before_and_after": "06bdd51fb0deefbf9fd741da163d2dec916b8b143dc0a9566c64a90d610799bd",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "examples/exit42.nr",
+      "build_options": [
+        "-O",
+        "3",
+        "--freestanding"
+      ],
+      "bytes": 318,
+      "sha256_before_and_after": "a3075234a66a4a0efc703b5e93591a337cee41854503cdf840257f1b829295be",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "examples/benchmark-simd.nr",
+      "build_options": [
+        "-O",
+        "3",
+        "--target",
+        "windows-x64"
+      ],
+      "bytes": 1536,
+      "sha256_before_and_after": "a8a2442c6654c01c84a5ecd03b913e39c09a59e83809419a9fe846553ccc181f",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "bootstrap/stage1.nr",
+      "build_options": [
+        "-O",
+        "2"
+      ],
+      "bytes": 42424,
+      "sha256_before_and_after": "4958b4004dc9fbdb005a599e9639921914a95b05b497b77298f79bab486c28db",
+      "contains_pthread_symbols": false
+    },
+    {
+      "source": "examples/demo.nb",
+      "build_options": [
+        "-O",
+        "3"
+      ],
+      "bytes": 8640,
+      "sha256_before_and_after": "3cfbe05d348b20fd5781a53a1b26e05cb62067722838a432e9cbc0a4121de9cd",
+      "contains_pthread_symbols": false
+    }
+  ],
+  "job_smoke": {
+    "source": "@7(ii)i=$0+$1\n@0()i{$0:=x0(32);!x21(7,$0,4,10,2);!x7($0,24);x4($0);^0;}\n",
+    "needed_elf_libraries": [
+      "libc.so.6"
+    ],
+    "contains_pthread_create_join": true,
+    "without_path_or_pythonhome_stdout": "4\n13\n",
+    "shipped_stage1_x21_exit": 2,
+    "shipped_stage1_emitted_output": false
+  },
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  }
+}

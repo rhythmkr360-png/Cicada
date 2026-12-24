@@ -1,0 +1,768 @@
+{
+  "scope": "Fixed contracts; local public tokenizers, no model usage. Built-in std is assumed present for each language under warm conditions. Niral still must declare its local pin. Separate checkout/signature and implementation-audit packets count exact lock(s) and all vendored sources; prior other languages have no project-owned dependency lock in these fixtures. No runtime-speed claim.",
+  "parent": "5b1635510436166d9acc3a14eab28ec80520a27e",
+  "tokenizer": {
+    "version": "0.12.0",
+    "encodings": [
+      "o200k_base",
+      "cl100k_base"
+    ]
+  },
+  "compact_card_policy": "Same real application, pins, instructions and file regions; alternative concise syntax/API note covering used constructs. Both verbose and compact cards are retained, not selected retrospectively per case.",
+  "old_receipt_sha256": "3a06ad2e1fbbede1a7ed2a537842da0d1667eda23b57796d3c3dd2ae5a5ae2b8",
+  "named_receipt_sha256": "dadd971342f91382c041114da962e5d30a91f5a2ae0486e060efcd3f742c423e",
+  "cases": {
+    "search": {
+      "verification": {
+        "scalar_outputs": 900,
+        "output_sha256": "f763a4182940efaf8b199f1d4bacc1b87b2dabc9f105465a902dfacead363591",
+        "source_packed_images": {
+          "search": {
+            "bytes": 107096,
+            "sha256": "b2e29f5113aa20dc2c685a6e48d43eb2cf07a67829f036600a8df698bbcf06db"
+          }
+        }
+      },
+      "counts": {
+        "o200k_base": {
+          "code_only": 101,
+          "source_including_pins": 142,
+          "source_with_lock": 632,
+          "whole_warm": 339,
+          "whole_warm_with_cards": 538,
+          "whole_warm_compact_cards": 486,
+          "whole_checkout_compact_cards": 1017,
+          "whole_checkout_with_cards": 1069,
+          "whole_vendor_audit_with_cards": 4209,
+          "targeted_warm_with_cards": 508,
+          "previous_named_code_only": 168,
+          "previous_numeric_code_only": 229,
+          "previous_niral_numeric": {
+            "source": 229,
+            "whole": 409,
+            "targeted": 358,
+            "targeted_plus_catalog": 378,
+            "targeted_with_niral_card": 447,
+            "whole_with_niral_card": 498
+          },
+          "previous_niral_named": {
+            "source": 168,
+            "whole": 353,
+            "targeted": 317,
+            "targeted_plus_catalog": 337,
+            "targeted_with_niral_card": 420,
+            "whole_with_niral_card": 456
+          },
+          "other_languages": {
+            "Python": {
+              "source": 112,
+              "whole": 294,
+              "targeted": 262,
+              "targeted_plus_catalog": 282,
+              "targeted_with_niral_card": 262,
+              "whole_with_niral_card": 294
+            },
+            "JavaScript": {
+              "source": 170,
+              "whole": 355,
+              "targeted": 320,
+              "targeted_plus_catalog": 341,
+              "targeted_with_niral_card": 320,
+              "whole_with_niral_card": 355
+            },
+            "Rust": {
+              "source": 172,
+              "whole": 349,
+              "targeted": 300,
+              "targeted_plus_catalog": 320,
+              "targeted_with_niral_card": 300,
+              "whole_with_niral_card": 349
+            },
+            "C++": {
+              "source": 212,
+              "whole": 408,
+              "targeted": 359,
+              "targeted_plus_catalog": 379,
+              "targeted_with_niral_card": 359,
+              "whole_with_niral_card": 408
+            },
+            "C": {
+              "source": 368,
+              "whole": 597,
+              "targeted": 509,
+              "targeted_plus_catalog": 529,
+              "targeted_with_niral_card": 509,
+              "whole_with_niral_card": 597
+            },
+            "Go": {
+              "source": 177,
+              "whole": 365,
+              "targeted": 322,
+              "targeted_plus_catalog": 342,
+              "targeted_with_niral_card": 322,
+              "whole_with_niral_card": 365
+            }
+          }
+        },
+        "cl100k_base": {
+          "code_only": 102,
+          "source_including_pins": 143,
+          "source_with_lock": 630,
+          "whole_warm": 336,
+          "whole_warm_with_cards": 535,
+          "whole_warm_compact_cards": 484,
+          "whole_checkout_compact_cards": 1011,
+          "whole_checkout_with_cards": 1062,
+          "whole_vendor_audit_with_cards": 4156,
+          "targeted_warm_with_cards": 505,
+          "previous_named_code_only": 167,
+          "previous_numeric_code_only": 228,
+          "previous_niral_numeric": {
+            "source": 228,
+            "whole": 405,
+            "targeted": 354,
+            "targeted_plus_catalog": 372,
+            "targeted_with_niral_card": 442,
+            "whole_with_niral_card": 493
+          },
+          "previous_niral_named": {
+            "source": 167,
+            "whole": 349,
+            "targeted": 313,
+            "targeted_plus_catalog": 331,
+            "targeted_with_niral_card": 416,
+            "whole_with_niral_card": 452
+          },
+          "other_languages": {
+            "Python": {
+              "source": 112,
+              "whole": 287,
+              "targeted": 256,
+              "targeted_plus_catalog": 274,
+              "targeted_with_niral_card": 256,
+              "whole_with_niral_card": 287
+            },
+            "JavaScript": {
+              "source": 170,
+              "whole": 351,
+              "targeted": 316,
+              "targeted_plus_catalog": 335,
+              "targeted_with_niral_card": 316,
+              "whole_with_niral_card": 351
+            },
+            "Rust": {
+              "source": 170,
+              "whole": 345,
+              "targeted": 296,
+              "targeted_plus_catalog": 314,
+              "targeted_with_niral_card": 296,
+              "whole_with_niral_card": 345
+            },
+            "C++": {
+              "source": 210,
+              "whole": 403,
+              "targeted": 354,
+              "targeted_plus_catalog": 372,
+              "targeted_with_niral_card": 354,
+              "whole_with_niral_card": 403
+            },
+            "C": {
+              "source": 364,
+              "whole": 590,
+              "targeted": 502,
+              "targeted_plus_catalog": 520,
+              "targeted_with_niral_card": 502,
+              "whole_with_niral_card": 590
+            },
+            "Go": {
+              "source": 177,
+              "whole": 362,
+              "targeted": 319,
+              "targeted_plus_catalog": 337,
+              "targeted_with_niral_card": 319,
+              "whole_with_niral_card": 362
+            }
+          }
+        }
+      },
+      "packet_sha256": {
+        "code_only": "2598070573983dea2611c02ef08809a6c783c9459f7d904b7292440aeba6f28e",
+        "source_including_pins": "0026ab0132a425a372b630410b6ab09a3b77c6cab4441b4805e89dc47baf5d2f",
+        "source_with_lock": "b95fcbcaf5f6c23302748966bcdb89245f10d42e55c88134f29121168211adc6",
+        "whole_warm": "346c759c9a4254d595e2cae8a042402fb7667e046c29c8327d2fcc2e87164c98",
+        "whole_warm_with_cards": "c9837e2402799b970f03d409914ebbfefac93bcfcf683b5f0c62e548ba7fff7f",
+        "whole_warm_compact_cards": "b2c3f04cf941a871da3145780f070848f86759e7dc048c2b2eb7b7512c636460",
+        "whole_checkout_compact_cards": "4e864c7ebfe196922c1424b35111d355ff3643af5ab2f98b10c92901018a726e",
+        "whole_checkout_with_cards": "1467f17c75c3389ed338b8cac027dfbf12d2d7a91dfb1847975873a364ce81f8",
+        "whole_vendor_audit_with_cards": "0486d0d8a3666aa43d0528f2018373bf94653786d32f6b2fdfbe421f1fcf6f0f",
+        "targeted_warm_with_cards": "3d849b784b6f9f60edc0a20351b63555174e3d97bd073b0b5ba819c7e51fbfdd"
+      },
+      "app_source_hashes": {
+        "search.nr": "2598070573983dea2611c02ef08809a6c783c9459f7d904b7292440aeba6f28e",
+        "search.nproj": "89c65027ad20ac46097be97c09ede17556c3ccf8cb315bfed8b6076082e29c84"
+      },
+      "lock_hashes": {
+        "search.nlock": "770d28490a00b597831166195c01d51ed9964d5749fc61673ef994458c5b2674"
+      }
+    },
+    "signal": {
+      "verification": {
+        "scalar_outputs": 784,
+        "output_sha256": "ab03be04e4bb00d987745804234ae3b16645e2c3719b04e0c7a76e2385cd4918",
+        "source_packed_images": {
+          "signal": {
+            "bytes": 45656,
+            "sha256": "f3f2ebebec4a1e8e68b47ea375f26f2cbe2fcb6e75c7369e16ac82d31081970d"
+          }
+        }
+      },
+      "counts": {
+        "o200k_base": {
+          "code_only": 207,
+          "source_including_pins": 248,
+          "source_with_lock": 738,
+          "whole_warm": 479,
+          "whole_warm_with_cards": 703,
+          "whole_warm_compact_cards": 642,
+          "whole_checkout_compact_cards": 1173,
+          "whole_checkout_with_cards": 1234,
+          "whole_vendor_audit_with_cards": 4374,
+          "targeted_warm_with_cards": 659,
+          "previous_named_code_only": 275,
+          "previous_numeric_code_only": 308,
+          "previous_niral_numeric": {
+            "source": 308,
+            "whole": 526,
+            "targeted": 452,
+            "targeted_plus_catalog": 474,
+            "targeted_with_niral_card": 541,
+            "whole_with_niral_card": 615
+          },
+          "previous_niral_named": {
+            "source": 275,
+            "whole": 500,
+            "targeted": 434,
+            "targeted_plus_catalog": 456,
+            "targeted_with_niral_card": 537,
+            "whole_with_niral_card": 603
+          },
+          "other_languages": {
+            "Python": {
+              "source": 154,
+              "whole": 367,
+              "targeted": 334,
+              "targeted_plus_catalog": 357,
+              "targeted_with_niral_card": 334,
+              "whole_with_niral_card": 367
+            },
+            "JavaScript": {
+              "source": 196,
+              "whole": 412,
+              "targeted": 375,
+              "targeted_plus_catalog": 398,
+              "targeted_with_niral_card": 375,
+              "whole_with_niral_card": 412
+            },
+            "Rust": {
+              "source": 239,
+              "whole": 445,
+              "targeted": 396,
+              "targeted_plus_catalog": 418,
+              "targeted_with_niral_card": 396,
+              "whole_with_niral_card": 445
+            },
+            "C++": {
+              "source": 356,
+              "whole": 590,
+              "targeted": 523,
+              "targeted_plus_catalog": 545,
+              "targeted_with_niral_card": 523,
+              "whole_with_niral_card": 590
+            },
+            "C": {
+              "source": 449,
+              "whole": 688,
+              "targeted": 595,
+              "targeted_plus_catalog": 617,
+              "targeted_with_niral_card": 595,
+              "whole_with_niral_card": 688
+            },
+            "Go": {
+              "source": 266,
+              "whole": 484,
+              "targeted": 427,
+              "targeted_plus_catalog": 449,
+              "targeted_with_niral_card": 427,
+              "whole_with_niral_card": 484
+            }
+          }
+        },
+        "cl100k_base": {
+          "code_only": 205,
+          "source_including_pins": 246,
+          "source_with_lock": 733,
+          "whole_warm": 472,
+          "whole_warm_with_cards": 695,
+          "whole_warm_compact_cards": 634,
+          "whole_checkout_compact_cards": 1161,
+          "whole_checkout_with_cards": 1222,
+          "whole_vendor_audit_with_cards": 4316,
+          "targeted_warm_with_cards": 652,
+          "previous_named_code_only": 271,
+          "previous_numeric_code_only": 303,
+          "previous_niral_numeric": {
+            "source": 303,
+            "whole": 517,
+            "targeted": 444,
+            "targeted_plus_catalog": 464,
+            "targeted_with_niral_card": 532,
+            "whole_with_niral_card": 605
+          },
+          "previous_niral_named": {
+            "source": 271,
+            "whole": 492,
+            "targeted": 427,
+            "targeted_plus_catalog": 447,
+            "targeted_with_niral_card": 530,
+            "whole_with_niral_card": 595
+          },
+          "other_languages": {
+            "Python": {
+              "source": 153,
+              "whole": 356,
+              "targeted": 324,
+              "targeted_plus_catalog": 345,
+              "targeted_with_niral_card": 324,
+              "whole_with_niral_card": 356
+            },
+            "JavaScript": {
+              "source": 195,
+              "whole": 406,
+              "targeted": 369,
+              "targeted_plus_catalog": 390,
+              "targeted_with_niral_card": 369,
+              "whole_with_niral_card": 406
+            },
+            "Rust": {
+              "source": 237,
+              "whole": 440,
+              "targeted": 391,
+              "targeted_plus_catalog": 411,
+              "targeted_with_niral_card": 391,
+              "whole_with_niral_card": 440
+            },
+            "C++": {
+              "source": 352,
+              "whole": 582,
+              "targeted": 515,
+              "targeted_plus_catalog": 535,
+              "targeted_with_niral_card": 515,
+              "whole_with_niral_card": 582
+            },
+            "C": {
+              "source": 448,
+              "whole": 683,
+              "targeted": 590,
+              "targeted_plus_catalog": 610,
+              "targeted_with_niral_card": 590,
+              "whole_with_niral_card": 683
+            },
+            "Go": {
+              "source": 265,
+              "whole": 479,
+              "targeted": 422,
+              "targeted_plus_catalog": 442,
+              "targeted_with_niral_card": 422,
+              "whole_with_niral_card": 479
+            }
+          }
+        }
+      },
+      "packet_sha256": {
+        "code_only": "3b2e41aedba0064aec67106aa6c47be37af768016a3009e0bc5fc9008425fdc3",
+        "source_including_pins": "a2bb2c5a4be3b3fd764034baa4dc7aedaf73d41c16b02dbbf9fbaa166d3c7d8f",
+        "source_with_lock": "3a8f7f5158fd8370e243bcb72989f885a262609f54a143a1d73ae15c5d701f6f",
+        "whole_warm": "ca3dc01c2a8232013223e35c82a87107db76f03bca2855d5991fa19a38d025ac",
+        "whole_warm_with_cards": "a254aeda2863c19cc9714ddfc4cc807f45759617e1eb9ce2582ebeb28e8ac83d",
+        "whole_warm_compact_cards": "2278d384b67f204d2ec94c15c09c5021532a907e288ef22295d453e44d3c19cc",
+        "whole_checkout_compact_cards": "1673c7d460969cff248ca39f7539b99352b140fc8c1a419295f467472ce00c79",
+        "whole_checkout_with_cards": "4aab1ad42c613ab171a00f0ee8407fb049d27e21fe097ac2a6a25b96e1e3e71b",
+        "whole_vendor_audit_with_cards": "7108de53788bfa1cb05c586faf96531b96474c4eedb1f77efcdcde5e26451707",
+        "targeted_warm_with_cards": "dcadecaa4134738a4773d99dcf55f61ecad9c3f406e316a6d499497a75bf6c2d"
+      },
+      "app_source_hashes": {
+        "signal.nr": "3b2e41aedba0064aec67106aa6c47be37af768016a3009e0bc5fc9008425fdc3",
+        "signal.nproj": "0d435600c4db5aaa1ada92fd71ccf256f5ae7037f88e9b897e10a2d52beb2d2b"
+      },
+      "lock_hashes": {
+        "signal.nlock": "770d28490a00b597831166195c01d51ed9964d5749fc61673ef994458c5b2674"
+      }
+    },
+    "air": {
+      "verification": {
+        "scalar_outputs": 64,
+        "output_sha256": "f326934bace10cd5d1a3a864d696749311afee291ae9318de1ea63cd7ff0c32f",
+        "source_packed_images": {
+          "report": {
+            "bytes": 12888,
+            "sha256": "66480ea741d535b9436696330e0f219090220de4e571b7d7fd58ba08f89f5411"
+          },
+          "calibrate": {
+            "bytes": 12888,
+            "sha256": "dc945f96d4664b44bdf7bee29bf0d912745019621949c3cca28241c913657a5b"
+          }
+        },
+        "capped_reference_edit": {
+          "scalar_outputs": 64,
+          "output_sha256": "ec4442ffea29cb7895673f692b1f52bb061638024fd99a7aa52724ed9b699931",
+          "source_packed_images": {
+            "report": {
+              "bytes": 12888,
+              "sha256": "2b315640d381c13856c53aefcc17d20b90a422d064f374fa593675100b726eec"
+            },
+            "calibrate": {
+              "bytes": 12888,
+              "sha256": "25800aa9a5e4b7e0406792fc9fa9fd8843b6f45445930d63a5bedc07528678a8"
+            }
+          }
+        }
+      },
+      "counts": {
+        "o200k_base": {
+          "code_only": 209,
+          "source_including_pins": 388,
+          "source_with_lock": 1368,
+          "whole_warm": 745,
+          "whole_warm_with_cards": 913,
+          "whole_warm_compact_cards": 863,
+          "whole_checkout_compact_cards": 1926,
+          "whole_checkout_with_cards": 1976,
+          "whole_vendor_audit_with_cards": 5116,
+          "targeted_warm_with_cards": 896,
+          "previous_named_code_only": 181,
+          "previous_numeric_code_only": 184,
+          "previous_niral_numeric": {
+            "source": 364,
+            "whole": 682,
+            "targeted": 665,
+            "targeted_plus_catalog": 754,
+            "targeted_with_niral_card": 754,
+            "whole_with_niral_card": 771
+          },
+          "previous_niral_named": {
+            "source": 361,
+            "whole": 714,
+            "targeted": 697,
+            "targeted_plus_catalog": 786,
+            "targeted_with_niral_card": 800,
+            "whole_with_niral_card": 817
+          },
+          "other_languages": {
+            "Python": {
+              "source": 160,
+              "whole": 473,
+              "targeted": 452,
+              "targeted_plus_catalog": 523,
+              "targeted_with_niral_card": 452,
+              "whole_with_niral_card": 473
+            },
+            "JavaScript": {
+              "source": 213,
+              "whole": 536,
+              "targeted": 517,
+              "targeted_plus_catalog": 593,
+              "targeted_with_niral_card": 517,
+              "whole_with_niral_card": 536
+            },
+            "Rust": {
+              "source": 277,
+              "whole": 604,
+              "targeted": 578,
+              "targeted_plus_catalog": 657,
+              "targeted_with_niral_card": 578,
+              "whole_with_niral_card": 604
+            },
+            "C++": {
+              "source": 339,
+              "whole": 669,
+              "targeted": 639,
+              "targeted_plus_catalog": 710,
+              "targeted_with_niral_card": 639,
+              "whole_with_niral_card": 669
+            },
+            "C": {
+              "source": 372,
+              "whole": 702,
+              "targeted": 667,
+              "targeted_plus_catalog": 738,
+              "targeted_with_niral_card": 667,
+              "whole_with_niral_card": 702
+            },
+            "Go": {
+              "source": 228,
+              "whole": 538,
+              "targeted": 514,
+              "targeted_plus_catalog": 585,
+              "targeted_with_niral_card": 514,
+              "whole_with_niral_card": 538
+            }
+          }
+        },
+        "cl100k_base": {
+          "code_only": 206,
+          "source_including_pins": 384,
+          "source_with_lock": 1358,
+          "whole_warm": 735,
+          "whole_warm_with_cards": 903,
+          "whole_warm_compact_cards": 853,
+          "whole_checkout_compact_cards": 1908,
+          "whole_checkout_with_cards": 1958,
+          "whole_vendor_audit_with_cards": 5052,
+          "targeted_warm_with_cards": 886,
+          "previous_named_code_only": 179,
+          "previous_numeric_code_only": 181,
+          "previous_niral_numeric": {
+            "source": 366,
+            "whole": 678,
+            "targeted": 661,
+            "targeted_plus_catalog": 750,
+            "targeted_with_niral_card": 749,
+            "whole_with_niral_card": 766
+          },
+          "previous_niral_named": {
+            "source": 364,
+            "whole": 711,
+            "targeted": 694,
+            "targeted_plus_catalog": 783,
+            "targeted_with_niral_card": 797,
+            "whole_with_niral_card": 814
+          },
+          "other_languages": {
+            "Python": {
+              "source": 160,
+              "whole": 458,
+              "targeted": 438,
+              "targeted_plus_catalog": 507,
+              "targeted_with_niral_card": 438,
+              "whole_with_niral_card": 458
+            },
+            "JavaScript": {
+              "source": 215,
+              "whole": 530,
+              "targeted": 511,
+              "targeted_plus_catalog": 585,
+              "targeted_with_niral_card": 511,
+              "whole_with_niral_card": 530
+            },
+            "Rust": {
+              "source": 278,
+              "whole": 599,
+              "targeted": 573,
+              "targeted_plus_catalog": 651,
+              "targeted_with_niral_card": 573,
+              "whole_with_niral_card": 599
+            },
+            "C++": {
+              "source": 338,
+              "whole": 661,
+              "targeted": 631,
+              "targeted_plus_catalog": 700,
+              "targeted_with_niral_card": 631,
+              "whole_with_niral_card": 661
+            },
+            "C": {
+              "source": 372,
+              "whole": 696,
+              "targeted": 661,
+              "targeted_plus_catalog": 730,
+              "targeted_with_niral_card": 661,
+              "whole_with_niral_card": 696
+            },
+            "Go": {
+              "source": 229,
+              "whole": 533,
+              "targeted": 509,
+              "targeted_plus_catalog": 578,
+              "targeted_with_niral_card": 509,
+              "whole_with_niral_card": 533
+            }
+          }
+        }
+      },
+      "packet_sha256": {
+        "code_only": "c5e8ff84a25253c6c128081c32eb4f52d117f2fa8c85711dbcff0d69cbeec4ef",
+        "source_including_pins": "e4ba6e13f112f33aa5ac18afda9cef601ce0c95caf5205834b1527eb8d19b539",
+        "source_with_lock": "a1bb69a2561d81f27a019fd650ea5e3c657bd9ef098d478b4195444fcf355bfc",
+        "whole_warm": "f16b93f66b7ce166172c9d48ef237af5f1bf822b34811a2a1d563de9a4b1a4ab",
+        "whole_warm_with_cards": "9ee031714f89c331f47e28e480d10901623697e80135bad7f571c069e3878a65",
+        "whole_warm_compact_cards": "a16badee682a9af909be7e2b693f29e05707b3c30f0903fd8592092e61579711",
+        "whole_checkout_compact_cards": "7888ef48cc80ffbfc85307738cf52b39dfe856f5f90251d0cc9612a6147b983a",
+        "whole_checkout_with_cards": "5849f86737c85ed462518c9fed464a409aed4be803d76403fb412dddbef07351",
+        "whole_vendor_audit_with_cards": "8fb8843a5cf8c812b07457ac6ccb0ef937804912d711c05aaac5620302cddf23",
+        "targeted_warm_with_cards": "5cc1189b9be182f777494fd583c8741ebfa6cff79d9a5e28a185ac576bc6f461"
+      },
+      "app_source_hashes": {
+        "math.nr": "d50b35c770704efacb8275935ec8b1be73c3a024184166d3a8e8325bf4e0d7ed",
+        "levels.nr": "f166cfe0138771ba9a776149a27fe08335dc11a1874e2b55aac3f4ac044cdc94",
+        "trends.nr": "b60f64574ff6c6181e2419ebe6297f5e2058dcdd724324a08e9421c528f6d9fa",
+        "report.nr": "6742764992b92d9ec02f58dcfe5e67ca1dd793b48bcda2ca8fd34d93a6eb2171",
+        "calibrate.nr": "763256fe0026ba05079bf2726dfef93f9c74d08deb564f0a88c6024b67ba9d95",
+        "report.nproj": "952999874f46476583e5b8a73c1a71146ba9e85e0f93abf44e90664b00db83d8",
+        "calibrate.nproj": "b62521b5289cdb5f76ce2cdf6274873b5a8c2ee6b78de7eac382cdd55c9f5438"
+      },
+      "lock_hashes": {
+        "report.nlock": "770d28490a00b597831166195c01d51ed9964d5749fc61673ef994458c5b2674",
+        "calibrate.nlock": "770d28490a00b597831166195c01d51ed9964d5749fc61673ef994458c5b2674"
+      }
+    }
+  },
+  "totals": {
+    "o200k_base": {
+      "code_only": 517,
+      "source_including_pins": 778,
+      "source_with_lock": 2738,
+      "whole_warm": 1563,
+      "whole_warm_with_cards": 2154,
+      "whole_warm_compact_cards": 1991,
+      "whole_checkout_compact_cards": 4116,
+      "whole_checkout_with_cards": 4279,
+      "whole_vendor_audit_with_cards": 13699,
+      "targeted_warm_with_cards": 2063,
+      "previous_named_code_only": 624,
+      "previous_numeric_code_only": 721,
+      "prior_other_language_whole": {
+        "Python": 1134,
+        "JavaScript": 1303,
+        "Rust": 1398,
+        "C++": 1667,
+        "C": 1987,
+        "Go": 1387
+      }
+    },
+    "cl100k_base": {
+      "code_only": 513,
+      "source_including_pins": 773,
+      "source_with_lock": 2721,
+      "whole_warm": 1543,
+      "whole_warm_with_cards": 2133,
+      "whole_warm_compact_cards": 1971,
+      "whole_checkout_compact_cards": 4080,
+      "whole_checkout_with_cards": 4242,
+      "whole_vendor_audit_with_cards": 13524,
+      "targeted_warm_with_cards": 2043,
+      "previous_named_code_only": 617,
+      "previous_numeric_code_only": 712,
+      "prior_other_language_whole": {
+        "Python": 1101,
+        "JavaScript": 1287,
+        "Rust": 1384,
+        "C++": 1646,
+        "C": 1969,
+        "Go": 1374
+      }
+    }
+  },
+  "independent_application": {
+    "stdout": [
+      "2",
+      "1",
+      "10",
+      "6",
+      "17"
+    ],
+    "embedded_tests": "13/13 passed",
+    "native_matches_c": true
+  },
+  "historical_controls": {
+    "parent": "5b1635510436166d9acc3a14eab28ec80520a27e",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "historical_manifest_sha256": "70de0eadd3322f1a6583cf12315fdb06f328b52cbfa2ff7945bb5a8a5a0bc62f",
+    "old_native_and_packed_identical": 46,
+    "additional_eight_worker_images_identical": 16,
+    "validated_shaders": [
+      {
+        "source": "benchmarks/compact-input/image.nr",
+        "bytes": 5700,
+        "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+      },
+      {
+        "source": "benchmarks/volume-rays/volume.nr",
+        "bytes": 12368,
+        "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+      }
+    ],
+    "checked_programs": {
+      "typed-particles": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "361f6de50fc3fdcc404093334bc2dd674efce80ba1f6a1b4889d9702a31f32e6"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "720dfd334e3ff9e634ca8ae6a78e977f71d8aee2751f52984aef23d5db3724ee"
+          },
+          "-O3": {
+            "bytes": 12888,
+            "sha256": "ba45c3898a40987a99542ee842459ce792f797a07e03b05998c85d1c2a867589"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "573e58d1789b30569159e61f5c94aaa3a2050643b2556eda5f80a5900eb146f1"
+          }
+        },
+        "packed_bytes": 301,
+        "packed_sha256": "369225684a7e893ce5a591631ab0aa6ccbdd437a2ffe52bef678ed8ce4b62d2e",
+        "output": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.5",
+          "-4",
+          "1.5",
+          "-4",
+          "2.5",
+          "-4",
+          "4.5"
+        ],
+        "generated_c_sha256": "c938d22c36ea352b1b9f99407c369aa509817b766e87f59198ec3d41dc05deb8"
+      },
+      "owned-meter": {
+        "native_per_opt": {
+          "-O0": {
+            "bytes": 8792,
+            "sha256": "a66edb2bad595e379fb60502a023b855ff8d3e46f02d781d86d649b5df635b02"
+          },
+          "-O2": {
+            "bytes": 8792,
+            "sha256": "70a487f1ad6f581b683939a07d3bcf1fd275c54d4839feedef33f59bb5367dec"
+          },
+          "-O3": {
+            "bytes": 8792,
+            "sha256": "ba603b856c4137742a2d8c2afba51c1cc2c368197dafbaf83ec7883f301b18c2"
+          },
+          "-Os": {
+            "bytes": 8792,
+            "sha256": "56c2e7043245bec558448ddb5d336d69b41af9cf1b5e8dd2397b9e8ae46a4f18"
+          }
+        },
+        "packed_bytes": 186,
+        "packed_sha256": "c4fcc1bc01a28bb7710e49556e1a0122519347f38a10436ab51f76d2799d451e",
+        "output": [
+          "0",
+          "7",
+          "10",
+          "13",
+          "318"
+        ],
+        "generated_c_sha256": "69fc1f9daf51c7adc2fcbe0613b6604a07c7aa90b4d51f5df0354aceb95a9581"
+      }
+    },
+    "native_stage1": {
+      "bytes": 79227,
+      "sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+      "source_and_packed_match_shipped": true
+    }
+  }
+}

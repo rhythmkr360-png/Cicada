@@ -1,0 +1,462 @@
+{
+ "note": "Same scalar renderer/inputs and integer oracle at six runtime seeds. Ordinary Niral source vs manual tables (the previous engineering control) and newly authored explicit quadratic forward differences in both other languages. All five rotate all positions and both orders; two warmup rounds. Five post-first resident frames per measurement; one worker, one pinned logical CPU. Not physical GPU or display FPS.",
+ "rounds": 30,
+ "runs": {
+  "8": {
+   "median_ms_per_frame": {
+    "niral_auto": 2.669092,
+    "cpp_table": 4.6698526000000005,
+    "rust_table": 7.418916100000001,
+    "cpp_recurrence": 2.613106,
+    "rust_recurrence": 4.370258
+   },
+   "paired_raw": [
+    {
+     "niral_auto": 2.5382682,
+     "cpp_table": 4.418173,
+     "rust_table": 6.7932212000000005,
+     "cpp_recurrence": 2.506443,
+     "rust_recurrence": 4.225073
+    },
+    {
+     "cpp_table": 4.4208528,
+     "rust_table": 6.7910238,
+     "cpp_recurrence": 2.5623176,
+     "rust_recurrence": 4.0349152,
+     "niral_auto": 2.4992183999999997
+    },
+    {
+     "rust_table": 6.7717654000000005,
+     "cpp_recurrence": 2.5025952,
+     "rust_recurrence": 4.03548,
+     "niral_auto": 2.5500416,
+     "cpp_table": 4.936913400000001
+    },
+    {
+     "cpp_recurrence": 2.4991542,
+     "rust_recurrence": 4.4269298,
+     "niral_auto": 2.5119652,
+     "cpp_table": 4.784127,
+     "rust_table": 6.9016698
+    },
+    {
+     "rust_recurrence": 4.1278608,
+     "niral_auto": 2.7384526,
+     "cpp_table": 8.8529044,
+     "rust_table": 9.2890704,
+     "cpp_recurrence": 3.8279126
+    },
+    {
+     "rust_recurrence": 4.63631,
+     "cpp_recurrence": 2.9374712,
+     "rust_table": 7.502544,
+     "cpp_table": 4.9180514,
+     "niral_auto": 2.8596452
+    },
+    {
+     "niral_auto": 2.9815448,
+     "rust_recurrence": 4.4946842,
+     "cpp_recurrence": 2.6321494,
+     "rust_table": 7.4450768,
+     "cpp_table": 4.7782822000000005
+    },
+    {
+     "cpp_table": 4.8381432,
+     "niral_auto": 2.6755154,
+     "rust_recurrence": 4.7778258,
+     "cpp_recurrence": 2.9214438,
+     "rust_table": 9.5339222
+    },
+    {
+     "rust_table": 9.2331056,
+     "cpp_table": 4.7880888,
+     "niral_auto": 2.7246982,
+     "rust_recurrence": 4.3225252,
+     "cpp_recurrence": 2.9095402000000004
+    },
+    {
+     "cpp_recurrence": 2.5825777999999997,
+     "rust_table": 7.3647187999999995,
+     "cpp_table": 4.4688472,
+     "niral_auto": 2.6386808,
+     "rust_recurrence": 4.260761
+    },
+    {
+     "niral_auto": 2.6965866000000003,
+     "cpp_table": 4.628518,
+     "rust_table": 7.812420599999999,
+     "cpp_recurrence": 2.6967508,
+     "rust_recurrence": 4.4727512
+    },
+    {
+     "cpp_table": 5.2167648,
+     "rust_table": 8.3542198,
+     "cpp_recurrence": 2.693492,
+     "rust_recurrence": 4.4863652,
+     "niral_auto": 2.8873414
+    },
+    {
+     "rust_table": 7.674013599999999,
+     "cpp_recurrence": 2.8038214,
+     "rust_recurrence": 4.5430392,
+     "niral_auto": 2.855498,
+     "cpp_table": 5.3069834
+    },
+    {
+     "cpp_recurrence": 2.7837378,
+     "rust_recurrence": 4.6023892,
+     "niral_auto": 2.792659,
+     "cpp_table": 5.1117382000000005,
+     "rust_table": 7.6220988
+    },
+    {
+     "rust_recurrence": 4.6815625999999995,
+     "niral_auto": 2.8418878,
+     "cpp_table": 5.345102,
+     "rust_table": 8.1170742,
+     "cpp_recurrence": 2.598424
+    },
+    {
+     "rust_recurrence": 4.0753482000000005,
+     "cpp_recurrence": 2.5282872000000003,
+     "rust_table": 6.8194387999999995,
+     "cpp_table": 4.4614842,
+     "niral_auto": 2.5560944
+    },
+    {
+     "niral_auto": 2.8137544,
+     "rust_recurrence": 4.5275622,
+     "cpp_recurrence": 2.611172,
+     "rust_table": 7.5935322,
+     "cpp_table": 5.1145522
+    },
+    {
+     "cpp_table": 4.559371400000001,
+     "niral_auto": 2.6525252000000004,
+     "rust_recurrence": 4.8180288,
+     "cpp_recurrence": 2.691377,
+     "rust_table": 7.404003400000001
+    },
+    {
+     "rust_table": 7.417507400000001,
+     "cpp_table": 4.6134634000000005,
+     "niral_auto": 3.1985164,
+     "rust_recurrence": 4.611480599999999,
+     "cpp_recurrence": 2.6605332
+    },
+    {
+     "cpp_recurrence": 3.5015036,
+     "rust_table": 8.116953,
+     "cpp_table": 4.5214572,
+     "niral_auto": 2.6687634,
+     "rust_recurrence": 4.0884834
+    },
+    {
+     "niral_auto": 2.660457,
+     "cpp_table": 4.528331400000001,
+     "rust_table": 7.8086732,
+     "cpp_recurrence": 2.6669568,
+     "rust_recurrence": 4.2617482
+    },
+    {
+     "cpp_table": 4.9734612,
+     "rust_table": 7.4917134,
+     "cpp_recurrence": 2.5354097999999996,
+     "rust_recurrence": 4.4355458,
+     "niral_auto": 2.6335592
+    },
+    {
+     "rust_table": 7.0916664,
+     "cpp_recurrence": 2.6718338,
+     "rust_recurrence": 4.5429792,
+     "niral_auto": 2.9393203999999997,
+     "cpp_table": 4.5959556
+    },
+    {
+     "cpp_recurrence": 2.5522706,
+     "rust_recurrence": 4.0888542,
+     "niral_auto": 2.5408538,
+     "cpp_table": 4.6800982,
+     "rust_table": 7.043445
+    },
+    {
+     "rust_recurrence": 4.081455200000001,
+     "niral_auto": 2.5367536,
+     "cpp_table": 4.456603,
+     "rust_table": 7.0746952,
+     "cpp_recurrence": 2.5706642000000004
+    },
+    {
+     "rust_recurrence": 4.0774566,
+     "cpp_recurrence": 2.5993488,
+     "rust_table": 7.1121542,
+     "cpp_table": 4.8063382,
+     "niral_auto": 2.6694206
+    },
+    {
+     "niral_auto": 2.7841044,
+     "rust_recurrence": 4.1210472000000005,
+     "cpp_recurrence": 2.61504,
+     "rust_table": 7.4203247999999995,
+     "cpp_table": 4.659607
+    },
+    {
+     "cpp_table": 4.549672,
+     "niral_auto": 2.6371368,
+     "rust_recurrence": 4.4179908,
+     "cpp_recurrence": 2.5999156,
+     "rust_table": 6.8940812000000005
+    },
+    {
+     "rust_table": 6.8262446,
+     "cpp_table": 4.5972767999999995,
+     "niral_auto": 2.5227774,
+     "rust_recurrence": 4.1876358,
+     "cpp_recurrence": 2.5285058
+    },
+    {
+     "cpp_recurrence": 2.6046166,
+     "rust_table": 7.0941254,
+     "cpp_table": 4.615149,
+     "niral_auto": 2.6120156,
+     "rust_recurrence": 4.310323599999999
+    }
+   ]
+  },
+  "5": {
+   "median_ms_per_frame": {
+    "niral_auto": 2.6207164,
+    "cpp_table": 4.6791198,
+    "rust_table": 7.298760700000001,
+    "cpp_recurrence": 2.6016441,
+    "rust_recurrence": 4.3216722
+   },
+   "paired_raw": [
+    {
+     "rust_recurrence": 5.6079077999999996,
+     "cpp_recurrence": 2.671686,
+     "rust_table": 7.2959526,
+     "cpp_table": 4.8848946,
+     "niral_auto": 5.7993554000000005
+    },
+    {
+     "niral_auto": 2.5877636,
+     "rust_recurrence": 4.350028200000001,
+     "cpp_recurrence": 2.5923423999999997,
+     "rust_table": 7.3946466,
+     "cpp_table": 4.760881
+    },
+    {
+     "cpp_table": 4.795931,
+     "niral_auto": 2.5113204,
+     "rust_recurrence": 4.3376377999999995,
+     "cpp_recurrence": 2.5578534,
+     "rust_table": 7.634528
+    },
+    {
+     "rust_table": 7.502771,
+     "cpp_table": 4.7617042000000005,
+     "niral_auto": 2.6324837999999997,
+     "rust_recurrence": 4.2256502000000005,
+     "cpp_recurrence": 2.5605574
+    },
+    {
+     "cpp_recurrence": 2.766254,
+     "rust_table": 8.0168584,
+     "cpp_table": 4.7452418,
+     "niral_auto": 2.7711514,
+     "rust_recurrence": 4.4380006
+    },
+    {
+     "niral_auto": 3.2112894,
+     "cpp_table": 4.4628336,
+     "rust_table": 7.299658,
+     "cpp_recurrence": 2.7430036,
+     "rust_recurrence": 4.490071599999999
+    },
+    {
+     "cpp_table": 4.8998028,
+     "rust_table": 7.297863400000001,
+     "cpp_recurrence": 2.5973298,
+     "rust_recurrence": 4.4418524,
+     "niral_auto": 2.9716644
+    },
+    {
+     "rust_table": 7.506522400000001,
+     "cpp_recurrence": 2.502391,
+     "rust_recurrence": 4.2785244,
+     "niral_auto": 2.8590096000000003,
+     "cpp_table": 4.604419200000001
+    },
+    {
+     "cpp_recurrence": 2.4929652,
+     "rust_recurrence": 4.5126152,
+     "niral_auto": 2.6855266,
+     "cpp_table": 4.760194,
+     "rust_table": 7.2609525999999995
+    },
+    {
+     "rust_recurrence": 4.300118400000001,
+     "niral_auto": 2.6757457999999996,
+     "cpp_table": 4.6079384,
+     "rust_table": 7.374234400000001,
+     "cpp_recurrence": 2.641349
+    },
+    {
+     "rust_recurrence": 4.4695894,
+     "cpp_recurrence": 3.6464522,
+     "rust_table": 6.8987482,
+     "cpp_table": 4.5045834000000005,
+     "niral_auto": 2.5081778
+    },
+    {
+     "niral_auto": 2.6668928,
+     "rust_recurrence": 4.2915176,
+     "cpp_recurrence": 2.5916213999999997,
+     "rust_table": 7.1179568,
+     "cpp_table": 4.5696916
+    },
+    {
+     "cpp_table": 4.6098732,
+     "niral_auto": 2.502253,
+     "rust_recurrence": 4.218211,
+     "cpp_recurrence": 2.6408222,
+     "rust_table": 7.119469
+    },
+    {
+     "rust_table": 7.9161314,
+     "cpp_table": 4.591808400000001,
+     "niral_auto": 2.7930897999999997,
+     "rust_recurrence": 4.4928598,
+     "cpp_recurrence": 2.6365477999999998
+    },
+    {
+     "cpp_recurrence": 2.6105472,
+     "rust_table": 7.1655674000000005,
+     "cpp_table": 4.4738958,
+     "niral_auto": 2.7040238,
+     "rust_recurrence": 4.1481532
+    },
+    {
+     "niral_auto": 2.5208284,
+     "cpp_table": 8.3271402,
+     "rust_table": 6.786165400000001,
+     "cpp_recurrence": 2.494852,
+     "rust_recurrence": 4.0510856
+    },
+    {
+     "cpp_table": 4.6572534,
+     "rust_table": 6.8689738,
+     "cpp_recurrence": 2.5212812000000002,
+     "rust_recurrence": 4.1507772,
+     "niral_auto": 2.4956412
+    },
+    {
+     "rust_table": 7.5763418,
+     "cpp_recurrence": 2.6235146,
+     "rust_recurrence": 4.0371648,
+     "niral_auto": 2.5894262,
+     "cpp_table": 4.7138012
+    },
+    {
+     "cpp_recurrence": 2.5986776000000003,
+     "rust_recurrence": 4.1772484,
+     "niral_auto": 2.8175098,
+     "cpp_table": 4.6089237999999995,
+     "rust_table": 7.2508897999999995
+    },
+    {
+     "rust_recurrence": 5.2326238,
+     "niral_auto": 2.5052854,
+     "cpp_table": 4.5909632,
+     "rust_table": 7.211054799999999,
+     "cpp_recurrence": 2.5044902
+    },
+    {
+     "rust_recurrence": 4.4620222,
+     "cpp_recurrence": 2.5513657999999997,
+     "rust_table": 7.052235400000001,
+     "cpp_table": 4.564474,
+     "niral_auto": 2.7557004
+    },
+    {
+     "niral_auto": 2.5561466,
+     "rust_recurrence": 4.3057066,
+     "cpp_recurrence": 2.6553937999999997,
+     "rust_table": 6.961405,
+     "cpp_table": 4.766245
+    },
+    {
+     "cpp_table": 5.1101464000000005,
+     "niral_auto": 2.608949,
+     "rust_recurrence": 4.2589654,
+     "cpp_recurrence": 2.6115728,
+     "rust_table": 7.370086400000001
+    },
+    {
+     "rust_table": 7.33472,
+     "cpp_table": 4.5696056,
+     "niral_auto": 2.6693106,
+     "rust_recurrence": 4.484299200000001,
+     "cpp_recurrence": 2.6046106
+    },
+    {
+     "cpp_recurrence": 2.7351698,
+     "rust_table": 7.6093568,
+     "cpp_table": 4.617719,
+     "niral_auto": 2.6883926000000002,
+     "rust_recurrence": 4.2125248
+    },
+    {
+     "niral_auto": 2.5996392000000004,
+     "cpp_table": 5.4659694000000005,
+     "rust_table": 7.357477599999999,
+     "cpp_recurrence": 2.6415672000000003,
+     "rust_recurrence": 4.194642
+    },
+    {
+     "cpp_table": 4.721765,
+     "rust_table": 7.0898332,
+     "cpp_recurrence": 2.506397,
+     "rust_recurrence": 4.4497822000000005,
+     "niral_auto": 2.5499456
+    },
+    {
+     "rust_table": 7.4440558,
+     "cpp_recurrence": 2.5738632000000004,
+     "rust_recurrence": 4.4083508,
+     "niral_auto": 2.529988,
+     "cpp_table": 4.69954
+    },
+    {
+     "cpp_recurrence": 2.5753092,
+     "rust_recurrence": 4.405112,
+     "niral_auto": 2.5741014,
+     "cpp_table": 4.658699599999999,
+     "rust_table": 7.2378242
+    },
+    {
+     "rust_recurrence": 4.2697474,
+     "niral_auto": 2.5281493999999998,
+     "cpp_table": 4.7552465999999995,
+     "rust_table": 9.674344,
+     "cpp_recurrence": 2.6084502
+    }
+   ]
+  }
+ },
+ "source_sha256": {
+  "cpp_table": "16745f5d2538bb621f8c7b0394e6e226b89234ac9b74d9b87568c62367718e85",
+  "rust_table": "43477fb7f301006a31a1992b78da4da2ab57c3ca8cf3b092c67c5cc8872cfb46",
+  "cpp_recurrence": "4ef89c5ad0bdbcaa60d8846428d72c7b9c167512ece64d48cb7b53ebd8d77f0e",
+  "rust_recurrence": "8d752b0304fb1b7b22f638491e857d90662776817a8ae90513bbe34eee779d29"
+ },
+ "frame_sha256": {
+  "0": "41b6ebcdef846d1cf70a0173d9b8e43825523d80e8c12d096d1d457fa585c87f",
+  "5": "daaea7d9fcd0604f6bc87055e5fa6ec0b413acd2539cf81bc225aa48064aa939",
+  "-7": "ca7693c33aa3db75d8d8ed1fb37755fad57fea516daa2ec6b5fcc70bb2dd703e",
+  "12": "c2a37854ce345cff14580ccd585cad4b555d1d5f9f6a4e66f893f8e408199e8f",
+  "-9223372036854775808": "9f4337fdb6ac1f73322c93485d7f80c884209af1c33be3e108e3cb17446b3c67",
+  "9223372036854775807": "fdf7259db27e1b9ccb4f973879fd6ffb4d4398fecb367a0bb82cd5d5ddcef7bb"
+ }
+}

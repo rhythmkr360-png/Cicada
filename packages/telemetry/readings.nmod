@@ -1,0 +1,12 @@
+{
+  "id": 1100,
+  "file": "readings.nr",
+  "exports": {
+    "count_at_least_sorted": 1,
+    "clamp_in_place": 2
+  },
+  "imports": {
+    "10": "std_arrays.lower_bound_i64",
+    "11": "std_numbers.clamp_i64"
+  }
+}

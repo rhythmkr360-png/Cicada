@@ -1,0 +1,248 @@
+{
+ "dataset": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030600/a030614/blue_marble_modis_north_america_print.jpg",
+ "source_jpeg_sha256": "cd67492dc384a2516604b5b0e7432146424025832306b310336e123045900eba",
+ "dimensions": [
+  1024,
+  574
+ ],
+ "pixels": 587776,
+ "raw_input_sha256": "89c09c5ee27f234687243fdb1734eaa68299c9935ead07372b93577900272ffe",
+ "expected_final_sha256": "f20dd84faa8c400591a308466c8fa8d66a323ff3d049ae48e631f7cdfe6a1e87",
+ "pillow": "13.0.0",
+ "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+ "source_sha256": {
+  "niral.py": "5a63add6b0f313e3df3b1dba7368fc30f73d3efacb542d05aa40a2c4f9f979f8",
+  "gpu_kernel.py": "1ad49b488c4e1c18f70cde496e38554ee630910fb4be2383d3b07ffedf1a8cbb",
+  "gpu/x23_vulkan.c": "be5a2344fe496140cb1d31ffdc145f60f2b165de9f9d13a2723c5aeda58621e9",
+  "gpu/build_runner.py": "50150a5d7610433ceefe9a5c335a774c6d8ce2614c7bfba29bb984c791d3cc90",
+  "benchmarks/compact-input/image.nr": "d2e613fcfb0f428f727f33c13765dc3ba8a8f562f4900fedf459059af48f4cb6",
+  "benchmarks/gpu-x23/verify_image.py": "efc1bae3f1ed022267409160234c216ee632209c3dd0645a17b9df3f8efa9b8d"
+ },
+ "requested_allow_software": true,
+ "seeds": [
+  31,
+  92,
+  153,
+  214,
+  18,
+  79,
+  140,
+  201
+ ],
+ "rounds": 5,
+ "phase_notes": "Wall clock on host, not GPU timestamp queries. Host-visible mapped buffers, no dedicated staging/DMA measurement. Setup includes driver and pipeline; its shader cache may be warm. Dispatch phase includes command recording + queue submit + wait; first/last also include ordering barriers. All eight transforms re-read the same resident input, returning only final bytes. Wall includes file I/O, executable launch and cleanup; excludes JPEG decode/compilation. Do not compare software ICD results to a physical GPU or the earlier CPU benchmark protocol.",
+ "spirv_sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299",
+ "spirv_bytes": 5700,
+ "glslang_version": "Glslang Version: 11:15.2.0",
+ "spirv_val_version": "SPIRV-Tools v2025.1 unknown hash, 2025-03-18T14:15:19+00:00",
+ "devices": [
+  {
+   "index": 0,
+   "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "type": "cpu",
+   "shader_int64": true,
+   "x23_limits": true
+  }
+ ],
+ "native_cpu_x23_final_exact": true,
+ "independent_full_frame_per_seed": [
+  {
+   "seed": 31,
+   "checked_pixels": 587776,
+   "sha256": "866b98d0bbec36fb582386c1308555ab7f75161020fa1535e11355410f40d752",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 92,
+   "checked_pixels": 587776,
+   "sha256": "e1f5f0cd1f19d6878843596fc054171d330f54baba5c52e4625c96b08c195ee2",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 153,
+   "checked_pixels": 587776,
+   "sha256": "f89d6d4eb33d390fecd5037abf6bb6d3d96455a6bd66b91f75440b486a96743d",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 214,
+   "checked_pixels": 587776,
+   "sha256": "a1db2faf5c25875a75aba32c25b3097d5507eb7673fcd49532f9f069ee0b305e",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 18,
+   "checked_pixels": 587776,
+   "sha256": "d949df73af00ae0571f0815adce0b66a453b6bd901b55fe7941f2a0233f54837",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 79,
+   "checked_pixels": 587776,
+   "sha256": "2ed0502cb95cf09313d8874faca318c75c6e07012adcf1802f8c89a4cf1bc1e0",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 140,
+   "checked_pixels": 587776,
+   "sha256": "b946cc910b70514e49ac1de58e29fd0f8b58458fdc446cabd8e8a97bd9657de3",
+   "dispatch_commands": 1
+  },
+  {
+   "seed": 201,
+   "checked_pixels": 587776,
+   "sha256": "f20dd84faa8c400591a308466c8fa8d66a323ff3d049ae48e631f7cdfe6a1e87",
+   "dispatch_commands": 1
+  }
+ ],
+ "selected_device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "selected_device_type": "cpu",
+ "hardware_class": false,
+ "source_unchanged": true,
+ "samples": [
+  {
+   "kernel": 2,
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "device_type": "cpu",
+   "hardware_class": false,
+   "shader_int64": true,
+   "vendor_id": 65541,
+   "device_id": 0,
+   "count": 587776,
+   "vk_dispatch_commands": 8,
+   "device_pipeline_setup_ms": 28.833836,
+   "buffer_setup_ms": 0.044758,
+   "host_upload_ms": 0.914531,
+   "record_submit_wait_ms": [
+    2.038638,
+    0.77158,
+    1.541637,
+    2.060716,
+    1.184509,
+    1.11295,
+    0.892628,
+    0.826357
+   ],
+   "host_readback_ms": 0.650673,
+   "file_write_ms": 0.523159,
+   "whole_process_ms": 47.36654
+  },
+  {
+   "kernel": 2,
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "device_type": "cpu",
+   "hardware_class": false,
+   "shader_int64": true,
+   "vendor_id": 65541,
+   "device_id": 0,
+   "count": 587776,
+   "vk_dispatch_commands": 8,
+   "device_pipeline_setup_ms": 32.59876,
+   "buffer_setup_ms": 0.044848,
+   "host_upload_ms": 0.961402,
+   "record_submit_wait_ms": [
+    1.778314,
+    0.96093,
+    0.985007,
+    1.00037,
+    0.94036,
+    0.949864,
+    0.952778,
+    0.851325
+   ],
+   "host_readback_ms": 0.620016,
+   "file_write_ms": 0.468006,
+   "whole_process_ms": 48.080909
+  },
+  {
+   "kernel": 2,
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "device_type": "cpu",
+   "hardware_class": false,
+   "shader_int64": true,
+   "vendor_id": 65541,
+   "device_id": 0,
+   "count": 587776,
+   "vk_dispatch_commands": 8,
+   "device_pipeline_setup_ms": 35.196111,
+   "buffer_setup_ms": 0.04637,
+   "host_upload_ms": 1.054122,
+   "record_submit_wait_ms": [
+    3.831464,
+    1.709582,
+    1.21269,
+    1.055368,
+    0.986075,
+    1.202104,
+    0.958307,
+    0.839212
+   ],
+   "host_readback_ms": 0.590842,
+   "file_write_ms": 0.461417,
+   "whole_process_ms": 54.92089
+  },
+  {
+   "kernel": 2,
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "device_type": "cpu",
+   "hardware_class": false,
+   "shader_int64": true,
+   "vendor_id": 65541,
+   "device_id": 0,
+   "count": 587776,
+   "vk_dispatch_commands": 8,
+   "device_pipeline_setup_ms": 31.668862,
+   "buffer_setup_ms": 0.047181,
+   "host_upload_ms": 1.029765,
+   "record_submit_wait_ms": [
+    1.730743,
+    1.376919,
+    0.756222,
+    0.798655,
+    0.716612,
+    0.924276,
+    0.871045,
+    1.831365
+   ],
+   "host_readback_ms": 0.535919,
+   "file_write_ms": 0.447956,
+   "whole_process_ms": 47.815693
+  },
+  {
+   "kernel": 2,
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "device_type": "cpu",
+   "hardware_class": false,
+   "shader_int64": true,
+   "vendor_id": 65541,
+   "device_id": 0,
+   "count": 587776,
+   "vk_dispatch_commands": 8,
+   "device_pipeline_setup_ms": 40.534676,
+   "buffer_setup_ms": 0.049525,
+   "host_upload_ms": 0.96055,
+   "record_submit_wait_ms": [
+    1.699986,
+    0.969304,
+    0.711364,
+    0.694248,
+    0.686196,
+    0.707909,
+    0.804309,
+    1.071623
+   ],
+   "host_readback_ms": 0.700237,
+   "file_write_ms": 0.421937,
+   "whole_process_ms": 57.179451
+  }
+ ],
+ "median_ms": {
+  "device_pipeline_setup_ms": 32.59876,
+  "buffer_setup_ms": 0.04637,
+  "host_upload_ms": 0.961402,
+  "host_readback_ms": 0.620016,
+  "file_write_ms": 0.461417,
+  "whole_process_ms": 48.080909,
+  "dispatch_wait_per_pass_amortized": 1.125729625
+ }
+}

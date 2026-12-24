@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cicada · Orbital canvas</title>
+<style>
+:root {color-scheme:dark; font-family:system-ui,sans-serif;color:#e5f1fa;background:#0a0f18}
+* {box-sizing:border-box} body {margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer {padding:1rem clamp(1rem,4vw,3rem);display:flex;align-items:center;gap:1rem;justify-content:space-between}
+header {border-bottom:1px solid #253241}
+strong {letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;color:#9ed8ef}
+h1 {font-size:clamp(1.4rem,3vw,2.3rem);margin:.3rem 0 0;font-weight:500}
+#surface {min-height:65svh;position:relative}
+canvas {display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+button {border:1px solid #526579;border-radius:.45rem;background:#151f2b;color:inherit;padding:.65rem .9rem;font:inherit;cursor:pointer}
+button:focus-visible {outline:2px solid #9ed8ef;outline-offset:3px}
+footer {font-size:.85rem;color:#a9b9c8;border-top:1px solid #253241;flex-wrap:wrap}
+#status {margin:0;white-space:normal}
+</style>
+</head>
+<body>
+<header><div><strong>Cicada / WebAssembly</strong><h1>Orbital canvas</h1></div><button id="toggle" type="button" disabled>Pause</button></header>
+<main id="surface"><canvas id="canvas" aria-label="Animated field of luminous particles, responding to pointer movement and presses"></canvas></main>
+<footer><p id="status" role="status">Loading the compiled Wasm module…</p><span>Move the pointer · press to attract</span></footer>
+<script type="module">
+import {mountCanvas} from "../../web/cicada-canvas.mjs";
+const button = document.querySelector("#toggle"), status = document.querySelector("#status");
+try {
+  const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const engine = await mountCanvas(document.querySelector("#canvas"), "./orbits.wasm", {
+    autoStart: animate,
+    onError: error => { status.textContent = "Animation stopped: " + error.message; button.disabled = true; }
+  });
+  const ui = () => { button.textContent = engine.running ? "Pause" : "Play"; status.textContent = engine.running ? "Live · Cicada frame running in Wasm" : "Paused · Cicada Wasm frame"; };
+  button.disabled = false; ui();
+  button.addEventListener("click", () => { engine.running ? engine.stop() : engine.start(); ui(); });
+  window.addEventListener("pagehide", () => engine.destroy(), {once:true});
+  window.orbits = engine;
+} catch (error) { status.textContent = "Unable to load animation: " + error.message; }
+</script>
+</body>
+</html>

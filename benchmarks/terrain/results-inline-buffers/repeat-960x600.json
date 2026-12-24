@@ -1,0 +1,275 @@
+{
+  "workload": "indexed orthographic terrain transform and depth-buffer rasterization",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "build_commands": {
+    "Niral -O3": [
+      "python3",
+      "niral.py",
+      "build",
+      "benchmarks/terrain/terrain.nr",
+      "-O",
+      "3",
+      "-o",
+      "<temp>/niral-terrain"
+    ],
+    "Rust -O3": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "target-cpu=x86-64",
+      "benchmarks/terrain/terrain.rs",
+      "-o",
+      "<temp>/rust-terrain"
+    ],
+    "Niral -O3 (buffer calls)": [
+      "python3",
+      "niral.py",
+      "build",
+      "benchmarks/terrain/terrain.nr",
+      "-O",
+      "3",
+      "-o",
+      "<temp>/niral-terrain-buffer-calls",
+      "--no-inline-buffers"
+    ]
+  },
+  "source_sha256": {
+    "terrain.nr": "1279f4f2cdbc5172f8edcc6717bafdf54083d3bc642c184da55431b81efe5ab0",
+    "terrain.rs": "80df45cc5230c5aab0a1bf6d71a146fcc4de67d5af2f16f8fe523aae625ee816",
+    "bench_terrain.py": "8eae79c74f522104978ca6b4bcb0865b67d508eeb64cf8700f25e8efdf615806"
+  },
+  "compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "4bb58f8348e2109e235bf2a93582db0fec724132977e8dea07f89a72a299459d",
+    "niral.py": "70ccd94393d9cfd07f5bf147762296ba2d493ba56b0ccb85e5ae0a2a5235bbe8",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "13c76f2d874a84cbe47eabbfe6bb3e8f1c9a80f89b4004584f145967dc0e6878",
+    "slot_reuse.py": "d10527c19ceb36c75d512629b7d6d4b9f3702e78bec72eccd85daa2b6b67d5b5",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "typed_x64.py": "ef31524106350142b99bd03c6dcccc8abd7b2b98931417a271fd37ec7a41bc60"
+  },
+  "threads": 1,
+  "gpu": false,
+  "width": 960,
+  "height": 600,
+  "grid": 128,
+  "seed": 17,
+  "vertices": 16641,
+  "triangles": 32768,
+  "cameras_q8": [
+    [
+      256,
+      0
+    ],
+    [
+      217,
+      136
+    ],
+    [
+      183,
+      -179
+    ]
+  ],
+  "camera_coverage": [
+    {
+      "visible_pixels": 168031,
+      "nearest_depth": 56994,
+      "farthest_depth": 74031
+    },
+    {
+      "visible_pixels": 168174,
+      "nearest_depth": 54084,
+      "farthest_depth": 77071
+    },
+    {
+      "visible_pixels": 166917,
+      "nearest_depth": 53643,
+      "farthest_depth": 77447
+    }
+  ],
+  "checked_fixture": "independent 4\u00d74 color/depth oracle",
+  "exact_color_and_depth_match": true,
+  "pixels_compared": 1728000,
+  "input_sha256": "51b01125196051955541e18509a896a24fad16245dfd926dbda56afdc9a8648f",
+  "packed_depth_rgb_sha256": "e9ba6b04053c306ba2ef9aafeb9c0f06fef41024baead4bff39dae341005a749",
+  "checksum_i64": 7043875878913595592,
+  "paired_rounds": 18,
+  "render_ms_median": {
+    "Niral -O3": 22.641,
+    "Rust -O3": 15.216,
+    "Niral -O3 (buffer calls)": 29.766
+  },
+  "measurements_ms": {
+    "Niral -O3": [
+      22.491,
+      22.678,
+      25.684,
+      22.109,
+      22.547,
+      24.445,
+      25.838,
+      23.645,
+      24.474,
+      21.024,
+      21.785,
+      22.604,
+      23.222,
+      20.937,
+      21.646,
+      23.792,
+      24.559,
+      21.167
+    ],
+    "Rust -O3": [
+      15.009,
+      14.959,
+      16.068,
+      16.557,
+      16.404,
+      15.275,
+      15.157,
+      16.49,
+      19.479,
+      15.05,
+      13.184,
+      15.015,
+      15.524,
+      16.314,
+      15.722,
+      14.24,
+      14.263,
+      15.051
+    ],
+    "Niral -O3 (buffer calls)": [
+      30.849,
+      29.409,
+      33.681,
+      28.828,
+      33.49,
+      31.676,
+      28.524,
+      32.366,
+      30.15,
+      28.191,
+      26.404,
+      30.123,
+      28.827,
+      31.836,
+      29.311,
+      28.485,
+      33.683,
+      29.293
+    ]
+  },
+  "niral_over_rust_paired_median_ratio": 1.4972,
+  "round_orders": [
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (buffer calls)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (buffer calls)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (buffer calls)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (buffer calls)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (buffer calls)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (buffer calls)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (buffer calls)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (buffer calls)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (buffer calls)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (buffer calls)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (buffer calls)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (buffer calls)",
+      "Rust -O3",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3",
+      "Rust -O3",
+      "Niral -O3 (buffer calls)"
+    ],
+    [
+      "Niral -O3",
+      "Niral -O3 (buffer calls)",
+      "Rust -O3"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3",
+      "Niral -O3 (buffer calls)"
+    ],
+    [
+      "Rust -O3",
+      "Niral -O3 (buffer calls)",
+      "Niral -O3"
+    ],
+    [
+      "Niral -O3 (buffer calls)",
+      "Niral -O3",
+      "Rust -O3"
+    ],
+    [
+      "Niral -O3 (buffer calls)",
+      "Rust -O3",
+      "Niral -O3"
+    ]
+  ],
+  "executable_bytes": {
+    "Niral -O3": 17576,
+    "Rust -O3": 4522328,
+    "Niral -O3 (buffer calls)": 13480
+  },
+  "scope": "One process per sample, with all views per process. Includes startup, shared input file read, viewport transforms, triangle rasterization, and checksum; excludes compilation, terrain input generation, framebuffer serialization, PNG writing and pixel/depth verification.",
+  "inline_vs_calls_paired_median_ratio": 0.7565,
+  "inline_faster_rounds": 18,
+  "capture_notes": "One pinned logical CPU (index 7); only compiler paths shortened."
+}

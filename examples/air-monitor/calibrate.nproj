@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "modules": {
+    "calibrate": {"id": 0, "file": "calibrate.nr", "imports": {"8": "levels.mean"}},
+    "levels": "lib/levels.nmod",
+    "math": "lib/math.nmod"
+  }
+}

@@ -1,0 +1,16 @@
+I io stdout
+: p:int v:int
+  ) @0 stdout sc str $ v "\n"
+: audit:int r:int j:int total:int hits:int best:int peak:int streak:int longest:int prev:int distance:int tt:int hh:int pp:int ll:int dd:int
+  ? = $ r 256
+    . @ p $ tt . @ p $ hh . @ p $ pp . @ p $ ll . @ p $ dd 0
+    ? = $ j 1024
+      @15 audit + $ r 1 0 0 0 0 0 0 0 0 0 + $ tt $ total + $ hh $ hits + $ pp $ peak + $ ll $ longest + $ dd $ distance
+      L x % + + * $ j 17 % * $ j $ j 97 % $ r 101 101
+      L high gt $ x 69
+      L win gt $ x $ best
+      L s ? $ high + $ streak 1 0
+      L d - $ x $ prev
+      @15 audit $ r + $ j 1 + $ total $ x ? $ high + $ hits 1 $ hits ? $ win $ x $ best ? $ win $ j $ peak $ s ? gt $ s $ longest $ s $ longest $ x ? = $ j 0 $ distance + $ distance ? lt $ d 0 - 0 $ d $ d $ tt $ hh $ pp $ ll $ dd
+: main:int
+  @15 audit 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

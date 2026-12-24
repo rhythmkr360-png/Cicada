@@ -1,0 +1,21 @@
+:names
+@<i:21,d:22>:bound(values:a,key:t,upper:b)i{
+ lo:=0;hi:=l(values);
+ ~lo<hi{mid:=lo+(hi-lo)/2;
+  ?values[mid]<key||(upper&&values[mid]==key){lo=mid+1;}:{hi=mid;}
+ }
+ ^lo;
+}
+@<i:31,d:32>:first(values:a,key:t)i{
+ pos:=bound.t(values,key,F);
+ ?pos<l(values)&&values[pos]==key{^pos;}^-1;
+}
+@<i:41,d:42>:count(values:a,key:t)i=bound.t(values,key,T)-bound.t(values,key,F)
+@0()i{
+ ints:=I(5);ints[0]=-4;ints[1]=1;ints[2]=1;ints[3]=5;ints[4]=11;
+ reals:=D(4);reals[0]=-2.5;reals[1]=0.5;reals[2]=0.5;reals[3]=3.75;
+ !first.i(ints,1);!count.i(ints,1);!first.d(reals,0.5);!count.d(reals,0.5);
+ f(ints);f(reals);^0;
+}
+&100{empty:=I(0);ok:=first.i(empty,1)==-1&&count.i(empty,1)==0;f(empty);^ok;}
+&101{values:=D(2);values[0]=1.5;values[1]=1.5;ok:=first.d(values,1.5)==0&&count.d(values,1.5)==2;f(values);^ok;}

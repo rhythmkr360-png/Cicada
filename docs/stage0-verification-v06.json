@@ -1,0 +1,15 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "stage0_implementation": "Niral source; initially compiled with the Python-hosted Niral compiler",
+  "stage0_native_bytes": 17712,
+  "generated_executable_bytes": 245,
+  "source_bytes": 14,
+  "packed_ast_bytes": 12,
+  "generated_executable_sha256": "d276f1669ecb7b878a790096f696bef8c7221fd376deb0bd17e28575f558345c",
+  "text_and_packed_outputs_identical": true,
+  "generated_exit_status": 42,
+  "empty_path": true,
+  "invalid_pythonhome": true,
+  "generated_executable_has_no_libc": true,
+  "scope": "single-function integer expressions: literals, unary minus, parentheses, addition, subtraction, multiplication; not a full self-hosting compiler"
+}

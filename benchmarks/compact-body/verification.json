@@ -1,0 +1,1475 @@
+{
+  "parent": "c7120d96cc04a4487f4ae5d81f89d456a01f77c4",
+  "method": "Actual snapshot-bound compiler patch and full/compact model-view input + scripted successful exact JSON edit. Raw and plain counts also separately recorded. Same complete report algorithms, inputs and outputs; no model inference, actual billing or comprehension claimed.",
+  "meter": {
+    "previous": {
+      "source": ":names\n@1:sample(meter:i,slot:i)i{\n day:=slot/96;quarter:=slot%96;\n ?(slot*17+meter*23)%139<3{^-1;}\n value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;\n ?25<=quarter<38{value+=180;}\n ?66<=quarter<87{value+=310;}\n ?day%7<5&&34<=quarter<68{value+=150;}\n ?(day+meter)%9==0&&70<=quarter<76{value+=290;}\n ^value;\n}\n@2:tariff(slot:i)i{\n quarter:=slot%96;day:=slot/96;\n ?day%7>=5{^12;}\n ?64<=quarter<84{^31;}\n ?quarter<24||quarter>=88{^9;}\n ^17;\n}\n@7:demand(readings:I,limit:i)i{\n best,start,events,longest,excess,streak:=0;\n for j,rolling in rolling(readings,4){\n  ?rolling>best{best=rolling;start=j;}\n  ?rolling>=4*limit{\n   events+=i(streak==0);\n   streak+=1;\n   ?streak>longest{longest=streak;}\n   excess+=rolling-4*limit;\n  }:{streak=0;}\n }\n !best,start,events,longest,excess;^0;\n}\n@8:trends(totals:I)i{\n peak,rise,day,weekend:=0;\n for j in l(totals){\n  ?totals[j]>totals[peak]{peak=j;}\n  ?j>0{\n   change:=totals[j]-totals[j-1];\n   ?change>rise{rise=change;day=j;}\n  }\n  weekend+=i(j%7>=5)*totals[j];\n }\n !peak,rise,day,weekend,totals[peak];^0;\n}\n@10:shift(readings:I,ceiling:i)i{\n days,volume,savings:=0;\n for day in l(readings)/96{\n  ?day%7<5{\n   base:=day*96;\n   cheap:=bottom j in base,base+24:readings[j];\n   peak:=top j in base+64,base+84:readings[j];\n   amount:=min of readings[peak]/4,ceiling-readings[cheap];\n   ?amount>0{\n    days+=1;volume+=amount;\n    savings+=amount*(tariff(peak)-tariff(cheap));\n   }\n  }\n }\n !days,volume,savings;^0;\n}\nlimit:=750;\nfor meter in 128{\n using data:=I(1344);last,missing:=0;\n for j in l(data){\n  reading:=sample(meter,j);\n  ?reading>=0{last=reading;}:{missing+=1;}\n  data[j]=last;\n }\n using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];\n energy:i=sum j in l(totals):totals[j];\n cost:i=sum j in l(data):data[j]*tariff(j);\n !meter,missing,energy,cost;\n demand(data,limit);trends(totals);shift(data,500);\n}\n",
+      "counts": {
+        "o200k_base": {
+          "source": 705,
+          "plain_input": 754,
+          "edit": 9,
+          "plain_complete": 763,
+          "model": {
+            "full_whole": {
+              "input": 1154,
+              "complete": 1163,
+              "sha256": "e36e15ae86371965e79584285b5a8b3923b0f365ce54286bf1add5afb0b01f08"
+            },
+            "full_focused": {
+              "input": 1154,
+              "complete": 1163,
+              "sha256": "bb0d561216d65c82f6372afe4c6350dbb92f7a880b894adf2dc4a8b3604f80fd"
+            },
+            "full_slice": {
+              "input": 1215,
+              "complete": 1224,
+              "sha256": "e327e3ed6a998359474f236d324f0212a59f50c3ac5bd38e05082286bbbc94ac"
+            },
+            "compact_whole": {
+              "input": 1091,
+              "complete": 1100,
+              "sha256": "fd18ee1e9b38dd5f541ce374e9fa19c70215851997898964fb0ee6a9fa3ac1e8"
+            },
+            "compact_focused": {
+              "input": 1091,
+              "complete": 1100,
+              "sha256": "6571123ab6b3506afcd777205ed66adbf5231db7e523e1198c9442482522d729"
+            },
+            "compact_slice": {
+              "input": 1151,
+              "complete": 1160,
+              "sha256": "161c8b2cac1927cadba4895b0930a13578c4d8d5e2e74262c9e6637e85ecb286"
+            }
+          },
+          "host_selector_tokens": 102,
+          "parent_model_payload_byte_identical": true
+        },
+        "cl100k_base": {
+          "source": 697,
+          "plain_input": 746,
+          "edit": 9,
+          "plain_complete": 755,
+          "model": {
+            "full_whole": {
+              "input": 1144,
+              "complete": 1153,
+              "sha256": "e36e15ae86371965e79584285b5a8b3923b0f365ce54286bf1add5afb0b01f08"
+            },
+            "full_focused": {
+              "input": 1144,
+              "complete": 1153,
+              "sha256": "bb0d561216d65c82f6372afe4c6350dbb92f7a880b894adf2dc4a8b3604f80fd"
+            },
+            "full_slice": {
+              "input": 1205,
+              "complete": 1214,
+              "sha256": "e327e3ed6a998359474f236d324f0212a59f50c3ac5bd38e05082286bbbc94ac"
+            },
+            "compact_whole": {
+              "input": 1083,
+              "complete": 1092,
+              "sha256": "fd18ee1e9b38dd5f541ce374e9fa19c70215851997898964fb0ee6a9fa3ac1e8"
+            },
+            "compact_focused": {
+              "input": 1083,
+              "complete": 1092,
+              "sha256": "6571123ab6b3506afcd777205ed66adbf5231db7e523e1198c9442482522d729"
+            },
+            "compact_slice": {
+              "input": 1142,
+              "complete": 1151,
+              "sha256": "161c8b2cac1927cadba4895b0930a13578c4d8d5e2e74262c9e6637e85ecb286"
+            }
+          },
+          "host_selector_tokens": 102,
+          "parent_model_payload_byte_identical": true
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "174d17e3ad0ad3b775a5310745a61200f116f467652e0487cb4de0a91c5ba896",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "11a308d9cfaec8919e2650e0c13c704378b124e0fa6766c4c7b57f7896ac0be7",
+            "-O2": "244ba4d681781abc08b414d0ea329396bb3978908b2fe9d9e20edb4a16df82cf",
+            "-O3": "5289bddfd77d668679f71ed89a04ca27706341f2eace609f941fc67faa991843",
+            "-Os": "57689ab6042a22417f76d17bca42a5ed80eac97a7cd13bea6a8b74141ef548f0"
+          }
+        },
+        "700": {
+          "wire": "a38fba25b946451b7c83920f521c510197c5a5749c58443ef8de16519fe78144",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "75ee6d8da413c12a658ca69528500bed085f336689cf3b0e60088d17563cb0e1",
+            "-O2": "40e92a85fcbecdbb9d6d59f2e4d1e355d0aafd48e5acf0dd3873472fd2b2a34a",
+            "-O3": "507ef96d5977e2c15e4779b88da03e7d4c2ca082721d6dea89eda94b9ef472eb",
+            "-Os": "095c17247bf35c250a93a59e00de09ed4c069b64205f06b16e8f05a5becd8232"
+          }
+        }
+      }
+    },
+    "default_i": {
+      "source": ":names\n@1:sample(meter,slot){\n day:=slot/96;quarter:=slot%96;\n ?(slot*17+meter*23)%139<3{^-1;}\n value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;\n ?25<=quarter<38{value+=180;}\n ?66<=quarter<87{value+=310;}\n ?day%7<5&&34<=quarter<68{value+=150;}\n ?(day+meter)%9==0&&70<=quarter<76{value+=290;}\n ^value;\n}\n@2:tariff(slot){\n quarter:=slot%96;day:=slot/96;\n ?day%7>=5{^12;}\n ?64<=quarter<84{^31;}\n ?quarter<24||quarter>=88{^9;}\n ^17;\n}\n@7:demand(readings:I,limit){\n best,start,events,longest,excess,streak:=0;\n for j,rolling in rolling(readings,4){\n  ?rolling>best{best=rolling;start=j;}\n  ?rolling>=4*limit{\n   events+=i(streak==0);\n   streak+=1;\n   ?streak>longest{longest=streak;}\n   excess+=rolling-4*limit;\n  }:{streak=0;}\n }\n !best,start,events,longest,excess;^0;\n}\n@8:trends(totals:I){\n peak,rise,day,weekend:=0;\n for j in l(totals){\n  ?totals[j]>totals[peak]{peak=j;}\n  ?j>0{\n   change:=totals[j]-totals[j-1];\n   ?change>rise{rise=change;day=j;}\n  }\n  weekend+=i(j%7>=5)*totals[j];\n }\n !peak,rise,day,weekend,totals[peak];^0;\n}\n@10:shift(readings:I,ceiling){\n days,volume,savings:=0;\n for day in l(readings)/96{\n  ?day%7<5{\n   base:=day*96;\n   cheap:=bottom j in base,base+24:readings[j];\n   peak:=top j in base+64,base+84:readings[j];\n   amount:=min of readings[peak]/4,ceiling-readings[cheap];\n   ?amount>0{\n    days+=1;volume+=amount;\n    savings+=amount*(tariff(peak)-tariff(cheap));\n   }\n  }\n }\n !days,volume,savings;^0;\n}\nlimit:=750;\nfor meter in 128{\n using data:=I(1344);last,missing:=0;\n for j in l(data){\n  reading:=sample(meter,j);\n  ?reading>=0{last=reading;}:{missing+=1;}\n  data[j]=last;\n }\n using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];\n energy:i=sum j in l(totals):totals[j];\n cost:i=sum j in l(data):data[j]*tariff(j);\n !meter,missing,energy,cost;\n demand(data,limit);trends(totals);shift(data,500);\n}\n",
+      "counts": {
+        "o200k_base": {
+          "source": 695,
+          "plain_input": 744,
+          "edit": 9,
+          "plain_complete": 753,
+          "model": {
+            "full_whole": {
+              "input": 1154,
+              "complete": 1163,
+              "sha256": "407a9df6a3b71767065bcecb4b0b174d958c432a46919fabaeb77a0dd4bf0bd1"
+            },
+            "full_focused": {
+              "input": 1154,
+              "complete": 1163,
+              "sha256": "43871eedd4fccf5f51aa4e37061db7096266a11ef64270dec51cf797071d3de8"
+            },
+            "full_slice": {
+              "input": 1215,
+              "complete": 1224,
+              "sha256": "3acefc30f61d1c67a38737b561c32a9d4806e48c94f221308683cac61315988b"
+            },
+            "compact_whole": {
+              "input": 1088,
+              "complete": 1097,
+              "sha256": "fe71dbfc3b15d198244986519ffb7f2a450e807a62a595a578a286092e5e1912"
+            },
+            "compact_focused": {
+              "input": 1088,
+              "complete": 1097,
+              "sha256": "85e53a345476203ab192dbc82c0555c4e108a3bbeeb984db5e257d69a21dfece"
+            },
+            "compact_slice": {
+              "input": 1148,
+              "complete": 1157,
+              "sha256": "3137f37fdba90490ec2d8ba064157f60cf3125e67aaf8ef939f2aab83d15df11"
+            }
+          },
+          "host_selector_tokens": 97
+        },
+        "cl100k_base": {
+          "source": 687,
+          "plain_input": 736,
+          "edit": 9,
+          "plain_complete": 745,
+          "model": {
+            "full_whole": {
+              "input": 1144,
+              "complete": 1153,
+              "sha256": "407a9df6a3b71767065bcecb4b0b174d958c432a46919fabaeb77a0dd4bf0bd1"
+            },
+            "full_focused": {
+              "input": 1144,
+              "complete": 1153,
+              "sha256": "43871eedd4fccf5f51aa4e37061db7096266a11ef64270dec51cf797071d3de8"
+            },
+            "full_slice": {
+              "input": 1205,
+              "complete": 1214,
+              "sha256": "3acefc30f61d1c67a38737b561c32a9d4806e48c94f221308683cac61315988b"
+            },
+            "compact_whole": {
+              "input": 1080,
+              "complete": 1089,
+              "sha256": "fe71dbfc3b15d198244986519ffb7f2a450e807a62a595a578a286092e5e1912"
+            },
+            "compact_focused": {
+              "input": 1080,
+              "complete": 1089,
+              "sha256": "85e53a345476203ab192dbc82c0555c4e108a3bbeeb984db5e257d69a21dfece"
+            },
+            "compact_slice": {
+              "input": 1139,
+              "complete": 1148,
+              "sha256": "3137f37fdba90490ec2d8ba064157f60cf3125e67aaf8ef939f2aab83d15df11"
+            }
+          },
+          "host_selector_tokens": 97
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "174d17e3ad0ad3b775a5310745a61200f116f467652e0487cb4de0a91c5ba896",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "11a308d9cfaec8919e2650e0c13c704378b124e0fa6766c4c7b57f7896ac0be7",
+            "-O2": "244ba4d681781abc08b414d0ea329396bb3978908b2fe9d9e20edb4a16df82cf",
+            "-O3": "5289bddfd77d668679f71ed89a04ca27706341f2eace609f941fc67faa991843",
+            "-Os": "57689ab6042a22417f76d17bca42a5ed80eac97a7cd13bea6a8b74141ef548f0"
+          }
+        },
+        "700": {
+          "wire": "a38fba25b946451b7c83920f521c510197c5a5749c58443ef8de16519fe78144",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "75ee6d8da413c12a658ca69528500bed085f336689cf3b0e60088d17563cb0e1",
+            "-O2": "40e92a85fcbecdbb9d6d59f2e4d1e355d0aafd48e5acf0dd3873472fd2b2a34a",
+            "-O3": "507ef96d5977e2c15e4779b88da03e7d4c2ca082721d6dea89eda94b9ef472eb",
+            "-Os": "095c17247bf35c250a93a59e00de09ed4c069b64205f06b16e8f05a5becd8232"
+          }
+        }
+      }
+    },
+    "single_body": {
+      "source": ":names\n@1:sample(meter:i,slot:i)i{\n day:=slot/96;quarter:=slot%96;\n ?(slot*17+meter*23)%139<3:^-1;\n value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;\n ?25<=quarter<38:value+=180;\n ?66<=quarter<87:value+=310;\n ?day%7<5&&34<=quarter<68:value+=150;\n ?(day+meter)%9==0&&70<=quarter<76:value+=290;\n ^value;\n}\n@2:tariff(slot:i)i{\n quarter:=slot%96;day:=slot/96;\n ?day%7>=5:^12;\n ?64<=quarter<84:^31;\n ?quarter<24||quarter>=88:^9;\n ^17;\n}\n@7:demand(readings:I,limit:i)i{\n best,start,events,longest,excess,streak:=0;\n for j,rolling in rolling(readings,4){\n  ?rolling>best{best=rolling;start=j;}\n  ?rolling>=4*limit{\n   events+=i(streak==0);\n   streak+=1;\n   ?streak>longest:longest=streak;\n   excess+=rolling-4*limit;\n  }:{streak=0;}\n }\n !best,start,events,longest,excess;^0;\n}\n@8:trends(totals:I)i{\n peak,rise,day,weekend:=0;\n for j in l(totals){\n  ?totals[j]>totals[peak]:peak=j;\n  ?j>0{\n   change:=totals[j]-totals[j-1];\n   ?change>rise{rise=change;day=j;}\n  }\n  weekend+=i(j%7>=5)*totals[j];\n }\n !peak,rise,day,weekend,totals[peak];^0;\n}\n@10:shift(readings:I,ceiling:i)i{\n days,volume,savings:=0;\n for day in l(readings)/96{\n  ?day%7<5{\n   base:=day*96;\n   cheap:=bottom j in base,base+24:readings[j];\n   peak:=top j in base+64,base+84:readings[j];\n   amount:=min of readings[peak]/4,ceiling-readings[cheap];\n   ?amount>0{\n    days+=1;volume+=amount;\n    savings+=amount*(tariff(peak)-tariff(cheap));\n   }\n  }\n }\n !days,volume,savings;^0;\n}\nlimit:=750;\nfor meter in 128{\n using data:=I(1344);last,missing:=0;\n for j in l(data){\n  reading:=sample(meter,j);\n  ?reading>=0:last=reading;:missing+=1;\n  data[j]=last;\n }\n using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];\n energy:i=sum j in l(totals):totals[j];\n cost:i=sum j in l(data):data[j]*tariff(j);\n !meter,missing,energy,cost;\n demand(data,limit);trends(totals);shift(data,500);\n}\n",
+      "counts": {
+        "o200k_base": {
+          "source": 697,
+          "plain_input": 746,
+          "edit": 9,
+          "plain_complete": 755,
+          "model": {
+            "full_whole": {
+              "input": 1160,
+              "complete": 1169,
+              "sha256": "7b8aa1fd55fd730a27436f981e85b48670a06acb2f31319a776aec381ed1ee86"
+            },
+            "full_focused": {
+              "input": 1160,
+              "complete": 1169,
+              "sha256": "b1f66a801242f66ade346a4d7083875028eaccedba57736a0e9b00ca578e0ea2"
+            },
+            "full_slice": {
+              "input": 1221,
+              "complete": 1230,
+              "sha256": "4da024ae7f90bd716066b3aac7119b24119652b0eab1a057b27de91e1f43f984"
+            },
+            "compact_whole": {
+              "input": 1097,
+              "complete": 1106,
+              "sha256": "e1d73bca9e91aa49e078fd3a352b40f78c0a6fd1ec8588343f95e042a47dded7"
+            },
+            "compact_focused": {
+              "input": 1097,
+              "complete": 1106,
+              "sha256": "1e69002098a05a61cf269c380d138658520046592d08d9c430e3aee6e438bbfe"
+            },
+            "compact_slice": {
+              "input": 1157,
+              "complete": 1166,
+              "sha256": "b2a8a5b688113e081354fa6068583ddba912752187bae1dbaa69d2231b0caf17"
+            }
+          },
+          "host_selector_tokens": 96
+        },
+        "cl100k_base": {
+          "source": 689,
+          "plain_input": 738,
+          "edit": 9,
+          "plain_complete": 747,
+          "model": {
+            "full_whole": {
+              "input": 1150,
+              "complete": 1159,
+              "sha256": "7b8aa1fd55fd730a27436f981e85b48670a06acb2f31319a776aec381ed1ee86"
+            },
+            "full_focused": {
+              "input": 1150,
+              "complete": 1159,
+              "sha256": "b1f66a801242f66ade346a4d7083875028eaccedba57736a0e9b00ca578e0ea2"
+            },
+            "full_slice": {
+              "input": 1211,
+              "complete": 1220,
+              "sha256": "4da024ae7f90bd716066b3aac7119b24119652b0eab1a057b27de91e1f43f984"
+            },
+            "compact_whole": {
+              "input": 1089,
+              "complete": 1098,
+              "sha256": "e1d73bca9e91aa49e078fd3a352b40f78c0a6fd1ec8588343f95e042a47dded7"
+            },
+            "compact_focused": {
+              "input": 1089,
+              "complete": 1098,
+              "sha256": "1e69002098a05a61cf269c380d138658520046592d08d9c430e3aee6e438bbfe"
+            },
+            "compact_slice": {
+              "input": 1148,
+              "complete": 1157,
+              "sha256": "b2a8a5b688113e081354fa6068583ddba912752187bae1dbaa69d2231b0caf17"
+            }
+          },
+          "host_selector_tokens": 96
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "174d17e3ad0ad3b775a5310745a61200f116f467652e0487cb4de0a91c5ba896",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "11a308d9cfaec8919e2650e0c13c704378b124e0fa6766c4c7b57f7896ac0be7",
+            "-O2": "244ba4d681781abc08b414d0ea329396bb3978908b2fe9d9e20edb4a16df82cf",
+            "-O3": "5289bddfd77d668679f71ed89a04ca27706341f2eace609f941fc67faa991843",
+            "-Os": "57689ab6042a22417f76d17bca42a5ed80eac97a7cd13bea6a8b74141ef548f0"
+          }
+        },
+        "700": {
+          "wire": "a38fba25b946451b7c83920f521c510197c5a5749c58443ef8de16519fe78144",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "75ee6d8da413c12a658ca69528500bed085f336689cf3b0e60088d17563cb0e1",
+            "-O2": "40e92a85fcbecdbb9d6d59f2e4d1e355d0aafd48e5acf0dd3873472fd2b2a34a",
+            "-O3": "507ef96d5977e2c15e4779b88da03e7d4c2ca082721d6dea89eda94b9ef472eb",
+            "-Os": "095c17247bf35c250a93a59e00de09ed4c069b64205f06b16e8f05a5becd8232"
+          }
+        }
+      }
+    },
+    "map_block": {
+      "source": ":names\n@1:sample(meter:i,slot:i)i{\n day:=slot/96;quarter:=slot%96;\n ?(slot*17+meter*23)%139<3{^-1;}\n value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;\n ?25<=quarter<38{value+=180;}\n ?66<=quarter<87{value+=310;}\n ?day%7<5&&34<=quarter<68{value+=150;}\n ?(day+meter)%9==0&&70<=quarter<76{value+=290;}\n ^value;\n}\n@2:tariff(slot:i)i{\n quarter:=slot%96;day:=slot/96;\n ?day%7>=5{^12;}\n ?64<=quarter<84{^31;}\n ?quarter<24||quarter>=88{^9;}\n ^17;\n}\n@7:demand(readings:I,limit:i)i{\n best,start,events,longest,excess,streak:=0;\n for j,rolling in rolling(readings,4){\n  ?rolling>best{best=rolling;start=j;}\n  ?rolling>=4*limit{\n   events+=i(streak==0);\n   streak+=1;\n   ?streak>longest{longest=streak;}\n   excess+=rolling-4*limit;\n  }:{streak=0;}\n }\n !best,start,events,longest,excess;^0;\n}\n@8:trends(totals:I)i{\n peak,rise,day,weekend:=0;\n for j in l(totals){\n  ?totals[j]>totals[peak]{peak=j;}\n  ?j>0{\n   change:=totals[j]-totals[j-1];\n   ?change>rise{rise=change;day=j;}\n  }\n  weekend+=i(j%7>=5)*totals[j];\n }\n !peak,rise,day,weekend,totals[peak];^0;\n}\n@10:shift(readings:I,ceiling:i)i{\n days,volume,savings:=0;\n for day in l(readings)/96{\n  ?day%7<5{\n   base:=day*96;\n   cheap:=bottom j in base,base+24:readings[j];\n   peak:=top j in base+64,base+84:readings[j];\n   amount:=min of readings[peak]/4,ceiling-readings[cheap];\n   ?amount>0{\n    days+=1;volume+=amount;\n    savings+=amount*(tariff(peak)-tariff(cheap));\n   }\n  }\n }\n !days,volume,savings;^0;\n}\nlimit:=750;\nfor meter in 128{\n last,missing:=0;\n using data:I=map j in 1344{\n  reading:=sample(meter,j);\n  ?reading>=0{last=reading;}:{missing+=1;}\n  yield last;\n };\n using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];\n energy:i=sum j in l(totals):totals[j];\n cost:i=sum j in l(data):data[j]*tariff(j);\n !meter,missing,energy,cost;\n demand(data,limit);trends(totals);shift(data,500);\n}\n",
+      "counts": {
+        "o200k_base": {
+          "source": 700,
+          "plain_input": 749,
+          "edit": 9,
+          "plain_complete": 758,
+          "model": {
+            "full_whole": {
+              "input": 1169,
+              "complete": 1178,
+              "sha256": "5ff5a61d9d1c913e52e0ef9e7ccd6d845371c6c6639828851cebacb7a0f78fb4"
+            },
+            "full_focused": {
+              "input": 1169,
+              "complete": 1178,
+              "sha256": "a070d25bb1673659d668b4a020786664e2b11d059910665548958118a0bae294"
+            },
+            "full_slice": {
+              "input": 1230,
+              "complete": 1239,
+              "sha256": "fce39d7e45487c2b3370ba9b8ea96523b203e0c4aae40ea9d2bbbffb9e941c60"
+            },
+            "compact_whole": {
+              "input": 1101,
+              "complete": 1110,
+              "sha256": "d8a87a40870beca62f6fe1fffbb356eb1ceab1d338f44f10834f7b1e339f2cb5"
+            },
+            "compact_focused": {
+              "input": 1101,
+              "complete": 1110,
+              "sha256": "cdd055f803aa08047061ca2172c925b9d22e06a292973b1485fa777fb534a509"
+            },
+            "compact_slice": {
+              "input": 1161,
+              "complete": 1170,
+              "sha256": "d0552f469fab92a6c769d937c5bef3ea79c69bfb38fcb4692236a2656216e22a"
+            }
+          },
+          "host_selector_tokens": 99
+        },
+        "cl100k_base": {
+          "source": 692,
+          "plain_input": 741,
+          "edit": 9,
+          "plain_complete": 750,
+          "model": {
+            "full_whole": {
+              "input": 1159,
+              "complete": 1168,
+              "sha256": "5ff5a61d9d1c913e52e0ef9e7ccd6d845371c6c6639828851cebacb7a0f78fb4"
+            },
+            "full_focused": {
+              "input": 1159,
+              "complete": 1168,
+              "sha256": "a070d25bb1673659d668b4a020786664e2b11d059910665548958118a0bae294"
+            },
+            "full_slice": {
+              "input": 1220,
+              "complete": 1229,
+              "sha256": "fce39d7e45487c2b3370ba9b8ea96523b203e0c4aae40ea9d2bbbffb9e941c60"
+            },
+            "compact_whole": {
+              "input": 1093,
+              "complete": 1102,
+              "sha256": "d8a87a40870beca62f6fe1fffbb356eb1ceab1d338f44f10834f7b1e339f2cb5"
+            },
+            "compact_focused": {
+              "input": 1093,
+              "complete": 1102,
+              "sha256": "cdd055f803aa08047061ca2172c925b9d22e06a292973b1485fa777fb534a509"
+            },
+            "compact_slice": {
+              "input": 1152,
+              "complete": 1161,
+              "sha256": "d0552f469fab92a6c769d937c5bef3ea79c69bfb38fcb4692236a2656216e22a"
+            }
+          },
+          "host_selector_tokens": 99
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "799d1e1f535ee7e59f13a6e0fa4472dca79d2b972e95558462c4c90290051811",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "be631bff3deade4f1bf8e0bb337845b73bf0cfec099aa9809f81717b708cad62",
+            "-O2": "ee9f4c70f9370fff917f9b5a4887f99af51b6c3d0476a197bebedc1eb750f59e",
+            "-O3": "b66e41145dd1019faa8616c1b09c151e57faa25764f460c816e45e36d10b7ffe",
+            "-Os": "ddd01ca44668c34394c13e9ec4765f7f24cedbe583c76b3589af4bfff032cea6"
+          }
+        },
+        "700": {
+          "wire": "a1e543456f207ec8f8334e9044c1a463335daba7419cdc5c49b4c075f8394b4b",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "023b1be230887f2d19a0309ade981457ff11654cc2679c076f1522d6508713b0",
+            "-O2": "d5f724f8bfa55cf60487b1f202e5fda063b6a920d7a795a74d47b0855280463c",
+            "-O3": "66d90b2e10e399416e9bce689631fbf2e9980047180f08e9601dd079096f8ee2",
+            "-Os": "8ab54a8ddbfc62094946956e90d830585453d857bb94977cb5c664ad4467d859"
+          }
+        }
+      }
+    },
+    "combined": {
+      "source": ":names\n@1:sample(meter,slot){\n day:=slot/96;quarter:=slot%96;\n ?(slot*17+meter*23)%139<3:^-1;\n value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;\n ?25<=quarter<38:value+=180;\n ?66<=quarter<87:value+=310;\n ?day%7<5&&34<=quarter<68:value+=150;\n ?(day+meter)%9==0&&70<=quarter<76:value+=290;\n ^value;\n}\n@2:tariff(slot){\n quarter:=slot%96;day:=slot/96;\n ?day%7>=5:^12;\n ?64<=quarter<84:^31;\n ?quarter<24||quarter>=88:^9;\n ^17;\n}\n@7:demand(readings:I,limit){\n best,start,events,longest,excess,streak:=0;\n for j,rolling in rolling(readings,4){\n  ?rolling>best{best=rolling;start=j;}\n  ?rolling>=4*limit{\n   events+=i(streak==0);\n   streak+=1;\n   ?streak>longest:longest=streak;\n   excess+=rolling-4*limit;\n  }:{streak=0;}\n }\n !best,start,events,longest,excess;^0;\n}\n@8:trends(totals:I){\n peak,rise,day,weekend:=0;\n for j in l(totals){\n  ?totals[j]>totals[peak]:peak=j;\n  ?j>0{\n   change:=totals[j]-totals[j-1];\n   ?change>rise{rise=change;day=j;}\n  }\n  weekend+=i(j%7>=5)*totals[j];\n }\n !peak,rise,day,weekend,totals[peak];^0;\n}\n@10:shift(readings:I,ceiling){\n days,volume,savings:=0;\n for day in l(readings)/96{\n  ?day%7<5{\n   base:=day*96;\n   cheap:=bottom j in base,base+24:readings[j];\n   peak:=top j in base+64,base+84:readings[j];\n   amount:=min of readings[peak]/4,ceiling-readings[cheap];\n   ?amount>0{\n    days+=1;volume+=amount;\n    savings+=amount*(tariff(peak)-tariff(cheap));\n   }\n  }\n }\n !days,volume,savings;^0;\n}\nlimit:=750;\nfor meter in 128{\n last,missing:=0;\n using data:I=map j in 1344{\n  reading:=sample(meter,j);\n  ?reading>=0:last=reading;:missing+=1;\n  yield last;\n };\n using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];\n energy:i=sum j in l(totals):totals[j];\n cost:i=sum j in l(data):data[j]*tariff(j);\n !meter,missing,energy,cost;\n demand(data,limit);trends(totals);shift(data,500);\n}\n",
+      "counts": {
+        "o200k_base": {
+          "source": 682,
+          "plain_input": 731,
+          "edit": 9,
+          "plain_complete": 740,
+          "model": {
+            "full_whole": {
+              "input": 1175,
+              "complete": 1184,
+              "sha256": "bb875fef606b3340ef680ec3fea23d8ed66d100b9c8c526e934904c9a92b5bd5"
+            },
+            "full_focused": {
+              "input": 1175,
+              "complete": 1184,
+              "sha256": "a1ab3d2ad62ccd95940617f31972d28a3e147961fbd06eee52b3a84e4d5173d0"
+            },
+            "full_slice": {
+              "input": 1236,
+              "complete": 1245,
+              "sha256": "2d8cd2287304aeab4c136dff3456dd7654fdc3b9ad4c813b4583025e42d1a2ea"
+            },
+            "compact_whole": {
+              "input": 1104,
+              "complete": 1113,
+              "sha256": "9fb581688f0701e09fb89c59716eba808f7ce9a9ed85a1c00d442cafbed3c9d2"
+            },
+            "compact_focused": {
+              "input": 1104,
+              "complete": 1113,
+              "sha256": "56fa716d26693674a355639bd3c0fbf5f912cd4aa5f2a2625fcb2cea2abca637"
+            },
+            "compact_slice": {
+              "input": 1164,
+              "complete": 1173,
+              "sha256": "432412ee12ceea25cee173f76dd61548b8a1dd66082dd3672db8d3f845bc7921"
+            }
+          },
+          "host_selector_tokens": 99
+        },
+        "cl100k_base": {
+          "source": 674,
+          "plain_input": 723,
+          "edit": 9,
+          "plain_complete": 732,
+          "model": {
+            "full_whole": {
+              "input": 1165,
+              "complete": 1174,
+              "sha256": "bb875fef606b3340ef680ec3fea23d8ed66d100b9c8c526e934904c9a92b5bd5"
+            },
+            "full_focused": {
+              "input": 1165,
+              "complete": 1174,
+              "sha256": "a1ab3d2ad62ccd95940617f31972d28a3e147961fbd06eee52b3a84e4d5173d0"
+            },
+            "full_slice": {
+              "input": 1226,
+              "complete": 1235,
+              "sha256": "2d8cd2287304aeab4c136dff3456dd7654fdc3b9ad4c813b4583025e42d1a2ea"
+            },
+            "compact_whole": {
+              "input": 1096,
+              "complete": 1105,
+              "sha256": "9fb581688f0701e09fb89c59716eba808f7ce9a9ed85a1c00d442cafbed3c9d2"
+            },
+            "compact_focused": {
+              "input": 1096,
+              "complete": 1105,
+              "sha256": "56fa716d26693674a355639bd3c0fbf5f912cd4aa5f2a2625fcb2cea2abca637"
+            },
+            "compact_slice": {
+              "input": 1155,
+              "complete": 1164,
+              "sha256": "432412ee12ceea25cee173f76dd61548b8a1dd66082dd3672db8d3f845bc7921"
+            }
+          },
+          "host_selector_tokens": 100
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "799d1e1f535ee7e59f13a6e0fa4472dca79d2b972e95558462c4c90290051811",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "be631bff3deade4f1bf8e0bb337845b73bf0cfec099aa9809f81717b708cad62",
+            "-O2": "ee9f4c70f9370fff917f9b5a4887f99af51b6c3d0476a197bebedc1eb750f59e",
+            "-O3": "b66e41145dd1019faa8616c1b09c151e57faa25764f460c816e45e36d10b7ffe",
+            "-Os": "ddd01ca44668c34394c13e9ec4765f7f24cedbe583c76b3589af4bfff032cea6"
+          }
+        },
+        "700": {
+          "wire": "a1e543456f207ec8f8334e9044c1a463335daba7419cdc5c49b4c075f8394b4b",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "023b1be230887f2d19a0309ade981457ff11654cc2679c076f1522d6508713b0",
+            "-O2": "d5f724f8bfa55cf60487b1f202e5fda063b6a920d7a795a74d47b0855280463c",
+            "-O3": "66d90b2e10e399416e9bce689631fbf2e9980047180f08e9601dd079096f8ee2",
+            "-Os": "8ab54a8ddbfc62094946956e90d830585453d857bb94977cb5c664ad4467d859"
+          }
+        }
+      }
+    },
+    "previous_minified": {
+      "source": ":names\n@1:sample(meter:i,slot:i)i{day:=slot/96;quarter:=slot%96;?(slot*17+meter*23)%139<3{^-1;}value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;?25<=quarter<38{value+=180;}?66<=quarter<87{value+=310;}?day%7<5&&34<=quarter<68{value+=150;}?(day+meter)%9==0&&70<=quarter<76{value+=290;}^value;}@2:tariff(slot:i)i{quarter:=slot%96;day:=slot/96;?day%7>=5{^12;}?64<=quarter<84{^31;}?quarter<24||quarter>=88{^9;}^17;}@7:demand(readings:I,limit:i)i{best,start,events,longest,excess,streak:=0;for j,rolling in rolling(readings,4){?rolling>best{best=rolling;start=j;}?rolling>=4*limit{events+=i(streak==0);streak+=1;?streak>longest{longest=streak;}excess+=rolling-4*limit;}:{streak=0;}}!best,start,events,longest,excess;^0;}@8:trends(totals:I)i{peak,rise,day,weekend:=0;for j in l(totals){?totals[j]>totals[peak]{peak=j;}?j>0{change:=totals[j]-totals[j-1];?change>rise{rise=change;day=j;}}weekend+=i(j%7>=5)*totals[j];}!peak,rise,day,weekend,totals[peak];^0;}@10:shift(readings:I,ceiling:i)i{days,volume,savings:=0;for day in l(readings)/96{?day%7<5{base:=day*96;cheap:=bottom j in base,base+24:readings[j];peak:=top j in base+64,base+84:readings[j];amount:=min of readings[peak]/4,ceiling-readings[cheap];?amount>0{days+=1;volume+=amount;savings+=amount*(tariff(peak)-tariff(cheap));}}}!days,volume,savings;^0;}limit:=750;for meter in 128{using data:=I(1344);last,missing:=0;for j in l(data){reading:=sample(meter,j);?reading>=0{last=reading;}:{missing+=1;}data[j]=last;}using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];energy:i=sum j in l(totals):totals[j];cost:i=sum j in l(data):data[j]*tariff(j);!meter,missing,energy,cost;demand(data,limit);trends(totals);shift(data,500);}",
+      "counts": {
+        "o200k_base": {
+          "source": 670,
+          "plain_input": 719,
+          "edit": 9,
+          "plain_complete": 728,
+          "model": {
+            "full_whole": {
+              "input": 1119,
+              "complete": 1128,
+              "sha256": "d729bee7e6d114a1536e9a95348c6f28a636499ffff38ef29364ea0948089fbf"
+            },
+            "full_focused": {
+              "input": 1119,
+              "complete": 1128,
+              "sha256": "0bc7fdad09c18cf24d19583fd8235f0c410f733b108e101ab854b73e7125eb1d"
+            },
+            "full_slice": {
+              "input": 1180,
+              "complete": 1189,
+              "sha256": "a28c27ff454eb75a0ae1735daf560b71be36841ae97e999ec11a1d021dc389b1"
+            },
+            "compact_whole": {
+              "input": 1056,
+              "complete": 1065,
+              "sha256": "78b65e205ad50118f874d3d6a6292efcfc8742ddef47f7cb592770e24c9ac335"
+            },
+            "compact_focused": {
+              "input": 1056,
+              "complete": 1065,
+              "sha256": "ca9a164fc5f54e0e3d83eb679960d3bd0acc85542fa227258d6af1a2cb9c961b"
+            },
+            "compact_slice": {
+              "input": 1116,
+              "complete": 1125,
+              "sha256": "9c4c4a677ace348e8fd353b752902da90e8be5fdbbacdc2465d5120cb417dab7"
+            }
+          },
+          "host_selector_tokens": 99,
+          "parent_model_payload_byte_identical": true
+        },
+        "cl100k_base": {
+          "source": 662,
+          "plain_input": 711,
+          "edit": 9,
+          "plain_complete": 720,
+          "model": {
+            "full_whole": {
+              "input": 1109,
+              "complete": 1118,
+              "sha256": "d729bee7e6d114a1536e9a95348c6f28a636499ffff38ef29364ea0948089fbf"
+            },
+            "full_focused": {
+              "input": 1109,
+              "complete": 1118,
+              "sha256": "0bc7fdad09c18cf24d19583fd8235f0c410f733b108e101ab854b73e7125eb1d"
+            },
+            "full_slice": {
+              "input": 1170,
+              "complete": 1179,
+              "sha256": "a28c27ff454eb75a0ae1735daf560b71be36841ae97e999ec11a1d021dc389b1"
+            },
+            "compact_whole": {
+              "input": 1048,
+              "complete": 1057,
+              "sha256": "78b65e205ad50118f874d3d6a6292efcfc8742ddef47f7cb592770e24c9ac335"
+            },
+            "compact_focused": {
+              "input": 1048,
+              "complete": 1057,
+              "sha256": "ca9a164fc5f54e0e3d83eb679960d3bd0acc85542fa227258d6af1a2cb9c961b"
+            },
+            "compact_slice": {
+              "input": 1107,
+              "complete": 1116,
+              "sha256": "9c4c4a677ace348e8fd353b752902da90e8be5fdbbacdc2465d5120cb417dab7"
+            }
+          },
+          "host_selector_tokens": 100,
+          "parent_model_payload_byte_identical": true
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "174d17e3ad0ad3b775a5310745a61200f116f467652e0487cb4de0a91c5ba896",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "11a308d9cfaec8919e2650e0c13c704378b124e0fa6766c4c7b57f7896ac0be7",
+            "-O2": "244ba4d681781abc08b414d0ea329396bb3978908b2fe9d9e20edb4a16df82cf",
+            "-O3": "5289bddfd77d668679f71ed89a04ca27706341f2eace609f941fc67faa991843",
+            "-Os": "57689ab6042a22417f76d17bca42a5ed80eac97a7cd13bea6a8b74141ef548f0"
+          }
+        },
+        "700": {
+          "wire": "a38fba25b946451b7c83920f521c510197c5a5749c58443ef8de16519fe78144",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "75ee6d8da413c12a658ca69528500bed085f336689cf3b0e60088d17563cb0e1",
+            "-O2": "40e92a85fcbecdbb9d6d59f2e4d1e355d0aafd48e5acf0dd3873472fd2b2a34a",
+            "-O3": "507ef96d5977e2c15e4779b88da03e7d4c2ca082721d6dea89eda94b9ef472eb",
+            "-Os": "095c17247bf35c250a93a59e00de09ed4c069b64205f06b16e8f05a5becd8232"
+          }
+        }
+      }
+    },
+    "combined_minified": {
+      "source": ":names\n@1:sample(meter,slot){day:=slot/96;quarter:=slot%96;?(slot*17+meter*23)%139<3:^-1;value:=180+(meter*29)%210+(slot*slot+meter*slot+day*11)%137;?25<=quarter<38:value+=180;?66<=quarter<87:value+=310;?day%7<5&&34<=quarter<68:value+=150;?(day+meter)%9==0&&70<=quarter<76:value+=290;^value;}@2:tariff(slot){quarter:=slot%96;day:=slot/96;?day%7>=5:^12;?64<=quarter<84:^31;?quarter<24||quarter>=88:^9;^17;}@7:demand(readings:I,limit){best,start,events,longest,excess,streak:=0;for j,rolling in rolling(readings,4){?rolling>best{best=rolling;start=j;}?rolling>=4*limit{events+=i(streak==0);streak+=1;?streak>longest:longest=streak;excess+=rolling-4*limit;}:{streak=0;}}!best,start,events,longest,excess;^0;}@8:trends(totals:I){peak,rise,day,weekend:=0;for j in l(totals){?totals[j]>totals[peak]:peak=j;?j>0{change:=totals[j]-totals[j-1];?change>rise{rise=change;day=j;}}weekend+=i(j%7>=5)*totals[j];}!peak,rise,day,weekend,totals[peak];^0;}@10:shift(readings:I,ceiling){days,volume,savings:=0;for day in l(readings)/96{?day%7<5{base:=day*96;cheap:=bottom j in base,base+24:readings[j];peak:=top j in base+64,base+84:readings[j];amount:=min of readings[peak]/4,ceiling-readings[cheap];?amount>0{days+=1;volume+=amount;savings+=amount*(tariff(peak)-tariff(cheap));}}}!days,volume,savings;^0;}limit:=750;for meter in 128{last,missing:=0;using data:I=map j in 1344{reading:=sample(meter,j);?reading>=0:last=reading;:missing+=1;yield last;};using totals:I=map day in l(data)/96:sum j in day*96,day*96+96:data[j];energy:i=sum j in l(totals):totals[j];cost:i=sum j in l(data):data[j]*tariff(j);!meter,missing,energy,cost;demand(data,limit);trends(totals);shift(data,500);}",
+      "counts": {
+        "o200k_base": {
+          "source": 648,
+          "plain_input": 697,
+          "edit": 9,
+          "plain_complete": 706,
+          "model": {
+            "full_whole": {
+              "input": 1141,
+              "complete": 1150,
+              "sha256": "24067b9fc3779d06579b744eb040e4a2f808972ef2f08e156b2bf5838eba7712"
+            },
+            "full_focused": {
+              "input": 1141,
+              "complete": 1150,
+              "sha256": "ef40a2ff1aa70d870a3d4f3e898afd9f30ef0e97f29e1466108760a771f2d8bf"
+            },
+            "full_slice": {
+              "input": 1202,
+              "complete": 1211,
+              "sha256": "49643a73302fb74c4035f4c4164d865f3ab0db597569e403575516b4eec57ef5"
+            },
+            "compact_whole": {
+              "input": 1070,
+              "complete": 1079,
+              "sha256": "ca1845e0669336c108b99c00b0e532b1fea5677ec21e4653b5e2d1545245a9fa"
+            },
+            "compact_focused": {
+              "input": 1070,
+              "complete": 1079,
+              "sha256": "801d9ccb46a03965c7097ac388bcc3b3b813143adc2cead29ba3070ad9fbf27f"
+            },
+            "compact_slice": {
+              "input": 1130,
+              "complete": 1139,
+              "sha256": "bb279adfb750966ba1b8ec5ff5e744eef2f39581653e1762d18997ae9088de50"
+            }
+          },
+          "host_selector_tokens": 89
+        },
+        "cl100k_base": {
+          "source": 640,
+          "plain_input": 689,
+          "edit": 9,
+          "plain_complete": 698,
+          "model": {
+            "full_whole": {
+              "input": 1131,
+              "complete": 1140,
+              "sha256": "24067b9fc3779d06579b744eb040e4a2f808972ef2f08e156b2bf5838eba7712"
+            },
+            "full_focused": {
+              "input": 1131,
+              "complete": 1140,
+              "sha256": "ef40a2ff1aa70d870a3d4f3e898afd9f30ef0e97f29e1466108760a771f2d8bf"
+            },
+            "full_slice": {
+              "input": 1192,
+              "complete": 1201,
+              "sha256": "49643a73302fb74c4035f4c4164d865f3ab0db597569e403575516b4eec57ef5"
+            },
+            "compact_whole": {
+              "input": 1062,
+              "complete": 1071,
+              "sha256": "ca1845e0669336c108b99c00b0e532b1fea5677ec21e4653b5e2d1545245a9fa"
+            },
+            "compact_focused": {
+              "input": 1062,
+              "complete": 1071,
+              "sha256": "801d9ccb46a03965c7097ac388bcc3b3b813143adc2cead29ba3070ad9fbf27f"
+            },
+            "compact_slice": {
+              "input": 1121,
+              "complete": 1130,
+              "sha256": "bb279adfb750966ba1b8ec5ff5e744eef2f39581653e1762d18997ae9088de50"
+            }
+          },
+          "host_selector_tokens": 89
+        }
+      },
+      "evidence": {
+        "750": {
+          "wire": "799d1e1f535ee7e59f13a6e0fa4472dca79d2b972e95558462c4c90290051811",
+          "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+          "values": 2176,
+          "native": {
+            "-O0": "be631bff3deade4f1bf8e0bb337845b73bf0cfec099aa9809f81717b708cad62",
+            "-O2": "ee9f4c70f9370fff917f9b5a4887f99af51b6c3d0476a197bebedc1eb750f59e",
+            "-O3": "b66e41145dd1019faa8616c1b09c151e57faa25764f460c816e45e36d10b7ffe",
+            "-Os": "ddd01ca44668c34394c13e9ec4765f7f24cedbe583c76b3589af4bfff032cea6"
+          }
+        },
+        "700": {
+          "wire": "a1e543456f207ec8f8334e9044c1a463335daba7419cdc5c49b4c075f8394b4b",
+          "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+          "values": 2176,
+          "native": {
+            "-O0": "023b1be230887f2d19a0309ade981457ff11654cc2679c076f1522d6508713b0",
+            "-O2": "d5f724f8bfa55cf60487b1f202e5fda063b6a920d7a795a74d47b0855280463c",
+            "-O3": "66d90b2e10e399416e9bce689631fbf2e9980047180f08e9601dd079096f8ee2",
+            "-Os": "8ab54a8ddbfc62094946956e90d830585453d857bb94977cb5c664ad4467d859"
+          }
+        }
+      }
+    }
+  },
+  "report": {
+    "arrays": 50,
+    "task": "Raise the calibrated alert threshold from 12 to 14. Leave carry-forward, calibration and the complete streak report unchanged.",
+    "versions": {
+      "previous": {
+        "source": ":names\n@1:report(v:I)i{\n cut:=12;last,missing:=0;\n using filled:=I(l(v));\n for j in l(v){\n  x:=v[j];\n  ?x<0{missing+=1;x=last;}:{last=x;}\n  filled[j]=x;\n }\n clipped,above:=0;\n using calibrated:=I(l(filled));\n for j in l(filled){\n  y:=filled[j]*2+1;\n  ?y>20{y=20;clipped+=1;}\n  ?y>=cut{above+=1;}\n  calibrated[j]=y;\n }\n streak,longest:=0;\n using alerts:=I(l(calibrated));\n for j in l(calibrated){\n  ?calibrated[j]>=cut{streak+=1;}:{streak=0;}\n  ?streak>longest{longest=streak;}\n  alerts[j]=streak;\n }\n !missing,clipped,above,longest,l(v);\n for j in l(v){!filled[j],calibrated[j],alerts[j];}\n ^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 227,
+            "plain_input": 279,
+            "edit": 9,
+            "plain_complete": 288,
+            "model": {
+              "full_whole": {
+                "input": 488,
+                "complete": 497,
+                "sha256": "776f6d49162efd39453d489b2e02b759891773daf9d46ac7f67c8c21e33de10e"
+              },
+              "full_focused": {
+                "input": 488,
+                "complete": 497,
+                "sha256": "9786a5b1b98f38bf4b53263a73f7752d456ac4fe4f0afdf5d9bac8340e621294"
+              },
+              "full_slice": {
+                "input": 549,
+                "complete": 558,
+                "sha256": "c77c9d0660160e1c44b8f248a7a0033fa1c1753552365ab0cecdb13e6c30642a"
+              },
+              "compact_whole": {
+                "input": 461,
+                "complete": 470,
+                "sha256": "e485add706f118fc8e98da932ba9606e87e4bf42d73f5b7e0bc7e74f1a7d20b5"
+              },
+              "compact_focused": {
+                "input": 461,
+                "complete": 470,
+                "sha256": "d0cba1aeb0efa69cac7a7eff30f72ec29001a936a270eb774843c7fe5a7037e0"
+              },
+              "compact_slice": {
+                "input": 521,
+                "complete": 530,
+                "sha256": "10711d2dbbae3adcff87efdc12a6e0fd68f1237cdd9b172af5430893db332299"
+              }
+            },
+            "host_selector_tokens": 99,
+            "parent_model_payload_byte_identical": true
+          },
+          "cl100k_base": {
+            "source": 223,
+            "plain_input": 275,
+            "edit": 9,
+            "plain_complete": 284,
+            "model": {
+              "full_whole": {
+                "input": 482,
+                "complete": 491,
+                "sha256": "776f6d49162efd39453d489b2e02b759891773daf9d46ac7f67c8c21e33de10e"
+              },
+              "full_focused": {
+                "input": 482,
+                "complete": 491,
+                "sha256": "9786a5b1b98f38bf4b53263a73f7752d456ac4fe4f0afdf5d9bac8340e621294"
+              },
+              "full_slice": {
+                "input": 543,
+                "complete": 552,
+                "sha256": "c77c9d0660160e1c44b8f248a7a0033fa1c1753552365ab0cecdb13e6c30642a"
+              },
+              "compact_whole": {
+                "input": 457,
+                "complete": 466,
+                "sha256": "e485add706f118fc8e98da932ba9606e87e4bf42d73f5b7e0bc7e74f1a7d20b5"
+              },
+              "compact_focused": {
+                "input": 457,
+                "complete": 466,
+                "sha256": "d0cba1aeb0efa69cac7a7eff30f72ec29001a936a270eb774843c7fe5a7037e0"
+              },
+              "compact_slice": {
+                "input": 516,
+                "complete": 525,
+                "sha256": "10711d2dbbae3adcff87efdc12a6e0fd68f1237cdd9b172af5430893db332299"
+              }
+            },
+            "host_selector_tokens": 98,
+            "parent_model_payload_byte_identical": true
+          }
+        },
+        "exact_edit": [
+          "cut:=12",
+          "cut:=14"
+        ],
+        "evidence": {
+          "12": {
+            "wire": "fd34f153aca2950339fbb40ebb982e7f2902151e0d0077d9b164288b91a97749",
+            "output": "ff91e1f93d1f4e44fb84b2a7e84afa923998af43d407eb6b619f37ad4380d9c2",
+            "values": 3314,
+            "native": {
+              "-O0": "c1b0ebe07f265c9b106540af93be5a2aa1d156f58d4fb88d92acdb81acd6555b",
+              "-O2": "f93bc1fff7d23cfcd4524e0d3db59fb22ab295f8aa27f2c1a70c52700e84f4f2",
+              "-O3": "2a1a7748321f0263b44756d79390ee33de27fc9990dedbd8b3033bae110b737e",
+              "-Os": "4fe3470f70c4564436349b97765913faccfea48deffda7927e54978bcb8f50c1"
+            }
+          },
+          "14": {
+            "wire": "77e1a9d62fed2a4d7aabf0f5b95a406b484c8e6d283d178cd2bf9b46369e33f1",
+            "output": "c251808ba55194caa9dca7912224a8cb7a1ce857ca68a7310f60739ad8c274c4",
+            "values": 3314,
+            "native": {
+              "-O0": "0c51d710e185266067f06ac78d601c7a4bbb71640352fe87be0e86eeba636358",
+              "-O2": "582e5aeca1d504ef52b3ff6560b2830a1dae0fa1d75d9ac0534ccc8156ec1c07",
+              "-O3": "cb33bed2e1d8405ecd552cd3832a4924ecead2d87dae43fa571f51844658a611",
+              "-Os": "f991d57fac1ebf926e741c081bd5e9c37219ef2d769d5bb0e275946005f5d273"
+            }
+          }
+        }
+      },
+      "compact": {
+        "source": ":names\n@1:report(v:I){\n cut:=12;last,missing:=0;\n using filled:I=map j in l(v){\n  x:=v[j];\n  ?x<0{missing+=1;x=last;}:last=x;\n  yield x;\n };\n clipped,above:=0;\n using calibrated:I=map j in l(filled){\n  y:=filled[j]*2+1;\n  ?y>20{y=20;clipped+=1;}\n  ?y>=cut:above+=1;\n  yield y;\n };\n streak,longest:=0;\n using alerts:I=map j in l(calibrated){\n  ?calibrated[j]>=cut:streak+=1;:streak=0;\n  ?streak>longest:longest=streak;\n  yield streak;\n };\n !missing,clipped,above,longest,l(v);\n for j in l(v):!filled[j],calibrated[j],alerts[j];\n ^0;\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 206,
+            "plain_input": 258,
+            "edit": 9,
+            "plain_complete": 267,
+            "model": {
+              "full_whole": {
+                "input": 529,
+                "complete": 538,
+                "sha256": "459c9b774880ec54a9e7391bd98a4e75b387fa2adc1f45f8edda1761621eda9e"
+              },
+              "full_focused": {
+                "input": 529,
+                "complete": 538,
+                "sha256": "03dc4c8de95b2cef06445784dc052d714b911c6beaa31400ecc7c547f931cac6"
+              },
+              "full_slice": {
+                "input": 590,
+                "complete": 599,
+                "sha256": "967c856db5e17b6d7d16531bfb994386b0f12e0a9dfe8fc3dc8b823510a0deb2"
+              },
+              "compact_whole": {
+                "input": 499,
+                "complete": 508,
+                "sha256": "f888f80311e618643b98c2c5a102688bb064a64f784fb9a165862f7ae0e9aab6"
+              },
+              "compact_focused": {
+                "input": 499,
+                "complete": 508,
+                "sha256": "c3bc0ab38bde3068bfb585b70420d1994f1a0d02f1906595ec2979ee6f1ba896"
+              },
+              "compact_slice": {
+                "input": 559,
+                "complete": 568,
+                "sha256": "24841bb14846239b46cceeddf0732d2e9b08d2115c0d80a43611bc7adfe7666c"
+              }
+            },
+            "host_selector_tokens": 94
+          },
+          "cl100k_base": {
+            "source": 203,
+            "plain_input": 255,
+            "edit": 9,
+            "plain_complete": 264,
+            "model": {
+              "full_whole": {
+                "input": 524,
+                "complete": 533,
+                "sha256": "459c9b774880ec54a9e7391bd98a4e75b387fa2adc1f45f8edda1761621eda9e"
+              },
+              "full_focused": {
+                "input": 524,
+                "complete": 533,
+                "sha256": "03dc4c8de95b2cef06445784dc052d714b911c6beaa31400ecc7c547f931cac6"
+              },
+              "full_slice": {
+                "input": 585,
+                "complete": 594,
+                "sha256": "967c856db5e17b6d7d16531bfb994386b0f12e0a9dfe8fc3dc8b823510a0deb2"
+              },
+              "compact_whole": {
+                "input": 496,
+                "complete": 505,
+                "sha256": "f888f80311e618643b98c2c5a102688bb064a64f784fb9a165862f7ae0e9aab6"
+              },
+              "compact_focused": {
+                "input": 496,
+                "complete": 505,
+                "sha256": "c3bc0ab38bde3068bfb585b70420d1994f1a0d02f1906595ec2979ee6f1ba896"
+              },
+              "compact_slice": {
+                "input": 555,
+                "complete": 564,
+                "sha256": "24841bb14846239b46cceeddf0732d2e9b08d2115c0d80a43611bc7adfe7666c"
+              }
+            },
+            "host_selector_tokens": 95
+          }
+        },
+        "exact_edit": [
+          "cut:=12",
+          "cut:=14"
+        ],
+        "evidence": {
+          "12": {
+            "wire": "d1e54b3598bd10f236f5efc30800209bc3212eaf728848285a8942e250bd0276",
+            "output": "ff91e1f93d1f4e44fb84b2a7e84afa923998af43d407eb6b619f37ad4380d9c2",
+            "values": 3314,
+            "native": {
+              "-O0": "c7fc789b695af5b888f46ef7e714316de2a246626498a4aab45078d6ed27342e",
+              "-O2": "a77654463fa8f00397e15b97ec3c421b37739d65304b16c66644db5570080095",
+              "-O3": "074ac45fd91f2c158562d7f03e40233cc6bbe86541c68f9b3ebbc6771f7f8d64",
+              "-Os": "7590238ba09b4d422b31236bff71d571ecb6991a3284e1d2e805a4f4e54634ba"
+            }
+          },
+          "14": {
+            "wire": "fa8ee07e014affaec20791d8e03105ee3bcd6e7c841348a2123bf8083b8fbadb",
+            "output": "c251808ba55194caa9dca7912224a8cb7a1ce857ca68a7310f60739ad8c274c4",
+            "values": 3314,
+            "native": {
+              "-O0": "873d74f634a955c948b5a8c6758afd3469e5f2b279644353314d9f3bea5847b6",
+              "-O2": "2ed84059175bdd662bf518659dbe405744aa574225ee9d75235c5da1ac11ae0b",
+              "-O3": "d3bb7b457eb63ec9cbfd41cecb1ceeec62cbbaf205d0a9844f0e56dcb93b6034",
+              "-Os": "ead157255932214f198bc759caa2727d96ef452d87e5a4e30e439a514e413f3a"
+            }
+          }
+        }
+      },
+      "python": {
+        "source": "def report(v):\n    cut=12\n    last=missing=0\n    filled=[]\n    for x in v:\n        if x<0: missing+=1; x=last\n        else: last=x\n        filled.append(x)\n    clipped=above=0\n    calibrated=[]\n    for x in filled:\n        y=x*2+1\n        if y>20: y=20; clipped+=1\n        if y>=cut: above+=1\n        calibrated.append(y)\n    streak=longest=0\n    alerts=[]\n    for y in calibrated:\n        if y>=cut: streak+=1\n        else: streak=0\n        longest=max(longest,streak)\n        alerts.append(streak)\n    print(missing,clipped,above,longest,len(v),sep=\"\\n\")\n    for x,y,s in zip(filled,calibrated,alerts): print(x,y,s,sep=\"\\n\")\n",
+        "counts": {
+          "o200k_base": {
+            "source": 195,
+            "plain_input": 244,
+            "edit": 9,
+            "plain_complete": 253,
+            "model": {}
+          },
+          "cl100k_base": {
+            "source": 193,
+            "plain_input": 242,
+            "edit": 9,
+            "plain_complete": 251,
+            "model": {}
+          }
+        },
+        "exact_edit": [
+          "cut=12",
+          "cut=14"
+        ],
+        "evidence": {
+          "12": {
+            "values": 3314,
+            "output": "ff91e1f93d1f4e44fb84b2a7e84afa923998af43d407eb6b619f37ad4380d9c2"
+          },
+          "14": {
+            "values": 3314,
+            "output": "c251808ba55194caa9dca7912224a8cb7a1ce857ca68a7310f60739ad8c274c4"
+          }
+        }
+      },
+      "rust": {
+        "source": "fn report(v:&[i64]){\n    let cut=12;\n    let (mut last,mut missing)=(0,0);\n    let filled:Vec<_>=v.iter().map(|&x|{\n        if x<0{missing+=1;last}else{last=x;x}\n    }).collect();\n    let (mut clipped,mut above)=(0,0);\n    let calibrated:Vec<_>=filled.iter().map(|&x|{\n        let mut y=x*2+1;\n        if y>20{y=20;clipped+=1;}\n        if y>=cut{above+=1;}\n        y\n    }).collect();\n    let (mut streak,mut longest)=(0,0);\n    let alerts:Vec<_>=calibrated.iter().map(|&y|{\n        streak=if y>=cut{streak+1}else{0};\n        longest=longest.max(streak);streak\n    }).collect();\n    println!(\"{}\\n{}\\n{}\\n{}\\n{}\",missing,clipped,above,longest,v.len());\n    for ((x,y),s) in filled.iter().zip(calibrated).zip(alerts){println!(\"{}\\n{}\\n{}\",x,y,s);}\n}\n",
+        "counts": {
+          "o200k_base": {
+            "source": 254,
+            "plain_input": 303,
+            "edit": 9,
+            "plain_complete": 312,
+            "model": {}
+          },
+          "cl100k_base": {
+            "source": 249,
+            "plain_input": 298,
+            "edit": 9,
+            "plain_complete": 307,
+            "model": {}
+          }
+        },
+        "exact_edit": [
+          "cut=12",
+          "cut=14"
+        ],
+        "evidence": {
+          "12": {
+            "values": 3314,
+            "output": "ff91e1f93d1f4e44fb84b2a7e84afa923998af43d407eb6b619f37ad4380d9c2"
+          },
+          "14": {
+            "values": 3314,
+            "output": "c251808ba55194caa9dca7912224a8cb7a1ce857ca68a7310f60739ad8c274c4"
+          }
+        }
+      }
+    }
+  },
+  "timing": {
+    "method": "Same 128-meter complete report verified every run, fresh native -O3 full processes, pinned CPU, balanced rotation and reversal including startup/allocation/compute/output. All forms same threshold and passes. Compile excluded; no cross-language timing.",
+    "rounds": 60,
+    "cpus": {
+      "5": {
+        "samples_ns": {
+          "previous": [
+            13240755,
+            12448534,
+            7007732,
+            12105993,
+            9966428,
+            7886920,
+            12053973,
+            9195679,
+            13731086,
+            12246735,
+            14226609,
+            11099094,
+            12932577,
+            11574859,
+            5522055,
+            11451159,
+            9675310,
+            5505052,
+            7401061,
+            11233765,
+            4659231,
+            9202739,
+            7422795,
+            7146363,
+            8410844,
+            4842463,
+            10562740,
+            4631893,
+            11237522,
+            7378440,
+            8841358,
+            5322549,
+            7837034,
+            10403979,
+            6301508,
+            9468049,
+            8743219,
+            7213292,
+            9118804,
+            9174225,
+            9253843,
+            7528851,
+            9251497,
+            11183878,
+            7303191,
+            8965792,
+            9777217,
+            4995916,
+            8397279,
+            9138893,
+            8966795,
+            6989987,
+            7933397,
+            5698705,
+            9701084,
+            4630737,
+            7736694,
+            9682850,
+            9569334,
+            11843141
+          ],
+          "map_block": [
+            9993429,
+            13952234,
+            13621893,
+            9328176,
+            11602612,
+            12017863,
+            13601354,
+            11709316,
+            8411747,
+            11493230,
+            11328716,
+            12678421,
+            12101107,
+            14065898,
+            12003487,
+            12573132,
+            11227674,
+            12868075,
+            8917143,
+            10460433,
+            10272619,
+            8630364,
+            10767774,
+            13826135,
+            7015044,
+            12495290,
+            10030636,
+            8814147,
+            7900312,
+            10476029,
+            9611523,
+            11919101,
+            6239642,
+            7421185,
+            14701892,
+            13186488,
+            7962790,
+            8048168,
+            9914377,
+            6664996,
+            8336286,
+            4767183,
+            8253036,
+            8878536,
+            8715686,
+            4734050,
+            7759356,
+            14582166,
+            6143530,
+            8247397,
+            8673572,
+            8422365,
+            13952166,
+            5485993,
+            6677996,
+            7963618,
+            7423316,
+            7032700,
+            6442767,
+            9758663
+          ],
+          "combined": [
+            12861168,
+            7946688,
+            14368895,
+            11898812,
+            13087118,
+            10277671,
+            10463377,
+            13284828,
+            11489367,
+            10053967,
+            8726046,
+            7963310,
+            9800717,
+            8847176,
+            15870193,
+            8556068,
+            12403159,
+            6731273,
+            7881470,
+            6380866,
+            10718605,
+            6411575,
+            7977540,
+            10907848,
+            8246239,
+            11733696,
+            7283135,
+            7038959,
+            5920142,
+            7433361,
+            10664812,
+            5052037,
+            11068273,
+            10016102,
+            7306820,
+            7423939,
+            7094910,
+            8844056,
+            8840125,
+            8662581,
+            10102480,
+            8697324,
+            9975130,
+            7706648,
+            7689988,
+            10340832,
+            7584160,
+            8702768,
+            9991194,
+            6213814,
+            8600081,
+            10242385,
+            7610312,
+            8950971,
+            9060072,
+            13477306,
+            8792913,
+            8634214,
+            9441522,
+            6965810
+          ]
+        },
+        "summary": {
+          "previous": {
+            "median_ms": 9.1288485,
+            "paired_speedup": 1.0,
+            "faster_pairs": 0
+          },
+          "map_block": {
+            "median_ms": 9.685093,
+            "paired_speedup": 0.9768385732619908,
+            "faster_pairs": 30
+          },
+          "combined": {
+            "median_ms": 8.816519,
+            "paired_speedup": 1.0154745652602777,
+            "faster_pairs": 31
+          }
+        }
+      },
+      "8": {
+        "samples_ns": {
+          "previous": [
+            4453168,
+            6358326,
+            4771363,
+            5040025,
+            4654457,
+            4493912,
+            4568322,
+            4425184,
+            4977560,
+            4392158,
+            7068795,
+            4877616,
+            4546026,
+            4545341,
+            4504934,
+            4459877,
+            4485142,
+            4600466,
+            4603342,
+            4551988,
+            4805500,
+            5573328,
+            4604162,
+            4551167,
+            4401923,
+            5444667,
+            4520008,
+            4413756,
+            4229813,
+            5366061,
+            4843817,
+            4510322,
+            5554492,
+            4275424,
+            4421776,
+            4484518,
+            4446123,
+            4701323,
+            4513662,
+            5059056,
+            5077717,
+            4478728,
+            4655646,
+            5376422,
+            4581919,
+            4451251,
+            4662517,
+            4793536,
+            4477762,
+            5231504,
+            5015918,
+            4272299,
+            4492094,
+            6223268,
+            4465443,
+            4546274,
+            4371482,
+            4757627,
+            4581198,
+            4615964
+          ],
+          "map_block": [
+            4772406,
+            6953011,
+            4832401,
+            4529069,
+            4411219,
+            4577492,
+            4266236,
+            4117943,
+            4312568,
+            4241427,
+            4305746,
+            4588199,
+            4847396,
+            4624844,
+            5177305,
+            4351086,
+            4167117,
+            4215746,
+            4414663,
+            4683579,
+            4676494,
+            4735892,
+            6511305,
+            5566397,
+            5005864,
+            4890632,
+            4381037,
+            4623334,
+            4496360,
+            4546473,
+            4394553,
+            4414806,
+            4951846,
+            4636594,
+            4646081,
+            4398827,
+            4479296,
+            4234750,
+            4441850,
+            4634437,
+            4236432,
+            4510163,
+            4443928,
+            4750629,
+            4251149,
+            4319446,
+            4809799,
+            4522892,
+            4321452,
+            4911014,
+            4592479,
+            4248034,
+            5324441,
+            4915127,
+            4563001,
+            4409888,
+            4218269,
+            5099104,
+            4350915,
+            4490117
+          ],
+          "combined": [
+            4274606,
+            5431630,
+            4561683,
+            4403530,
+            5004505,
+            4555903,
+            4109268,
+            4827648,
+            4322712,
+            4372625,
+            4367241,
+            4339772,
+            4617506,
+            4841140,
+            4476675,
+            4702117,
+            4435996,
+            4876076,
+            4563821,
+            4326551,
+            6153192,
+            4242266,
+            4982708,
+            4325782,
+            4705019,
+            4466474,
+            4555854,
+            4481456,
+            4563913,
+            4522263,
+            4254605,
+            4811700,
+            4630619,
+            4553320,
+            4660271,
+            4281774,
+            4466042,
+            4704267,
+            4476649,
+            4421009,
+            4566046,
+            4361456,
+            5256498,
+            4639855,
+            5090335,
+            4362676,
+            4537999,
+            4284493,
+            4319415,
+            4920748,
+            4721171,
+            4535070,
+            4325876,
+            4384935,
+            4661037,
+            4260575,
+            4508691,
+            4510084,
+            4932426,
+            4658840
+          ]
+        },
+        "summary": {
+          "previous": {
+            "median_ms": 4.57476,
+            "paired_speedup": 1.0,
+            "faster_pairs": 0
+          },
+          "map_block": {
+            "median_ms": 4.5259805,
+            "paired_speedup": 1.0313241723368378,
+            "faster_pairs": 39
+          },
+          "combined": {
+            "median_ms": 4.5365345,
+            "paired_speedup": 1.01569090786551,
+            "faster_pairs": 35
+          }
+        }
+      }
+    }
+  }
+}

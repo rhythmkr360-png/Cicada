@@ -1,0 +1,41 @@
+:names
+# Explicit browser imports. These are Wasm host calls, never native FFI.
+@90:clear(red:d,green:d,blue:d,alpha:d)i=extern("cicada.browser","clear")
+@91:dot(x:d,y:d,radius:d,red:d,green:d,blue:d,alpha:d)i=extern("cicada.browser","circle")
+@92:link(x1:d,y1:d,x2:d,y2:d,width:d,red:d,green:d,blue:d,alpha:d)i=extern("cicada.browser","line")
+@93:sine(x:d)d=extern("cicada.browser","sin")
+@94:cosine(x:d)d=extern("cicada.browser","cos")
+
+@1:ease(x:d)d=x*x*(3.0-2.0*x)
+@2:smaller(x:d,y:d)d=min of x,y
+@3:frame(t:d,dt:d,w:d,h:d,px:d,py:d,down:b)i{
+ clear(10.0,15.0,24.0,1.0);
+ size:=smaller(w,h);
+ cx:=w*0.5;cy:=h*0.5;
+ influence:=0.06;
+ ?down:influence=0.42;
+ cx+=(px-cx)*influence;
+ cy+=(py-cy)*influence;
+ prevX:=cx;prevY:=cy;
+ for j in 72{
+  phase:=d(j)*0.39+t*(0.30+d(j%7)*0.04);
+  unit:=0.5+0.5*sine(t*0.72+d(j)*0.089);
+  glow:=ease(unit);
+  orbit:=size*(0.11+0.29*d(j%13)/12.0+0.022*glow);
+  x:=cx+cosine(phase)*orbit;
+  y:=cy+sine(phase)*orbit*0.79;
+  pull:=0.04+0.04*glow;
+  ?down:pull=0.13+0.08*glow;
+  x+=(px-x)*pull;y+=(py-y)*pull;
+  tint:=d(j%9)/8.0;
+  red:=80.0+110.0*tint;green:=205.0-25.0*tint;blue:=228.0+20.0*glow;
+  link(prevX,prevY,x,y,0.65,red,green,blue,0.13+0.07*glow);
+  dot(x,y,1.8+2.9*glow,red,green,blue,0.21+0.72*glow);
+  prevX=x;prevY=y;
+ }
+ ?down{
+  dot(px,py,16.0+7.0*ease(0.5+0.5*sine(t*4.0)),140.0,217.0,245.0,0.15);
+  dot(px,py,4.0,225.0,245.0,255.0,0.94);
+ }
+ ^0;
+}

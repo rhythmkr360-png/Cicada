@@ -1,0 +1,10 @@
+{
+  "0": {"name": "terrain_main", "params": [], "summary": "Read indexed terrain, render all camera views, optionally record the framebuffer and print its checksum."},
+  "1": {"name": "min3", "params": ["a", "b", "c"], "returns": "smallest coordinate"},
+  "2": {"name": "max3", "params": ["a", "b", "c"], "returns": "largest coordinate"},
+  "3": {"name": "edge", "params": ["ax", "ay", "bx", "by", "px", "py"], "returns": "signed edge function in fixed-point screen coordinates"},
+  "4": {"name": "is_top_left", "params": ["ax", "ay", "bx", "by"], "returns": "true if this oriented edge owns covered pixel centers on its line"},
+  "5": {"name": "raster", "params": ["out", "base_byte_offset", "width", "height", "projected", "vertex_a", "vertex_b", "vertex_c", "rgb24"], "summary": "Rasterize one indexed triangle with depth testing; preserve the earlier triangle on ties."},
+  "6": {"name": "reject_input", "params": [], "summary": "Exit with status 2 for invalid input."},
+  "7": {"name": "project", "params": ["input", "output", "width", "height", "vertex_count", "cos_q8", "sin_q8"], "summary": "Project validated vertex triples into fixed-point x/y and depth."}
+}

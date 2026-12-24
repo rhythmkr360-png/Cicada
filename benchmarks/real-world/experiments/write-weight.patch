@@ -1,0 +1,20 @@
+--- a/typed_x64.py
++++ b/typed_x64.py
+@@ -440,6 +440,17 @@
+             if x.op=='var':tys.setdefault(x.a[0],set()).add(x.typ)
+             elif x.op in ('decl','set'):tys.setdefault(x.a[0],set()).add(x.a[-1].typ)
+         counts={};constants={};self.frequency(f.body,counts,constants)
++        if self.enable_integer_scheduling():
++            # Updating locals in registers avoids load/store pairs around
++            # direct arithmetic. Reference count alone treats those
++            # updates like an invariant folded into a memory operand.
++            def updates(n, weight=1):
++                if n.op=='set' and n.a[-1].typ=='i' and n.a[0] in reads(n.a[-1]):
++                    counts[n.a[0]]=counts.get(n.a[0],0)+weight*2
++                for child in walk_children(n):
++                    updates(child,min(weight*16,4096) if n.op=='while' else weight)
++            from optimizer import children as walk_children
++            updates(f.body)
+         ranked=sorted(counts,key=lambda v:(-counts[v],v))
+         hot=[v for v in ranked if tys.get(v,set()) in ({'i'},{'b'})][:5]
+         fhot=[v for v in ranked if tys.get(v,set())=={'d'}][:16-FP_ARG_REGS]

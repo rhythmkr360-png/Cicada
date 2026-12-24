@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "fused_branches": 1,
+    "hoisted_constants": 0,
+    "register_slots": 3,
+    "removed_functions": 0,
+    "simd_lanes": 2,
+    "simd_loops": 1
+  },
+  "executable_bytes": 8640,
+  "optimization_level": "3"
+}

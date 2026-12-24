@@ -1,0 +1,8 @@
+using values:I=map j in 10:j*j%7;
+best,peak,streak,events,longest,total,count:=0;
+for j,x of values{
+ top best,peak:x,j;
+ total+=x;
+ runs streak,events,longest:x>=2{count+=1;}
+}
+!best,peak,total,count,events,longest;

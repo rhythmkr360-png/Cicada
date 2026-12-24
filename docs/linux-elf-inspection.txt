@@ -1,0 +1,35 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x401000
+There are 6 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000400040 0x0000000000400040
+                 0x0000000000000150 0x0000000000000150  R      0x8
+  INTERP         0x0000000000000190 0x0000000000400190 0x0000000000400190
+                 0x000000000000001c 0x000000000000001c  R      0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x0000000000000000 0x0000000000400000 0x0000000000400000
+                 0x000000000000133c 0x000000000000133c  R E    0x1000
+  LOAD           0x0000000000002000 0x0000000000402000 0x0000000000402000
+                 0x00000000000001c0 0x00000000000001c0  RW     0x1000
+  DYNAMIC        0x0000000000002110 0x0000000000402110 0x0000000000402110
+                 0x00000000000000b0 0x00000000000000b0  RW     0x8
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+
+Dynamic section at offset 0x2110 contains 11 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000004 (HASH)               0x402090
+ 0x0000000000000005 (STRTAB)             0x402000
+ 0x0000000000000006 (SYMTAB)             0x402030
+ 0x000000000000000a (STRSZ)              41 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000007 (RELA)               0x4020c8
+ 0x0000000000000008 (RELASZ)             72 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x0000000000000018 (BIND_NOW)           
+ 0x0000000000000000 (NULL)               0x0

@@ -1,0 +1,95 @@
+{
+  "baseline_commit": "e947c918fd1e67cea3b4f8904d0a45506ef2e849",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "full_suite": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "passed": 206,
+    "skipped": 0,
+    "elapsed_seconds": 76.833,
+    "prior_tests": 198,
+    "new_focused_tests": 8,
+    "vulkan_validation_enabled": true,
+    "vulkan_adapter": "Mesa llvmpipe (CPU); no hardware GPU measurement"
+  },
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  },
+  "compatibility": {
+    "historical_cases_byte_identical": 28,
+    "historical_groups": [
+      "mixed_x21_x22_x23_identity",
+      "ordinary_identity",
+      "x21_identity",
+      "x22_identity",
+      "x23_identity"
+    ],
+    "direct_previous_checkout": true,
+    "unchanged_integer_spirv": {
+      "source": "benchmarks/compact-input/image.nr",
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+    },
+    "unchanged_source_and_packed_volume_spirv": {
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+    },
+    "command": "python3 benchmarks/volume-rays/verify_compat.py --baseline ../niral-previous --output compat.json"
+  },
+  "run_evidence": {
+    "all_six_disabled_binaries_match_baseline": true,
+    "all_four_controls_byte_identical": [
+      "grayscale",
+      "gradient",
+      "helmet",
+      "rays"
+    ],
+    "all_six_volume_poses_independent_reference": true,
+    "volume_pixels_per_compiler": 221184,
+    "exact_photo_exposure_output_bytes": 587776,
+    "exact_photo_gradient_output_bytes": 587776,
+    "small_and_wide_helmet_pixel_depth_oracles": true,
+    "volume_faster_pairs": [
+      35,
+      36
+    ],
+    "volume_static_stack_frame_accesses": {
+      "previous": 22,
+      "new": 9,
+      "method": "count [rbp-...] operands in hot loop, GNU objdump Intel syntax; all paths counted statically, not dynamic memory transactions"
+    }
+  },
+  "discarded_leaf_register_pilot": {
+    "scope": "Exploratory volume-only run, two warmups then 12 randomized process samples per contender on each logical CPU; every final output compared. Caller-clobbered register policy not kept.",
+    "cpu8_median_frame_ms": {
+      "baseline": 17.7353,
+      "extra_regs_only": 18.0036,
+      "typed_split_only": 12.4767,
+      "both": 12.7259
+    },
+    "cpu5_median_frame_ms": {
+      "baseline": 17.4694,
+      "extra_regs_only": 17.3551,
+      "typed_split_only": 12.3285,
+      "both": 12.3679
+    }
+  },
+  "limitations": [
+    "Single Linux x86-64 host, two logical CPU affinities. No universal runtime improvement.",
+    "C++ and Rust remain faster on the measured volume. No speedup established on second eligible row-exposure workload.",
+    "No new source language operation, self-hosted stage1 feature or GPU optimizer. No physical GPU, Windows execution, or model token costs measured."
+  ]
+}

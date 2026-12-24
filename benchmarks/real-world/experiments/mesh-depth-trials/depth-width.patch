@@ -1,0 +1,28 @@
+--- a/native_x64.py
++++ b/native_x64.py
+@@ -439,6 +439,17 @@
+                 self.hit('proved_divisor_nonzero')
+             else:
+                 m.code('48 85 c9'); m.branch(E,self.trap('division by zero' if op=='/' else 'remainder by zero'))
++            width_done = None
++            if (self.opt=='3' and self.register_arithmetic and rhs.op!='int'
++                and not (proof is not None and proof.unsigned32)):
++                # Narrow only if *both actual values* are nonnegative u32.
++                # RDX becomes zero on the narrow path, ready for DIV ECX.
++                wide=m.new();width_done=m.new()
++                m.code('48 89 c2 48 09 ca 48 c1 ea 20')
++                m.branch(NE,wide);m.code('f7 f1')
++                if op=='%':m.code('89 d0')
++                m.jump(width_done);m.label(wide)
++                self.hit('dynamic_u32_divisions')
+             end = None
+             if proof is not None and proof.no_overflow:
+                 self.hit('proved_division_no_overflow')
+@@ -464,6 +475,7 @@
+                 m.code('48 99 48 f7 f9') # cqo; idiv rcx
+                 if op=='%': m.code('48 89 d0')
+             if end is not None: m.label(end)
++            if width_done is not None:m.label(width_done)
+ 
+     def puts(self,s):
+         self.m.lea_string(s,1 if self.win else 7); self.extern('puts')

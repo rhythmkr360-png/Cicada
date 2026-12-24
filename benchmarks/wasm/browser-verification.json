@@ -1,0 +1,92 @@
+{
+  "browser": "156.0.8078.79",
+  "wasm_sha256": "e9bb78066060ab271af1bf5a08a656f14c0d178a38073ec9b3eaa627f32f3a9b",
+  "standalone_sha256": "7539be4e8e342771b00d64fe1fb268babe0903a1c9eaefba850dd4776f20fbdb",
+  "checks": {
+    "offline": {
+      "initial": {
+        "time": 0.19990000000000002,
+        "size": {
+          "width": 900,
+          "height": 571.203125
+        },
+        "wasmResult": "0.5",
+        "status": "Paused · Cicada Wasm frame"
+      },
+      "p0": {
+        "hash": 37189762,
+        "lit": 9839,
+        "pixels": 1156950
+      },
+      "p1": {
+        "hash": 3068416895,
+        "lit": 9789,
+        "pixels": 1156950
+      },
+      "pressed": {
+        "hash": 2449985686,
+        "lit": 11021,
+        "pixels": 1156950
+      },
+      "pointer": {
+        "x": 243,
+        "y": 199.92108154296875,
+        "down": true
+      },
+      "after": {
+        "size": {
+          "width": 650,
+          "height": 537.203125
+        },
+        "pixelWidth": 975,
+        "pixelHeight": 806,
+        "dpr": 1.5
+      },
+      "errors": [],
+      "external": []
+    },
+    "served": {
+      "initial": {
+        "time": 0.13329999999999997,
+        "size": {
+          "width": 900,
+          "height": 571.203125
+        },
+        "wasmResult": "0.5",
+        "status": "Paused · Cicada Wasm frame"
+      },
+      "p0": {
+        "hash": 37189762,
+        "lit": 9839,
+        "pixels": 1156950
+      },
+      "p1": {
+        "hash": 3068416895,
+        "lit": 9789,
+        "pixels": 1156950
+      },
+      "pressed": {
+        "hash": 2449985686,
+        "lit": 11021,
+        "pixels": 1156950
+      },
+      "pointer": {
+        "x": 243,
+        "y": 199.92108154296875,
+        "down": true
+      },
+      "after": {
+        "size": {
+          "width": 650,
+          "height": 537.203125
+        },
+        "pixelWidth": 975,
+        "pixelHeight": 806,
+        "dpr": 1.5
+      },
+      "errors": [],
+      "external": []
+    }
+  },
+  "screenshot_sha256": "eb670975660352dcf5d21e013361cbae87fac3c83f3ad5f2984c243f32c8f05b"
+}

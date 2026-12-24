@@ -1,0 +1,11 @@
+{
+  "id": 16000,
+  "file": "arrays.nr",
+  "exports": {
+    "find_i64": 1,
+    "lower_bound_i64": 2,
+    "copy_i64": 3,
+    "count_true": 4,
+    "sum_f64": 5
+  }
+}

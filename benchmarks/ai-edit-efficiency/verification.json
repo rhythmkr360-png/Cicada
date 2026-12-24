@@ -1,0 +1,230 @@
+{
+  "scope": "Offline tokenizer packet measurements and authored candidate graders, not AI performance or API billing.",
+  "tokenizer": {
+    "name": "tiktoken",
+    "version": "0.12.0",
+    "encodings": [
+      "o200k_base",
+      "cl100k_base"
+    ],
+    "method": "encode_ordinary on canonical JSON UTF-8 text"
+  },
+  "manifest_sha256": "b527db14b7617b732218ab872731c30f17ff1c96e3b1105eefa4253a8b83058f",
+  "budget": {
+    "max_calls": 8,
+    "max_output_tokens_per_call": 2048,
+    "max_total_output_tokens": 4096
+  },
+  "cases": {
+    "known_fibonacci": {
+      "reference_authored_grade": {
+        "scope_and_signatures": true,
+        "reference": true,
+        "heldout": true,
+        "success": true
+      },
+      "negative_authored_grade": {
+        "scope_and_signatures": true,
+        "reference": true,
+        "heldout": false,
+        "success": false,
+        "failure": "heldout"
+      },
+      "arms": {
+        "whole": {
+          "packet_sha256": "8b9792c373e889cb1855b29aa1a9df2e36a5d60fd0a4f1e0c843b616c2abeac0",
+          "steps": [
+            "full_read"
+          ],
+          "packet_utf8_bytes": 1869,
+          "counts": {
+            "o200k_base": {
+              "initial_packet_tokens": 622,
+              "scripted_retrieval_turn_input_replay_tokens": 312,
+              "scripted_first_submission_input_replay_tokens": 934,
+              "scripted_request_and_authored_answer_tokens": 113,
+              "retry_feedback_available": false
+            },
+            "cl100k_base": {
+              "initial_packet_tokens": 620,
+              "scripted_retrieval_turn_input_replay_tokens": 311,
+              "scripted_first_submission_input_replay_tokens": 931,
+              "scripted_request_and_authored_answer_tokens": 113,
+              "retry_feedback_available": false
+            }
+          }
+        },
+        "targeted": {
+          "packet_sha256": "483ed2d41c594fb93e4a0329658feb4963b44af5b019074695cfc259d550bc97",
+          "steps": [
+            "focused_retrieval"
+          ],
+          "packet_utf8_bytes": 1755,
+          "counts": {
+            "o200k_base": {
+              "initial_packet_tokens": 512,
+              "scripted_retrieval_turn_input_replay_tokens": 312,
+              "scripted_first_submission_input_replay_tokens": 824,
+              "scripted_request_and_authored_answer_tokens": 119,
+              "retry_feedback_available": false
+            },
+            "cl100k_base": {
+              "initial_packet_tokens": 510,
+              "scripted_retrieval_turn_input_replay_tokens": 311,
+              "scripted_first_submission_input_replay_tokens": 821,
+              "scripted_request_and_authored_answer_tokens": 119,
+              "retry_feedback_available": false
+            }
+          }
+        }
+      }
+    },
+    "cold_shared_clamp": {
+      "reference_authored_grade": {
+        "scope_and_signatures": true,
+        "reference": true,
+        "heldout": true,
+        "success": true
+      },
+      "negative_authored_grade": {
+        "scope_and_signatures": true,
+        "reference": false,
+        "heldout": false,
+        "success": false,
+        "failure": "reference"
+      },
+      "arms": {
+        "whole": {
+          "packet_sha256": "d4f964e0653df6533a6ef9a3526e360b85d51f4809494b7bc0a64c754a734655",
+          "steps": [
+            "full_read"
+          ],
+          "packet_utf8_bytes": 3384,
+          "counts": {
+            "o200k_base": {
+              "initial_packet_tokens": 1089,
+              "scripted_retrieval_turn_input_replay_tokens": 621,
+              "scripted_first_submission_input_replay_tokens": 1710,
+              "scripted_request_and_authored_answer_tokens": 122,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 2869,
+              "scripted_request_rejected_and_revised_answer_tokens": 179
+            },
+            "cl100k_base": {
+              "initial_packet_tokens": 1085,
+              "scripted_retrieval_turn_input_replay_tokens": 628,
+              "scripted_first_submission_input_replay_tokens": 1713,
+              "scripted_request_and_authored_answer_tokens": 122,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 2868,
+              "scripted_request_rejected_and_revised_answer_tokens": 179
+            }
+          }
+        },
+        "targeted": {
+          "packet_sha256": "0b98b74f86e83846e58c6e141a60431a53c39b0843c09a0974b6c3dbe8597eb9",
+          "steps": [
+            "cold_search",
+            "index_fallback",
+            "index_fallback",
+            "focused_retrieval",
+            "focused_retrieval"
+          ],
+          "packet_utf8_bytes": 4919,
+          "counts": {
+            "o200k_base": {
+              "initial_packet_tokens": 1589,
+              "scripted_retrieval_turn_input_replay_tokens": 4474,
+              "scripted_first_submission_input_replay_tokens": 6063,
+              "scripted_request_and_authored_answer_tokens": 207,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 7722,
+              "scripted_request_rejected_and_revised_answer_tokens": 264
+            },
+            "cl100k_base": {
+              "initial_packet_tokens": 1594,
+              "scripted_retrieval_turn_input_replay_tokens": 4508,
+              "scripted_first_submission_input_replay_tokens": 6102,
+              "scripted_request_and_authored_answer_tokens": 209,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 7766,
+              "scripted_request_rejected_and_revised_answer_tokens": 266
+            }
+          }
+        }
+      }
+    },
+    "broad_negative_guards": {
+      "reference_authored_grade": {
+        "scope_and_signatures": true,
+        "reference": true,
+        "heldout": true,
+        "success": true
+      },
+      "negative_authored_grade": {
+        "scope_and_signatures": false,
+        "reference": false,
+        "heldout": false,
+        "success": false,
+        "failure": "scope_signature_or_structure"
+      },
+      "arms": {
+        "whole": {
+          "packet_sha256": "a3e5054f9666a7e5221dd5850a4c84903bdd275e3f3322d3860fada519076c30",
+          "steps": [
+            "full_read"
+          ],
+          "packet_utf8_bytes": 2005,
+          "counts": {
+            "o200k_base": {
+              "initial_packet_tokens": 652,
+              "scripted_retrieval_turn_input_replay_tokens": 342,
+              "scripted_first_submission_input_replay_tokens": 994,
+              "scripted_request_and_authored_answer_tokens": 278,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 1714,
+              "scripted_request_rejected_and_revised_answer_tokens": 333
+            },
+            "cl100k_base": {
+              "initial_packet_tokens": 650,
+              "scripted_retrieval_turn_input_replay_tokens": 341,
+              "scripted_first_submission_input_replay_tokens": 991,
+              "scripted_request_and_authored_answer_tokens": 278,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 1709,
+              "scripted_request_rejected_and_revised_answer_tokens": 333
+            }
+          }
+        },
+        "targeted": {
+          "packet_sha256": "28d015184548547fab72024b884917a904b7aff7288746772e368c255e8e76f4",
+          "steps": [
+            "index",
+            "full_fallback"
+          ],
+          "packet_utf8_bytes": 2290,
+          "counts": {
+            "o200k_base": {
+              "initial_packet_tokens": 777,
+              "scripted_retrieval_turn_input_replay_tokens": 808,
+              "scripted_first_submission_input_replay_tokens": 1585,
+              "scripted_request_and_authored_answer_tokens": 302,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 2430,
+              "scripted_request_rejected_and_revised_answer_tokens": 357
+            },
+            "cl100k_base": {
+              "initial_packet_tokens": 775,
+              "scripted_retrieval_turn_input_replay_tokens": 806,
+              "scripted_first_submission_input_replay_tokens": 1581,
+              "scripted_request_and_authored_answer_tokens": 302,
+              "retry_feedback_available": true,
+              "scripted_one_rejected_submission_then_revision_input_tokens": 2424,
+              "scripted_request_rejected_and_revised_answer_tokens": 357
+            }
+          }
+        }
+      }
+    }
+  }
+}

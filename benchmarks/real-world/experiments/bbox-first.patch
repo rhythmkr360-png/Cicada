@@ -1,0 +1,108 @@
+--- a/benchmarks/terrain/terrain.nr
++++ b/benchmarks/terrain/terrain.nr
+@@ -13,6 +13,11 @@
+  $12:=x7($4,$9);$13:=x7($4,$9+8);$14:=x7($4,$9+16);
+  $15:=x7($4,$10);$16:=x7($4,$10+8);$17:=x7($4,$10+16);
+  $18:=x7($4,$11);$19:=x7($4,$11+8);$20:=x7($4,$11+16);
++ $23:=(@1($12,$15,$18)+7)/16;?$23<0{$23=0;}
++ $24:=(@1($13,$16,$19)+7)/16;?$24<0{$24=0;}
++ $25:=(@2($12,$15,$18)-8)/16;?$25>=$2{$25=$2-1;}
++ $26:=(@2($13,$16,$19)-8)/16;?$26>=$3{$26=$3-1;}
++ ?$23>$25||$24>$26{^0;}
+  $21:=@3($12,$13,$15,$16,$18,$19);
+  ?$21==0{^0;}
+  ?$21<0{
+@@ -21,12 +26,6 @@
+   $22=$17;$17=$20;$20=$22;
+   $21=-$21;
+  }
+- $23:=(@1($12,$15,$18)+7)/16;?$23<0{$23=0;}
+- $24:=(@1($13,$16,$19)+7)/16;?$24<0{$24=0;}
+- $25:=(@2($12,$15,$18)-8)/16;?$25>=$2{$25=$2-1;}
+- $26:=(@2($13,$16,$19)-8)/16;?$26>=$3{$26=$3-1;}
+- ?$23>$25||$24>$26{^0;}
+- $27:=@4($15,$16,$18,$19);$28:=@4($18,$19,$12,$13);$29:=@4($12,$13,$15,$16);
+  $30:=$23*16+8;$31:=$24*16+8;
+  # Edge deltas are shared by vertex evaluation and the increments.
+  $35:=$16-$19;$36:=$19-$13;$37:=$13-$16;
+@@ -34,16 +33,20 @@
+  $32:=$38*($31-$16)+$35*($30-$15);
+  $33:=$39*($31-$19)+$36*($30-$18);
+  $34:=$40*($31-$13)+$37*($30-$12);
+- $41:=$32*$14+$33*$17+$34*$20;
+- ?!$27{$32=$32-1;}?!$28{$33=$33-1;}?!$29{$34=$34-1;}
+- # Many scanned meshes contain triangles with just one candidate pixel.
++ # One candidate center: test the raw edge values first. Boundary
++ # ownership is needed only for exact-zero edges. Calculate depth only
++ # when the center is actually covered.
+  ?$23==$25&&$24==$26{
+-  ?$32>=0&&$33>=0&&$34>=0{
+-   $53:=$1+($24*$2+$23)*8;$54:=x7($0,$53);
+-   ?$54==0||$41<($54/16777216)*$21{x8($0,$53,($41/$21)*16777216+$8);}
+-  }
++  ?$32<0||$33<0||$34<0{^0;}
++  ?($32==0&&!@4($15,$16,$18,$19))||($33==0&&!@4($18,$19,$12,$13))||($34==0&&!@4($12,$13,$15,$16)){^0;}
++  $55:=$32*$14+$33*$17+$34*$20;
++  $53:=$1+($24*$2+$23)*8;$54:=x7($0,$53);
++  ?$54==0||$55<($54/16777216)*$21{x8($0,$53,($55/$21)*16777216+$8);}
+   ^0;
+  }
++ $27:=@4($15,$16,$18,$19);$28:=@4($18,$19,$12,$13);$29:=@4($12,$13,$15,$16);
++ $41:=$32*$14+$33*$17+$34*$20;
++ ?!$27{$32=$32-1;}?!$28{$33=$33-1;}?!$29{$34=$34-1;}
+  $42:=($35*$14+$36*$17+$37*$20)*16;
+  $43:=($38*$14+$39*$17+$40*$20)*16;
+  $35=$35*16;$36=$36*16;$37=$37*16;
+--- a/benchmarks/terrain/terrain.rs
++++ b/benchmarks/terrain/terrain.rs
+@@ -28,35 +28,37 @@
+ }
+ 
+ fn raster(out: &mut [i64], w: i64, h: i64, a: Vertex, mut b: Vertex, mut c: Vertex, color: i64) {
++    let x0 = ((a[0].min(b[0]).min(c[0]) + 7) / 16).max(0);
++    let y0 = ((a[1].min(b[1]).min(c[1]) + 7) / 16).max(0);
++    let x1 = ((a[0].max(b[0]).max(c[0]) - 8) / 16).min(w - 1);
++    let y1 = ((a[1].max(b[1]).max(c[1]) - 8) / 16).min(h - 1);
++    if x0 > x1 || y0 > y1 { return; }
+     let mut area = edge(a, b, c[0], c[1]);
+     if area == 0 { return; }
+     if area < 0 {
+         std::mem::swap(&mut b, &mut c);
+         area = -area;
+     }
+-    let x0 = ((a[0].min(b[0]).min(c[0]) + 7) / 16).max(0);
+-    let y0 = ((a[1].min(b[1]).min(c[1]) + 7) / 16).max(0);
+-    let x1 = ((a[0].max(b[0]).max(c[0]) - 8) / 16).min(w - 1);
+-    let y1 = ((a[1].max(b[1]).max(c[1]) - 8) / 16).min(h - 1);
+-    if x0 > x1 || y0 > y1 { return; }
+-    let (tl0, tl1, tl2) = (top_left(b, c), top_left(c, a), top_left(a, b));
+     let px = x0*16+8;
+     let py = y0*16+8;
+     let (dx0,dx1,dx2) = (c[0]-b[0], a[0]-c[0], b[0]-a[0]);
+     let (dy0,dy1,dy2) = (b[1]-c[1], c[1]-a[1], a[1]-b[1]);
+     let (mut r0,mut r1,mut r2) = (
+         dx0*(py-b[1])+dy0*(px-b[0]), dx1*(py-c[1])+dy1*(px-c[0]), dx2*(py-a[1])+dy2*(px-a[0]));
+-    let mut depth_row = r0*a[2] + r1*b[2] + r2*c[2];
+-    r0 -= i64::from(!tl0); r1 -= i64::from(!tl1); r2 -= i64::from(!tl2);
++    // Reject an uncovered single candidate before calculating depth.
+     if x0 == x1 && y0 == y1 {
+-        if r0 >= 0 && r1 >= 0 && r2 >= 0 {
+-            let cell = &mut out[(y0*w+x0) as usize];
+-            if *cell == 0 || depth_row < (*cell / RGB_RANGE)*area {
+-                *cell = (depth_row/area) * RGB_RANGE + color;
+-            }
++        if r0 < 0 || r1 < 0 || r2 < 0 { return; }
++        if (r0 == 0 && !top_left(b, c)) || (r1 == 0 && !top_left(c, a)) || (r2 == 0 && !top_left(a, b)) { return; }
++        let depth = r0*a[2] + r1*b[2] + r2*c[2];
++        let cell = &mut out[(y0*w+x0) as usize];
++        if *cell == 0 || depth < (*cell / RGB_RANGE)*area {
++            *cell = (depth/area) * RGB_RANGE + color;
+         }
+         return;
+     }
++    let (tl0, tl1, tl2) = (top_left(b, c), top_left(c, a), top_left(a, b));
++    let mut depth_row = r0*a[2] + r1*b[2] + r2*c[2];
++    r0 -= i64::from(!tl0); r1 -= i64::from(!tl1); r2 -= i64::from(!tl2);
+     let depth_x = (dy0*a[2]+dy1*b[2]+dy2*c[2])*16;
+     let depth_y = (dx0*a[2]+dx1*b[2]+dx2*c[2])*16;
+     let (x_step0,x_step1,x_step2) = (dy0*16,dy1*16,dy2*16);

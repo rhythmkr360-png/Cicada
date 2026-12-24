@@ -1,0 +1,73 @@
+{
+  "method": "Raw authored source counts only, not billed AI usage. Same meter algorithms, all fields. New independent 4-helper comparison excludes the unchanged driver; not a speed benchmark.",
+  "tokenizer": "0.12.0",
+  "meter": {
+    "old": {
+      "o200k_base": 707,
+      "cl100k_base": 699
+    },
+    "canonical": {
+      "o200k_base": 705,
+      "cl100k_base": 697
+    },
+    "old_sha256": "dd424bd7853ac3b1442573ceb8e9b881f1f349fcfcb839f73bc4fe4c035c81cb",
+    "canonical_sha256": "a0d2e262109a9ed8c08fec637f1a00a1d9d30c89b8b00712aa67a59a2a6662be",
+    "cases": {
+      "750": {
+        "wire": "19154a489b6394cded245483fb6463a95391125e21745c0d97a0066a3de42aac",
+        "output": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc",
+        "values": 2176,
+        "native": {
+          "-O0": "f2185c00a2eefa0a876bdde95d874dd7807c7a8684ffd5bec96809ff2efb3be7",
+          "-O2": "a86563a87aa0faa4427d4c1459905d817334f34229f46b395d6be11cb1f8528a",
+          "-O3": "85eb7b9509215eac49fc28cdd6578c9df25fd5ff8d27b2372ef5af5814dfbac3",
+          "-Os": "53b8f92ade28b6fe82f1fe9ac8731539474c5b712b58da7c418a20f2322a7b48"
+        }
+      },
+      "700": {
+        "wire": "d73ad4a4594a1f03f5a44ec8cffb788cf04f78aa7e7cd9d2cd308070539cc176",
+        "output": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb",
+        "values": 2176,
+        "native": {
+          "-O0": "a2b98cbeabb65fb69913650380f0b8d2b221a550e2b1a57e7130be1432df0d23",
+          "-O2": "9076f41ef26ba17dfb1fc76dfc0a277cbc50a7045d165df962deeeaf6a44b3a9",
+          "-O3": "88d6a7cb2d57d6d25368b8c2e17905dd7d07d13bf9979d5a5d1449dc99af9fad",
+          "-Os": "fe0381b7925733dd79a9a7e7d0bd59eceb0f3d632be634933c17296402ec2b7d"
+        }
+      }
+    }
+  },
+  "readings": {
+    "explicit": {
+      "o200k_base": 113,
+      "cl100k_base": 111
+    },
+    "queries": {
+      "o200k_base": 77,
+      "cl100k_base": 75
+    },
+    "inputs": 47,
+    "explicit_artifacts": {
+      "wire": "ed512e148cbbc1b71f3bef1e59f4ec9989d2734d7f22986b8464c6a522376013",
+      "output": "e20cbadfeec8c048f54375f31b8317ae63b6fae1bcd71517fd06e7391b263473",
+      "values": 522,
+      "native": {
+        "-O0": "515621272429815bf587db80a30ffcaa347533ec0960655b301ef5614ffff645",
+        "-O2": "fc8655a7f9ccf0a20f0bc381998f96c9505df82065cf78c4ecbc19623a854c1a",
+        "-O3": "6a0e3eae6de838a9ce856537c7275611f7627061fdd8f765a66ab2e8f066991f",
+        "-Os": "0ea0f51c8fbfab97e00204f8af2c39492cddce2d78897b6b819412580587f28b"
+      }
+    },
+    "queries_artifacts": {
+      "wire": "b0683f78c723dab792038d5f5807bad27eddfdf96ebbef7880042df497336f20",
+      "output": "e20cbadfeec8c048f54375f31b8317ae63b6fae1bcd71517fd06e7391b263473",
+      "values": 522,
+      "native": {
+        "-O0": "8adcc4e44c6cabf595deac434f67df34e18dd59d3671e7acb8bfe9d8e70802a7",
+        "-O2": "b8cd4bb259de5b62c8f565c33be1921d390296c0adf016c0cb001b7181f43644",
+        "-O3": "b26ffe3750d5ced3fafdd2351052bfc1fc81cc4522a2db9250017a5d4b827164",
+        "-Os": "1f639497cee1f47b69f800ac52d7450751543499ce7f3ba9e4bca197c25d5a24"
+      }
+    }
+  }
+}

@@ -1,0 +1,634 @@
+{
+  "scope": "single process per sample, including startup, input read, RGBA conversion and checksum; excludes builds, input generation, output file writes, and verification",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "width": 1536,
+  "height": 1024,
+  "seed": 307,
+  "bytes_verified": 6291456,
+  "boundary_pixels_verified": 32896,
+  "input_sha256": "a9de3ab795c989d4bcebb143d3b83c265fc3fbcdf7cf134c19f221134f5156ef",
+  "output_sha256": "192506e5c264f0bf4441d10e0e4f7b5927adf297a0214bd85c7e9d2ac2806458",
+  "output_checksum": 599513427,
+  "exact_match_with_reference": true,
+  "warmup_pairs": 4,
+  "paired_rounds": 40,
+  "order": "balanced rotating orders; odd runs reverse every full block",
+  "round_orders": [
+    [
+      "classic",
+      "proved",
+      "previous_proved",
+      "c",
+      "rust"
+    ],
+    [
+      "proved",
+      "c",
+      "classic",
+      "rust",
+      "previous_proved"
+    ],
+    [
+      "c",
+      "rust",
+      "proved",
+      "previous_proved",
+      "classic"
+    ],
+    [
+      "rust",
+      "previous_proved",
+      "c",
+      "classic",
+      "proved"
+    ],
+    [
+      "previous_proved",
+      "classic",
+      "rust",
+      "proved",
+      "c"
+    ],
+    [
+      "rust",
+      "c",
+      "previous_proved",
+      "proved",
+      "classic"
+    ],
+    [
+      "previous_proved",
+      "rust",
+      "classic",
+      "c",
+      "proved"
+    ],
+    [
+      "classic",
+      "previous_proved",
+      "proved",
+      "rust",
+      "c"
+    ],
+    [
+      "proved",
+      "classic",
+      "c",
+      "previous_proved",
+      "rust"
+    ],
+    [
+      "c",
+      "proved",
+      "rust",
+      "classic",
+      "previous_proved"
+    ],
+    [
+      "classic",
+      "proved",
+      "previous_proved",
+      "c",
+      "rust"
+    ],
+    [
+      "proved",
+      "c",
+      "classic",
+      "rust",
+      "previous_proved"
+    ],
+    [
+      "c",
+      "rust",
+      "proved",
+      "previous_proved",
+      "classic"
+    ],
+    [
+      "rust",
+      "previous_proved",
+      "c",
+      "classic",
+      "proved"
+    ],
+    [
+      "previous_proved",
+      "classic",
+      "rust",
+      "proved",
+      "c"
+    ],
+    [
+      "rust",
+      "c",
+      "previous_proved",
+      "proved",
+      "classic"
+    ],
+    [
+      "previous_proved",
+      "rust",
+      "classic",
+      "c",
+      "proved"
+    ],
+    [
+      "classic",
+      "previous_proved",
+      "proved",
+      "rust",
+      "c"
+    ],
+    [
+      "proved",
+      "classic",
+      "c",
+      "previous_proved",
+      "rust"
+    ],
+    [
+      "c",
+      "proved",
+      "rust",
+      "classic",
+      "previous_proved"
+    ],
+    [
+      "classic",
+      "proved",
+      "previous_proved",
+      "c",
+      "rust"
+    ],
+    [
+      "proved",
+      "c",
+      "classic",
+      "rust",
+      "previous_proved"
+    ],
+    [
+      "c",
+      "rust",
+      "proved",
+      "previous_proved",
+      "classic"
+    ],
+    [
+      "rust",
+      "previous_proved",
+      "c",
+      "classic",
+      "proved"
+    ],
+    [
+      "previous_proved",
+      "classic",
+      "rust",
+      "proved",
+      "c"
+    ],
+    [
+      "rust",
+      "c",
+      "previous_proved",
+      "proved",
+      "classic"
+    ],
+    [
+      "previous_proved",
+      "rust",
+      "classic",
+      "c",
+      "proved"
+    ],
+    [
+      "classic",
+      "previous_proved",
+      "proved",
+      "rust",
+      "c"
+    ],
+    [
+      "proved",
+      "classic",
+      "c",
+      "previous_proved",
+      "rust"
+    ],
+    [
+      "c",
+      "proved",
+      "rust",
+      "classic",
+      "previous_proved"
+    ],
+    [
+      "classic",
+      "proved",
+      "previous_proved",
+      "c",
+      "rust"
+    ],
+    [
+      "proved",
+      "c",
+      "classic",
+      "rust",
+      "previous_proved"
+    ],
+    [
+      "c",
+      "rust",
+      "proved",
+      "previous_proved",
+      "classic"
+    ],
+    [
+      "rust",
+      "previous_proved",
+      "c",
+      "classic",
+      "proved"
+    ],
+    [
+      "previous_proved",
+      "classic",
+      "rust",
+      "proved",
+      "c"
+    ],
+    [
+      "rust",
+      "c",
+      "previous_proved",
+      "proved",
+      "classic"
+    ],
+    [
+      "previous_proved",
+      "rust",
+      "classic",
+      "c",
+      "proved"
+    ],
+    [
+      "classic",
+      "previous_proved",
+      "proved",
+      "rust",
+      "c"
+    ],
+    [
+      "proved",
+      "classic",
+      "c",
+      "previous_proved",
+      "rust"
+    ],
+    [
+      "c",
+      "proved",
+      "rust",
+      "classic",
+      "previous_proved"
+    ]
+  ],
+  "compiler_versions": {
+    "c": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  },
+  "compiler_flags": {
+    "classic": [
+      "-O",
+      "3"
+    ],
+    "proved": [
+      "-O",
+      "3",
+      "--prove-division-ranges"
+    ],
+    "c": [
+      "-std=c11",
+      "-O3",
+      "-march=x86-64",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "rust": [
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "target-cpu=x86-64",
+      "-D",
+      "warnings"
+    ],
+    "previous_proved": [
+      "-O",
+      "3",
+      "--prove-division-ranges"
+    ]
+  },
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler_stats": {
+    "classic": {
+      "bytes": 13480,
+      "proved_u32_divisions": 0,
+      "proved_u16_divisions": 0,
+      "proved_buffer_range_loops": 1,
+      "register_buffer_bases": 1,
+      "reused_integer_quotients": 0
+    },
+    "proved": {
+      "bytes": 9384,
+      "proved_u32_divisions": 0,
+      "proved_u16_divisions": 6,
+      "proved_buffer_range_loops": 1,
+      "register_buffer_bases": 1,
+      "reused_integer_quotients": 2
+    },
+    "c": {
+      "bytes": 16368
+    },
+    "rust": {
+      "bytes": 4499176
+    },
+    "previous_proved": {
+      "bytes": 9384,
+      "proved_u32_divisions": 0,
+      "proved_u16_divisions": 6,
+      "proved_buffer_range_loops": 1,
+      "register_buffer_bases": 1,
+      "reused_integer_quotients": 0
+    }
+  },
+  "median_ms": {
+    "classic": 17.9033585,
+    "proved": 13.0408555,
+    "c": 14.5715055,
+    "rust": 13.6019445,
+    "previous_proved": 16.054630500000002
+  },
+  "paired_median_proved_over_classic": 0.7224165785615448,
+  "proved_faster_rounds": 40,
+  "measurements_ms": {
+    "classic": [
+      18.997016,
+      19.081781,
+      17.844472,
+      17.661242,
+      18.010856,
+      17.827126,
+      16.806275,
+      19.114549,
+      17.411655,
+      17.736073,
+      19.726708,
+      17.595896,
+      18.536669,
+      18.207075,
+      18.512238,
+      17.363364,
+      17.089452,
+      17.764013,
+      19.003034,
+      17.778765,
+      19.333381,
+      17.7819,
+      18.777423,
+      18.941384,
+      18.89096,
+      22.440488,
+      18.126025,
+      17.829089,
+      17.983186,
+      18.363876,
+      17.358668,
+      17.472335,
+      17.863079,
+      17.943638,
+      17.714251,
+      17.347402,
+      14.980211,
+      17.766958,
+      18.113908,
+      20.226945
+    ],
+    "proved": [
+      13.589086,
+      13.621193,
+      13.574915,
+      13.1151,
+      12.744195,
+      13.530169,
+      15.720489,
+      14.681202,
+      12.590518,
+      12.263377,
+      15.853885,
+      15.481659,
+      11.246072,
+      11.921435,
+      12.568055,
+      12.717755,
+      14.519764,
+      13.565251,
+      13.690165,
+      13.506035,
+      13.971508,
+      12.457012,
+      12.869228,
+      12.320391,
+      13.288164,
+      19.864776,
+      12.167596,
+      12.672649,
+      13.551321,
+      13.963496,
+      12.961974,
+      13.477342,
+      12.315214,
+      12.305178,
+      12.668002,
+      12.527786,
+      12.966611,
+      12.558061,
+      17.810311,
+      10.83688
+    ],
+    "c": [
+      13.512684,
+      17.30609,
+      13.812425,
+      15.093468,
+      14.777814,
+      13.419777,
+      17.078976,
+      15.249446,
+      14.581245,
+      13.780037,
+      14.191422,
+      14.129411,
+      14.561766,
+      13.992579,
+      13.731926,
+      13.506905,
+      15.047369,
+      13.507586,
+      13.649955,
+      13.396563,
+      13.398676,
+      14.215517,
+      15.015422,
+      15.16337,
+      13.518202,
+      16.382622,
+      15.039649,
+      15.440788,
+      13.602035,
+      14.631348,
+      14.526855,
+      14.740069,
+      14.698587,
+      14.710395,
+      14.712487,
+      14.622725,
+      14.083042,
+      17.533454,
+      13.672289,
+      15.797492
+    ],
+    "rust": [
+      13.845803,
+      13.796301,
+      13.678678,
+      14.511983,
+      13.6194,
+      13.584489,
+      13.817112,
+      13.268305,
+      14.942125,
+      14.37373,
+      12.793857,
+      13.623106,
+      13.382963,
+      12.225592,
+      13.715682,
+      11.946081,
+      14.972955,
+      13.235698,
+      12.63908,
+      14.056554,
+      13.719708,
+      13.472675,
+      11.961514,
+      13.999359,
+      12.868107,
+      13.71393,
+      13.761119,
+      13.973116,
+      13.445305,
+      13.912692,
+      13.574364,
+      13.783121,
+      13.6464,
+      13.500155,
+      12.440898,
+      13.560725,
+      9.769941,
+      12.24159,
+      11.865482,
+      12.560053
+    ],
+    "previous_proved": [
+      17.109722,
+      15.879433,
+      13.743573,
+      15.684367,
+      15.412476,
+      16.831783,
+      16.988845,
+      16.161323,
+      17.700109,
+      16.371256,
+      16.479836,
+      15.123507,
+      13.38117,
+      12.143961,
+      16.129621,
+      17.107469,
+      16.039378,
+      17.005628,
+      16.51688,
+      16.579522,
+      15.664356,
+      17.131474,
+      13.947894,
+      15.757003,
+      16.046238,
+      17.311408,
+      16.539984,
+      17.079026,
+      15.185112,
+      15.738766,
+      15.716193,
+      15.610628,
+      17.154778,
+      14.231034,
+      16.063023,
+      16.335924,
+      16.828738,
+      15.771925,
+      12.228055,
+      14.683375
+    ]
+  },
+  "paired_median_proved_over_reference": 0.8274961743190725,
+  "compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_ranges.py": "57d892f04ddbffa7ae7ff860170d1ed8f2a1f25fca6b01fc1eb6107759b7176f",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "division_ranges.py": "f77e54f4fbfbfa19af3db4ed7b8dcab308ea2572ae6391829060ac4ef277af01",
+    "edit_context.py": "b579c60382cc6abf44b852f46208117e4757f425deb78577e97be68408af4d08",
+    "integer_cse.py": "d3696a87e3a18866a5e75cdad4ebb472a0598dee7fbfcbbca18c21cd616a8e82",
+    "integer_registers.py": "32008c5d9c1ed86fafbc276899b46296741f497aca863615e1ec6e5fe7f08da4",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "83799d1c0694ec5a5534236c66d54f325608b54aca4338b6f18691fdc0ef1211",
+    "niral.py": "90b7f03fce15ed070f67cff8f5bafc77ffed4cd1cbd86d70a733c59c35a78278",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "6e02651da01d7951944d6f3c0532c979874cfc73b3942450a3720f2d0257fbbd",
+    "slot_reuse.py": "52357eeef2215d5669c38f1e9a9e40a01d7be9cce74029c08f87bfba93d0a09c",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "symbol_notes.py": "83e2f02a933dcf152b2f8b8be6658e9c8c64ae8fab6dd3e546cf9feb47ef0ccf",
+    "typed_x64.py": "004381c5cb3d1b3ed181b4a228832ff52b012908a49a30f79dd3644375928ec2"
+  },
+  "reference_compiler_sources_sha256": {
+    "block_inline.py": "1b03e0a2f06589d23d70d01de5f0ac31938bbf8139f468c0cb1bb8ecbf947eba",
+    "buffer_ranges.py": "57d892f04ddbffa7ae7ff860170d1ed8f2a1f25fca6b01fc1eb6107759b7176f",
+    "buffer_runtime.py": "378f439f3bffaf72c9c51047044776c2b74713d3cf70840e5042ec1163989f1c",
+    "division_ranges.py": "badee5f85ed0b09fe6a03e6253d9f42999425bfb0ea915886ed2bf751f08ee75",
+    "edit_context.py": "b579c60382cc6abf44b852f46208117e4757f425deb78577e97be68408af4d08",
+    "integer_registers.py": "32008c5d9c1ed86fafbc276899b46296741f497aca863615e1ec6e5fe7f08da4",
+    "invariant.py": "8f320943340a136e9cddd9d794ba42f2ca66b55006d4ff4372699450b06d8720",
+    "native_x64.py": "04606417b6c4b867c4b43d956defb603e9ec40674f8bbc9b26f158dc18b450fe",
+    "niral.py": "90b7f03fce15ed070f67cff8f5bafc77ffed4cd1cbd86d70a733c59c35a78278",
+    "optimizer.py": "35f1b0c3b5b83e9fa816e15e14405c72be06ce26e21cbe3cb6f04570d52dc5e3",
+    "runtime_x64.py": "6e02651da01d7951944d6f3c0532c979874cfc73b3942450a3720f2d0257fbbd",
+    "slot_reuse.py": "5a3825874c88db4b032f6538bcca994505f66cafec2bb358c20a96ffdee55585",
+    "specialize.py": "4cd5996a43a8109589f0b7833374b343f3412f226448b5ef2d11ef37902f26f3",
+    "symbol_notes.py": "83e2f02a933dcf152b2f8b8be6658e9c8c64ae8fab6dd3e546cf9feb47ef0ccf",
+    "typed_x64.py": "32221cb175d9d582d7c065bb0758b24694c61c81da45127ca2e2e5c24b57b3d8"
+  },
+  "benchmark_sources_sha256": {
+    "bench_alpha.py": "d31cbe340eed49ed577ce32262bba2b894919724f4d49aa39c5fe2cd4c772cd1",
+    "unpremultiply.nr": "58e65463a81f199f3e80ee475246cba90b805c8a9c12b4b520bcef03360d1d14",
+    "bench_scene.py": "8a84238ed19f48453d165941d3e6166117883b3fc4aac56a2a226461c9ba2422",
+    "unpremultiply.c": "d29decf90fefbd3d88bc052423ec84273c873e2a4506fe0eb1b2934b569fdc63",
+    "unpremultiply.rs": "7b46823f1fb28f9de805f0239b342986a90ef99fb22b14a56f3cbbb8a61fcf45"
+  }
+}

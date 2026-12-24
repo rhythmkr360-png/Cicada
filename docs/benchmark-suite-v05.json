@@ -1,0 +1,162 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "c_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "runs_per_case": 7,
+  "cases": [
+    {
+      "workload": "modular recurrence",
+      "iterations": 40000000,
+      "output": "2130921808",
+      "median_ms": {
+        "niral_v05_O3": 95.4,
+        "niral_v05_O0": 189.58,
+        "niral_v04_O3": 98.67,
+        "c_O3": 165.42
+      },
+      "range_ms": {
+        "niral_v05_O3": [
+          89.71,
+          111.26
+        ],
+        "niral_v05_O0": [
+          179.12,
+          195.56
+        ],
+        "niral_v04_O3": [
+          92.55,
+          103.23
+        ],
+        "c_O3": [
+          158.3,
+          173.71
+        ]
+      },
+      "executable_bytes": {
+        "niral_v05_O3": 8640,
+        "niral_v05_O0": 8640,
+        "niral_v04_O3": 8640,
+        "c_O3": 15960
+      },
+      "optimizer_counts": {
+        "proven_loop_ranges": 2,
+        "block_inlined_calls": 1,
+        "removed_functions": 1,
+        "interference_edges": 1,
+        "register_slots": 2,
+        "hoisted_constants": 0,
+        "floating_register_slots": 0,
+        "fused_branches": 1,
+        "counted_loops": 1,
+        "strength_reductions": 3,
+        "range_modulo_reductions": 3,
+        "unrolled_loops": 1,
+        "external_float_preservations": 0,
+        "shortened_branches": 5,
+        "removed_jumps": 0
+      }
+    },
+    {
+      "workload": "paired floating-point recurrence",
+      "iterations": 40000000,
+      "output": "30000001",
+      "median_ms": {
+        "niral_v05_O3": 37.6,
+        "niral_v05_O0": 117.41,
+        "niral_v04_O3": 37.88,
+        "c_O3": 39.41
+      },
+      "range_ms": {
+        "niral_v05_O3": [
+          34.69,
+          43.85
+        ],
+        "niral_v05_O0": [
+          114.62,
+          133.23
+        ],
+        "niral_v04_O3": [
+          35.08,
+          44.44
+        ],
+        "c_O3": [
+          35.38,
+          51.28
+        ]
+      },
+      "executable_bytes": {
+        "niral_v05_O3": 8640,
+        "niral_v05_O0": 8640,
+        "niral_v04_O3": 8640,
+        "c_O3": 15960
+      },
+      "optimizer_counts": {
+        "block_inlined_calls": 1,
+        "removed_functions": 1,
+        "interference_edges": 3,
+        "register_slots": 1,
+        "hoisted_constants": 0,
+        "floating_register_slots": 2,
+        "zero_register_loads": 1,
+        "direct_float_assignments": 2,
+        "fused_branches": 1,
+        "simd_loops": 1,
+        "simd_lanes": 2,
+        "direct_float_operations": 1,
+        "external_float_preservations": 2,
+        "shortened_branches": 4,
+        "removed_jumps": 0
+      }
+    },
+    {
+      "workload": "function-call recurrence",
+      "iterations": 40000000,
+      "output": "-6971647023043909119",
+      "median_ms": {
+        "niral_v05_O3": 47.97,
+        "niral_v05_O0": 115.85,
+        "niral_v04_O3": 47.12,
+        "c_O3": 48.83
+      },
+      "range_ms": {
+        "niral_v05_O3": [
+          45.7,
+          50.59
+        ],
+        "niral_v05_O0": [
+          113.1,
+          144.67
+        ],
+        "niral_v04_O3": [
+          45.44,
+          48.59
+        ],
+        "c_O3": [
+          46.31,
+          52.23
+        ]
+      },
+      "executable_bytes": {
+        "niral_v05_O3": 8640,
+        "niral_v05_O0": 8640,
+        "niral_v04_O3": 8640,
+        "c_O3": 15968
+      },
+      "optimizer_counts": {
+        "inlined_calls": 1,
+        "block_inlined_calls": 1,
+        "removed_functions": 2,
+        "interference_edges": 1,
+        "register_slots": 2,
+        "hoisted_constants": 0,
+        "floating_register_slots": 0,
+        "fused_branches": 1,
+        "counted_loops": 1,
+        "unrolled_loops": 1,
+        "external_float_preservations": 0,
+        "shortened_branches": 6,
+        "removed_jumps": 0
+      }
+    }
+  ],
+  "note": "Scalar and paired-loop microbenchmarks only; same outputs checked. Runtime includes process startup, excludes compilation. No claim of general C or Rust superiority."
+}

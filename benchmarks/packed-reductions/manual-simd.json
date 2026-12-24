@@ -1,0 +1,336 @@
+{
+ "note": "Manually recurrent plus explicitly SSE2-vectorized C++ and Rust. Same two 64-bit sums as Niral. Manual implementations assume masked floating exceptions; Niral dynamically retains the scalar version if any exception is unmasked. Niral source unchanged. Same renderer, six oracle frames, single worker. Mean of five post-first frames per timed process. Three contenders rotate through all positions/directions, plus two warmups. Demonstrates that all implementations can use the same packed algorithm.",
+ "rounds": 30,
+ "runs": {
+  "8": {
+   "median_ms_per_frame": {
+    "niral_auto": 2.6529775,
+    "cpp_manual": 2.1881804000000002,
+    "rust_manual": 2.3067794
+   },
+   "paired_raw": [
+    {
+     "niral_auto": 2.8179398,
+     "cpp_manual": 2.3229382000000003,
+     "rust_manual": 2.7887888
+    },
+    {
+     "cpp_manual": 2.3553602000000002,
+     "rust_manual": 2.4984946,
+     "niral_auto": 2.819462
+    },
+    {
+     "rust_manual": 2.37673,
+     "niral_auto": 2.6970026000000002,
+     "cpp_manual": 2.2921666000000003
+    },
+    {
+     "rust_manual": 2.6050786,
+     "cpp_manual": 2.503682,
+     "niral_auto": 2.7867816000000003
+    },
+    {
+     "niral_auto": 2.6637793999999997,
+     "rust_manual": 2.3967737999999996,
+     "cpp_manual": 2.1307296
+    },
+    {
+     "cpp_manual": 2.1924688,
+     "niral_auto": 3.6513228,
+     "rust_manual": 3.2156332
+    },
+    {
+     "niral_auto": 3.6911197999999996,
+     "cpp_manual": 2.1995434,
+     "rust_manual": 2.2573572000000004
+    },
+    {
+     "cpp_manual": 2.2031747999999998,
+     "rust_manual": 2.363795,
+     "niral_auto": 2.5845618
+    },
+    {
+     "rust_manual": 3.0091964,
+     "niral_auto": 2.6537564,
+     "cpp_manual": 2.1360753999999997
+    },
+    {
+     "rust_manual": 2.4615578,
+     "cpp_manual": 2.3250414,
+     "niral_auto": 2.8420396
+    },
+    {
+     "niral_auto": 2.703947,
+     "rust_manual": 2.3001304,
+     "cpp_manual": 2.082336
+    },
+    {
+     "cpp_manual": 2.2325044,
+     "niral_auto": 2.7034482,
+     "rust_manual": 2.3150348
+    },
+    {
+     "niral_auto": 2.77491,
+     "cpp_manual": 2.3801292000000003,
+     "rust_manual": 2.2920946
+    },
+    {
+     "cpp_manual": 2.1097446,
+     "rust_manual": 2.3639067999999996,
+     "niral_auto": 2.6537146000000003
+    },
+    {
+     "rust_manual": 2.3577958,
+     "niral_auto": 2.7449397999999996,
+     "cpp_manual": 2.2087448
+    },
+    {
+     "rust_manual": 2.3473666,
+     "cpp_manual": 2.461165,
+     "niral_auto": 2.591162
+    },
+    {
+     "niral_auto": 2.8696403999999998,
+     "rust_manual": 2.2622223999999997,
+     "cpp_manual": 2.287618
+    },
+    {
+     "cpp_manual": 2.1214898,
+     "niral_auto": 2.5364568,
+     "rust_manual": 2.250547
+    },
+    {
+     "niral_auto": 2.6522403999999997,
+     "cpp_manual": 2.0500998,
+     "rust_manual": 2.2039822
+    },
+    {
+     "cpp_manual": 2.183892,
+     "rust_manual": 2.270701,
+     "niral_auto": 2.53064
+    },
+    {
+     "rust_manual": 2.8259076000000003,
+     "niral_auto": 2.4884234,
+     "cpp_manual": 2.1322637999999996
+    },
+    {
+     "rust_manual": 2.2563796000000003,
+     "cpp_manual": 2.063554,
+     "niral_auto": 2.6141158
+    },
+    {
+     "niral_auto": 2.4934772,
+     "rust_manual": 2.1575354,
+     "cpp_manual": 2.071149
+    },
+    {
+     "cpp_manual": 2.1995416,
+     "niral_auto": 2.506428,
+     "rust_manual": 2.1223392000000003
+    },
+    {
+     "niral_auto": 2.5162867999999996,
+     "cpp_manual": 2.0538756,
+     "rust_manual": 2.1905642000000003
+    },
+    {
+     "cpp_manual": 2.0524876,
+     "rust_manual": 2.3134284,
+     "niral_auto": 2.5416602000000004
+    },
+    {
+     "rust_manual": 2.1652448,
+     "niral_auto": 2.5109428,
+     "cpp_manual": 2.0546188
+    },
+    {
+     "rust_manual": 2.2294037999999996,
+     "cpp_manual": 2.0570962,
+     "niral_auto": 2.5978116
+    },
+    {
+     "niral_auto": 2.5151407999999997,
+     "rust_manual": 2.2293857999999998,
+     "cpp_manual": 2.3852184
+    },
+    {
+     "cpp_manual": 2.0613666,
+     "niral_auto": 2.5115636,
+     "rust_manual": 2.2577398
+    }
+   ]
+  },
+  "5": {
+   "median_ms_per_frame": {
+    "niral_auto": 2.6792499999999997,
+    "cpp_manual": 2.1455715,
+    "rust_manual": 2.3066055
+   },
+   "paired_raw": [
+    {
+     "rust_manual": 2.1775407999999996,
+     "cpp_manual": 2.0788828,
+     "niral_auto": 2.9201774
+    },
+    {
+     "niral_auto": 2.6395353999999998,
+     "rust_manual": 2.3131196000000003,
+     "cpp_manual": 2.2571716
+    },
+    {
+     "cpp_manual": 2.2536186000000002,
+     "niral_auto": 2.5368422,
+     "rust_manual": 2.434699
+    },
+    {
+     "niral_auto": 2.6777187999999996,
+     "cpp_manual": 2.1709,
+     "rust_manual": 2.437589
+    },
+    {
+     "cpp_manual": 2.1994384,
+     "rust_manual": 2.1717052000000003,
+     "niral_auto": 2.5249406000000003
+    },
+    {
+     "rust_manual": 2.362526,
+     "niral_auto": 2.9232206,
+     "cpp_manual": 2.199272
+    },
+    {
+     "rust_manual": 2.1942366,
+     "cpp_manual": 2.0725984,
+     "niral_auto": 2.9498942
+    },
+    {
+     "niral_auto": 2.694782,
+     "rust_manual": 2.162053,
+     "cpp_manual": 2.2865512000000003
+    },
+    {
+     "cpp_manual": 2.119528,
+     "niral_auto": 2.6570522000000003,
+     "rust_manual": 2.2615082
+    },
+    {
+     "niral_auto": 2.7840042,
+     "cpp_manual": 2.0497986,
+     "rust_manual": 2.3917252
+    },
+    {
+     "cpp_manual": 2.1981164,
+     "rust_manual": 2.3200712,
+     "niral_auto": 2.6956772
+    },
+    {
+     "rust_manual": 2.1515614,
+     "niral_auto": 2.6227874,
+     "cpp_manual": 2.145819
+    },
+    {
+     "rust_manual": 2.2994944,
+     "cpp_manual": 2.049496,
+     "niral_auto": 2.7474062000000004
+    },
+    {
+     "niral_auto": 2.7348613999999998,
+     "rust_manual": 2.8123633999999997,
+     "cpp_manual": 2.1597696
+    },
+    {
+     "cpp_manual": 2.0796548,
+     "niral_auto": 2.5997152000000003,
+     "rust_manual": 2.537463
+    },
+    {
+     "niral_auto": 2.5277787999999997,
+     "cpp_manual": 2.1417488,
+     "rust_manual": 2.1285894
+    },
+    {
+     "cpp_manual": 2.1592507999999997,
+     "rust_manual": 2.371333,
+     "niral_auto": 2.5667422
+    },
+    {
+     "rust_manual": 2.3906997999999997,
+     "niral_auto": 2.6187754,
+     "cpp_manual": 2.1362487999999997
+    },
+    {
+     "rust_manual": 2.279611,
+     "cpp_manual": 2.145324,
+     "niral_auto": 4.180994
+    },
+    {
+     "niral_auto": 3.0271466,
+     "rust_manual": 2.3000914,
+     "cpp_manual": 3.7716553999999998
+    },
+    {
+     "cpp_manual": 2.1447954,
+     "niral_auto": 2.6807812,
+     "rust_manual": 2.2675352
+    },
+    {
+     "niral_auto": 2.4964684,
+     "cpp_manual": 2.2139658,
+     "rust_manual": 2.3460514
+    },
+    {
+     "cpp_manual": 2.1372142000000003,
+     "rust_manual": 2.1580627999999997,
+     "niral_auto": 2.6221224
+    },
+    {
+     "rust_manual": 2.1565668,
+     "niral_auto": 2.5952683999999997,
+     "cpp_manual": 2.1684164
+    },
+    {
+     "rust_manual": 2.4214572000000003,
+     "cpp_manual": 2.2180837999999996,
+     "niral_auto": 2.7229957999999996
+    },
+    {
+     "niral_auto": 2.7103532,
+     "rust_manual": 2.2659768,
+     "cpp_manual": 2.0525846000000003
+    },
+    {
+     "cpp_manual": 2.5241664,
+     "niral_auto": 2.6566796,
+     "rust_manual": 2.3414346
+    },
+    {
+     "niral_auto": 2.52059,
+     "cpp_manual": 2.0787454,
+     "rust_manual": 2.371349
+    },
+    {
+     "cpp_manual": 2.0849204,
+     "rust_manual": 2.4822092000000002,
+     "niral_auto": 2.8313746
+    },
+    {
+     "rust_manual": 2.1913704,
+     "niral_auto": 3.4922572,
+     "cpp_manual": 2.1446734
+    }
+   ]
+  }
+ },
+ "simd_source_sha256": {
+  "cpp": "62bb61be7f4a37ba69b01893b470c39a8cda84272c035178556fc1dc6893c8cf",
+  "rust": "60f33d1a08cbb0ff9ce21f0e58c642730fd889c75f25056191229500e06e4c91"
+ },
+ "integer_reference_sha256": {
+  "0": "41b6ebcdef846d1cf70a0173d9b8e43825523d80e8c12d096d1d457fa585c87f",
+  "5": "daaea7d9fcd0604f6bc87055e5fa6ec0b413acd2539cf81bc225aa48064aa939",
+  "-7": "ca7693c33aa3db75d8d8ed1fb37755fad57fea516daa2ec6b5fcc70bb2dd703e",
+  "12": "c2a37854ce345cff14580ccd585cad4b555d1d5f9f6a4e66f893f8e408199e8f",
+  "-9223372036854775808": "9f4337fdb6ac1f73322c93485d7f80c884209af1c33be3e108e3cb17446b3c67",
+  "9223372036854775807": "fdf7259db27e1b9ccb4f973879fd6ffb4d4398fecb367a0bb82cd5d5ddcef7bb"
+ }
+}

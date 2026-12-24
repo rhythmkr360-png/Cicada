@@ -1,0 +1,68 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "native_compiler_bytes": 79227,
+  "source_bytes": 18099,
+  "packed_compiler_source_bytes": 10005,
+  "runtime_seed_bytes": 9792,
+  "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+  "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+  "self_compiled_from_source_twice": true,
+  "self_compiled_from_packed_ast": true,
+  "all_generated_compilers_identical": true,
+  "matches_shipped_executable": true,
+  "packed_ast_matches_python_reference": true,
+  "native_process_PATH_empty": true,
+  "native_process_PYTHONHOME_invalid": true,
+  "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation.",
+  "3d": {
+    "width": 640,
+    "height": 360,
+    "samples_per_pixel": 4,
+    "variant": "original Newton square root",
+    "pixels_compared": 230400,
+    "all_pixels_match": true,
+    "checksum": 61153656705017485,
+    "rgb_sha256": "03afa9d5ef61d2eb64f56138786169556027c6a8b4052ef1c314d1c0e639ddd6",
+    "runs": 7,
+    "compile_ms_single_run": {
+      "Niral_native_self_hosted": 2.854,
+      "Niral_Python_O3": 284.418
+    },
+    "timings_ms": {
+      "Niral_native_self_hosted": [
+        645.639,
+        558.018,
+        533.684,
+        597.375,
+        693.376,
+        684.211,
+        669.505
+      ],
+      "Niral_Python_O3": [
+        123.426,
+        112.685,
+        116.379,
+        114.198,
+        113.665,
+        140.902,
+        118.882
+      ],
+      "C_O3": [
+        93.06,
+        111.309,
+        96.296,
+        91.114,
+        115.641,
+        122.971,
+        99.863
+      ]
+    },
+    "median_ms": {
+      "Niral_native_self_hosted": 645.639,
+      "Niral_Python_O3": 116.379,
+      "C_O3": 99.863
+    },
+    "native_executable_bytes": 27453,
+    "optimized_executable_bytes": 25024
+  }
+}

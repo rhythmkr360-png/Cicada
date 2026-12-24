@@ -1,0 +1,422 @@
+{
+  "description": "v0.7 compiler before/after scalar floating register-copy change; 640x360 with four samples per pixel, 24 local measured paired rounds per scene after two warmups per configuration. Round orders balanced; per-run checksum checked; all pixels checked against C and historical RGB digest in both modes. Includes launch time, excludes compile, verify, pixel output and PNG. Not Rust results or cross-machine data.",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "allowed_cores": [
+    6
+  ],
+  "results": {
+    "newton": {
+      "rgb24_sha256": "03afa9d5ef61d2eb64f56138786169556027c6a8b4052ef1c314d1c0e639ddd6",
+      "exact_pixel_match": true,
+      "toolchains": {
+        "baseline": "70cf30dff683cb61d0a1ac2ed57676f19ed299c5f0a240a1fada286901957a45",
+        "candidate": "d6e1ecaaade08a8b413b6cc45b9243969d72ca95aa0c023ad06031f2ee93f112"
+      },
+      "rounds": [
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 114.8703,
+          "base": 126.1173
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 122.0108,
+          "base": 122.6055
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 116.1136,
+          "cand": 112.3591
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 123.5416,
+          "cand": 114.1014
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 115.4756,
+          "base": 121.1701
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 154.0364,
+          "base": 122.5779
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 120.099,
+          "cand": 113.7825
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 123.9051,
+          "cand": 118.8644
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 110.1514,
+          "base": 121.5129
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 131.3083,
+          "base": 118.6805
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 121.6293,
+          "cand": 115.421
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 132.8734,
+          "cand": 113.2436
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 112.0579,
+          "base": 130.507
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 126.6209,
+          "base": 131.8498
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 128.1793,
+          "cand": 113.2397
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 163.3151,
+          "cand": 121.1321
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 113.0175,
+          "base": 132.0887
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 119.1527,
+          "base": 131.3485
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 125.5112,
+          "cand": 117.3707
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 141.0968,
+          "cand": 150.5505
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 119.6078,
+          "base": 127.7723
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 111.4814,
+          "base": 139.5584
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 125.4974,
+          "cand": 119.5988
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 131.9531,
+          "cand": 134.6122
+        }
+      ],
+      "median_baseline_ms": 125.81425,
+      "median_candidate_ms": 116.42314999999999,
+      "median_paired_speedup_ratio": 1.0618872038151919,
+      "candidate_faster_rounds": 20
+    },
+    "sse": {
+      "rgb24_sha256": "03afa9d5ef61d2eb64f56138786169556027c6a8b4052ef1c314d1c0e639ddd6",
+      "exact_pixel_match": true,
+      "toolchains": {
+        "baseline": "593bf44673494367bd19f188e1d793aa3903d61101febce06f0f464882e59d5e",
+        "candidate": "6beec3f080fdf64fd8dc6aa0f767a3a0e5acf772d96e41e7ca2977d0f53f8105"
+      },
+      "rounds": [
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 94.7821,
+          "cand": 82.488
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 98.3485,
+          "cand": 83.9955
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 79.9592,
+          "base": 254.4084
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 77.3784,
+          "base": 88.0977
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 89.988,
+          "cand": 84.7296
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 89.432,
+          "cand": 81.3448
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 80.8119,
+          "base": 87.7966
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 85.1108,
+          "base": 88.0539
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 89.3909,
+          "cand": 81.595
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 103.2556,
+          "cand": 89.0324
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 101.5344,
+          "base": 91.9179
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 81.8627,
+          "base": 102.2634
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 130.0588,
+          "cand": 89.2067
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 94.3251,
+          "cand": 87.639
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 89.9103,
+          "base": 87.7572
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 82.3861,
+          "base": 121.6966
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 99.0252,
+          "cand": 123.1422
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 91.422,
+          "cand": 84.0595
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 81.9544,
+          "base": 93.8876
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 102.5193,
+          "base": 101.5189
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 94.1892,
+          "cand": 91.1397
+        },
+        {
+          "order": [
+            "base",
+            "cand"
+          ],
+          "base": 92.5615,
+          "cand": 84.8192
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 83.2726,
+          "base": 90.1371
+        },
+        {
+          "order": [
+            "cand",
+            "base"
+          ],
+          "cand": 83.7997,
+          "base": 91.0245
+        }
+      ],
+      "median_baseline_ms": 93.22455,
+      "median_candidate_ms": 84.0275,
+      "median_paired_speedup_ratio": 1.0894334046320302,
+      "candidate_faster_rounds": 20
+    }
+  }
+}

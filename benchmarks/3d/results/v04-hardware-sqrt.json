@@ -1,0 +1,103 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "sqrt_algorithm": "hardware",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "workload": "original CPU ray tracer: four spheres, checkerboard plane, 4x supersampling, shadows, diffuse/specular lighting, fog, one reflection bounce",
+  "width": 640,
+  "height": 360,
+  "pixels": 230400,
+  "primary_rays": 921600,
+  "threads": 1,
+  "gpu": false,
+  "timing_runs": 7,
+  "exact_pixel_match": true,
+  "pixels_compared": 230400,
+  "rgb24_sha256": "03afa9d5ef61d2eb64f56138786169556027c6a8b4052ef1c314d1c0e639ddd6",
+  "checksum_signed_i64": 61153656705017485,
+  "median_ms": {
+    "Niral_v04_O3": 102.056,
+    "Niral_v04_O0": 410.347,
+    "C_O3": 47.087
+  },
+  "measurements_ms": {
+    "Niral_v04_O3": [
+      101.827,
+      97.846,
+      101.289,
+      115.642,
+      102.056,
+      106.314,
+      109.305
+    ],
+    "Niral_v04_O0": [
+      461.19,
+      379.447,
+      400.398,
+      418.613,
+      400.115,
+      422.894,
+      410.347
+    ],
+    "C_O3": [
+      55.519,
+      46.329,
+      48.072,
+      45.325,
+      54.611,
+      47.087,
+      46.439
+    ]
+  },
+  "equivalent_frames_per_second": {
+    "Niral_v04_O3": 9.8,
+    "Niral_v04_O0": 2.44,
+    "C_O3": 21.24
+  },
+  "to_C_runtime_ratio": {
+    "Niral_v04_O3": 2.167,
+    "Niral_v04_O0": 8.715
+  },
+  "build_ms_single_run_including_startup": {
+    "Niral_v04_O3": 97.388,
+    "Niral_v04_O0": 63.687,
+    "C_O3": 143.028
+  },
+  "executable_bytes": {
+    "Niral_v04_O3": 16832,
+    "Niral_v04_O0": 25024,
+    "C_O3": 20184
+  },
+  "source_bytes": {
+    "Niral_text_with_entry": 4256,
+    "Niral_packed_ast": 3023,
+    "C_source_with_main": 5399
+  },
+  "optimizer_report": {
+    "counts": {
+      "block_inlined_calls": 37,
+      "constant_folds": 70,
+      "constant_propagations": 162,
+      "dead_stores": 83,
+      "direct_float_operations": 370,
+      "floating_register_slots": 19,
+      "floating_spills": 4,
+      "fused_branches": 12,
+      "fused_float_branches": 59,
+      "hardware_square_roots": 6,
+      "hoisted_constants": 0,
+      "inline_parameter_aliases": 73,
+      "inlined_calls": 3,
+      "register_abi_calls": 12,
+      "register_slots": 12,
+      "removed_branches": 1,
+      "removed_functions": 9,
+      "reused_local_slots": 102,
+      "rotated_loops": 2,
+      "strength_reductions": 24
+    },
+    "executable_bytes": 16832,
+    "optimization_level": "3"
+  },
+  "measurement_scope": "Native CPU rendering and checksum. Times include process launch; exclude compilation, per-pixel printing, PNG encoding and pixel verification. Pixels verified separately. C uses the same square-root algorithm, -O3, strict non-contracted floating point. No Rust runtime tested."
+}

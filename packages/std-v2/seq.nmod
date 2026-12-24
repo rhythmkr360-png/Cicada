@@ -1,0 +1,33 @@
+{
+  "id": 16002,
+  "file": "seq.nr",
+  "exports": {
+    "bound_i": 1,
+    "bound_d": 2,
+    "first_i": 4,
+    "first_d": 5,
+    "contains_i": 7,
+    "contains_d": 8,
+    "count_i": 10,
+    "count_d": 11,
+    "copy_i": 13,
+    "copy_d": 14,
+    "copy_b": 15,
+    "fill_i": 16,
+    "fill_d": 17,
+    "fill_b": 18,
+    "slice_i": 19,
+    "slice_d": 20,
+    "slice_b": 21,
+    "sum_i": 22,
+    "sum_d": 23,
+    "min_i": 25,
+    "min_d": 26,
+    "max_i": 28,
+    "max_d": 29,
+    "count_above_i": 31,
+    "count_above_d": 32,
+    "clamp_i": 34,
+    "clamp_d": 35
+  }
+}

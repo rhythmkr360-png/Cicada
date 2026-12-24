@@ -1,0 +1,7 @@
+:names
+using data:I=map j in 6:j*2-4;
+total:i=sum of data;
+best:=top of data[1:5];
+for j,x of data[1:5]:!j,x;
+weighted:i=sum j,x of data:x*j;
+!total,best,weighted;

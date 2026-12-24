@@ -1,0 +1,232 @@
+{
+  "prior_commit": "eae88d009215e7f4e392e3845fdae0181f3afd9f",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "ordinary_binaries": [
+    {
+      "source": "benchmarks/terrain/terrain.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "bytes": 17576,
+      "identical_sha256": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e"
+    },
+    {
+      "source": "benchmarks/alpha/unpremultiply.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "bytes": 13480,
+      "identical_sha256": "daa370b53bb2f71eb8b937dcc2fec1a5e534c2a95381588977e135243d04c848"
+    },
+    {
+      "source": "benchmarks/real-world/grayscale.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "bytes": 9384,
+      "identical_sha256": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556"
+    },
+    {
+      "source": "examples/demo.nr",
+      "flags": [
+        "-O",
+        "0"
+      ],
+      "bytes": 8640,
+      "identical_sha256": "06bdd51fb0deefbf9fd741da163d2dec916b8b143dc0a9566c64a90d610799bd"
+    },
+    {
+      "source": "examples/exit42.nr",
+      "flags": [
+        "-O",
+        "3",
+        "--freestanding"
+      ],
+      "bytes": 318,
+      "identical_sha256": "a3075234a66a4a0efc703b5e93591a337cee41854503cdf840257f1b829295be"
+    },
+    {
+      "source": "examples/benchmark-simd.nr",
+      "flags": [
+        "-O",
+        "3",
+        "--target",
+        "windows-x64"
+      ],
+      "bytes": 1536,
+      "identical_sha256": "a8a2442c6654c01c84a5ecd03b913e39c09a59e83809419a9fe846553ccc181f"
+    },
+    {
+      "source": "bootstrap/stage1.nr",
+      "flags": [
+        "-O",
+        "2"
+      ],
+      "bytes": 42424,
+      "identical_sha256": "4958b4004dc9fbdb005a599e9639921914a95b05b497b77298f79bab486c28db"
+    },
+    {
+      "source": "examples/demo.nb",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "bytes": 8640,
+      "identical_sha256": "3cfbe05d348b20fd5781a53a1b26e05cb62067722838a432e9cbc0a4121de9cd"
+    }
+  ],
+  "audits": {
+    "normal": {
+      "reg": 1,
+      "attempts": 14,
+      "created": 14,
+      "joined": 14,
+      "poolcreated": 7,
+      "inits": 14,
+      "destroys": 14,
+      "stopped": 7,
+      "waits": 89,
+      "intr": 0,
+      "idle": 43,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "exit_registration_failure": {
+      "reg": 1,
+      "attempts": 7,
+      "created": 7,
+      "joined": 7,
+      "poolcreated": 0,
+      "inits": 0,
+      "destroys": 0,
+      "stopped": 0,
+      "waits": 0,
+      "intr": 0,
+      "idle": 0,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "all_pool_creates_fail": {
+      "reg": 1,
+      "attempts": 16,
+      "created": 7,
+      "joined": 7,
+      "poolcreated": 0,
+      "inits": 18,
+      "destroys": 18,
+      "stopped": 0,
+      "waits": 0,
+      "intr": 0,
+      "idle": 0,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "only_two_helpers_available": {
+      "reg": 1,
+      "attempts": 14,
+      "created": 9,
+      "joined": 9,
+      "poolcreated": 2,
+      "inits": 14,
+      "destroys": 14,
+      "stopped": 2,
+      "waits": 34,
+      "intr": 0,
+      "idle": 21,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "wake_sem_init_failure": {
+      "reg": 1,
+      "attempts": 7,
+      "created": 7,
+      "joined": 7,
+      "poolcreated": 0,
+      "inits": 0,
+      "destroys": 0,
+      "stopped": 0,
+      "waits": 0,
+      "intr": 0,
+      "idle": 0,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "done_sem_init_failure": {
+      "reg": 1,
+      "attempts": 7,
+      "created": 7,
+      "joined": 7,
+      "poolcreated": 0,
+      "inits": 9,
+      "destroys": 9,
+      "stopped": 0,
+      "waits": 0,
+      "intr": 0,
+      "idle": 0,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "interrupted_wait": {
+      "reg": 1,
+      "attempts": 14,
+      "created": 14,
+      "joined": 14,
+      "poolcreated": 7,
+      "inits": 14,
+      "destroys": 14,
+      "stopped": 7,
+      "waits": 90,
+      "intr": 1,
+      "idle": 43,
+      "snapshots": 0,
+      "cpu_ns": -1,
+      "all_twelve_map_checksums_match": true
+    },
+    "100ms_park": {
+      "reg": 1,
+      "attempts": 14,
+      "created": 14,
+      "joined": 14,
+      "poolcreated": 7,
+      "inits": 14,
+      "destroys": 14,
+      "stopped": 7,
+      "waits": 89,
+      "intr": 0,
+      "idle": 45,
+      "snapshots": 1,
+      "cpu_ns": 0,
+      "all_twelve_map_checksums_match": true
+    }
+  },
+  "elf_needed": [
+    "libc.so.6"
+  ],
+  "complete_suite": "----------------------------------------------------------------------\nRan 169 tests in 54.299s\n\nOK",
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  }
+}

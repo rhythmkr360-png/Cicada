@@ -1,0 +1,19 @@
+# Convert a 1024x574 grayscale raster to a binary ordered-dither mask.
+# A 37x29 tile permutes all 1073 intensity ranks by a coprime multiplier.
+:names
+argc:=x10();?argc!=3{^2;}
+name:=x11(1);pixels:=x5(name);x4(name);
+?x1(pixels)!=587776{x4(pixels);^3;}
+out:=x0(587776);total:=0;
+for y in 574{
+ rowrank:=y%29*37;
+ for col in 1024{
+  rank:=(rowrank+col%37)*491%1073;
+  threshold:=rank*256/1073;
+  offset:=y*1024+col;
+  v:=i(x2(pixels,offset)>threshold)*255;
+  x3(out,offset,v);total+=v;
+ }
+}
+nameout:=x11(2);x6(nameout,out);x4(nameout);
+x4(pixels);x4(out);!total;

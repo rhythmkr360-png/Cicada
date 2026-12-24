@@ -1,0 +1,115 @@
+
+bin/benchmark-simd-linux-x64:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data+0x1000>:
+    1000:	31 ed                	xor    %ebp,%ebp
+    1002:	49 89 d1             	mov    %rdx,%r9
+    1005:	5e                   	pop    %rsi
+    1006:	48 89 e2             	mov    %rsp,%rdx
+    1009:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    100d:	50                   	push   %rax
+    100e:	54                   	push   %rsp
+    100f:	45 31 c0             	xor    %r8d,%r8d
+    1012:	31 c9                	xor    %ecx,%ecx
+    1014:	48 8d 3d 04 01 00 00 	lea    0x104(%rip),%rdi        # 0x111f
+    101b:	ff 15 8f 10 00 00    	call   *0x108f(%rip)        # 0x20b0
+    1021:	f4                   	hlt
+    1022:	55                   	push   %rbp
+    1023:	48 89 e5             	mov    %rsp,%rbp
+    1026:	48 81 ec 20 00 00 00 	sub    $0x20,%rsp
+    102d:	4c 89 65 f8          	mov    %r12,-0x8(%rbp)
+    1031:	4c 89 6d f0          	mov    %r13,-0x10(%rbp)
+    1035:	4c 89 75 e8          	mov    %r14,-0x18(%rbp)
+    1039:	49 8b 42 00          	mov    0x0(%r10),%rax
+    103d:	49 89 c4             	mov    %rax,%r12
+    1040:	b8 00 00 00 00       	mov    $0x0,%eax
+    1045:	49 89 c5             	mov    %rax,%r13
+    1048:	48 b8 00 00 00 00 00 	movabs $0x3ff0000000000000,%rax
+    104f:	00 f0 3f 
+    1052:	49 89 c6             	mov    %rax,%r14
+    1055:	4c 89 e0             	mov    %r12,%rax
+    1058:	48 3d 00 00 00 00    	cmp    $0x0,%rax
+    105e:	0f 8e 58 00 00 00    	jle    0x10bc
+    1064:	4c 89 e8             	mov    %r13,%rax
+    1067:	4c 89 f1             	mov    %r14,%rcx
+    106a:	66 48 0f 6e c0       	movq   %rax,%xmm0
+    106f:	66 48 0f 6e d1       	movq   %rcx,%xmm2
+    1074:	66 0f 6c c2          	punpcklqdq %xmm2,%xmm0
+    1078:	48 b8 00 00 00 00 00 	movabs $0x3fd0000000000000,%rax
+    107f:	00 d0 3f 
+    1082:	48 b9 00 00 00 00 00 	movabs $0x3fe0000000000000,%rcx
+    1089:	00 e0 3f 
+    108c:	66 48 0f 6e c8       	movq   %rax,%xmm1
+    1091:	66 48 0f 6e d1       	movq   %rcx,%xmm2
+    1096:	66 0f 6c ca          	punpcklqdq %xmm2,%xmm1
+    109a:	66 0f 58 c1          	addpd  %xmm1,%xmm0
+    109e:	49 ff cc             	dec    %r12
+    10a1:	0f 85 f3 ff ff ff    	jne    0x109a
+    10a7:	66 48 0f 7e c0       	movq   %xmm0,%rax
+    10ac:	49 89 c5             	mov    %rax,%r13
+    10af:	66 0f 73 d8 08       	psrldq $0x8,%xmm0
+    10b4:	66 48 0f 7e c0       	movq   %xmm0,%rax
+    10b9:	49 89 c6             	mov    %rax,%r14
+    10bc:	4c 89 e8             	mov    %r13,%rax
+    10bf:	4c 89 f1             	mov    %r14,%rcx
+    10c2:	66 48 0f 6e c0       	movq   %rax,%xmm0
+    10c7:	66 48 0f 6e c9       	movq   %rcx,%xmm1
+    10cc:	f2 0f 58 c1          	addsd  %xmm1,%xmm0
+    10d0:	66 48 0f 7e c0       	movq   %xmm0,%rax
+    10d5:	4c 8b 65 f8          	mov    -0x8(%rbp),%r12
+    10d9:	4c 8b 6d f0          	mov    -0x10(%rbp),%r13
+    10dd:	4c 8b 75 e8          	mov    -0x18(%rbp),%r14
+    10e1:	c9                   	leave
+    10e2:	c3                   	ret
+    10e3:	0f 0b                	ud2
+    10e5:	55                   	push   %rbp
+    10e6:	48 89 e5             	mov    %rsp,%rbp
+    10e9:	48 81 ec 10 00 00 00 	sub    $0x10,%rsp
+    10f0:	b8 00 5a 62 02       	mov    $0x2625a00,%eax
+    10f5:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+    10f9:	4c 8d 55 f8          	lea    -0x8(%rbp),%r10
+    10fd:	e8 20 ff ff ff       	call   0x1022
+    1102:	66 48 0f 6e c0       	movq   %rax,%xmm0
+    1107:	48 8d 3d 54 00 00 00 	lea    0x54(%rip),%rdi        # 0x1162
+    110e:	b0 01                	mov    $0x1,%al
+    1110:	ff 15 a2 0f 00 00    	call   *0xfa2(%rip)        # 0x20b8
+    1116:	b8 00 00 00 00       	mov    $0x0,%eax
+    111b:	c9                   	leave
+    111c:	c3                   	ret
+    111d:	0f 0b                	ud2
+    111f:	55                   	push   %rbp
+    1120:	48 89 e5             	mov    %rsp,%rbp
+    1123:	48 81 ec 00 00 00 00 	sub    $0x0,%rsp
+    112a:	e8 b6 ff ff ff       	call   0x10e5
+    112f:	48 3d ff 00 00 00    	cmp    $0xff,%rax
+    1135:	0f 87 02 00 00 00    	ja     0x113d
+    113b:	c9                   	leave
+    113c:	c3                   	ret
+    113d:	b8 01 00 00 00       	mov    $0x1,%eax
+    1142:	bf 02 00 00 00       	mov    $0x2,%edi
+    1147:	48 8d 35 1b 00 00 00 	lea    0x1b(%rip),%rsi        # 0x1169
+    114e:	ba 25 00 00 00       	mov    $0x25,%edx
+    1153:	0f 05                	syscall
+    1155:	bf 46 00 00 00       	mov    $0x46,%edi
+    115a:	ff 15 60 0f 00 00    	call   *0xf60(%rip)        # 0x20c0
+    1160:	0f 0b                	ud2
+    1162:	25 2e 31 37 67       	and    $0x6737312e,%eax
+    1167:	0a 00                	or     (%rax),%al
+    1169:	4e 69 72 61 6c 20 74 	rex.WRX imul $0x7274206c,0x61(%rdx),%r14
+    1170:	72 
+    1171:	61                   	(bad)
+    1172:	70 3a                	jo     0x11ae
+    1174:	20 65 78             	and    %ah,0x78(%rbp)
+    1177:	69 74 20 73 74 61 74 	imul   $0x75746174,0x73(%rax,%riz,1),%esi
+    117e:	75 
+    117f:	73 20                	jae    0x11a1
+    1181:	6f                   	outsl  %ds:(%rsi),(%dx)
+    1182:	75 74                	jne    0x11f8
+    1184:	20 6f 66             	and    %ch,0x66(%rdi)
+    1187:	20 72 61             	and    %dh,0x61(%rdx)
+    118a:	6e                   	outsb  %ds:(%rsi),(%dx)
+    118b:	67 65 0a 00          	or     %gs:(%eax),%al
+	...

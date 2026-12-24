@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "modules": {
+    "app": {
+      "id": 0,
+      "file": "apps/report.nr",
+      "imports": {
+        "10": "readings.count_at_least_sorted",
+        "11": "readings.clamp_in_place",
+        "12": "std_arrays.copy_i64"
+      }
+    }
+  },
+  "packages": {
+    "std": {
+      "path": "std/std.npkg",
+      "version": "0.1.0"
+    },
+    "telemetry": {
+      "path": "telemetry/telemetry.npkg",
+      "version": "1.0.0"
+    }
+  }
+}

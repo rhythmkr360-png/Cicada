@@ -1,0 +1,226 @@
+{
+  "baseline_commit": "ae26034e329a36e013754c220bc792038888a589",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scope": "Normal Linux x86-64 native -O3; serial programs; repeat byte operations on stable handles. Bulk x21/x22/x23 host ABI excluded. Control: --no-eager-buffer-descriptors.",
+  "full_suite": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "previous_test_count": 226,
+    "passed": 235,
+    "skipped": 0,
+    "elapsed_seconds": 82.664
+  },
+  "targeted": {
+    "command": "python3 -m unittest discover -s tests -p test_buffer_descriptors.py -v",
+    "passed": 9,
+    "skipped": 0,
+    "elapsed_seconds": 6.96,
+    "independent_byte_array_oracle_log_inputs": 333,
+    "modes_checked_per_log": 3,
+    "oracle_program_invocations": 999,
+    "additional_directed_checks": [
+      "preserve offset/value effects and exception order; aliases see payload writes",
+      "invalid-handle short circuit; zero trips; lengths including zero; unaligned partial words and signed offsets",
+      "raw NaN payloads, signed zero, smallest subnormal, and overlapping byte/word accesses",
+      "handle rebinding, transitive resize and free (even in condition) cause fallback",
+      "packed/source identity and explicit opt-out; x21, x22 and x23 hosts remain unchanged"
+    ]
+  },
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  },
+  "compatibility": {
+    "baseline_checkout_compared": true,
+    "historical_native_artifacts_byte_identical": 28,
+    "historical_manifest": "benchmarks/gpu-x23/verification.json",
+    "groups": [
+      "mixed_x21_x22_x23_identity",
+      "ordinary_identity",
+      "x21_identity",
+      "x22_identity",
+      "x23_identity"
+    ],
+    "integer_spirv_unchanged": {
+      "source": "benchmarks/compact-input/image.nr",
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+    },
+    "volume_spirv_source_and_packed_identical": {
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+    },
+    "volume_spirv_previous_compiler_sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3",
+    "actual_physical_gpu_tested": false
+  },
+  "benchmarks": {
+    "method": "2 warmups and 48 balanced/interleaved rounds on each of two logical CPUs, second reversed. Times include process launch, input and checksum, exclude writing for these three tests. Full outputs checked against independent oracles, checksum checked every timed run. Every final measured binary rebuilt after conservative parallel-host exclusion; old/candidate hashes matched both raw timing receipts.",
+    "workloads": {
+      "gradient": {
+        "verified_output_bytes": 587776,
+        "expected_output_sha256": "55f95a0a30d79b7c758dddc4f72518e02e5c5adb518be54842435d534adcf205",
+        "trials": [
+          {
+            "cpu": 8,
+            "pairs": 48,
+            "candidate_faster_pairs": 31,
+            "median_paired_less_elapsed_percent": 9.9416,
+            "individual_wall_medians_ms": {
+              "old": 4.0619250000000005,
+              "new": 3.6726155,
+              "cpp": 2.8093405000000002,
+              "rust": 3.0441075
+            }
+          },
+          {
+            "cpu": 5,
+            "pairs": 48,
+            "candidate_faster_pairs": 35,
+            "median_paired_less_elapsed_percent": 9.9431,
+            "individual_wall_medians_ms": {
+              "old": 3.947407,
+              "new": 3.6417095,
+              "cpp": 2.881415,
+              "rust": 3.3318065
+            }
+          }
+        ]
+      },
+      "row_tone": {
+        "verified_output_bytes": 587776,
+        "expected_output_sha256": "c5af9e7cfa5d510f772536dd3cb0a5a7f5d0a5d16e216d70300447c5c8492094",
+        "trials": [
+          {
+            "cpu": 8,
+            "pairs": 48,
+            "candidate_faster_pairs": 32,
+            "median_paired_less_elapsed_percent": 5.9269,
+            "individual_wall_medians_ms": {
+              "old": 3.04568,
+              "new": 2.840779
+            }
+          },
+          {
+            "cpu": 5,
+            "pairs": 48,
+            "candidate_faster_pairs": 31,
+            "median_paired_less_elapsed_percent": 9.2228,
+            "individual_wall_medians_ms": {
+              "old": 3.1915139999999997,
+              "new": 3.064502
+            }
+          }
+        ]
+      },
+      "byte_search": {
+        "needle_hex": "0000803f",
+        "verified_output_bytes": 3227148,
+        "expected_output_sha256": "19bde471a05f322781f6f944a02c008726fdbf1819992bca13b5bbeae197971e",
+        "match_count": 55276,
+        "offset_sum": 129352656240,
+        "trials": [
+          {
+            "cpu": 8,
+            "pairs": 48,
+            "candidate_faster_pairs": 44,
+            "median_paired_less_elapsed_percent": 22.0913,
+            "individual_wall_medians_ms": {
+              "old": 10.9941195,
+              "new": 8.434103
+            }
+          },
+          {
+            "cpu": 5,
+            "pairs": 48,
+            "candidate_faster_pairs": 46,
+            "median_paired_less_elapsed_percent": 21.5863,
+            "individual_wall_medians_ms": {
+              "old": 10.953717000000001,
+              "new": 8.463612999999999
+            }
+          }
+        ]
+      }
+    },
+    "regenerated_binaries_sha256": {
+      "rays": {
+        "old": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c",
+        "opt_out": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c",
+        "new": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c"
+      },
+      "volume": {
+        "old": "d5234fbf8d356386a7a4bf86e97e36a515e87e371807705da583614d8333d945",
+        "opt_out": "d5234fbf8d356386a7a4bf86e97e36a515e87e371807705da583614d8333d945",
+        "new": "d5234fbf8d356386a7a4bf86e97e36a515e87e371807705da583614d8333d945"
+      },
+      "gradient": {
+        "old": "53e0d80b922a785cc01a692c4229157287d8a7c57f3d74cd153243c564d154e1",
+        "opt_out": "53e0d80b922a785cc01a692c4229157287d8a7c57f3d74cd153243c564d154e1",
+        "new": "fb29e06c7b196fa31c312ff7e3de6effdfb134632426ebf895e5547b8a816f07"
+      },
+      "helmet": {
+        "old": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+        "opt_out": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+        "new": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e"
+      },
+      "row_tone": {
+        "old": "9c69ca299ed968bdfda6354278a9b94e9ee3f56f83fbc0c086af1d7cb820fc58",
+        "opt_out": "9c69ca299ed968bdfda6354278a9b94e9ee3f56f83fbc0c086af1d7cb820fc58",
+        "new": "31ea644f3146b325dd35a4bcf5388b8fa7d88982ba9f2564c9c2a13b976802a2"
+      },
+      "grayscale": {
+        "old": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556",
+        "opt_out": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556",
+        "new": "cb2ed5df7bb4e046eca85b69961d25eb94617303b8f3ac2fac8efc3e81b5a556"
+      },
+      "byte_search": {
+        "old": "8f14b2fe424d03f3e1c680e8207d39f6d81a3e45fc32ca2cad12d5827ef91269",
+        "opt_out": "8f14b2fe424d03f3e1c680e8207d39f6d81a3e45fc32ca2cad12d5827ef91269",
+        "new": "25902d428c7605d939ee9cb59b12c033ab394ceb1828c7073a6596edbf8c0041"
+      }
+    },
+    "byte_identical_controls": [
+      "volume",
+      "grayscale",
+      "helmet",
+      "rays"
+    ],
+    "terrain": "The terrain fixture uses the same unchanged native renderer executable as Flight Helmet.",
+    "gradient_native_inner_loop": {
+      "before_file_offsets_hex": [
+        "0x12f8",
+        "0x15b7"
+      ],
+      "after_file_offsets_hex": [
+        "0x136e",
+        "0x1487"
+      ],
+      "endpoint": "exclusive",
+      "before_bytes": 703,
+      "after_bytes": 281,
+      "static_cache_readiness_branches_removed": 5,
+      "bounds_checks_retained_per_pixel": 5,
+      "byte_store_value_check_retained": true,
+      "interior_pixels": 584584,
+      "dynamic_readiness_tests_removed": 2922920,
+      "entire_ELF_bytes_before_and_after": 9384
+    },
+    "reference_compilers": {
+      "cpp": "c++ (Debian 14.2.0-19) 14.2.0",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "notes": "Scalar checked Rust neighbor-index comparisons; GCC SSE2 includes packed word multiplication. Both remained ahead for the tested edge filter."
+    }
+  }
+}

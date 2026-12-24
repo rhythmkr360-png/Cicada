@@ -1,0 +1,392 @@
+{
+  "scope": "Exact local text-token counts, not model performance, billed usage, or correct-edit cost.",
+  "syntax_card": "Niral uses numeric function IDs (@), numbered slots ($), i64 (i), binary64 (d), and booleans (b).\n? branches, ~ loops, ^ returns, ! prints, := declares a slot, and = assigns one. # starts a comment.\nKeep stable function IDs and signatures. Preserve the stated behavior and side effects.\n",
+  "source_inputs": {
+    "benchmarks/3d/bench_scene.py": {
+      "bytes": 18341,
+      "sha256": "8a84238ed19f48453d165941d3e6166117883b3fc4aac56a2a226461c9ba2422"
+    },
+    "benchmarks/3d/scene/scene.nr": {
+      "bytes": 4319,
+      "sha256": "18496a86ef1c5d7d79677f3b7f55159c307b3db34272b8cd99d39e65ce901088"
+    },
+    "benchmarks/3d/scene/scene.rs": {
+      "bytes": 6104,
+      "sha256": "bee0721a5c341fa41e5ae6303f598d413ee0beafffdb9cddbd404ac72ff5e420"
+    },
+    "benchmarks/context/ray-symbols.json": {
+      "bytes": 1264,
+      "sha256": "1fbbaacdcf995be4ce909d5625edd0813895004f95ea1c87aafc5eb451854c76"
+    },
+    "benchmarks/context/terrain-symbols.json": {
+      "bytes": 1169,
+      "sha256": "c3ccb8aa8ba38ca7b5f730d2e89dbed5fa0e9e93d9c25309d8b11c0612065d0e"
+    },
+    "benchmarks/terrain/terrain.nr": {
+      "bytes": 3323,
+      "sha256": "1279f4f2cdbc5172f8edcc6717bafdf54083d3bc642c184da55431b81efe5ab0"
+    },
+    "benchmarks/terrain/terrain.rs": {
+      "bytes": 5390,
+      "sha256": "80df45cc5230c5aab0a1bf6d71a146fcc4de67d5af2f16f8fe523aae625ee816"
+    },
+    "examples/benchmark.nr": {
+      "bytes": 97,
+      "sha256": "ae0df6f5325c62eb35c8d2aada5673849530d8786fce1b1c442266ef2ec33a46"
+    },
+    "examples/benchmark.rs": {
+      "bytes": 239,
+      "sha256": "eaa13a62f448d55474d63c69097fb38afb5520b9a255956323d78c6a5a875f80"
+    },
+    "examples/demo-meaning.json": {
+      "bytes": 880,
+      "sha256": "e1d3747f40c3654bb2269393701f9cbff3d8bf9d94df5f8abdf758b300f9fc37"
+    },
+    "examples/demo.nr": {
+      "bytes": 456,
+      "sha256": "ffe3d25db5d391cd3ad6ae6e2d9360b28f67eb21ca957dd1f2599a25283f6f12"
+    }
+  },
+  "source_artifact_pairs": {
+    "ray_tracer": {
+      "niral_path": "benchmarks/3d/scene/scene.nr",
+      "rust_path": "benchmarks/3d/scene/scene.rs",
+      "niral_extra_inputs": [
+        "benchmarks/3d/bench_scene.py"
+      ],
+      "niral_bytes": 4779,
+      "rust_bytes": 6104,
+      "tokens": {
+        "o200k_base": {
+          "niral": 2731,
+          "rust": 2452
+        },
+        "cl100k_base": {
+          "niral": 2726,
+          "rust": 2442
+        }
+      }
+    },
+    "terrain": {
+      "niral_path": "benchmarks/terrain/terrain.nr",
+      "rust_path": "benchmarks/terrain/terrain.rs",
+      "niral_extra_inputs": [],
+      "niral_bytes": 3323,
+      "rust_bytes": 5390,
+      "tokens": {
+        "o200k_base": {
+          "niral": 1791,
+          "rust": 1987
+        },
+        "cl100k_base": {
+          "niral": 1781,
+          "rust": 1981
+        }
+      }
+    },
+    "arithmetic_recurrence": {
+      "niral_path": "examples/benchmark.nr",
+      "rust_path": "examples/benchmark.rs",
+      "niral_extra_inputs": [],
+      "niral_bytes": 97,
+      "rust_bytes": 239,
+      "tokens": {
+        "o200k_base": {
+          "niral": 60,
+          "rust": 80
+        },
+        "cl100k_base": {
+          "niral": 60,
+          "rust": 80
+        }
+      }
+    }
+  },
+  "workflow_cases": [
+    {
+      "id": "demo_add",
+      "task": "Review wrapping addition at the signed i64 boundary.",
+      "source": "examples/demo.nr",
+      "target": "1",
+      "sidecar": "examples/demo-meaning.json",
+      "function_count": 13,
+      "search_query": "wraparound addition",
+      "candidate_ids": [
+        1
+      ],
+      "search_hit": true,
+      "selected_ids": [
+        1
+      ],
+      "tokens": {
+        "o200k_base": {
+          "whole_raw": 360,
+          "whole_canonical": 338,
+          "known_id_with_dependencies": 96,
+          "known_name_with_dependencies": 135,
+          "cold_index_plus_named_dependencies": 239,
+          "cold_search_plus_named_dependencies": 155
+        },
+        "cl100k_base": {
+          "whole_raw": 358,
+          "whole_canonical": 336,
+          "known_id_with_dependencies": 95,
+          "known_name_with_dependencies": 134,
+          "cold_index_plus_named_dependencies": 238,
+          "cold_search_plus_named_dependencies": 154
+        }
+      }
+    },
+    {
+      "id": "ray_kernel",
+      "task": "Review how a ray-sphere hit selects the near or far root.",
+      "source": "benchmarks/3d/scene/scene.nr",
+      "target": "3",
+      "sidecar": "benchmarks/context/ray-symbols.json",
+      "function_count": 13,
+      "search_query": "ray sphere hit",
+      "candidate_ids": [
+        3,
+        9,
+        11
+      ],
+      "search_hit": true,
+      "selected_ids": [
+        2,
+        3
+      ],
+      "tokens": {
+        "o200k_base": {
+          "whole_raw": 2522,
+          "whole_canonical": 2235,
+          "known_id_with_dependencies": 350,
+          "known_name_with_dependencies": 419,
+          "cold_index_plus_named_dependencies": 640,
+          "cold_search_plus_named_dependencies": 503
+        },
+        "cl100k_base": {
+          "whole_raw": 2518,
+          "whole_canonical": 2220,
+          "known_id_with_dependencies": 347,
+          "known_name_with_dependencies": 416,
+          "cold_index_plus_named_dependencies": 636,
+          "cold_search_plus_named_dependencies": 499
+        }
+      }
+    },
+    {
+      "id": "ray_shading",
+      "task": "Review one shading bounce and when it blends the reflected color.",
+      "source": "benchmarks/3d/scene/scene.nr",
+      "target": "10",
+      "sidecar": "benchmarks/context/ray-symbols.json",
+      "function_count": 13,
+      "search_query": "bounce reflection",
+      "candidate_ids": [
+        10
+      ],
+      "search_hit": true,
+      "selected_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tokens": {
+        "o200k_base": {
+          "whole_raw": 2520,
+          "whole_canonical": 2233,
+          "known_id_with_dependencies": 1858,
+          "known_name_with_dependencies": 2041,
+          "cold_index_plus_named_dependencies": 2262,
+          "cold_search_plus_named_dependencies": 2098
+        },
+        "cl100k_base": {
+          "whole_raw": 2516,
+          "whole_canonical": 2218,
+          "known_id_with_dependencies": 1853,
+          "known_name_with_dependencies": 2036,
+          "cold_index_plus_named_dependencies": 2256,
+          "cold_search_plus_named_dependencies": 2093
+        }
+      }
+    },
+    {
+      "id": "terrain_edge",
+      "task": "Review the signed edge function used when testing triangle coverage.",
+      "source": "benchmarks/terrain/terrain.nr",
+      "target": "3",
+      "sidecar": "benchmarks/context/terrain-symbols.json",
+      "function_count": 8,
+      "search_query": "signed edge function",
+      "candidate_ids": [
+        3,
+        4
+      ],
+      "search_hit": true,
+      "selected_ids": [
+        3
+      ],
+      "tokens": {
+        "o200k_base": {
+          "whole_raw": 1879,
+          "whole_canonical": 1688,
+          "known_id_with_dependencies": 114,
+          "known_name_with_dependencies": 142,
+          "cold_index_plus_named_dependencies": 307,
+          "cold_search_plus_named_dependencies": 189
+        },
+        "cl100k_base": {
+          "whole_raw": 1868,
+          "whole_canonical": 1660,
+          "known_id_with_dependencies": 114,
+          "known_name_with_dependencies": 142,
+          "cold_index_plus_named_dependencies": 310,
+          "cold_search_plus_named_dependencies": 190
+        }
+      }
+    },
+    {
+      "id": "terrain_raster",
+      "task": "Review depth ties and edge ownership in the triangle rasterizer.",
+      "source": "benchmarks/terrain/terrain.nr",
+      "target": "5",
+      "sidecar": "benchmarks/context/terrain-symbols.json",
+      "function_count": 8,
+      "search_query": "triangle depth ties",
+      "candidate_ids": [
+        5,
+        7
+      ],
+      "search_hit": true,
+      "selected_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tokens": {
+        "o200k_base": {
+          "whole_raw": 1880,
+          "whole_canonical": 1689,
+          "known_id_with_dependencies": 941,
+          "known_name_with_dependencies": 1078,
+          "cold_index_plus_named_dependencies": 1243,
+          "cold_search_plus_named_dependencies": 1158
+        },
+        "cl100k_base": {
+          "whole_raw": 1869,
+          "whole_canonical": 1661,
+          "known_id_with_dependencies": 930,
+          "known_name_with_dependencies": 1068,
+          "cold_index_plus_named_dependencies": 1236,
+          "cold_search_plus_named_dependencies": 1151
+        }
+      }
+    },
+    {
+      "id": "terrain_entry",
+      "task": "Review the complete input-to-framebuffer validation and rendering path.",
+      "source": "benchmarks/terrain/terrain.nr",
+      "target": "0",
+      "sidecar": "benchmarks/context/terrain-symbols.json",
+      "function_count": 8,
+      "search_query": "indexed input framebuffer",
+      "candidate_ids": [
+        0,
+        6,
+        5
+      ],
+      "search_hit": true,
+      "selected_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "tokens": {
+        "o200k_base": {
+          "whole_raw": 1880,
+          "whole_canonical": 1689,
+          "known_id_with_dependencies": 1689,
+          "known_name_with_dependencies": 1903,
+          "cold_index_plus_named_dependencies": 2068,
+          "cold_search_plus_named_dependencies": 1976
+        },
+        "cl100k_base": {
+          "whole_raw": 1869,
+          "whole_canonical": 1661,
+          "known_id_with_dependencies": 1661,
+          "known_name_with_dependencies": 1876,
+          "cold_index_plus_named_dependencies": 2044,
+          "cold_search_plus_named_dependencies": 1950
+        }
+      }
+    }
+  ],
+  "workflow_summary": {
+    "o200k_base": {
+      "known_id_with_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 57.94,
+        "cases_smaller": 5,
+        "case_count": 6
+      },
+      "known_name_with_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 48.12,
+        "cases_smaller": 5,
+        "case_count": 6
+      },
+      "cold_index_plus_named_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 27.85,
+        "cases_smaller": 4,
+        "case_count": 6
+      },
+      "cold_search_plus_named_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 42.79,
+        "cases_smaller": 5,
+        "case_count": 6
+      }
+    },
+    "cl100k_base": {
+      "known_id_with_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 57.87,
+        "cases_smaller": 5,
+        "case_count": 6
+      },
+      "known_name_with_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 47.91,
+        "cases_smaller": 5,
+        "case_count": 6
+      },
+      "cold_index_plus_named_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 27.38,
+        "cases_smaller": 4,
+        "case_count": 6
+      },
+      "cold_search_plus_named_dependencies": {
+        "median_case_reduction_pct_vs_canonical": 42.44,
+        "cases_smaller": 5,
+        "case_count": 6
+      }
+    }
+  },
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.12.0",
+    "encodings": [
+      "o200k_base",
+      "cl100k_base"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+test_c_backend_comparison (test_native_x64.NativeTest.test_c_backend_comparison) ... ok
+test_float_and_cast_edges (test_native_x64.NativeTest.test_float_and_cast_edges) ... ok
+test_freestanding (test_native_x64.NativeTest.test_freestanding) ... ok
+test_linux_elf_header (test_native_x64.NativeTest.test_linux_elf_header) ... ok
+test_no_toolchain (test_native_x64.NativeTest.test_no_toolchain) ... ok
+test_optimized_integer_division (test_native_x64.NativeTest.test_optimized_integer_division) ... ok
+test_registers_across_calls (test_native_x64.NativeTest.test_registers_across_calls) ... ok
+test_windows_pe_header (test_native_x64.NativeTest.test_windows_pe_header) ... ok
+test_compilation_output_protection (test_niral.NiralTest.test_compilation_output_protection) ... ok
+test_demo_native (test_niral.NiralTest.test_demo_native) ... ok
+test_failure_test_exit (test_niral.NiralTest.test_failure_test_exit) ... ok
+test_index_and_dependencies (test_niral.NiralTest.test_index_and_dependencies) ... ok
+test_invalid_binary (test_niral.NiralTest.test_invalid_binary) ... ok
+test_lexical_scopes_and_casts (test_niral.NiralTest.test_lexical_scopes_and_casts) ... ok
+test_many_args (test_niral.NiralTest.test_many_args) ... ok
+test_order_short_circuit (test_niral.NiralTest.test_order_short_circuit) ... ok
+test_pack_roundtrip_exact (test_niral.NiralTest.test_pack_roundtrip_exact) ... ok
+test_packed_patch (test_niral.NiralTest.test_packed_patch) ... ok
+test_scope_and_types (test_niral.NiralTest.test_scope_and_types) ... ok
+test_targeted_patch (test_niral.NiralTest.test_targeted_patch) ... ok
+test_wrap_and_traps (test_niral.NiralTest.test_wrap_and_traps) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.168s
+
+OK

@@ -1,0 +1,113 @@
+{
+  "baseline_commit": "d88ec5572d110a5837df30004570d6b4e69bc0c9",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "defaults": "Linux x64 native normal -O3 only; --no-hoist-loop-values is the pass ablation.",
+  "full_suite": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "original_suite": 214,
+    "new_tests": 12,
+    "initial_before_final_two_tests": {
+      "pass": 224,
+      "skips": 0,
+      "elapsed_seconds": 68.45
+    },
+    "final": {
+      "pass": 226,
+      "skips": 0,
+      "elapsed_seconds": 71.742
+    }
+  },
+  "targeted": {
+    "command": "python3 -m unittest discover -s tests -p test_loop_values.py -v",
+    "pass": 12,
+    "skips": 0,
+    "elapsed_seconds": 1.051,
+    "randomized_signed_nested_cases": 704,
+    "checks": [
+      "Independent Python wrapping sum over nested updates and extreme signed bounds",
+      "Observable checked error order, zero-trip, no prior branches or range facts speculated",
+      "Writes and redeclarations across nested/inlined control flow; original tree preserved",
+      "Source, packed frontend, public CLI, opt-out, compile budgets, other target/optimization-level identities",
+      "Overlapping, end-of-input, absent and invalid-empty byte patterns"
+    ]
+  },
+  "bootstrap": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  },
+  "compatibility": {
+    "historical_native_artifacts_byte_identical": 28,
+    "baseline_checkout_compared": true,
+    "groups": [
+      "mixed_x21_x22_x23_identity",
+      "ordinary_identity",
+      "x21_identity",
+      "x22_identity",
+      "x23_identity"
+    ],
+    "unchanged_integer_shader": {
+      "source": "benchmarks/compact-input/image.nr",
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299"
+    },
+    "unchanged_volume_source_and_packed": {
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3"
+    },
+    "floating_shader_direct_prior_sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3",
+    "actual_physical_gpu_tested": false
+  },
+  "benchmarks": {
+    "method": "Two 48-round paired trials on logical CPUs 8 and 5; second reverses initial order. All seven disabled binaries equal actual previous checkout.",
+    "exact": {
+      "gradient": {
+        "verified_output_bytes": 587776,
+        "expected_output_sha256": "55f95a0a30d79b7c758dddc4f72518e02e5c5adb518be54842435d534adcf205",
+        "candidate_faster_pairs": 61,
+        "pairs": 96
+      },
+      "byte_search": {
+        "verified_output_bytes": 3227148,
+        "expected_output_sha256": "19bde471a05f322781f6f944a02c008726fdbf1819992bca13b5bbeae197971e",
+        "candidate_faster_pairs": 83,
+        "pairs": 96,
+        "match_count": 55276,
+        "sum_of_offsets": 129352656240
+      }
+    },
+    "byte_identical_controls": [
+      "volume",
+      "grayscale",
+      "helmet",
+      "rays",
+      "row_tone"
+    ],
+    "terrain_additional": "same unchanged native mesh executable; three 640x400 packed color/depth frames exactly match Rust",
+    "gradient_inner_machine_code": {
+      "prior_static_imul_count": 3,
+      "new_static_imul_count": 2,
+      "interior_pixels": 584584,
+      "row_products_before": 584584,
+      "row_products_after": 572,
+      "old_latch": "mov,sub,mov,mov,cmp,jl",
+      "new_latch": "cmp,jl"
+    },
+    "references": {
+      "C++": "GCC emits packed SSE2 including PMULLW plus scalar cleanup; complete edge-filter bytes checked.",
+      "Rust": "LLVM emits row-base advances, a loop bound and checked neighbor indexing; complete edge-filter bytes checked."
+    }
+  }
+}

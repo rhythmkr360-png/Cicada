@@ -1,0 +1,75 @@
+{
+  "method": "All variants fuse input generation + forward-fill + missing count into a single pass, stream report fields instead of copying into a complete 17-element per-meter report. Each reference keeps idiomatic arrays/scalar helper computations. All before/after outputs checked against independent oracle.",
+  "tokens": {
+    "niral": {
+      "o200k_base": {
+        "source": 865,
+        "legend": 182,
+        "extra_context": 0,
+        "full_input": 1088,
+        "edit_reply": 5,
+        "complete": 1093,
+        "host_sidecar_separate": 0
+      },
+      "cl100k_base": {
+        "source": 844,
+        "legend": 182,
+        "extra_context": 0,
+        "full_input": 1067,
+        "edit_reply": 5,
+        "complete": 1072,
+        "host_sidecar_separate": 0
+      }
+    },
+    "python": {
+      "o200k_base": {
+        "source": 807,
+        "legend": 0,
+        "extra_context": 0,
+        "full_input": 847,
+        "edit_reply": 5,
+        "complete": 852,
+        "host_sidecar_separate": 0
+      },
+      "cl100k_base": {
+        "source": 804,
+        "legend": 0,
+        "extra_context": 0,
+        "full_input": 844,
+        "edit_reply": 5,
+        "complete": 849,
+        "host_sidecar_separate": 0
+      }
+    },
+    "rust": {
+      "o200k_base": {
+        "source": 1089,
+        "legend": 0,
+        "extra_context": 0,
+        "full_input": 1129,
+        "edit_reply": 5,
+        "complete": 1134,
+        "host_sidecar_separate": 0
+      },
+      "cl100k_base": {
+        "source": 1084,
+        "legend": 0,
+        "extra_context": 0,
+        "full_input": 1124,
+        "edit_reply": 5,
+        "complete": 1129,
+        "host_sidecar_separate": 0
+      }
+    }
+  },
+  "correctness": {
+    "before": {
+      "integer_outputs": 2176,
+      "sha256": "e5af840cf795b5fa7def99d61f94bc44804bbc941193e7e172efd821f2aa71dc"
+    },
+    "after": {
+      "integer_outputs": 2176,
+      "sha256": "7c819962c5019de0bf939cd4fcb61d8daa95a907f3eac98ec0bb0859bb2d5bfb"
+    }
+  }
+}

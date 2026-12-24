@@ -1,0 +1,761 @@
+{
+  "image_dimensions": [
+    256,
+    144
+  ],
+  "samples_per_ray": 48,
+  "pixel_count": 36864,
+  "sample_positions_per_frame": 1769472,
+  "seeds": [
+    0,
+    5,
+    -7,
+    12,
+    -9223372036854775808,
+    9223372036854775807
+  ],
+  "rounds": 7,
+  "order_seed": 44621,
+  "warmup": "one complete interleaved untimed pass, then each six-frame process excludes its first frame from steady-state rate",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_single_affinity": [
+    0
+  ],
+  "cpu_parallel_and_runner_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cxx_version": "c++ (Debian 14.2.0-19) 14.2.0",
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "shader_tools": {
+    "glslangValidator": "Glslang Version: 11:15.2.0",
+    "spirv-val": "SPIRV-Tools v2025.1 unknown hash, 2025-03-18T14:15:19+00:00"
+  },
+  "oracle": {
+    "0": {
+      "rgba_sha256": "41b6ebcdef846d1cf70a0173d9b8e43825523d80e8c12d096d1d457fa585c87f",
+      "checked_pixels_per_implementation": 36864,
+      "background_warm_cool_overlap": [
+        22378,
+        7139,
+        5358,
+        1989
+      ],
+      "exact_surface_samples": [
+        18,
+        4
+      ]
+    },
+    "5": {
+      "rgba_sha256": "daaea7d9fcd0604f6bc87055e5fa6ec0b413acd2539cf81bc225aa48064aa939",
+      "checked_pixels_per_implementation": 36864,
+      "background_warm_cool_overlap": [
+        21258,
+        8259,
+        6478,
+        869
+      ],
+      "exact_surface_samples": [
+        18,
+        4
+      ]
+    },
+    "-7": {
+      "rgba_sha256": "ca7693c33aa3db75d8d8ed1fb37755fad57fea516daa2ec6b5fcc70bb2dd703e",
+      "checked_pixels_per_implementation": 36864,
+      "background_warm_cool_overlap": [
+        24175,
+        5342,
+        3561,
+        3786
+      ],
+      "exact_surface_samples": [
+        18,
+        4
+      ]
+    },
+    "12": {
+      "rgba_sha256": "c2a37854ce345cff14580ccd585cad4b555d1d5f9f6a4e66f893f8e408199e8f",
+      "checked_pixels_per_implementation": 36864,
+      "background_warm_cool_overlap": [
+        20389,
+        9128,
+        7347,
+        0
+      ],
+      "exact_surface_samples": [
+        18,
+        3
+      ]
+    },
+    "-9223372036854775808": {
+      "rgba_sha256": "9f4337fdb6ac1f73322c93485d7f80c884209af1c33be3e108e3cb17446b3c67",
+      "checked_pixels_per_implementation": 36864,
+      "background_warm_cool_overlap": [
+        24683,
+        4834,
+        3053,
+        4294
+      ],
+      "exact_surface_samples": [
+        18,
+        4
+      ]
+    },
+    "9223372036854775807": {
+      "rgba_sha256": "fdf7259db27e1b9ccb4f973879fd6ffb4d4398fecb367a0bb82cd5d5ddcef7bb",
+      "checked_pixels_per_implementation": 36864,
+      "background_warm_cool_overlap": [
+        20730,
+        8787,
+        7006,
+        341
+      ],
+      "exact_surface_samples": [
+        18,
+        4
+      ]
+    }
+  },
+  "timings": [
+    {
+      "rust_cpu_1": {
+        "whole_process_ms": 56.05416,
+        "frame_ms": [
+          7.947155,
+          9.26699,
+          8.538947,
+          9.09393,
+          8.354227,
+          8.961001
+        ]
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 136.688863,
+        "frame_ms": [
+          21.911372,
+          27.417211,
+          23.238188,
+          19.99513,
+          18.75871,
+          21.698371
+        ]
+      },
+      "cpp_cpu_1": {
+        "whole_process_ms": 47.007301,
+        "frame_ms": [
+          7.005119,
+          7.184888,
+          7.123316,
+          7.131378,
+          7.233352,
+          6.706969
+        ]
+      },
+      "niral_vulkan": {
+        "whole_process_ms": 91.038675,
+        "frame_ms": [
+          5.067974,
+          2.784409,
+          4.402022,
+          2.87174,
+          5.394631,
+          1.956193
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 56.291462,
+          "buffer_setup_ms": 0.361905,
+          "host_upload_ms": 0.276075,
+          "record_submit_wait_ms": [
+            5.067974,
+            2.784409,
+            4.402022,
+            2.87174,
+            5.394631,
+            1.956193
+          ],
+          "host_readback_ms": 0.076274,
+          "file_write_ms": 0.134302
+        }
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 41.404322,
+        "frame_ms": [
+          6.350833,
+          6.616664,
+          6.802754,
+          5.162887,
+          8.310141,
+          5.305021
+        ]
+      }
+    },
+    {
+      "rust_cpu_1": {
+        "whole_process_ms": 61.336017,
+        "frame_ms": [
+          8.706728,
+          10.531748,
+          9.679742,
+          8.912228,
+          8.360477,
+          11.876336
+        ]
+      },
+      "niral_vulkan": {
+        "whole_process_ms": 65.562268,
+        "frame_ms": [
+          2.848405,
+          2.025808,
+          2.437397,
+          4.228051,
+          2.236384,
+          2.115613
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 41.746141,
+          "buffer_setup_ms": 0.050876,
+          "host_upload_ms": 0.061703,
+          "record_submit_wait_ms": [
+            2.848405,
+            2.025808,
+            2.437397,
+            4.228051,
+            2.236384,
+            2.115613
+          ],
+          "host_readback_ms": 0.043465,
+          "file_write_ms": 0.088413
+        }
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 44.27825,
+        "frame_ms": [
+          9.307341,
+          5.006197,
+          5.577681,
+          5.731302,
+          5.566519,
+          5.705092
+        ]
+      },
+      "cpp_cpu_1": {
+        "whole_process_ms": 49.812336,
+        "frame_ms": [
+          6.872399,
+          6.693799,
+          6.617846,
+          6.831557,
+          8.697695,
+          10.162137
+        ]
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 150.514833,
+        "frame_ms": [
+          20.665598,
+          21.842009,
+          26.188556,
+          27.433519,
+          24.590694,
+          26.992286
+        ]
+      }
+    },
+    {
+      "niral_vulkan": {
+        "whole_process_ms": 58.525463,
+        "frame_ms": [
+          3.008761,
+          2.056724,
+          2.161952,
+          1.952136,
+          1.975372,
+          2.480797
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 38.858958,
+          "buffer_setup_ms": 0.089304,
+          "host_upload_ms": 0.082705,
+          "record_submit_wait_ms": [
+            3.008761,
+            2.056724,
+            2.161952,
+            1.952136,
+            1.975372,
+            2.480797
+          ],
+          "host_readback_ms": 0.047401,
+          "file_write_ms": 0.091247
+        }
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 133.532175,
+        "frame_ms": [
+          21.496139,
+          23.665756,
+          19.068636,
+          17.929783,
+          22.412356,
+          25.82507
+        ]
+      },
+      "cpp_cpu_1": {
+        "whole_process_ms": 48.61538,
+        "frame_ms": [
+          6.685267,
+          7.824952,
+          7.729218,
+          7.327092,
+          7.508395,
+          7.500163
+        ]
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 38.930165,
+        "frame_ms": [
+          4.537396,
+          6.913545,
+          5.993696,
+          8.221278,
+          5.791643,
+          3.996963
+        ]
+      },
+      "rust_cpu_1": {
+        "whole_process_ms": 52.529804,
+        "frame_ms": [
+          8.045523,
+          8.337643,
+          7.846895,
+          8.254657,
+          8.842803,
+          8.143691
+        ]
+      }
+    },
+    {
+      "niral_vulkan": {
+        "whole_process_ms": 59.552342,
+        "frame_ms": [
+          2.787243,
+          1.570643,
+          1.642886,
+          2.877369,
+          1.566787,
+          1.518715
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 41.177355,
+          "buffer_setup_ms": 0.068653,
+          "host_upload_ms": 0.150296,
+          "record_submit_wait_ms": [
+            2.787243,
+            1.570643,
+            1.642886,
+            2.877369,
+            1.566787,
+            1.518715
+          ],
+          "host_readback_ms": 0.159951,
+          "file_write_ms": 0.089845
+        }
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 132.834129,
+        "frame_ms": [
+          18.800872,
+          18.644078,
+          18.003244,
+          25.172367,
+          24.725095,
+          25.071667
+        ]
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 31.741967,
+        "frame_ms": [
+          4.555053,
+          4.617156,
+          5.614275,
+          4.289668,
+          4.331596,
+          4.097604
+        ]
+      },
+      "cpp_cpu_1": {
+        "whole_process_ms": 50.787172,
+        "frame_ms": [
+          8.628951,
+          8.042964,
+          7.760695,
+          7.346251,
+          7.511761,
+          7.806659
+        ]
+      },
+      "rust_cpu_1": {
+        "whole_process_ms": 53.678332,
+        "frame_ms": [
+          9.340657,
+          7.934236,
+          8.644213,
+          8.630884,
+          7.691101,
+          8.235709
+        ]
+      }
+    },
+    {
+      "cpp_cpu_1": {
+        "whole_process_ms": 51.519954,
+        "frame_ms": [
+          7.991572,
+          7.48451,
+          8.677003,
+          7.687024,
+          7.168063,
+          8.323162
+        ]
+      },
+      "rust_cpu_1": {
+        "whole_process_ms": 58.698333,
+        "frame_ms": [
+          8.423692,
+          9.108362,
+          11.545559,
+          9.05397,
+          8.722372,
+          8.138754
+        ]
+      },
+      "niral_vulkan": {
+        "whole_process_ms": 57.455729,
+        "frame_ms": [
+          2.867663,
+          2.280981,
+          2.690447,
+          1.866759,
+          3.058602,
+          2.231457
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 37.3849,
+          "buffer_setup_ms": 0.058498,
+          "host_upload_ms": 0.147442,
+          "record_submit_wait_ms": [
+            2.867663,
+            2.280981,
+            2.690447,
+            1.866759,
+            3.058602,
+            2.231457
+          ],
+          "host_readback_ms": 0.041723,
+          "file_write_ms": 0.1733
+        }
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 142.721168,
+        "frame_ms": [
+          20.50659,
+          19.348837,
+          25.347882,
+          24.387618,
+          24.27607,
+          26.211922
+        ]
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 33.123555,
+        "frame_ms": [
+          11.934378,
+          3.681748,
+          3.477712,
+          3.796332,
+          3.952285,
+          3.40353
+        ]
+      }
+    },
+    {
+      "rust_cpu_1": {
+        "whole_process_ms": 59.034809,
+        "frame_ms": [
+          8.829282,
+          9.276061,
+          9.827364,
+          8.711765,
+          9.106715,
+          9.69855
+        ]
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 158.724938,
+        "frame_ms": [
+          21.734306,
+          26.174856,
+          25.797679,
+          26.439824,
+          28.515448,
+          26.772155
+        ]
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 47.224313,
+        "frame_ms": [
+          4.552128,
+          16.304042,
+          5.708748,
+          5.343168,
+          4.951009,
+          3.899065
+        ]
+      },
+      "cpp_cpu_1": {
+        "whole_process_ms": 56.014045,
+        "frame_ms": [
+          7.47167,
+          8.950806,
+          8.265474,
+          8.418564,
+          8.409501,
+          9.978166
+        ]
+      },
+      "niral_vulkan": {
+        "whole_process_ms": 68.431705,
+        "frame_ms": [
+          2.947884,
+          2.288182,
+          2.70876,
+          2.11383,
+          2.058767,
+          2.198267
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 47.489045,
+          "buffer_setup_ms": 0.0529,
+          "host_upload_ms": 0.169064,
+          "record_submit_wait_ms": [
+            2.947884,
+            2.288182,
+            2.70876,
+            2.11383,
+            2.058767,
+            2.198267
+          ],
+          "host_readback_ms": 0.09308,
+          "file_write_ms": 0.100932
+        }
+      }
+    },
+    {
+      "rust_cpu_1": {
+        "whole_process_ms": 53.126657,
+        "frame_ms": [
+          7.8167,
+          7.91048,
+          7.837475,
+          8.608821,
+          9.051978,
+          8.732536
+        ]
+      },
+      "niral_cpu_8": {
+        "whole_process_ms": 31.819693,
+        "frame_ms": [
+          5.618241,
+          5.073753,
+          4.958039,
+          4.428282,
+          4.415162,
+          4.138345
+        ]
+      },
+      "niral_cpu_1": {
+        "whole_process_ms": 182.869221,
+        "frame_ms": [
+          35.387501,
+          25.443796,
+          22.306286,
+          24.090281,
+          40.970113,
+          32.093261
+        ]
+      },
+      "cpp_cpu_1": {
+        "whole_process_ms": 85.135173,
+        "frame_ms": [
+          8.242018,
+          9.5255,
+          10.717584,
+          10.958665,
+          19.101555,
+          18.105798
+        ]
+      },
+      "niral_vulkan": {
+        "whole_process_ms": 129.034189,
+        "frame_ms": [
+          3.666015,
+          2.671249,
+          10.966968,
+          2.768635,
+          2.596681,
+          2.522435
+        ],
+        "vulkan": {
+          "kernel": 2,
+          "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": "cpu",
+          "hardware_class": false,
+          "shader_int64": true,
+          "shader_float64_enabled": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "count": 36864,
+          "vk_dispatch_commands": 6,
+          "device_pipeline_setup_ms": 59.834051,
+          "buffer_setup_ms": 0.125599,
+          "host_upload_ms": 0.062564,
+          "record_submit_wait_ms": [
+            3.666015,
+            2.671249,
+            10.966968,
+            2.768635,
+            2.596681,
+            2.522435
+          ],
+          "host_readback_ms": 0.051647,
+          "file_write_ms": 0.11281
+        }
+      }
+    }
+  ],
+  "method": "One worker for language comparisons, same core, six runtime seeds, same binary64 math and compact u32 data. Five post-first frames timed between markers on CPU; Vulkan measures record, submit and fence wait. No display/swapchain or GPU timestamps. Whole program includes I/O, startup and output. Vulkan runner explicitly reports adapter and uses at most the separate multicore affinity. No cross-backend GPU speed claim.",
+  "input_sha256": "15344df67b4d203329228367b89da6ea3da6e6da464cc629b302580cf43de7b4",
+  "spirv_sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3",
+  "sources_sha256": {
+    "volume.nr": "61c57d2c361b9e8454ecd31880ef601ce8629658c38bcde8fc3bd3279c28a79d",
+    "volume.cpp": "485166fcd17780cbc17bd0b94f942da5ee9d894c8ba2704897478068f1fc0f9f",
+    "volume.rs": "dbc36d837e390da7441df2b816e1cbb785250ce8f2ae2b25586f2736b58c62a3",
+    "bench_volume.py": "25dc6aaf3babba7a7690aac00826704276c809e981672523b340fb8ce7fb7e12"
+  },
+  "devices": [
+    {
+      "index": 0,
+      "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "type": "cpu",
+      "shader_int64": true,
+      "shader_float64": true,
+      "x23_limits": true
+    }
+  ],
+  "medians": {
+    "niral_cpu_1": {
+      "median_postfirst_frame_ms": 23.9144658,
+      "equivalent_offscreen_frames_per_s": 41.815694666280194,
+      "first_frame_ms": 21.496139,
+      "six_frame_process_ms": 142.721168
+    },
+    "cpp_cpu_1": {
+      "median_postfirst_frame_ms": 7.8006068,
+      "equivalent_offscreen_frames_per_s": 128.19515527945853,
+      "first_frame_ms": 7.47167,
+      "six_frame_process_ms": 50.787172
+    },
+    "rust_cpu_1": {
+      "median_postfirst_frame_ms": 8.843019,
+      "equivalent_offscreen_frames_per_s": 113.0835521217358,
+      "first_frame_ms": 8.423692,
+      "six_frame_process_ms": 56.05416
+    },
+    "niral_vulkan": {
+      "median_postfirst_frame_ms": 2.4256492,
+      "equivalent_offscreen_frames_per_s": 412.2607671381336,
+      "first_frame_ms": 2.947884,
+      "six_frame_process_ms": 65.562268
+    },
+    "niral_cpu_8": {
+      "median_postfirst_frame_ms": 5.5173582,
+      "equivalent_offscreen_frames_per_s": 181.24616233907017,
+      "first_frame_ms": 5.618241,
+      "six_frame_process_ms": 38.930165
+    }
+  },
+  "verified_cases": [
+    "niral_cpu_1",
+    "cpp_cpu_1",
+    "rust_cpu_1",
+    "niral_vulkan",
+    "niral_cpu_8"
+  ],
+  "input_unchanged": true
+}

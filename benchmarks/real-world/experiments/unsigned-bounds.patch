@@ -1,0 +1,163 @@
+--- a/integer_registers.py
++++ b/integer_registers.py
+@@ -229,8 +229,65 @@
+     return True
+ 
+ 
++def _unsigned_bound_chain(c, x, target, when):
++    """Fuse adjacent a<0 || a>=limit when limit is nonnegative."""
++    if x.op != '||':
++        return False
++    terms = []
++    pending = [x]
++    while pending:
++        n = pending.pop()
++        if n.op == '||':
++            pending.extend(reversed(n.a))
++        elif (n.op in CC_SIGN and all(a.typ == 'i' and a.op in ('var','int') for a in n.a)):
++            terms.append(n)
++        else:
++            # Never change ordering or evaluation of any effectful node.
++            return False
++    known = getattr(c, 'unsigned_bound_facts', {}).get(id(x), frozenset())
++    units = []
++    at = 0
++    while at < len(terms):
++        lo = terms[at]
++        if at+1<len(terms):
++            hi=terms[at+1]
++            a,z=lo.a
++            if (lo.op=='<' and a.op=='var' and z.op=='int' and z.a[0]==0
++                    and hi.op=='>=' and hi.a[0]==a):
++                limit=hi.a[1]
++                if ((limit.op=='int' and limit.a[0]>=0) or
++                    (limit.op=='var' and limit.a[0] in known)):
++                    units.append((a,limit))
++                    at+=2
++                    continue
++        units.append(lo)
++        at+=1
++    if len(units)==len(terms):
++        return False
++    end = c.m.new() if not when else target
++    for i, unit in enumerate(units):
++        last = i == len(units)-1
++        dest, take = (target,when) if last else (end,True)
++        if not isinstance(unit, tuple):
++            c.compare_branch(unit,dest,take)
++            continue
++        a,limit=unit
++        c.gload(a.a[0],0)
++        if limit.op=='int' and limit.a[0]<(1<<31):
++            _group_imm(c,7,0,limit.a[0])
++        elif limit.op=='int':
++            _imm(c,limit.a[0],1)
++            _ins(c,(0x3b,),0,_reg(1))
++        else:
++            _ins(c,(0x3b,),0,_slot(c,limit.a[0]))
++        c.m.branch(3 if take else 2,dest)  # JAE/JB (unsigned)
++        c.hit('combined_unsigned_bounds')
++    if not when:c.m.label(end)
++    return True
++
++
+ def emit_branch(c, x, target, when):
+-    if _sign_chain(c, x, target, when):
++    if _unsigned_bound_chain(c, x, target, when) or _sign_chain(c, x, target, when):
+         return True
+     if x.op not in CC_SIGN or x.a[0].typ not in ('i', 'b') or x.a[0].op != 'var':
+         return False
+--- a/typed_x64.py
++++ b/typed_x64.py
+@@ -433,6 +433,9 @@
+             from division_ranges import prove_divisions
+             prove_divisions(f)
+         if self.opt=='3':f=compact(f,self.report)
++        if self.enable_integer_scheduling():
++            from unsigned_bounds import analyze
++            self.unsigned_bound_facts=analyze(f.body)
+         self.m.label('fn:'+str(f.id))
+         allslots=set(range(len(f.args)));self.collect(f.body,allslots)
+         tys={i:{t} for i,t in enumerate(f.args)}
+--- /dev/null
++++ b/unsigned_bounds.py
+@@ -0,0 +1,79 @@
++"""Conservative nonnegative bound facts for native conditional branches.
++
++Run after physical slot coloring so inline writes to reused slots are
++explicit. Only prove scalar facts from literals, copies and dominating
++constant guards. Forget loop-modified slots and any expression's writes.
++"""
++from optimizer import children, writes
++from division_ranges import guarded, merged
++
++
++def analyze(body):
++    facts = {}
++
++    def inspect_expr(x):
++        if x.op == 'inline':
++            # Inline-expression return joins are local to that expression.
++            # Do not carry any assumptions into it or through its writes.
++            block(x.a[0], {})
++        else:
++            for child in children(x):
++                inspect_expr(child)
++
++    def record(cond, env):
++        known = frozenset(v for v, ranges in env.items()
++                          if ranges and all(lo >= 0 for lo, _ in ranges))
++        old = facts.get(id(cond))
++        facts[id(cond)] = known if old is None else old & known
++
++    def remove_writes(env, expr):
++        return {v:r for v,r in env.items() if v not in writes(expr)}
++
++    def block(tree, incoming):
++        env = dict(incoming)
++        for stmt in tree.a[0]:
++            if env is None:
++                break
++            op, a = stmt.op, stmt.a
++            if op in ('decl','set'):
++                rhs=a[-1]
++                inspect_expr(rhs)
++                env=remove_writes(env,rhs)
++                value=None
++                if rhs.typ=='i':
++                    if rhs.op=='int':value=((rhs.a[0],rhs.a[0]),)
++                    elif rhs.op=='var':value=env.get(rhs.a[0])
++                    elif rhs.op=='sys' and rhs.a[0]==2:value=((0,255),)
++                env.pop(a[0],None)
++                if value is not None:env[a[0]]=value
++            elif op in ('return','print','callstmt'):
++                inspect_expr(a[0])
++                env=remove_writes(env,a[0])
++                if op=='return':return None
++            elif op=='block':
++                env=block(stmt,env)
++            elif op=='if':
++                cond,yes,no=a
++                inspect_expr(cond)
++                stable=remove_writes(env,cond)
++                record(cond,stable)
++                pure_slots=not writes(cond)
++                ye,ne=(guarded(cond,True,stable),guarded(cond,False,stable)) if pure_slots else (stable,stable)
++                env=merged(block(yes,ye) if ye is not None else None,block(no,ne) if ne is not None else None)
++            elif op=='while':
++                cond,loopbody=a
++                # Even on the first visit abandon facts for loop-carried
++                # locals. Facts from a successful guard apply to its body.
++                stable=remove_writes(remove_writes(env,cond),loopbody)
++                inspect_expr(cond)
++                record(cond,stable)
++                pure_slots=not writes(cond)
++                head=guarded(cond,True,stable) if pure_slots else stable
++                if head is not None:block(loopbody,head)
++                env=guarded(cond,False,stable) if pure_slots else stable
++            else:
++                raise ValueError('unknown range fact statement '+op)
++        return env
++    if body.op=='block':block(body,{})
++    else:inspect_expr(body)
++    return facts

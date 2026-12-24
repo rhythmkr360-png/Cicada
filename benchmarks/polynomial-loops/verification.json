@@ -1,0 +1,512 @@
+{
+  "baseline_commit": "a85f5e7e02cd40b3ab2fd4a41e96d59b979fd5f7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    {
+      "group": "ordinary_identity",
+      "source": "benchmarks/terrain/terrain.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e",
+      "new_sha256": "b7d70f57e83335e95a32472c2151b100c02b48af655716ca0b2e6b72cdee971e"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "benchmarks/alpha/unpremultiply.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "daa370b53bb2f71eb8b937dcc2fec1a5e534c2a95381588977e135243d04c848",
+      "new_sha256": "daa370b53bb2f71eb8b937dcc2fec1a5e534c2a95381588977e135243d04c848"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "benchmarks/real-world/grayscale.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "576110f5a7b6bfc1326cd984264b870a7e18682868170195217e4b0b66b18531",
+      "new_sha256": "576110f5a7b6bfc1326cd984264b870a7e18682868170195217e4b0b66b18531"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/demo.nr",
+      "flags": [
+        "-O",
+        "0"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "06bdd51fb0deefbf9fd741da163d2dec916b8b143dc0a9566c64a90d610799bd",
+      "new_sha256": "06bdd51fb0deefbf9fd741da163d2dec916b8b143dc0a9566c64a90d610799bd"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/exit42.nr",
+      "flags": [
+        "-O",
+        "3",
+        "--freestanding"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "a3075234a66a4a0efc703b5e93591a337cee41854503cdf840257f1b829295be",
+      "new_sha256": "a3075234a66a4a0efc703b5e93591a337cee41854503cdf840257f1b829295be"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/benchmark-simd.nr",
+      "flags": [
+        "-O",
+        "3",
+        "--target",
+        "windows-x64"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "a8a2442c6654c01c84a5ecd03b913e39c09a59e83809419a9fe846553ccc181f",
+      "new_sha256": "a8a2442c6654c01c84a5ecd03b913e39c09a59e83809419a9fe846553ccc181f"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "bootstrap/stage1.nr",
+      "flags": [
+        "-O",
+        "2"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "4958b4004dc9fbdb005a599e9639921914a95b05b497b77298f79bab486c28db",
+      "new_sha256": "4958b4004dc9fbdb005a599e9639921914a95b05b497b77298f79bab486c28db"
+    },
+    {
+      "group": "ordinary_identity",
+      "source": "examples/demo.nb",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "3cfbe05d348b20fd5781a53a1b26e05cb62067722838a432e9cbc0a4121de9cd",
+      "new_sha256": "3cfbe05d348b20fd5781a53a1b26e05cb62067722838a432e9cbc0a4121de9cd"
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "flags": [
+        "-O",
+        "0"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "d02d0233d1adc7527f6821c0211db35e4052f9b20f692b8fad22c8c7a317f435",
+      "new_sha256": "d02d0233d1adc7527f6821c0211db35e4052f9b20f692b8fad22c8c7a317f435"
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "flags": [
+        "-O",
+        "1"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "ec18d91ef8d2a8e41c74fb4f1bef7d6895e80db207e329c1f434f07afa2856ae",
+      "new_sha256": "ec18d91ef8d2a8e41c74fb4f1bef7d6895e80db207e329c1f434f07afa2856ae"
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "flags": [
+        "-O",
+        "2"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "300bcf81174be30222ddaeb5a3440425c52e9722f007b20723a663c06ba8c3d8",
+      "new_sha256": "300bcf81174be30222ddaeb5a3440425c52e9722f007b20723a663c06ba8c3d8"
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "ad54d633ec6378d20d15fcc1de88114a58ae7026776546c24e6b7bea60ec1166",
+      "new_sha256": "ad54d633ec6378d20d15fcc1de88114a58ae7026776546c24e6b7bea60ec1166"
+    },
+    {
+      "group": "x21_identity",
+      "source": "benchmarks/parallel-chunks/chunks.nr",
+      "flags": [
+        "-O",
+        "s"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "ea02b536317465945888cc3f397d6524e5a6dc8ac6691041c1383b30578bdd28",
+      "new_sha256": "ea02b536317465945888cc3f397d6524e5a6dc8ac6691041c1383b30578bdd28"
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "flags": [
+        "-O",
+        "0"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "af5557f78d65d7c9157cf6b0588ff33f7a9a386416563955508f7b49e7e49504",
+      "new_sha256": "af5557f78d65d7c9157cf6b0588ff33f7a9a386416563955508f7b49e7e49504"
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "flags": [
+        "-O",
+        "1"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "b7fb954b907ef0681209b763175a2079556628b20874952eef23a3f5567dea3e",
+      "new_sha256": "b7fb954b907ef0681209b763175a2079556628b20874952eef23a3f5567dea3e"
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "flags": [
+        "-O",
+        "2"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "1a676652af64bdbfa68af59f83c35759848bb0d5493a19396dcd9a86a27e4dbd",
+      "new_sha256": "1a676652af64bdbfa68af59f83c35759848bb0d5493a19396dcd9a86a27e4dbd"
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "9a7c8de3268e291ebd88d85bb9e46d3160a7c42b4db2df09033a30ba81765ef7",
+      "new_sha256": "9a7c8de3268e291ebd88d85bb9e46d3160a7c42b4db2df09033a30ba81765ef7"
+    },
+    {
+      "group": "x22_identity",
+      "source": "benchmarks/parallel-input/image.nr",
+      "flags": [
+        "-O",
+        "s"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "ddb09b9799c1b1b0744380ec8b43faf9cb9d3817e8ee714626adad566a5249ac",
+      "new_sha256": "ddb09b9799c1b1b0744380ec8b43faf9cb9d3817e8ee714626adad566a5249ac"
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "flags": [
+        "-O",
+        "0"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "1fa292cd04fde85aaf9c1e99901c469ae2bc05e6ec8583cc0373a56a7d2e9f7b",
+      "new_sha256": "1fa292cd04fde85aaf9c1e99901c469ae2bc05e6ec8583cc0373a56a7d2e9f7b"
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "flags": [
+        "-O",
+        "1"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "d907aeb5a964fface91432408cfaaff5d7905e06f75e70570414ea1f7cce3f06",
+      "new_sha256": "d907aeb5a964fface91432408cfaaff5d7905e06f75e70570414ea1f7cce3f06"
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "flags": [
+        "-O",
+        "2"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "c891e8e973ac2f3d17623f2e30bf572ddfb64d5b73eeaf85464c66057115eff1",
+      "new_sha256": "c891e8e973ac2f3d17623f2e30bf572ddfb64d5b73eeaf85464c66057115eff1"
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "3d5ffd85d6be6b98535648f4bd90f235d4f0ec91259950bd58d507a553777a2c",
+      "new_sha256": "3d5ffd85d6be6b98535648f4bd90f235d4f0ec91259950bd58d507a553777a2c"
+    },
+    {
+      "group": "x23_identity",
+      "source": "benchmarks/compact-input/image.nr",
+      "flags": [
+        "-O",
+        "s"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "28c22de12032cf6a78999dfc3e88ae63f1f4107a4a3d1974ced404133419054a",
+      "new_sha256": "28c22de12032cf6a78999dfc3e88ae63f1f4107a4a3d1974ced404133419054a"
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "flags": [
+        "-O",
+        "0"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "da98e434b5a25f520fd525b6a23daa54874e00ae4cf6d10a9702bed970a8e05d",
+      "new_sha256": "da98e434b5a25f520fd525b6a23daa54874e00ae4cf6d10a9702bed970a8e05d"
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "flags": [
+        "-O",
+        "1"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1",
+      "new_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1"
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "flags": [
+        "-O",
+        "2"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "7d50a036358374f16444fb491677e59cf832e1544853390dda92023c604e056a",
+      "new_sha256": "7d50a036358374f16444fb491677e59cf832e1544853390dda92023c604e056a"
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "flags": [
+        "-O",
+        "3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "bb693a64af1c96a6643e85797e334abd10b3990f8414b094589dd498861ba063",
+      "new_sha256": "bb693a64af1c96a6643e85797e334abd10b3990f8414b094589dd498861ba063"
+    },
+    {
+      "group": "mixed_x21_x22_x23_identity",
+      "source": "mixed_source",
+      "flags": [
+        "-O",
+        "s"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1",
+      "new_sha256": "8c9c6f9c6bce8d52e85fa1b29d451546972067448c861c3da611e5079758d4f1"
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/volume-rays/volume.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": true,
+      "old_sha256": "e824259b0fd19054c9abb21c8adf2413bcf2121b7c2f2fd9e17f5dfa28e1c54f",
+      "new_sha256": "5aabf7a42daebaa0b6b5acb84de2d342868585ba7ec936f2c322ae45dc9587dc"
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/bound-inlining/gradient.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "fb29e06c7b196fa31c312ff7e3de6effdfb134632426ebf895e5547b8a816f07",
+      "new_sha256": "fb29e06c7b196fa31c312ff7e3de6effdfb134632426ebf895e5547b8a816f07"
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/typed-slots/row_tone.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "31ea644f3146b325dd35a4bcf5388b8fa7d88982ba9f2564c9c2a13b976802a2",
+      "new_sha256": "31ea644f3146b325dd35a4bcf5388b8fa7d88982ba9f2564c9c2a13b976802a2"
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/loop-values/find-bytes.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "25902d428c7605d939ee9cb59b12c033ab394ceb1828c7073a6596edbf8c0041",
+      "new_sha256": "25902d428c7605d939ee9cb59b12c033ab394ceb1828c7073a6596edbf8c0041"
+    },
+    {
+      "group": "real_controls",
+      "source": "benchmarks/real-world/earthquakes.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "e72919d747f88d674f0cc2b7a55f85df226e7d47cf5dff17e5aaecbf12f69c1e",
+      "new_sha256": "e72919d747f88d674f0cc2b7a55f85df226e7d47cf5dff17e5aaecbf12f69c1e"
+    },
+    {
+      "group": "real_controls",
+      "source": "ray_scene_runtime_source",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c",
+      "new_sha256": "3960218435875317b4aa58eff6460bd73f98de99a2f5b3b7702462153d6b7a5c"
+    },
+    {
+      "group": "previous_simd",
+      "source": "benchmarks/packed-bytes/byte-class.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "1c1263a6dc3cfb4fbe0da47e6674ea4731162aefe20cb849b515d77062783449",
+      "new_sha256": "1c1263a6dc3cfb4fbe0da47e6674ea4731162aefe20cb849b515d77062783449"
+    },
+    {
+      "group": "numeric_maps",
+      "source": "benchmarks/packed-doubles/uv.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "e4503f0a0d529712db616a4a3df1450c6efd423fe6f24f7ab247d5aad65742d4",
+      "new_sha256": "e4503f0a0d529712db616a4a3df1450c6efd423fe6f24f7ab247d5aad65742d4"
+    },
+    {
+      "group": "numeric_maps",
+      "source": "benchmarks/packed-doubles/tone.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "6bc493a4547ee3ad0da39f4ff237a10e60f422f0d79e0b9c3f17f02543cfd09d",
+      "new_sha256": "6bc493a4547ee3ad0da39f4ff237a10e60f422f0d79e0b9c3f17f02543cfd09d"
+    },
+    {
+      "group": "new_photo",
+      "source": "benchmarks/float-inline-scheduling/shadows.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "ae56ebad21bbb91b1d03ac906a34e734ebc55368e95df3966877e2a49479319a",
+      "new_sha256": "ae56ebad21bbb91b1d03ac906a34e734ebc55368e95df3966877e2a49479319a"
+    },
+    {
+      "group": "new_photo",
+      "source": "benchmarks/induction-tables/window.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": false,
+      "old_sha256": "d5092777783fb876c99b4f3e3c3dfc3546e4f406789c57b75442107756b8ee44",
+      "new_sha256": "d5092777783fb876c99b4f3e3c3dfc3546e4f406789c57b75442107756b8ee44"
+    },
+    {
+      "group": "new_photo_resampler",
+      "source": "benchmarks/polynomial-loops/resample.nr",
+      "flags": [
+        "-O3"
+      ],
+      "ablation_identical": true,
+      "default_changed": true,
+      "old_sha256": "8feeb8385d5737ef709cebbd04afe2ef5220fa0b48d539ca886786eee33c811f",
+      "new_sha256": "9bd5d5e3e82e49cac5754aa2a2663ee2ce25ffaa916c3c0b8ebc080e5db6bef1"
+    }
+  ],
+  "shaders": [
+    {
+      "source": "benchmarks/compact-input/image.nr",
+      "kernel": 2,
+      "bytes": 5700,
+      "sha256": "fe1e44a5c1d2a85fe7ca3685c82f15aaa8034601b6d8adf77e6642b195a42299",
+      "identical": true,
+      "spirv_val": "vulkan1.1"
+    },
+    {
+      "source": "benchmarks/volume-rays/volume.nr",
+      "kernel": 2,
+      "bytes": 12368,
+      "sha256": "d642e2025c9bfecd0743e8d0fdcee9fd9fb4719f3bbf9fe91805c6d64937fab3",
+      "identical": true,
+      "spirv_val": "vulkan1.1"
+    }
+  ],
+  "stage1": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "native_compiler_bytes": 79227,
+    "source_bytes": 18099,
+    "packed_compiler_source_bytes": 10005,
+    "runtime_seed_bytes": 9792,
+    "compiler_sha256": "512879b68a05442a8206236431bf10b39344caa7ce2c7e6c1a6eb6744dd5f379",
+    "packed_sha256": "b3261cf0e6cf4a5e485ba41badcd178c1838db326f8aec0cc06014467e61a51f",
+    "self_compiled_from_source_twice": true,
+    "self_compiled_from_packed_ast": true,
+    "all_generated_compilers_identical": true,
+    "matches_shipped_executable": true,
+    "packed_ast_matches_python_reference": true,
+    "native_process_PATH_empty": true,
+    "native_process_PYTHONHOME_invalid": true,
+    "scope": "Linux x86-64/glibc normal executables; unoptimized direct code generation, native source and packed frontend; Python only used by this verification script and initial seed creation."
+  }
+}

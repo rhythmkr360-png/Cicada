@@ -1,0 +1,133 @@
+--- a/benchmarks/terrain/terrain.nr
++++ b/benchmarks/terrain/terrain.nr
+@@ -6,6 +6,59 @@
+ @3(iiiiii)i=($2-$0)*($5-$1)-($3-$1)*($4-$0)
+ @4(iiii)b=$3<$1||($3==$1&&$2>$0)
+ 
++# @8 clip a horizontal span against three biased linear edge equations.
++# Return lo*2048+hi, or -1 for an empty span; last <= 1023.
++@8(iiiiiii)i{
++ $7:=0;$8:=$6;
++ $11:=$0+$3*$6;
++ ?$0<0{
++  ?$11<0{^(-1);}
++  $9:=(-$0+$3-1)/$3;?$9>$7{$7=$9;}
++ }:{
++  ?$11<0{$10:=$0/(-$3);?$10<$8{$8=$10;}}
++ }
++ ?$7>$8{^(-1);}
++ $11=$1+$4*$6;
++ ?$1<0{
++  ?$11<0{^(-1);}
++  $9:=(-$1+$4-1)/$4;?$9>$7{$7=$9;}
++ }:{
++  ?$11<0{$10:=$1/(-$4);?$10<$8{$8=$10;}}
++ }
++ ?$7>$8{^(-1);}
++ $11=$2+$5*$6;
++ ?$2<0{
++  ?$11<0{^(-1);}
++  $9:=(-$2+$5-1)/$5;?$9>$7{$7=$9;}
++ }:{
++  ?$11<0{$10:=$2/(-$5);?$10<$8{$8=$10;}}
++ }
++ ?$7>$8{^(-1);}
++ ^$7*2048+$8;
++}
++
++# @9 draw clipped rows of a wide triangle with the same depth rule.
++@9(iiiiiiiiiiiiiiiiiiiii)i{
++ $21:=$4;
++ ~$21<=$6{
++  $22:=@8($9,$10,$11,$12,$13,$14,$5-$3);
++  ?$22>=0{
++   $23:=$22/2048;$24:=$22%2048;$25:=$18+$23*$19;
++   $26:=$23;$27:=$1+($21*$2+$3+$23)*8;
++   ~$26<=$24{
++    $28:=x7($0,$27);
++    ?$28==0||$25<($28/16777216)*$7{
++     $29:=$25/$7;x8($0,$27,$29*16777216+$8);
++    }
++    $25=$25+$19;$26=$26+1;$27=$27+8;
++   }
++  }
++  $9=$9+$15;$10=$10+$16;$11=$11+$17;$18=$18+$20;
++  $21=$21+1;
++ }
++ ^0;
++}
++
+ # @5 raster one triangle: output handle/offset, viewport w/h, projected handle,
+ # indices a/b/c, face RGB24. Coordinates are 1/16 pixel units, smaller depth nearer.
+ @5(iiiiiiiii)i{
+@@ -48,6 +101,12 @@
+  $43:=($38*$14+$39*$17+$40*$20)*16;
+  $35=$35*16;$36=$36*16;$37=$37*16;
+  $38=$38*16;$39=$39*16;$40=$40*16;
++ # Wide rows have a separate helper so their locals do not consume
++ # registers in the ordinary small-triangle hot loop.
++ ?$25-$23>=31{
++  @9($0,$1,$2,$23,$24,$25,$26,$21,$8,$32,$33,$34,$35,$36,$37,$38,$39,$40,$41,$42,$43);
++  ^0;
++ }
+  $44:=$24;
+  ~$44<=$26{
+   $45:=$32;$46:=$33;$47:=$34;$48:=$41;
+--- a/benchmarks/terrain/terrain.rs
++++ b/benchmarks/terrain/terrain.rs
+@@ -27,6 +27,43 @@
+     by < ay || (by == ay && bx > ax)
+ }
+ 
++// Clip offsets in the inclusive interval 0..last against three
++// biased linear edge functions. Empty rows return None.
++fn clip_span(e: [i64;3], step: [i64;3], last: i64) -> Option<(i64,i64)> {
++    let mut lo = 0;
++    let mut hi = last;
++    for (e, step) in e.into_iter().zip(step) {
++        let end = e + step*last;
++        if e < 0 {
++            if end < 0 { return None; }
++            lo = lo.max((-e+step-1)/step);
++        } else if end < 0 {
++            hi = hi.min(e/(-step));
++        }
++        if lo > hi { return None; }
++    }
++    Some((lo,hi))
++}
++
++fn raster_wide(out:&mut [i64],w:i64,x0:i64,y0:i64,x1:i64,y1:i64,
++               area:i64,color:i64,mut edges:[i64;3],x_step:[i64;3],y_step:[i64;3],
++               mut depth:i64,depth_x:i64,depth_y:i64) {
++    for y in y0..=y1 {
++        if let Some((lo,hi)) = clip_span(edges,x_step,x1-x0) {
++            let row = &mut out[(y*w) as usize..((y+1)*w) as usize];
++            let mut dep = depth+lo*depth_x;
++            for cell in &mut row[(x0+lo) as usize..=(x0+hi) as usize] {
++                if *cell == 0 || dep < (*cell / RGB_RANGE)*area {
++                    *cell = (dep/area)*RGB_RANGE+color;
++                }
++                dep += depth_x;
++            }
++        }
++        for i in 0..3 { edges[i]+=y_step[i]; }
++        depth += depth_y;
++    }
++}
++
+ fn raster(out: &mut [i64], w: i64, h: i64, a: Vertex, mut b: Vertex, mut c: Vertex, color: i64) {
+     let mut area = edge(a, b, c[0], c[1]);
+     if area == 0 { return; }
+@@ -61,6 +98,11 @@
+     let depth_y = (dx0*a[2]+dx1*b[2]+dx2*c[2])*16;
+     let (x_step0,x_step1,x_step2) = (dy0*16,dy1*16,dy2*16);
+     let (y_step0,y_step1,y_step2) = (dx0*16,dx1*16,dx2*16);
++    if x1-x0 >= 31 {
++        raster_wide(out,w,x0,y0,x1,y1,area,color,[r0,r1,r2],[x_step0,x_step1,x_step2],
++                    [y_step0,y_step1,y_step2],depth_row,depth_x,depth_y);
++        return;
++    }
+     for y in y0..=y1 {
+         let row = &mut out[(y * w) as usize..((y + 1) * w) as usize];
+         let (mut e0, mut e1, mut e2, mut dep) = (r0, r1, r2, depth_row);
