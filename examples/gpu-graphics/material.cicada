@@ -1,0 +1,13 @@
+:names
+# Camera xyz, linear RGB, UV and camera-space normal. Pass interpolants
+# through a perspective stage; the material wrapper samples RGBA at UV.
+@1:vertex(x:d,y:d,z:d,red:d,green:d,blue:d,u:d,v:d,nx:d,ny:d,nz:d)r(dddddddddddd)=r(dddddddddddd)(x*1.875,y*2.5,z*1.0256410256410255-0.5128205128205128,z,red,green,blue,u,v,nx,ny,nz)
+# Explicit authored directional Lambert lighting (light toward camera).
+# RGB tint * linear texture color * (ambient + clamped diffuse).
+@2:fragment(red:d,green:d,blue:d,u:d,v:d,nx:d,ny:d,nz:d,tr:d,tg:d,tb:d,ta:d)r(dddd){
+ strength:=0.2;len2:=nx*nx+ny*ny+nz*nz;
+ ?len2>0.0{
+  diffuse:=-nz/s(len2);?diffuse>0.0{?diffuse>1.0{diffuse=1.0;}strength+=0.8*diffuse;}
+ }
+ ^r(dddd)(red*tr*strength,green*tg*strength,blue*tb*strength,ta);
+}

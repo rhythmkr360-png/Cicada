@@ -91,6 +91,9 @@ The experimental [Vulkan mesh scene](docs/vulkan-mesh-scene.md) also
 compiles Cicada vertex and fragment functions into validated SPIR-V and
 renders the same geometry with an explicitly selected Vulkan adapter.
 
+The [Vulkan material scene](docs/vulkan-material-scene.md) extends that
+pipeline with texture sampling, lighting and multiple indexed draws.
+
 ## Benchmarks: measured, not universal
 
 A matched repeated integer audit computes five exact statistics over 256 rounds of 1,024 readings. The three implementations were built and timed on the same host with randomized interleaving. Output was checked on every run.

@@ -1,0 +1,12 @@
+:names
+# Clip-space position, RGB tint, UV and camera-space normal.
+@1:vertex(x:d,y:d,z:d,red:d,green:d,blue:d,u:d,v:d,nx:d,ny:d,nz:d)r(dddddddddddd)=r(dddddddddddd)(x*1.5,y*2.25,z*1.0256410256410255-0.5128205128205128,z,red,green,blue,u,v,nx,ny,nz)
+# The material profile provides one explicitly sampled RGBA texel.
+@2:fragment(red:d,green:d,blue:d,u:d,v:d,nx:d,ny:d,nz:d,tr:d,tg:d,tb:d,ta:d)r(dddd){
+ len:=s(nx*nx+ny*ny+nz*nz);light:=0.20;
+ ?len>0.0{
+  diffuse:=(-0.4558423058385518*nx+0.7597371763975864*ny-0.4634396776025277*nz)/len;
+  ?diffuse>0.0{light+=0.80*diffuse;}
+ }
+ ^r(dddd)(red*tr*light,green*tg*light,blue*tb*light,ta);
+}

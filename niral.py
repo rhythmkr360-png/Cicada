@@ -1499,6 +1499,7 @@ def cli(language_name='Niral'):
     a=sub.add_parser('gpu-shader',help='compile a checked scalar vertex or fragment entry for Vulkan 1.1 graphics')
     a.add_argument('file');a.add_argument('entry',help='stable numeric @ID, standalone alias or qualified project export')
     a.add_argument('--stage',choices=('vertex','fragment'),required=True)
+    a.add_argument('--profile',choices=('flat','material'),default='flat',help='flat color ABI or material UV/normal and one sampled texture ABI')
     a.add_argument('--precision',choices=('f32','f64'),required=True,help='explicit shader arithmetic profile; graphics inputs/outputs are f32 in both modes')
     a.add_argument('-o','--output',required=True);a.add_argument('--format',choices=('spirv','glsl','header'),default='spirv')
     a.add_argument('--lib',action='append',default=[])
@@ -1712,9 +1713,9 @@ def cli(language_name='Niral'):
         selector=args.entry
         entry=project.select(selector.lstrip('@') if selector.startswith('@') and selector[1:].isdigit() else selector) if project else select_entry(fs,selector,Error)
         if Path(args.output).resolve() in inputs:raise Error('GPU graphics output must not overwrite input source')
-        glsl=compile_glsl(fs,entry,args.stage,args.precision,Error)
-        data=glsl.encode('utf-8') if args.format=='glsl' else build_glsl_spirv(glsl,args.stage,args.precision,Error)
-        atomic(args.output,c_header(data,entry,args.stage,args.precision,Error) if args.format=='header' else data)
+        glsl=compile_glsl(fs,entry,args.stage,args.precision,Error,profile=args.profile)
+        data=glsl.encode('utf-8') if args.format=='glsl' else build_glsl_spirv(glsl,args.stage,args.precision,Error,profile=args.profile)
+        atomic(args.output,c_header(data,entry,args.stage,args.precision,Error,profile=args.profile) if args.format=='header' else data)
     elif args.cmd=='opt-report':
         from native_x64 import generate
         counters={}

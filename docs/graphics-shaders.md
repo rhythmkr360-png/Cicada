@@ -7,6 +7,11 @@ prototype. It is a reusable shader interface: the stage's calculations
 are authored in Cicada, not fixed substitute shaders or user-supplied
 GLSL. Only the stage's reachable pure helper functions are emitted.
 
+This guide describes the default **flat** color profile. For the
+opt-in UV/normal and sampled-texture stage interface, see
+[material shaders](material-shaders.md). The flat profile remains
+byte-compatible with the earlier shaders.
+
 ## First vertex and fragment pair
 
 [examples/gpu-graphics/scene.cicada](../examples/gpu-graphics/scene.cicada)
@@ -141,10 +146,13 @@ functions, 4,096 nodes per function and 8,192 expanded nodes).
 All calls are pure scalar operations and cannot access shared mutable
 state, runtime services or memory. Loops, native syscalls, heap or
 array operations, arbitrary record values/field access, print,
-extern/FFI, textures, storage/uniform buffers, push constants,
-derivatives, arbitrary varyings, fragment discard, depth writing,
-blending policy, and multiple render targets are not yet implemented
-by this shader compiler. They are not silently translated or replaced.
+extern/FFI, arbitrary texture operations, storage/uniform buffers,
+push constants, derivatives, arbitrary varyings, fragment discard,
+depth writing, blending policy, and multiple render targets are not
+implemented by the flat shader compiler. The distinct opt-in
+[material profile](material-shaders.md) supplies one explicit
+base-level sampled texture and UV/normal varyings. Neither profile
+silently translates or replaces unsupported operations.
 
 This is a small stage ABI that lets graphics hardware execute actual
 authored Cicada vertex/fragment logic. It is not automatic offload of

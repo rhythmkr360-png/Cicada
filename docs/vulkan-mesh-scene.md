@@ -75,6 +75,7 @@ python3 -m unittest discover -s tests -p test_vulkan_mesh_scene.py -v
 ```
 
 Neither physical GPU speed, mobile Vulkan drivers, nor window presentation
-is verified by the software-adapter run. Texture resources, multiple
-uniform/descriptor layouts, draw submission without synchronous readback
-and a window/swapchain layer are future work.
+is verified by the software-adapter run. The [material profile](vulkan-material-scene.md) adds a sampled texture,
+lighting and multiple draw ranges. Further uniform/descriptor layouts, draw
+submission without synchronous readback and a window/swapchain layer
+remain future work.

@@ -7,19 +7,21 @@
 #include <stdlib.h>
 #include <string.h>
 
-_Static_assert(sizeof(float)==4 && sizeof(CicVkVertex)==24, "binary32 mesh layout");
+_Static_assert(sizeof(float)==4 && sizeof(CicVkVertex)==24 && sizeof(CicVkMaterialVertex)==44, "binary32 mesh layout");
 typedef struct { VkBuffer buffer; VkDeviceMemory memory; void *mapped; int coherent; } Buffer;
 typedef struct { VkImage image; VkDeviceMemory memory; VkImageView view; } Image;
 struct CicVkMesh {
     CicVkConfig cfg;
     CicVkDevice info;
     char error[CICVK_ERROR_SIZE];
-    int poisoned, uploaded, has_frame;
+    int poisoned, uploaded, has_frame, material, texture_uploaded;
+    uint32_t texture_width, texture_height;
     uint32_t index_count, queue_family, pixels;
     VkInstance instance; VkPhysicalDevice physical; VkDevice device; VkQueue queue;
     VkPhysicalDeviceMemoryProperties memory;
-    Buffer vertices, indices, rgba, depth;
-    Image color_image, depth_image;
+    Buffer vertices, indices, rgba, depth, texture_staging;
+    Image color_image, depth_image, texture_image;
+    VkSampler sampler; VkDescriptorSetLayout setlayout; VkDescriptorPool descriptors; VkDescriptorSet texture_set;
     VkShaderModule vs, fs;
     VkRenderPass render_pass; VkFramebuffer framebuffer;
     VkPipelineLayout layout; VkPipeline pipeline;
@@ -55,13 +57,18 @@ static int config_ok(const CicVkConfig *c,char *e){
         return errorf(e,"invalid dimensions, capacities, device, or feature selection");
     return 0;
 }
+static int texture_ok(uint32_t w,uint32_t h,char *e){
+    if(!w||!h||w>CICVK_MAX_DIMENSION||h>CICVK_MAX_DIMENSION)
+        return errorf(e,"invalid material texture dimensions");
+    return 0;
+}
 static int instance_new(VkInstance *out,char *e){
     VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,
         .pApplicationName="Cicada Vulkan mesh",.apiVersion=VK_API_VERSION_1_1};
     VkInstanceCreateInfo i={.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,.pApplicationInfo=&app};
     return vkresult(e,vkCreateInstance(&i,NULL,out),"vkCreateInstance");
 }
-static int inspect(VkPhysicalDevice p,uint32_t index,const CicVkConfig *c,CicVkDevice *info,
+static int inspect(VkPhysicalDevice p,uint32_t index,const CicVkConfig *c,uint32_t tw,uint32_t th,CicVkDevice *info,
                    uint32_t *family,char *e){
     VkPhysicalDeviceProperties prop;VkPhysicalDeviceFeatures feat;
     VkFormatProperties color,depth;VkPhysicalDeviceMemoryProperties memory;
@@ -83,7 +90,7 @@ static int inspect(VkPhysicalDevice p,uint32_t index,const CicVkConfig *c,CicVkD
         .type=kind(prop.deviceType),.hardware_class=hw,.shader_int64=feat.shaderInt64,.shader_float64=feat.shaderFloat64};
     snprintf(info->name,sizeof(info->name),"%s",prop.deviceName);
     VkPhysicalDeviceLimits *l=&prop.limits;
-    VkImageFormatProperties ci,di;
+    VkImageFormatProperties ci={0},di={0};
     VkResult cr=vkGetPhysicalDeviceImageFormatProperties(p,VK_FORMAT_R8G8B8A8_UNORM,VK_IMAGE_TYPE_2D,
         VK_IMAGE_TILING_OPTIMAL,VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT,0,&ci);
     VkResult dr=vkGetPhysicalDeviceImageFormatProperties(p,VK_FORMAT_D32_SFLOAT,VK_IMAGE_TYPE_2D,
@@ -95,23 +102,34 @@ static int inspect(VkPhysicalDevice p,uint32_t index,const CicVkConfig *c,CicVkD
         c->width<=l->maxFramebufferWidth && c->height<=l->maxFramebufferHeight &&
         c->width<=l->maxViewportDimensions[0] && c->height<=l->maxViewportDimensions[1] &&
         c->vertex_capacity<=l->maxDrawIndexedIndexValue &&
-        l->maxVertexInputBindings>=1 && l->maxVertexInputAttributes>=2 &&
-        l->maxVertexInputBindingStride>=sizeof(CicVkVertex) &&
-        l->maxVertexInputAttributeOffset>=offsetof(CicVkVertex,color) &&
+        l->maxVertexInputBindings>=1 && l->maxVertexInputAttributes>=(tw?4u:2u) &&
+        l->maxVertexInputBindingStride>=(tw?sizeof(CicVkMaterialVertex):sizeof(CicVkVertex)) &&
+        l->maxVertexInputAttributeOffset>=(tw?offsetof(CicVkMaterialVertex,normal):offsetof(CicVkVertex,color)) &&
         (color.optimalTilingFeatures&cf)==cf && (depth.optimalTilingFeatures&df)==df &&
         cr==VK_SUCCESS && dr==VK_SUCCESS && c->width<=ci.maxExtent.width && c->height<=ci.maxExtent.height &&
         c->width<=di.maxExtent.width && c->height<=di.maxExtent.height &&
         (ci.sampleCounts&VK_SAMPLE_COUNT_1_BIT) && (di.sampleCounts&VK_SAMPLE_COUNT_1_BIT);
+    if(tw){
+        VkImageFormatProperties ti={0};
+        VkResult tr=vkGetPhysicalDeviceImageFormatProperties(p,VK_FORMAT_R8G8B8A8_UNORM,VK_IMAGE_TYPE_2D,
+            VK_IMAGE_TILING_OPTIMAL,VK_IMAGE_USAGE_SAMPLED_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,0,&ti);
+        VkFormatFeatureFlags tf=VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_TRANSFER_DST_BIT;
+        info->eligible=info->eligible && tr==VK_SUCCESS && (color.optimalTilingFeatures&tf)==tf &&
+            tw<=ti.maxExtent.width && th<=ti.maxExtent.height && (ti.sampleCounts&VK_SAMPLE_COUNT_1_BIT) &&
+            l->maxBoundDescriptorSets>=1 && l->maxPerStageDescriptorSamplers>=1 &&
+            l->maxPerStageDescriptorSampledImages>=1 && l->maxDescriptorSetSamplers>=1 &&
+            l->maxDescriptorSetSampledImages>=1 && l->maxVertexOutputComponents>=8 && l->maxFragmentInputComponents>=8;
+    }
     return 0;
 }
-static int devices(VkInstance instance,const CicVkConfig *c,CicVkMesh *m,CicVkVisit visit,void *arg,char *e){
+static int devices(VkInstance instance,const CicVkConfig *c,uint32_t tw,uint32_t th,CicVkMesh *m,CicVkVisit visit,void *arg,char *e){
     uint32_t n=0;VkPhysicalDevice *ps=NULL;int score=-1;
     TRY(e,vkEnumeratePhysicalDevices(instance,&n,NULL));
     ps=calloc(n?n:1,sizeof(*ps));if(!ps){errorf(e,"out of memory enumerating adapters");goto fail;}
     if(n)TRY(e,vkEnumeratePhysicalDevices(instance,&n,ps));
     for(uint32_t i=0;i<n;i++){
-        uint32_t f;CicVkDevice info;
-        if(inspect(ps[i],i,c,&info,&f,e))goto fail;
+        uint32_t f=UINT32_MAX;CicVkDevice info={0};
+        if(inspect(ps[i],i,c,tw,th,&info,&f,e))goto fail;
         if(visit)visit(&info,arg);
         if(!m||!info.eligible||(!info.hardware_class&&!c->allow_software)||
            (c->device_index>=0&&(uint32_t)c->device_index!=i))continue;
@@ -128,7 +146,15 @@ int cicvk_list(const CicVkConfig *c,CicVkVisit visit,void *arg,char error[CICVK_
     VkInstance instance=VK_NULL_HANDLE;
     if(error)*error=0;
     if(config_ok(c,error)||instance_new(&instance,error))return -1;
-    int r=devices(instance,c,NULL,visit,arg,error);
+    int r=devices(instance,c,0,0,NULL,visit,arg,error);
+    vkDestroyInstance(instance,NULL);return r;
+}
+int cicvk_list_material(const CicVkMaterialConfig *c,CicVkVisit visit,void *arg,char error[CICVK_ERROR_SIZE]){
+    VkInstance instance=VK_NULL_HANDLE;
+    if(error)*error=0;
+    if(!c)return errorf(error,"missing material configuration");
+    if(config_ok(&c->mesh,error)||texture_ok(c->texture_width,c->texture_height,error)||instance_new(&instance,error))return -1;
+    int r=devices(instance,&c->mesh,c->texture_width,c->texture_height,NULL,visit,arg,error);
     vkDestroyInstance(instance,NULL);return r;
 }
 static int memtype(CicVkMesh *m,uint32_t bits,VkMemoryPropertyFlags required,int host){
@@ -162,10 +188,10 @@ static int visibility(CicVkMesh *m,Buffer *b,int upload){
     return vkresult(m->error,upload?vkFlushMappedMemoryRanges(m->device,1,&r):vkInvalidateMappedMemoryRanges(m->device,1,&r),
         upload?"vkFlushMappedMemoryRanges":"vkInvalidateMappedMemoryRanges");
 }
-static int image_new(CicVkMesh *m,Image *im,VkFormat format,VkImageUsageFlags usage,VkImageAspectFlags aspect){
+static int image_new(CicVkMesh *m,Image *im,VkFormat format,VkImageUsageFlags usage,VkImageAspectFlags aspect,uint32_t width,uint32_t height){
     VkImageCreateInfo ci={.sType=VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,.imageType=VK_IMAGE_TYPE_2D,.format=format,
-        .extent={m->cfg.width,m->cfg.height,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,
-        .tiling=VK_IMAGE_TILING_OPTIMAL,.usage=usage|VK_IMAGE_USAGE_TRANSFER_SRC_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
+        .extent={width,height,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,
+        .tiling=VK_IMAGE_TILING_OPTIMAL,.usage=usage,.sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
     MTRY(vkCreateImage(m->device,&ci,NULL,&im->image));
     VkMemoryRequirements mr;vkGetImageMemoryRequirements(m->device,im->image,&mr);
     int mt=memtype(m,mr.memoryTypeBits,0,0);
@@ -176,6 +202,28 @@ static int image_new(CicVkMesh *m,Image *im,VkFormat format,VkImageUsageFlags us
     VkImageViewCreateInfo vi={.sType=VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,.image=im->image,.viewType=VK_IMAGE_VIEW_TYPE_2D,
         .format=format,.subresourceRange={.aspectMask=aspect,.levelCount=1,.layerCount=1}};
     MTRY(vkCreateImageView(m->device,&vi,NULL,&im->view));
+    return 0;
+fail:return -1;
+}
+static int texture_new(CicVkMesh *m){
+    if(buffer_new(m,&m->texture_staging,(VkDeviceSize)m->texture_width*m->texture_height*4,VK_BUFFER_USAGE_TRANSFER_SRC_BIT)||
+       image_new(m,&m->texture_image,VK_FORMAT_R8G8B8A8_UNORM,VK_IMAGE_USAGE_SAMPLED_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,VK_IMAGE_ASPECT_COLOR_BIT,m->texture_width,m->texture_height))return -1;
+    VkSamplerCreateInfo si={.sType=VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,.magFilter=VK_FILTER_NEAREST,.minFilter=VK_FILTER_NEAREST,
+        .mipmapMode=VK_SAMPLER_MIPMAP_MODE_NEAREST,.addressModeU=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+        .addressModeV=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.addressModeW=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.maxLod=0};
+    MTRY(vkCreateSampler(m->device,&si,NULL,&m->sampler));
+    VkDescriptorSetLayoutBinding binding={.binding=0,.descriptorType=VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,.descriptorCount=1,.stageFlags=VK_SHADER_STAGE_FRAGMENT_BIT};
+    VkDescriptorSetLayoutCreateInfo sl={.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,.bindingCount=1,.pBindings=&binding};
+    MTRY(vkCreateDescriptorSetLayout(m->device,&sl,NULL,&m->setlayout));
+    VkDescriptorPoolSize ps={VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,1};
+    VkDescriptorPoolCreateInfo dp={.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,.maxSets=1,.poolSizeCount=1,.pPoolSizes=&ps};
+    MTRY(vkCreateDescriptorPool(m->device,&dp,NULL,&m->descriptors));
+    VkDescriptorSetAllocateInfo ds={.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO,.descriptorPool=m->descriptors,.descriptorSetCount=1,.pSetLayouts=&m->setlayout};
+    MTRY(vkAllocateDescriptorSets(m->device,&ds,&m->texture_set));
+    VkDescriptorImageInfo ii={.sampler=m->sampler,.imageView=m->texture_image.view,.imageLayout=VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+    VkWriteDescriptorSet wr={.sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,.dstSet=m->texture_set,.dstBinding=0,.descriptorCount=1,
+        .descriptorType=VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,.pImageInfo=&ii};
+    vkUpdateDescriptorSets(m->device,1,&wr,0,NULL);
     return 0;
 fail:return -1;
 }
@@ -208,17 +256,19 @@ static int pipeline_new(CicVkMesh *m,const uint32_t *vs,size_t vbytes,const uint
     VkFramebufferCreateInfo fi={.sType=VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO,.renderPass=m->render_pass,.attachmentCount=2,.pAttachments=views,
         .width=m->cfg.width,.height=m->cfg.height,.layers=1};
     MTRY(vkCreateFramebuffer(m->device,&fi,NULL,&m->framebuffer));
-    VkPipelineLayoutCreateInfo li={.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+    VkPipelineLayoutCreateInfo li={.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,.setLayoutCount=m->material?1u:0u,.pSetLayouts=m->material?&m->setlayout:NULL};
     MTRY(vkCreatePipelineLayout(m->device,&li,NULL,&m->layout));
     VkPipelineShaderStageCreateInfo shaders[2]={
         {.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,.stage=VK_SHADER_STAGE_VERTEX_BIT,.module=m->vs,.pName="main"},
         {.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,.stage=VK_SHADER_STAGE_FRAGMENT_BIT,.module=m->fs,.pName="main"}
     };
-    VkVertexInputBindingDescription binding={0,sizeof(CicVkVertex),VK_VERTEX_INPUT_RATE_VERTEX};
-    VkVertexInputAttributeDescription attrs[2]={{0,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(CicVkVertex,position)},
-        {1,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(CicVkVertex,color)}};
+    VkVertexInputBindingDescription binding={0,m->material?sizeof(CicVkMaterialVertex):sizeof(CicVkVertex),VK_VERTEX_INPUT_RATE_VERTEX};
+    VkVertexInputAttributeDescription attrs[4]={{0,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(CicVkVertex,position)},
+        {1,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(CicVkVertex,color)},
+        {2,0,VK_FORMAT_R32G32_SFLOAT,offsetof(CicVkMaterialVertex,uv)},
+        {3,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(CicVkMaterialVertex,normal)}};
     VkPipelineVertexInputStateCreateInfo vi={.sType=VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO,
-        .vertexBindingDescriptionCount=1,.pVertexBindingDescriptions=&binding,.vertexAttributeDescriptionCount=2,.pVertexAttributeDescriptions=attrs};
+        .vertexBindingDescriptionCount=1,.pVertexBindingDescriptions=&binding,.vertexAttributeDescriptionCount=m->material?4u:2u,.pVertexAttributeDescriptions=attrs};
     VkPipelineInputAssemblyStateCreateInfo ia={.sType=VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO,.topology=VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST};
     VkViewport v={.x=0,.y=(float)m->cfg.height,.width=(float)m->cfg.width,.height=-(float)m->cfg.height,.minDepth=0,.maxDepth=1};
     VkRect2D sc={{0,0},{m->cfg.width,m->cfg.height}};
@@ -244,12 +294,13 @@ static int setup(CicVkMesh *m,const uint32_t *vs,size_t vb,const uint32_t *fs,si
     MTRY(vkCreateDevice(m->physical,&d,NULL,&m->device));
     vkGetDeviceQueue(m->device,m->queue_family,0,&m->queue);
     vkGetPhysicalDeviceMemoryProperties(m->physical,&m->memory);
-    if(buffer_new(m,&m->vertices,(VkDeviceSize)(m->cfg.vertex_capacity?m->cfg.vertex_capacity:1)*sizeof(CicVkVertex),VK_BUFFER_USAGE_VERTEX_BUFFER_BIT)||
+    if(buffer_new(m,&m->vertices,(VkDeviceSize)(m->cfg.vertex_capacity?m->cfg.vertex_capacity:1)*(m->material?sizeof(CicVkMaterialVertex):sizeof(CicVkVertex)),VK_BUFFER_USAGE_VERTEX_BUFFER_BIT)||
        buffer_new(m,&m->indices,(VkDeviceSize)(m->cfg.index_capacity?m->cfg.index_capacity:1)*sizeof(uint32_t),VK_BUFFER_USAGE_INDEX_BUFFER_BIT)||
        buffer_new(m,&m->rgba,(VkDeviceSize)m->pixels*4,VK_BUFFER_USAGE_TRANSFER_DST_BIT)||
        buffer_new(m,&m->depth,(VkDeviceSize)m->pixels*4,VK_BUFFER_USAGE_TRANSFER_DST_BIT)||
-       image_new(m,&m->color_image,VK_FORMAT_R8G8B8A8_UNORM,VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT,VK_IMAGE_ASPECT_COLOR_BIT)||
-       image_new(m,&m->depth_image,VK_FORMAT_D32_SFLOAT,VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT,VK_IMAGE_ASPECT_DEPTH_BIT)||
+       image_new(m,&m->color_image,VK_FORMAT_R8G8B8A8_UNORM,VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT,VK_IMAGE_ASPECT_COLOR_BIT,m->cfg.width,m->cfg.height)||
+       image_new(m,&m->depth_image,VK_FORMAT_D32_SFLOAT,VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT,VK_IMAGE_ASPECT_DEPTH_BIT,m->cfg.width,m->cfg.height)||
+       (m->material&&texture_new(m))||
        pipeline_new(m,vs,vb,fs,fb))return -1;
     VkCommandPoolCreateInfo cp={.sType=VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,.flags=VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,.queueFamilyIndex=m->queue_family};
     MTRY(vkCreateCommandPool(m->device,&cp,NULL,&m->pool));
@@ -260,7 +311,7 @@ static int setup(CicVkMesh *m,const uint32_t *vs,size_t vb,const uint32_t *fs,si
     return 0;
 fail:return -1;
 }
-CicVkMesh *cicvk_create(const CicVkConfig *c,const uint32_t *vs,size_t vb,const uint32_t *fs,size_t fb,char error[CICVK_ERROR_SIZE]){
+static CicVkMesh *create(const CicVkConfig *c,uint32_t tw,uint32_t th,const uint32_t *vs,size_t vb,const uint32_t *fs,size_t fb,char error[CICVK_ERROR_SIZE]){
     if(error)*error=0;
     if(config_ok(c,error))return NULL;
     if(!vs||!fs||vb<20||fb<20||vb%4||fb%4||vb>16*1024*1024||fb>16*1024*1024||
@@ -268,11 +319,19 @@ CicVkMesh *cicvk_create(const CicVkConfig *c,const uint32_t *vs,size_t vb,const 
         errorf(error,"invalid SPIR-V header/size (trusted offline validation required)");return NULL;
     }
     CicVkMesh *m=calloc(1,sizeof(*m));if(!m){errorf(error,"out of memory");return NULL;}
-    m->cfg=*c;m->pixels=c->width*c->height;
-    if(instance_new(&m->instance,m->error)||devices(m->instance,c,m,NULL,NULL,m->error)||setup(m,vs,vb,fs,fb)){
+    m->cfg=*c;m->pixels=c->width*c->height;m->material=!!tw;m->texture_width=tw;m->texture_height=th;
+    if(instance_new(&m->instance,m->error)||devices(m->instance,c,tw,th,m,NULL,NULL,m->error)||setup(m,vs,vb,fs,fb)){
         errorf(error,"%s",m->error);cicvk_destroy(m);return NULL;
     }
     return m;
+}
+CicVkMesh *cicvk_create(const CicVkConfig *c,const uint32_t *vs,size_t vb,const uint32_t *fs,size_t fb,char error[CICVK_ERROR_SIZE]){
+    return create(c,0,0,vs,vb,fs,fb,error);
+}
+CicVkMesh *cicvk_create_material(const CicVkMaterialConfig *c,const uint32_t *vs,size_t vb,const uint32_t *fs,size_t fb,char error[CICVK_ERROR_SIZE]){
+    if(!c){errorf(error,"missing material configuration");return NULL;}
+    if(texture_ok(c->texture_width,c->texture_height,error))return NULL;
+    return create(&c->mesh,c->texture_width,c->texture_height,vs,vb,fs,fb,error);
 }
 const CicVkDevice *cicvk_device(const CicVkMesh *m){return m?&m->info:NULL;}
 const char *cicvk_error(const CicVkMesh *m){return m?m->error:"null context";}
@@ -281,31 +340,82 @@ static int ready(CicVkMesh *m){
     if(m->poisoned)return errorf(m->error,"context unusable after a Vulkan failure; destroy it");
     *m->error=0;return 0;
 }
-int cicvk_upload(CicVkMesh *m,const CicVkVertex *v,uint32_t n,const uint32_t *i,uint32_t count){
+static int validate_position_color(CicVkMesh *m,const float *p,const float *c){
+    for(int j=0;j<3;j++)if(!isfinite(p[j])||fabsf(p[j])>1e12f)return errorf(m->error,"invalid vertex position");
+    for(int j=0;j<3;j++)if(!isfinite(c[j])||c[j]<0||c[j]>1)return errorf(m->error,"invalid vertex color");
+    return 0;
+}
+static int upload(CicVkMesh *m,int material,const void *v,uint32_t n,const uint32_t *i,uint32_t count){
     if(ready(m))return -1;
+    if(m->material!=material)return errorf(m->error,"mesh vertex profile mismatch");
     if(n>m->cfg.vertex_capacity||count>m->cfg.index_capacity||count%3||
        (n&&!v)||(count&&!i)||(!n&&count))return errorf(m->error,"invalid mesh counts or input pointers");
-    /* Bounded values keep the builtin example and interpolation finite. They
-     * are general camera-space coordinates (including offscreen points). */
     for(uint32_t k=0;k<n;k++){
-        for(int j=0;j<3;j++)if(!isfinite(v[k].position[j])||fabsf(v[k].position[j])>1e12f)
-            return errorf(m->error,"invalid vertex position");
-        for(int j=0;j<3;j++)if(!isfinite(v[k].color[j])||v[k].color[j]<0||v[k].color[j]>1)
-            return errorf(m->error,"invalid vertex color");
+        if(material){
+            const CicVkMaterialVertex *a=(const CicVkMaterialVertex*)v+k;
+            if(validate_position_color(m,a->position,a->color))return -1;
+            for(int j=0;j<2;j++)if(!isfinite(a->uv[j])||fabsf(a->uv[j])>1e6f)return errorf(m->error,"invalid vertex UV");
+            for(int j=0;j<3;j++)if(!isfinite(a->normal[j])||fabsf(a->normal[j])>1)return errorf(m->error,"invalid vertex normal component");
+        }else{
+            const CicVkVertex *a=(const CicVkVertex*)v+k;
+            if(validate_position_color(m,a->position,a->color))return -1;
+        }
     }
     for(uint32_t k=0;k<count;k++)if(i[k]>=n)return errorf(m->error,"mesh index outside vertex range");
-    if(n)memcpy(m->vertices.mapped,v,(size_t)n*sizeof(*v));
+    if(n)memcpy(m->vertices.mapped,v,(size_t)n*(material?sizeof(CicVkMaterialVertex):sizeof(CicVkVertex)));
     if(count)memcpy(m->indices.mapped,i,(size_t)count*sizeof(*i));
     if(visibility(m,&m->vertices,1)||visibility(m,&m->indices,1)){m->poisoned=1;return -1;}
     m->index_count=count;m->uploaded=1;return 0;
 }
+int cicvk_upload(CicVkMesh *m,const CicVkVertex *v,uint32_t n,const uint32_t *i,uint32_t count){return upload(m,0,v,n,i,count);}
+int cicvk_upload_material(CicVkMesh *m,const CicVkMaterialVertex *v,uint32_t n,const uint32_t *i,uint32_t count){return upload(m,1,v,n,i,count);}
 static void barrier(CicVkMesh *m,VkPipelineStageFlags s,VkPipelineStageFlags d,VkAccessFlags sa,VkAccessFlags da){
     VkMemoryBarrier b={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=sa,.dstAccessMask=da};
     vkCmdPipelineBarrier(m->cmd,s,d,0,1,&b,0,NULL,0,NULL);
 }
-int cicvk_draw(CicVkMesh *m,uint32_t rgba){
+/* Texture uploads and frame submission share one synchronous queue/cmd/fence.
+ * The old layout is preserved after a valid upload; malformed input never
+ * changes texture or framebuffer. A Vulkan failure poisons the context. */
+int cicvk_upload_texture(CicVkMesh *m,const uint8_t *rgba,size_t bytes){
+    if(ready(m))return -1;
+    if(!m->material)return errorf(m->error,"texture upload requires material profile");
+    if(!rgba||bytes!=(size_t)m->texture_width*m->texture_height*4)return errorf(m->error,"texture byte length must match image");
+    memcpy(m->texture_staging.mapped,rgba,bytes);
+    if(visibility(m,&m->texture_staging,1))goto fail;
+    MTRY(vkResetCommandBuffer(m->cmd,0));MTRY(vkResetFences(m->device,1,&m->fence));
+    VkCommandBufferBeginInfo cb={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT};
+    MTRY(vkBeginCommandBuffer(m->cmd,&cb));
+    barrier(m,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT);
+    VkImageMemoryBarrier ib={.sType=VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+        .srcAccessMask=m->texture_uploaded?VK_ACCESS_SHADER_READ_BIT:0,.dstAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT,
+        .oldLayout=m->texture_uploaded?VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED,.newLayout=VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+        .srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.image=m->texture_image.image,
+        .subresourceRange={.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT,.levelCount=1,.layerCount=1}};
+    vkCmdPipelineBarrier(m->cmd,m->texture_uploaded?VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT:VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+        VK_PIPELINE_STAGE_TRANSFER_BIT,0,0,NULL,0,NULL,1,&ib);
+    VkBufferImageCopy cp={.imageSubresource={.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT,.layerCount=1},
+        .imageExtent={m->texture_width,m->texture_height,1}};
+    vkCmdCopyBufferToImage(m->cmd,m->texture_staging.buffer,m->texture_image.image,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,1,&cp);
+    ib.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT;ib.dstAccessMask=VK_ACCESS_SHADER_READ_BIT;
+    ib.oldLayout=VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;ib.newLayout=VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+    vkCmdPipelineBarrier(m->cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,0,0,NULL,0,NULL,1,&ib);
+    MTRY(vkEndCommandBuffer(m->cmd));
+    VkSubmitInfo si={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&m->cmd};
+    MTRY(vkQueueSubmit(m->queue,1,&si,m->fence));
+    MTRY(vkWaitForFences(m->device,1,&m->fence,VK_TRUE,UINT64_MAX));
+    m->texture_uploaded=1;return 0;
+fail:m->poisoned=1;return -1;
+}
+int cicvk_draw_ranges(CicVkMesh *m,uint32_t rgba,const CicVkDrawRange *ranges,uint32_t nr){
     if(ready(m))return -1;
     if(!m->uploaded)return errorf(m->error,"upload a mesh before drawing");
+    if(m->material&&!m->texture_uploaded)return errorf(m->error,"upload a texture before drawing");
+    if(nr>CICVK_MAX_DRAW_RANGES||(nr&&!ranges))return errorf(m->error,"invalid draw range count");
+    for(uint32_t j=0;j<nr;j++){
+        uint32_t first=ranges[j].first_index,k=ranges[j].index_count;
+        if(first%3||k%3||first>m->index_count||k>m->index_count-first)
+            return errorf(m->error,"draw range outside uploaded triangle list");
+    }
     m->has_frame=0;
     MTRY(vkResetCommandBuffer(m->cmd,0));MTRY(vkResetFences(m->device,1,&m->fence));
     VkCommandBufferBeginInfo cb={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT};
@@ -318,11 +428,13 @@ int cicvk_draw(CicVkMesh *m,uint32_t rgba){
     VkRenderPassBeginInfo rp={.sType=VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,.renderPass=m->render_pass,.framebuffer=m->framebuffer,
         .renderArea={{0,0},{m->cfg.width,m->cfg.height}},.clearValueCount=2,.pClearValues=clear};
     vkCmdBeginRenderPass(m->cmd,&rp,VK_SUBPASS_CONTENTS_INLINE);
-    if(m->index_count){
+    if(nr){
         VkDeviceSize offset=0;vkCmdBindPipeline(m->cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,m->pipeline);
         vkCmdBindVertexBuffers(m->cmd,0,1,&m->vertices.buffer,&offset);
         vkCmdBindIndexBuffer(m->cmd,m->indices.buffer,0,VK_INDEX_TYPE_UINT32);
-        vkCmdDrawIndexed(m->cmd,m->index_count,1,0,0,0);
+        if(m->material)vkCmdBindDescriptorSets(m->cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,m->layout,0,1,&m->texture_set,0,NULL);
+        for(uint32_t j=0;j<nr;j++)if(ranges[j].index_count)
+            vkCmdDrawIndexed(m->cmd,ranges[j].index_count,1,ranges[j].first_index,0,0);
     }
     vkCmdEndRenderPass(m->cmd);
     VkBufferImageCopy c={.imageSubresource={.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT,.layerCount=1},.imageExtent={m->cfg.width,m->cfg.height,1}};
@@ -336,6 +448,11 @@ int cicvk_draw(CicVkMesh *m,uint32_t rgba){
     MTRY(vkWaitForFences(m->device,1,&m->fence,VK_TRUE,UINT64_MAX));
     m->has_frame=1;return 0;
 fail:m->poisoned=1;return -1;
+}
+int cicvk_draw(CicVkMesh *m,uint32_t rgba){
+    if(!m)return -1;
+    CicVkDrawRange r={0,m->index_count};
+    return cicvk_draw_ranges(m,rgba,&r,1);
 }
 int cicvk_read(CicVkMesh *m,uint8_t *rgba,size_t rb,float *depth,size_t dc){
     if(ready(m))return -1;
@@ -365,13 +482,16 @@ void cicvk_destroy(CicVkMesh *m){
         if(m->pool)vkDestroyCommandPool(m->device,m->pool,NULL);
         if(m->pipeline)vkDestroyPipeline(m->device,m->pipeline,NULL);
         if(m->layout)vkDestroyPipelineLayout(m->device,m->layout,NULL);
+        if(m->descriptors)vkDestroyDescriptorPool(m->device,m->descriptors,NULL);
+        if(m->setlayout)vkDestroyDescriptorSetLayout(m->device,m->setlayout,NULL);
+        if(m->sampler)vkDestroySampler(m->device,m->sampler,NULL);
         if(m->framebuffer)vkDestroyFramebuffer(m->device,m->framebuffer,NULL);
         if(m->render_pass)vkDestroyRenderPass(m->device,m->render_pass,NULL);
         if(m->vs)vkDestroyShaderModule(m->device,m->vs,NULL);
         if(m->fs)vkDestroyShaderModule(m->device,m->fs,NULL);
-        image_destroy(m,&m->color_image);image_destroy(m,&m->depth_image);
+        image_destroy(m,&m->color_image);image_destroy(m,&m->depth_image);image_destroy(m,&m->texture_image);
         buffer_destroy(m,&m->vertices);buffer_destroy(m,&m->indices);
-        buffer_destroy(m,&m->rgba);buffer_destroy(m,&m->depth);
+        buffer_destroy(m,&m->rgba);buffer_destroy(m,&m->depth);buffer_destroy(m,&m->texture_staging);
         vkDestroyDevice(m->device,NULL);
     }
     if(m->instance)vkDestroyInstance(m->instance,NULL);
