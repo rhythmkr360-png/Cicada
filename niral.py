@@ -61,6 +61,10 @@ class Fn:
 
     # Original named parameter grouping, source-only.
     vector_args: tuple[str, ...] = field(default=(), compare=False, repr=False)
+    # Named-only internal vector result and its hygienically expanded source dependencies.
+    vector_ret: str = field(default='', compare=False, repr=False)
+    vector_inline_deps: tuple[int, ...] = field(default=(), compare=False, repr=False)
+    vector_inline_depth: int = field(default=0, compare=False, repr=False)
 
     @property
     def requires_checked(self):
@@ -371,7 +375,6 @@ class Parser:
                 ret='i'
                 self.shortcuts.add('default_i')
             else:ret = self.typ()
-        if ret in named_vectors.WIDTHS:self.fail("vector returns are not supported; return a scalar or explicit record of lanes")
         self.return_type=ret
         body_start = self.ts[self.i].start
         if self.accept('='):
@@ -722,6 +725,8 @@ class Checker:
                         raise Error('not all paths return a value')
                 else:
                     self.require(self.expr(f.body, env), f.ret)
+                if f.vector_ret and any(x.op=='decl' and agg.aggregate(x.typ) for x in walk(f.body)):
+                    raise Error('vector-return helpers do not support aggregate owners')
                 if f.managed:
                     declared={x.a[0]:x.typ for x in agg.walk(f.body) if x.op=='decl'}
                     if any(not agg.aggregate(declared.get(slot,'')) for slot in f.managed):
@@ -797,6 +802,8 @@ class Checker:
             callee = self.fs.get(a[0])
             if callee is None or callee.test or a[0] == 0:
                 raise Error(f'unknown or non-callable function @{a[0]}')
+            if callee.vector_ret:
+                raise Error(f'@{a[0]} is an internal named vector-return helper; use a scalar/explicit record wrapper across source units')
             if len(a[1]) != len(callee.args):
                 raise Error(f'@{a[0]} expects {len(callee.args)} argument(s)')
             for arg, want in zip(a[1], callee.args):
@@ -1384,15 +1391,18 @@ def walk(x):
                     yield from walk(b)
 
 def make_index(fs):
-    rows = {}
+    rows = {};runtime_calls={}
     for f in fs:
         nodes = list(walk(f.body))
+        runtime_calls[f.id]={fid for x in nodes if (fid:=callee_id(x)) is not None}
         rows[f.id] = {'id':f.id,'signature':sig(f),'test':f.test,'sha256':digest(f),
-                      'calls':sorted({fid for x in nodes if (fid:=callee_id(x)) is not None}),
+                      'calls':sorted(runtime_calls[f.id]|set(f.vector_inline_deps)),
                       'prints':any(x.op=='print' or x.op=='sys' and x.a[0] in (12,15) for x in nodes),
                       'runtime_ops':sorted({x.a[0] for x in nodes if x.op=='sys'}.union(*(agg.runtime_ops(x) for x in nodes))),
                       'allocates_literals':any(x.op=='bytes' for x in nodes),
                       'binary_bytes':len(encfn(f))}
+        if f.vector_ret:rows[f.id]['named_vector_result']=f.vector_ret
+        if f.vector_inline_deps:rows[f.id]['source_inlined_vectors']=list(f.vector_inline_deps)
         if f.generic:
             element, local_ids, source_hash = f.generic
             rows[f.id]['generic'] = {'element':element, 'local_ids':dict(local_ids), 'source_sha256':source_hash}
@@ -1409,9 +1419,9 @@ def make_index(fs):
     while changed:
         changed = False
         for row in rows.values():
-            if not row['may_print'] and any(rows[c]['may_print'] for c in row['calls']):
+            if not row['may_print'] and any(rows[c]['may_print'] for c in runtime_calls[row['id']]):
                 row['may_print'] = changed = True
-            if not row['may_use_runtime'] and any(rows[c]['may_use_runtime'] for c in row['calls']):
+            if not row['may_use_runtime'] and any(rows[c]['may_use_runtime'] for c in runtime_calls[row['id']]):
                 row['may_use_runtime'] = changed = True
     for row in rows.values():
         row['called_by'] = sorted(r['id'] for r in rows.values() if row['id'] in r['calls'])
@@ -1749,6 +1759,7 @@ def cli(language_name='Niral'):
         from graphics_shader import select_entry,compile_glsl,build_glsl_spirv,c_header
         selector=args.entry
         entry=project.select(selector.lstrip('@') if selector.startswith('@') and selector[1:].isdigit() else selector) if project else select_entry(fs,selector,Error)
+        if any(f.id==entry and f.vector_ret for f in fs):raise Error('GPU entry requires an explicit scalar/record boundary, not an internal vector helper')
         if Path(args.output).resolve() in inputs:raise Error('GPU graphics output must not overwrite input source')
         glsl=compile_glsl(fs,entry,args.stage,args.precision,Error,profile=args.profile)
         data=glsl.encode('utf-8') if args.format=='glsl' else build_glsl_spirv(glsl,args.stage,args.precision,Error,profile=args.profile)
@@ -1758,6 +1769,7 @@ def cli(language_name='Niral'):
         from image_shader import compile_glsl,build_glsl_spirv,c_header
         selector=args.entry
         entry=project.select(selector.lstrip('@') if selector.startswith('@') and selector[1:].isdigit() else selector) if project else select_entry(fs,selector,Error)
+        if any(f.id==entry and f.vector_ret for f in fs):raise Error('GPU entry requires an explicit scalar/record boundary, not an internal vector helper')
         if Path(args.output).resolve() in inputs:raise Error('GPU image output must not overwrite input source')
         glsl=compile_glsl(fs,entry,args.precision,args.scene_count,Error)
         data=glsl.encode('utf-8') if args.format=='glsl' else build_glsl_spirv(glsl,args.precision,Error)

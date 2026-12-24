@@ -38,7 +38,7 @@ def collect_edit_context(fs, rows, target, fmt, fmtfn, walk, runnable=False):
     caller_items = []
     for fid in direct:
         calls = [fmt(x) for x in walk(by_id[fid].body) if callee_id(x) == target]
-        caller_items.append({"id": fid, "signature": rows[fid]["signature"], "calls": calls})
+        caller_items.append({"id": fid, "signature": rows[fid]["signature"], "calls": calls, **({"source_inlined_vector": True} if target in by_id[fid].vector_inline_deps else {})})
 
     affected = [f.id for f in fs if f.test and f.id in toward]
     tests = [{"id": fid, "path": witness(fid)} for fid in affected]
@@ -61,7 +61,7 @@ def render_tiny(report, comments):
     lines = [f"# target @{report['target']} sha256 {report['target_sha256']}"]
     if report["mode"] == "compact":
         for row in report["direct_callers"]:
-            lines.append(f"# caller {row['signature']}: " + ", ".join(row["calls"]))
+            lines.append(f"# caller {row['signature']}: " + ", ".join(row["calls"])+(" [source-inlined vector helper; retrieve named caller]" if row.get("source_inlined_vector") else ""))
     elif report["direct_callers"]:
         lines.append("# caller bodies: " + ", ".join(row["signature"] for row in report["direct_callers"]))
     for test in report["affected_tests"]:

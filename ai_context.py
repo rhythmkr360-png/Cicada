@@ -126,7 +126,7 @@ class Context:
                             if summary:self.contracts[(name,lid)]=summary
                 for f in fs:
                     key=p.owners[f.id]
-                    calls={p.owners[dest] for x in nr.walk(f.body) if (dest:=callee_id(x)) is not None}
+                    calls={p.owners[dest] for x in nr.walk(f.body) if (dest:=callee_id(x)) is not None}|{p.owners[dest] for dest in f.vector_inline_deps}
                     self.add_function(key,f,calls)
         else:
             if len(files)!=1:raise self.error('--also requires project roots')
@@ -140,7 +140,7 @@ class Context:
             self.units['']=Unit('',0,path.name,path.name,data,src,{f.id:f for f in fs},{},{},())
             self.root_entries=[(path.name,('',),())]
             for f in fs:
-                self.add_function(('',f.id),f,{('',dest) for x in nr.walk(f.body) if (dest:=callee_id(x)) is not None})
+                self.add_function(('',f.id),f,{('',dest) for x in nr.walk(f.body) if (dest:=callee_id(x)) is not None}|{('',dest) for dest in f.vector_inline_deps})
         for key,children in self.calls.items():
             for child in children:
                 if child not in self.functions:raise self.error('unresolved context dependency '+self.label(child))
@@ -407,6 +407,7 @@ def shortcut_card(units):
     if 'vectors' in kinds:
         import named_vectors
         parts.append(named_vectors.CARD)
+        if 'vector_return' in kinds:parts.append(named_vectors.RETURN_CARD)
     if 'stream_map' in kinds:parts.append('Stream map: fresh typed result, one output per pair/block in order.')
     updates=aggregate_updates.card(kinds)
     if updates:parts.append(updates)

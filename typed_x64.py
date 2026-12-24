@@ -133,6 +133,9 @@ class TypedCompiler(Compiler):
         self.slice_cache=old
         self.free(nslots)
     def runtime_expr(self,x):
+        if getattr(self,'_fixed_buffer_region',None):
+            from fixed_buffer_regions import emit_access
+            if emit_access(self,x):return
         from buffer_ranges import emit_proved_buffer_access
         if x.op=='sys' and emit_proved_buffer_access(self,x):return
         if x.op!='sys' or not (self.slice_cache or self.eager_descriptors):
@@ -392,6 +395,9 @@ class TypedCompiler(Compiler):
         if op=='call':
             self.typed_call(a[0],a[1]);self.fmove(0,dst);return
         if op=='sys':
+            if getattr(self,'_fixed_buffer_region',None):
+                from fixed_buffer_regions import emit_float
+                if emit_float(self,x,dst):return
             self.runtime_expr(x);self.gtofp(0,dst);return
         if op=='cast':
             if a[1].typ=='d':self.fexpr(a[1],dst,reserved);return
@@ -520,9 +526,10 @@ class TypedCompiler(Compiler):
     def statements(self,stmts):
         from buffer_reads import emit_read_group
         from fresh_buffer_stores import emit as emit_fresh_stores
+        from fixed_buffer_regions import emit as emit_fixed_region
         i=0
         while i<len(stmts):
-            grouped=emit_fresh_stores(self,stmts,i) or emit_read_group(self,stmts,i)
+            grouped=emit_fresh_stores(self,stmts,i) or emit_read_group(self,stmts,i) or emit_fixed_region(self,stmts,i)
             if grouped:
                 i+=grouped
                 continue

@@ -1,0 +1,14 @@
+:names
+@1:advance(p:v3,goal:v3,k:d)r(ddd){
+ delta:=goal-p;turn:=cross(p,goal);
+ q:=p+(delta*k+turn*0.00017);
+ ^r(ddd)(q.x,q.y,q.z);
+}
+@0()i{
+ p:=v3(0.12,-0.37,0.81);goal:=v3(-0.55,0.22,0.43);sum:=v3(0.0);
+ for j in 60000{
+  k:=0.00031+0.00001*d(j%7);
+  using next:=advance(p,goal,k);p=v3(next[0],next[1],next[2]);sum=sum+p;
+ }
+ !p.x,p.y,p.z,sum.x,sum.y,sum.z;^0;
+}

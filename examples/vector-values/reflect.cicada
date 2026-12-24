@@ -1,0 +1,8 @@
+:names
+@1:reflect(dir:v3,normal:v3)v3=dir-2.0*dot(normal,dir)*normal
+@0(){
+ ray:=v3(1.0,-2.0,3.0);
+ out:=reflect(ray,v3(0.0,1.0,0.0));
+ !out.x,out.y,out.z;
+ ^0;
+}

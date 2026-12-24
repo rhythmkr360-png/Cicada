@@ -2,14 +2,21 @@
 
 No new wire opcodes or runtime ABI. Scalar source/packed files remain
 unchanged. Vector arguments flatten in declared order to scalar d lanes;
-vector returns are not yet a supported ABI.
+local vector-return helpers expand to scalar locals; their retained wire
+function is an ordinary explicit record boundary.
 """
 from dataclasses import dataclass,replace
 from copy import deepcopy
+import aggregate_types as agg
+import math
 
 WIDTHS={'v2':2,'v3':3,'v4':4}
 BUILTINS=frozenset((*WIDTHS,'dot','cross','length','normalize'))
-CARD='v2/v3/v4(d lanes or one d splat), .x/.y/.z/.w; local value copies, vector + - * / (same width; scale * and vector/scalar /), dot/cross/length/normalize, scalar-return vector params flatten; no vector return.'
+CARD='v2/v3/v4(d lanes or one d splat), .x/.y/.z/.w; value copies, vector + - * / (same width; scale * and vector/scalar /), dot/cross/length/normalize, vector params flatten.'
+RETURN_CARD='Local vN return helpers inline once, nonrecursive, no loop returns/managed locals. Named typed aggregate args read-only direct reads; exported wrapper scalar/record.'
+MAX_HELPER_NODES=8192
+MAX_INLINE_NODES=32768
+MAX_INLINE_DEPTH=16
 LEAF=('var','float','int','bool')
 
 
@@ -40,22 +47,69 @@ def walk(x):
     for c in children(x):yield from walk(c)
 
 
-def needs(f,sigs):
+def needs(f,sigs,rets):
     if any(t in WIDTHS for t in f.args) or f.ret in WIDTHS:return True
     return any(x.op in ('vector_builtin','vector_component','vector_set_component') or
                x.op=='decl' and x.a[1] in WIDTHS or
-               x.op=='call' and any(t in WIDTHS for t in sigs.get(x.a[0],()))
+               x.op=='call' and (rets.get(x.a[0]) in WIDTHS or any(t in WIDTHS for t in sigs.get(x.a[0],())))
                for x in walk(f.body))
 
 
 def lower(fs,error,n,max_id):
-    sigs=signatures(fs)
-    return [Lower(f,sigs,error,n,max_id).run() if needs(f,sigs) else f for f in fs]
+    sigs=signatures(fs);rets={f.id:f.ret for f in fs}
+    byid={f.id:f for f in fs};cache={};active=set()
+    if len(byid)!=len(fs):
+        seen=set()
+        for f in fs:
+            if f.id in seen:raise error(f'duplicate ID @{f.id}')
+            seen.add(f.id)
+    if any(t in WIDTHS for t in rets.values()):
+        # Iterative SCCs include residual scalar calls. A recursive scalar
+        # function remains legal, but no vector helper may participate in a
+        # recursive cycle, even one involving scalar functions.
+        from parallel_jobs import callee_id
+        graph={f.id:{d for x in walk(f.body) if (d:=callee_id(x)) in byid} for f in fs}
+        incoming={k:set() for k in graph}
+        for k,ds in graph.items():
+            for d in ds:incoming[d].add(k)
+        seen=set();order=[]
+        for k in graph:
+            if k in seen:continue
+            stack=[(k,False)]
+            while stack:
+                v,exit=stack.pop()
+                if exit:order.append(v);continue
+                if v in seen:continue
+                seen.add(v);stack.append((v,True))
+                stack.extend((d,False) for d in sorted(graph[v],reverse=True) if d not in seen)
+        seen.clear()
+        for k in reversed(order):
+            if k in seen:continue
+            comp=[];todo=[k];seen.add(k)
+            while todo:
+                v=todo.pop();comp.append(v)
+                for d in incoming[v]:
+                    if d not in seen:seen.add(d);todo.append(d)
+            if len(comp)>1 or k in graph[k]:
+                for v in comp:
+                    if rets[v] in WIDTHS:raise error(f'@{v}: recursive vector-return helpers are not supported')
+    def get(fid):
+        if fid in cache:return cache[fid]
+        if fid in active:raise error(f'@{fid}: recursive vector-return helpers are not supported')
+        if len(active)>MAX_INLINE_DEPTH:raise error(f'@{fid}: vector-return nesting budget exceeded')
+        f=byid[fid]
+        active.add(fid)
+        try:
+            value=Lower(f,sigs,rets,get,error,n,max_id).run() if needs(f,sigs,rets) else f
+            cache[fid]=value
+            return value
+        finally:active.remove(fid)
+    return [get(f.id) for f in fs]
 
 
 class Lower:
-    def __init__(self,f,sigs,error,n,max_id):
-        self.f,self.sigs,self.error,self.n,self.max_id=f,sigs,error,n,max_id
+    def __init__(self,f,sigs,rets,get,error,n,max_id):
+        self.f,self.sigs,self.rets,self.get,self.error,self.n,self.max_id=f,sigs,rets,get,error,n,max_id
         self.oldargs=sigs[f.id]
         self.arg_slots={};self.env={};self.flatargs=[]
         for slot,t in enumerate(self.oldargs):
@@ -71,6 +125,8 @@ class Lower:
         self.next=max(used,default=-1)+self.delta+1
         self.generated=0
         self.dslots={i for i,t in enumerate(self.flatargs) if t=='d'}
+        self.known=dict(enumerate(self.flatargs))
+        self.inline_deps=set();self.inline_nodes=0;self.inline_depth=0
 
     def fail(self,msg):raise self.error(f'@{self.f.id}: vector source: '+msg)
 
@@ -79,12 +135,31 @@ class Lower:
         if s<len(self.oldargs):self.fail('vector parameter used without its lanes')
         return s+self.delta
 
-    def temp(self,ty,value,prefix):
+    def fresh(self):
         if self.next>self.max_id or self.generated>=65536:
             self.fail('scalarized vector slot budget exceeded')
         slot=self.next;self.next+=1;self.generated+=1
+        return slot
+
+    def known_type(self,value):
+        op,a=value.op,value.a
+        if op=='var':return self.known.get(a[0],'')
+        if op=='call':return self.rets.get(a[0],'')
+        if op in ('array_new','record_new','cast'):return a[0]
+        if op=='float' or op=='sqrt':return 'd'
+        if op=='int' or op=='length':return 'i'
+        if op in ('bool','not','<','<=','>','>=','==','!=','&&','||'):return 'b'
+        if op=='element':
+            t=self.known_type(a[0])
+            if agg.array(t):return t.lower()
+            if agg.record(t) and a[1].op=='int' and 0<=a[1].a[0]<len(t)-3:return t[2+a[1].a[0]]
+        return ''
+
+    def temp(self,ty,value,prefix):
+        slot=self.fresh()
         prefix.append(self.n('decl',slot,ty,value))
         if ty=='d':self.dslots.add(slot)
+        if actual:=ty or self.known_type(value):self.known[slot]=actual
         return self.n('var',slot)
 
     def scalar(self,value,where):
@@ -162,6 +237,133 @@ class Lower:
         size=self.temp('d',size,prefix)
         return prefix,Vector(tuple(self.n('/',deepcopy(lane),deepcopy(size)) for lane in a.lanes),stable=False)
 
+    def record_value(self,v,where):
+        dims=WIDTHS[self.f.ret]
+        v=self.width(v,dims,where)
+        return self.n('record_new','r('+'d'*dims+')',v.lanes)
+
+    def inline_return(self,fid,args,prefix):
+        callee=self.get(fid)
+        self.inline_deps.add(fid);self.inline_deps.update(callee.vector_inline_deps)
+        self.inline_depth=max(self.inline_depth,1+callee.vector_inline_depth)
+        if self.inline_depth>MAX_INLINE_DEPTH:self.fail('vector-return nesting budget exceeded')
+        dims=WIDTHS[self.rets[fid]]
+        body=callee.body
+        nodes=list(walk(body))
+        if len(nodes)>MAX_HELPER_NODES:self.fail(f'vector-return helper @{fid} exceeds body size budget')
+        # Args are passed by value. A checked direct read-only aggregate loan
+        # aliases only the named slot, never declares a second owner.
+        mapping={}
+        if len(args)!=len(callee.args):self.fail(f'call @{fid} has wrong vector signature arity')
+        assigned={x.a[0] for x in nodes if x.op in ('decl','set')}
+        for j,(t,arg) in enumerate(zip(callee.args,args)):
+            if agg.aggregate(t):
+                if arg.op!='var' or self.known_type(arg)!=t:
+                    self.fail(f'call @{fid} aggregate argument needs a named local of type {t} (declare its type explicitly if needed)')
+                mapping[j]=arg.a[0]
+            else:
+                # An immutable, already-typed scalar local or literal is
+                # observed by value with no redundant temporary. Other
+                # arguments are eagerly bound exactly once in order.
+                valid_leaf=(arg.op=='var' or arg.op=='bool'
+                           or arg.op=='int' and -(1<<63)<=arg.a[0]<(1<<63)
+                           or arg.op=='float' and math.isfinite(arg.a[0]))
+                if j not in assigned and valid_leaf and self.known_type(arg)==t:
+                    if arg.op=='var':mapping[j]=arg.a[0]
+                    else:mapping[j]=arg
+                else:mapping[j]=self.temp(t,arg,prefix).a[0]
+        for old in sorted({x.a[0] for x in nodes if x.op in ('var','decl','set')}-set(mapping)):
+            mapping[old]=self.fresh()
+        def clone(x):
+            def cv(a):
+                if hasattr(a,'op'):return clone(a)
+                if isinstance(a,tuple):return tuple(cv(w) for w in a)
+                return a
+            if x.op=='var':
+                value=mapping[x.a[0]]
+                return self.n('var',value) if isinstance(value,int) else deepcopy(value)
+            a=tuple(cv(v) for v in x.a)
+            if x.op in ('decl','set'):a=(mapping[a[0]],*a[1:])
+            return self.n(x.op,*a)
+        def charge(k):
+            self.inline_nodes+=k
+            if self.inline_nodes>MAX_INLINE_NODES:self.fail('vector-return expansion budget exceeded')
+        charge(len(nodes))
+        x=clone(body)
+        if x.op!='block':
+            return self.materialize(x.a[1],prefix)
+        ss=x.a[0]
+        # Common single-final-return form needs no result initializers or
+        # branch flags. Fresh scalar slots preserve the result at all lanes.
+        if ss and ss[-1].op=='return' and not any(y.op=='return' for st in ss[:-1] for y in walk(st)):
+            prefix.extend(ss[:-1])
+            return self.materialize(ss[-1].a[0].a[1],prefix)
+
+        # General structured early returns, excluding returns from loops.
+        # Duplicate only continuing tails into the branch that can reach
+        # them; returned paths evaluate exactly their own result. The
+        # conservative finite expansion budget also bounds tail duplication.
+        result=self.materialize(tuple(self.n('float',0.0) for _ in range(dims)),prefix)
+        def block(stmts,tail,depth):
+            if depth>80:self.fail('vector-return control flow nesting budget exceeded')
+            out=[]
+            for i,st in enumerate(stmts):
+                if st.op=='return':
+                    vals=st.a[0].a[1]
+                    charge(sum(1 for v in vals for _ in walk(v))+dims)
+                    out.extend(self.n('set',d.a[0],deepcopy(v)) for d,v in zip(result.lanes,vals))
+                    return out
+                if any(y.op=='return' for y in walk(st)):
+                    rest=lambda: block(stmts[i+1:],tail,depth+1)
+                    if st.op=='if':
+                        cond,yes,no=st.a
+                        charge(3+sum(1 for _ in walk(cond)))
+                        out.append(self.n('if',deepcopy(cond),
+                            self.n('block',tuple(block(yes.a[0],rest,depth+1))),
+                            self.n('block',tuple(block(no.a[0],rest,depth+1)))))
+                    elif st.op=='block':
+                        charge(1)
+                        out.append(self.n('block',tuple(block(st.a[0],rest,depth+1))))
+                    else:self.fail('returns inside loops in vector helpers are not supported')
+                    return out
+                charge(sum(1 for _ in walk(st)));out.append(deepcopy(st))
+            out.extend(tail())
+            return out
+        def missing():self.fail(f'vector-return helper @{fid} must return a vector on every path')
+        prefix.append(self.n('block',tuple(block(ss,missing,0))))
+        return result
+
+    def validate_helper(self,f,body):
+        if f.id==0 or f.test:self.fail('vector returns are only supported for internal helpers')
+        if f.managed or f.rolling_loans:self.fail('vector-return helpers do not support managed locals or rolling loans')
+        borrows={i for i,t in enumerate(self.flatargs) if agg.aggregate(t)}
+        read=set()
+        def visit(x,parent=None,pos=None):
+            op,a=x.op,x.a
+            if op=='var' and a[0] in borrows:
+                if parent not in ('length','element') or pos!=0:
+                    self.fail('vector-return helper aggregate parameters support direct read-only access only')
+                read.add(a[0])
+            if op in ('set','decl') and a[0] in borrows:
+                self.fail('vector-return helper cannot rebind aggregate parameters')
+            if op in ('array_new','release','element_set') or op=='decl' and agg.aggregate(a[1]):
+                self.fail('vector-return helpers do not support aggregate owners or writes')
+            if op in ('length','element') and (a[0].op!='var' or a[0].a[0] not in borrows):
+                self.fail('vector-return helper aggregate reads require a borrowed parameter')
+            if op=='record_new' and parent not in (None,'return'):
+                self.fail('vector-return helpers do not support local record owners')
+            if op=='while' and any(y.op=='return' for y in walk(a[1])):
+                self.fail('returns inside loops in vector helpers are not supported')
+            for i,v in enumerate(a):
+                if hasattr(v,'op'):visit(v,op,i)
+                elif isinstance(v,tuple):
+                    for w in v:
+                        if hasattr(w,'op'):visit(w,op,i)
+        visit(body)
+        if read!=borrows:self.fail('every vector-return aggregate parameter must be used by a direct read')
+        if body.op=='block' and not returns(body):self.fail('vector-return helper must return a vector on every path')
+        if sum(1 for _ in walk(body))>MAX_HELPER_NODES:self.fail('vector-return helper exceeds body size budget')
+
     def expr(self,x,env):
         op,a=x.op,x.a
         if op=='var':
@@ -207,15 +409,19 @@ class Lower:
         if op in ('call','sys','import_call','record_new'):
             args=a[-1];p,vs=self.ordered(args,env)
             sig=self.sigs.get(a[0],()) if op=='call' else ()
+            vector_return=op=='call' and self.rets.get(a[0]) in WIDTHS
             vector_sig=any(t in WIDTHS for t in sig)
-            if vector_sig:
+            if vector_sig or vector_return:
                 if len(vs)!=len(sig):self.fail(f'call @{a[0]} has wrong vector signature arity')
                 flat=[]
-                for t,v in zip(sig,vs):
+                for t,v,raw in zip(sig,vs,args):
+                    if vector_return and agg.aggregate(t) and raw.op!='var':
+                        self.fail(f'call @{a[0]} aggregate argument needs a named local of type {t}')
                     if t in WIDTHS:flat.extend(self.width(v,WIDTHS[t],f'call @{a[0]} argument').lanes)
                     else:flat.append(self.scalar(v,f'call @{a[0]} scalar argument'))
                 vs=flat
             else:vs=[self.scalar(v,'ordinary call or record field') for v in vs]
+            if vector_return:return p,self.inline_return(a[0],vs,p)
             return p,self.n(op,*a[:-1],tuple(vs))
         # All other ordinary expression shapes have scalar/aggregate
         # operands. Transform them without changing their evaluation order.
@@ -244,6 +450,7 @@ class Lower:
             actual=self.slot(slot)
             if ty=='d' or not ty and (v.op=='float' or v.op=='cast' and v.a[0]=='d' or v.op=='var' and v.a[0] in self.dslots):
                 self.dslots.add(actual)
+            if kind:=ty or self.known_type(v):self.known[actual]=kind
             return p+[self.n('decl',actual,ty,v)]
         if op=='set':
             slot,expr=a;p,v=self.expr(expr,env)
@@ -288,22 +495,29 @@ class Lower:
             return p+[self.n(op,*(self.scalar(v,'array/record assignment') for v in vs))]
         if op in ('return','print','callstmt'):
             p,v=self.expr(a[0],env)
+            if op=='return' and self.f.ret in WIDTHS:return p+[self.n('return',self.record_value(v,'return'))]
             return p+[self.n(op,self.scalar(v,op))]
         self.fail('unsupported statement '+op)
 
     def run(self):
         f=self.f
-        if f.ret in WIDTHS:self.fail('vector returns are not supported; return a scalar or explicit record of lanes')
-        if f.body.op=='foreign':self.fail('vector parameters are not supported in foreign ABI declarations')
+        vector_ret=f.ret if f.ret in WIDTHS else ''
+        if f.body.op=='foreign':self.fail('vector parameters and returns are not supported in foreign ABI declarations')
+        if vector_ret and (f.managed or f.rolling_loans):
+            self.fail('vector-return helpers do not support managed locals or rolling loans')
         if f.body.op=='block':body=self.block(f.body,self.env)
         else:
-            p,v=self.expr(f.body,self.env);v=self.scalar(v,'return')
+            p,v=self.expr(f.body,self.env)
+            v=self.record_value(v,'return') if vector_ret else self.scalar(v,'return')
             body=self.n('block',tuple(p+[self.n('return',v)])) if p else v
+        if vector_ret:self.validate_helper(f,body)
+        ret='r('+'d'*WIDTHS[vector_ret]+')' if vector_ret else f.ret
         args=tuple(self.flatargs) if any(len(t)!=1 or t in 'IBD' for t in self.flatargs) else ''.join(self.flatargs)
-        return replace(f,args=args,body=body,vector_args=self.oldargs if self.delta else (),
+        return replace(f,args=args,ret=ret,body=body,vector_args=self.oldargs if self.delta else (),
+                       vector_ret=vector_ret,vector_inline_deps=tuple(sorted(self.inline_deps)),vector_inline_depth=self.inline_depth,
                        managed=tuple(self.slot(s) for s in f.managed),
                        rolling_loans=tuple(tuple(self.slot(s) for s in p) for p in f.rolling_loans),
-                       shortcuts=tuple(sorted(set(f.shortcuts)|{'vectors'})))
+                       shortcuts=tuple(sorted(set(f.shortcuts)|{'vectors'}|({'vector_return'} if vector_ret or self.inline_deps else set()))))
 
 
 def returns(x):

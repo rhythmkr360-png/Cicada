@@ -140,6 +140,8 @@ class Project:
                 self.integer(lid, LOCAL_MAX, f'{name}.{label} export ID')
                 if lid not in local or local[lid].test or global_id(ns,lid) == 0:
                     self.fail(f'{name}.{label}: export must name a defined, callable local function')
+                if local[lid].vector_ret:
+                    self.fail(f'{name}.{label}: internal named vector-return helper cannot be exported; use a scalar or explicit record wrapper')
                 fid=global_id(ns,lid)
                 self.names[name+'.'+label] = fid
                 self.public.setdefault(fid,[]).append(label)
@@ -291,7 +293,7 @@ class Project:
                     return nr.n('sys',x.a[0],(nr.n('int',resolve(args[0].a[0])),*operand(args[1:])))
                 return nr.n(x.op,*(operand(p) for p in x.a))
             for lid,f in sorted(u.fs.items()):
-                linked.append(replace(f,id=global_id(u.ns,lid),body=transform(f.body)))
+                linked.append(replace(f,id=global_id(u.ns,lid),body=transform(f.body),vector_inline_deps=tuple(resolve(v) for v in f.vector_inline_deps)))
         if not check:return linked
         try:
             nr.Checker(linked).check(ownership)

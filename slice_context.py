@@ -46,7 +46,7 @@ def effects(ctx):
 def effect_record(ctx,key,e):
     f=ctx.functions[key];writers,prints,argc=e
     return {'writer_args':[j for j in range(len(f.args)) if (key,j) in writers],
-            'print':key in prints,'argc':key in argc,'owned_result':agg.aggregate(f.ret)}
+            'print':key in prints,'argc':key in argc,'owned_result':agg.aggregate(f.ret) and not f.vector_ret}
 
 
 def call_sites(ctx,key,targets):
@@ -88,6 +88,8 @@ def call_sites(ctx,key,targets):
     if f.body.op=='block':block(f.body)
     else:put('return',f.body)
     if seen!=expected:raise ctx.error('slice has unsupported call-use forms; retrieve --mode focused')
+    for fid in sorted(ids.intersection(f.vector_inline_deps)):
+        rows.append({'use':'source-inline','expression':ctx.label(linked[fid])+' (retrieve named caller body)','type':ctx.functions[linked[fid]].vector_ret,'slots':[]})
     return rows
 
 
@@ -103,7 +105,7 @@ def describe(ctx,targets,bodies,apis,affected):
         f=ctx.units[k[0]].fs[k[1]]
         alias=(f.named[0]+('.'+f.named[1] if f.named[1] else '')) if f.named and f.named[0] else ''
         summaries.append({'id':ctx.label(k),'alias':alias,'file':ctx.units[k[0]].file,
-                          'signature':{'args':list(f.args),'return':f.ret},'effects':effect_record(ctx,k,e),
+                          'signature':{'args':list((f.vector_args or f.args) if f.vector_ret else f.args),'return':f.vector_ret or f.ret},'effects':effect_record(ctx,k,e),
                           'toward':ctx.labels(ctx.calls[k]&(affected|targets)),
                           'direct_sites':call_sites(ctx,k,targets)})
     return {'summaries':summaries,

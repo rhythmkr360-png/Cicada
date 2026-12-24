@@ -51,7 +51,7 @@ python3 cicada.py --help
 
 - **AI-aware source and tooling.** Stable function IDs, named aliases, compact syntax, scoped declarations, contextual retrieval, exact snapshot-bound patches and explicit fallback help a tool work on a smaller part of a program. These reduce some measured source or context sizes; actual model success and token billing are different metrics.
 - **Native code.** The optimizing compiler writes x86-64 machine-code bytes directly into Linux ELF64 or Windows PE32+ files. Checked runtime operations, scalar arithmetic, register scheduling, vectorized loops and CPU parallel paths have exact differential tests. The optional C backend is a reference, not the default execution engine.
-- **Reusable language foundations.** [Typed arrays and records](docs/typed-aggregates.md), opt-in [checked ownership](docs/checked-ownership.md), [generic functions](docs/generic-functions.md), [local modules and pinned packages](docs/local-packages.md), and a [standard library](docs/stdlib-v02.md) are implemented and tested. [Allocation-free vector values](docs/vector-values.md) provide concise geometry arithmetic and flattened scalar-return parameters.
+- **Reusable language foundations.** [Typed arrays and records](docs/typed-aggregates.md), opt-in [checked ownership](docs/checked-ownership.md), [generic functions](docs/generic-functions.md), [local modules and pinned packages](docs/local-packages.md), and a [standard library](docs/stdlib-v02.md) are implemented and tested. [Allocation-free vector values](docs/vector-values.md) provide concise geometry arithmetic, flattened parameters and bounded local vector-return helpers.
 - **Native self-hosting subset.** The [Stage 1 compiler](docs/self-host-v07.md), itself written in Cicada, can rebuild its shipped Linux executable byte-for-byte from source and packed AST. The full optimizing compiler still runs in Python; Stage 1 is not yet a replacement for all frontend features.
 - **Experimental browser target.** The [WebAssembly backend](docs/wasm.md) emits checked scalar Wasm and a restricted Canvas 2D interface. It does not translate Cicada into JavaScript.
 
@@ -120,7 +120,7 @@ An exact general constant-division optimization also cut an independent 587,776-
 - [Full audit sources, methodology, timings and checks](docs/bounded-reciprocals.md)
 - [Standalone public reproduction instructions](docs/benchmark-repro.md)
 - [3D benchmarks](docs/benchmark-3d.md), [CPU neural inference](docs/independent-dot-rows.md), [training step](docs/checked-array-streams.md), [Vulkan kernels](docs/vulkan-kernels.md)
-- [Native floating-point register allocation](docs/extra-fp-registers.md) · [Persistent SSE2 local lanes](docs/local-lane-simd.md) · [Private floating-point ABI repair](docs/private-fp-preservation.md) · [Proved fresh-buffer initialization](docs/fresh-buffer-stores.md)
+- [Native floating-point register allocation](docs/extra-fp-registers.md) · [Persistent SSE2 local lanes](docs/local-lane-simd.md) · [Private floating-point ABI repair](docs/private-fp-preservation.md) · [Proved fresh-buffer initialization](docs/fresh-buffer-stores.md) · [Guarded fixed-buffer regions](docs/fixed-buffer-regions.md) · [Local vector-return helpers](docs/vector-return-helpers.md)
 - [Historical development overview](docs/development-history.md)
 
 ## Maturity and limitations

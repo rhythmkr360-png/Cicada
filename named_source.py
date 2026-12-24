@@ -63,10 +63,17 @@ def patch_source(original, source, expr, definition, expect, parser, error):
         if prev.id in ids:
             if (not next_.named or prev.named[:2]!=next_.named[:2]
                 or prev.test!=next_.test or prev.script!=next_.script or prev.args!=next_.args or prev.ret!=next_.ret
-                or prev.generic[:2]!=next_.generic[:2] or prev.vector_args!=next_.vector_args):
+                or prev.generic[:2]!=next_.generic[:2] or prev.vector_args!=next_.vector_args or prev.vector_ret!=next_.vector_ret):
                 raise error('named patch must preserve IDs, aliases, variants and signatures')
         elif prev!=next_ or prev.named!=next_.named:
-            raise error('named replacement changed a different declaration')
+            # Named vector helpers are expanded before checking/packing. An
+            # unchanged caller declaration may acquire a different derived
+            # tree when a helper in its original/new dependency set changes.
+            if (prev.named!=next_.named or not set(ids).intersection(
+                    set(prev.vector_inline_deps)|set(next_.vector_inline_deps))
+                    or (prev.args,prev.ret,prev.vector_args,prev.vector_ret,prev.test,prev.script,prev.generic[:2])
+                    !=(next_.args,next_.ret,next_.vector_args,next_.vector_ret,next_.test,next_.script,next_.generic[:2])):
+                raise error('named replacement changed a different declaration')
     return result,ids,before,newgroup[0].named[2]
 
 

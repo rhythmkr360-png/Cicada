@@ -1,0 +1,834 @@
+{
+  "baseline": "07de1350cc5617516778fe378d64102d3b3c24de",
+  "candidate_options": [],
+  "compiler_sha256": {
+    "fixed_buffer_regions.py": "bb26f0ccece66d33a98d08c557a7ebb318557e9bb9ca845377142bc0d5d58ed3",
+    "fresh_buffer_stores.py": "a47983e613400048a7ca68c8387a8fe5feeb5d7bb5db3a33d9e922440554aa5d",
+    "native_x64.py": "2b7d75f6f33990113cc816f6d1626e2b2fc99581fd6f724cc69ce5fb77e0c3bc",
+    "niral.py": "cfa370958592df48c8ca2f3c2e97ec3a2665b9f151f3256668f94479c533efe0",
+    "runtime_x64.py": "d3f2bc04ac61a642c9dc344984c44163d3246a93905d5a3dac788740a1ff3c8c",
+    "typed_x64.py": "cb37856519c57e6835a76f214010740edf38d7dca005e3a43cc8fcab8687a6ca"
+  },
+  "cpp_version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "integrated_verification": {
+    "baseline": "07de1350cc5617516778fe378d64102d3b3c24de",
+    "candidate_options": [],
+    "compiler_sha256": {
+      "fixed_buffer_regions.py": "bb26f0ccece66d33a98d08c557a7ebb318557e9bb9ca845377142bc0d5d58ed3",
+      "fresh_buffer_stores.py": "a47983e613400048a7ca68c8387a8fe5feeb5d7bb5db3a33d9e922440554aa5d",
+      "native_x64.py": "2b7d75f6f33990113cc816f6d1626e2b2fc99581fd6f724cc69ce5fb77e0c3bc",
+      "niral.py": "d120e9f00ad27cdf2e0fc90d7a3615d99ff2016c31ace62af8c55b604b1b8b74",
+      "runtime_x64.py": "d3f2bc04ac61a642c9dc344984c44163d3246a93905d5a3dac788740a1ff3c8c",
+      "typed_x64.py": "cb37856519c57e6835a76f214010740edf38d7dca005e3a43cc8fcab8687a6ca"
+    },
+    "cpp_version": "g++ (Debian 14.2.0-19) 14.2.0",
+    "note": "Compiled elapsed time includes process startup/handle runtime. C++ record code uses real calloc/free but not Cicada checked handle table.",
+    "workloads": {
+      "records": {
+        "binary_bytes": {
+          "candidate": 8792,
+          "cpp": 16184,
+          "parent": 8792
+        },
+        "binary_sha256": {
+          "candidate": "dcd9dd8c10427dff4943286d243676ef7a84efad0489de3289206584e68513c4",
+          "cpp": "b4c329f70694e889a441a37135887c4d6726839a4b8898d3ba1f594c4e2f2175",
+          "parent": "f7aa6f0a9e8cdd7c460b93a42b02c9392c00a7042e8c476d1d59b14639982a92"
+        },
+        "counts": {
+          "fixed_buffer_region_accesses": 4,
+          "fixed_buffer_region_nodes": 24,
+          "fixed_buffer_regions": 1
+        },
+        "cpp_sha256": "dad727d6538af937b674a52639d9578325d01f23f26fec3d75ce2a7a2d22b51a",
+        "exact_output": "51428\n4064185.25\n1285570.5\n26228142870\n1542822858\n",
+        "executable_segment_bytes": {
+          "candidate": 6840,
+          "cpp": 785,
+          "parent": 6616
+        },
+        "source_sha256": "c634988d2761b723d5aa5f68026fa8689b5ca85b9342914b20e9a053d783b294",
+        "timings": []
+      },
+      "room": {
+        "binary_bytes": {
+          "candidate": 21080,
+          "cpp": 32992,
+          "parent": 21080
+        },
+        "binary_sha256": {
+          "candidate": "7283f9a837a46793a2e43340933eb82b1071eb5cb3fdc1bf18f89786d91fb10b",
+          "cpp": "867dec2098eb0cd3253f38741fb2cd527421c61a2f839d7b8fbdb167a4ed67c7",
+          "parent": "b297144684db95afafda169ea171e5d035b829f703be0e25838936f952a514d6"
+        },
+        "counts": {
+          "fixed_buffer_region_accesses": 25,
+          "fixed_buffer_region_nodes": 270,
+          "fixed_buffer_regions": 3
+        },
+        "cpp_sha256": "44e34163765534ceb972c0093678d264b44e650e792b471c0352b2c9c815b611",
+        "exact_output": "814910394356\n",
+        "executable_segment_bytes": {
+          "candidate": 18520,
+          "cpp": 18765,
+          "parent": 17336
+        },
+        "pixels": 64000,
+        "rgb_sha256": "0d8ee8959a90218447b444f4054398211a5adadd7a62944106f1992ec6a31d87",
+        "source_sha256": "a2b0548ae64ed19b5054ee7c0b8fc4374b2ef25c4c32bbce454162dd6da87387",
+        "timings": []
+      }
+    }
+  },
+  "note": "Compiled elapsed time includes process startup/handle runtime. C++ record code uses real calloc/free but not Cicada checked handle table.",
+  "workloads": {
+    "records": {
+      "binary_bytes": {
+        "candidate": 8792,
+        "cpp": 16184,
+        "parent": 8792
+      },
+      "binary_sha256": {
+        "candidate": "dcd9dd8c10427dff4943286d243676ef7a84efad0489de3289206584e68513c4",
+        "cpp": "b4c329f70694e889a441a37135887c4d6726839a4b8898d3ba1f594c4e2f2175",
+        "parent": "f7aa6f0a9e8cdd7c460b93a42b02c9392c00a7042e8c476d1d59b14639982a92"
+      },
+      "counts": {
+        "fixed_buffer_region_accesses": 4,
+        "fixed_buffer_region_nodes": 24,
+        "fixed_buffer_regions": 1
+      },
+      "cpp_sha256": "dad727d6538af937b674a52639d9578325d01f23f26fec3d75ce2a7a2d22b51a",
+      "exact_output": "51428\n4064185.25\n1285570.5\n26228142870\n1542822858\n",
+      "executable_segment_bytes": {
+        "candidate": 6840,
+        "cpp": 785,
+        "parent": 6616
+      },
+      "source_sha256": "c634988d2761b723d5aa5f68026fa8689b5ca85b9342914b20e9a053d783b294",
+      "timings": [
+        {
+          "candidate_wins": 18,
+          "cpu": 5,
+          "median_ms": {
+            "candidate": 3.2645324999999996,
+            "cpp": 2.552741,
+            "parent": 3.4018295
+          },
+          "paired_parent_over_candidate": 1.0184972458641708,
+          "rounds": 32,
+          "rows_ms": [
+            {
+              "candidate": 3.280879,
+              "cpp": 2.417717,
+              "parent": 3.106634
+            },
+            {
+              "candidate": 3.058571,
+              "cpp": 2.517196,
+              "parent": 3.201117
+            },
+            {
+              "candidate": 3.846339,
+              "cpp": 2.541511,
+              "parent": 3.143192
+            },
+            {
+              "candidate": 3.146345,
+              "cpp": 2.386209,
+              "parent": 4.190344
+            },
+            {
+              "candidate": 2.944644,
+              "cpp": 2.388309,
+              "parent": 3.098292
+            },
+            {
+              "candidate": 3.213818,
+              "cpp": 2.227402,
+              "parent": 3.509525
+            },
+            {
+              "candidate": 3.319173,
+              "cpp": 2.341532,
+              "parent": 3.20861
+            },
+            {
+              "candidate": 3.27065,
+              "cpp": 2.359326,
+              "parent": 3.226915
+            },
+            {
+              "candidate": 3.007784,
+              "cpp": 2.343152,
+              "parent": 5.263956
+            },
+            {
+              "candidate": 6.735684,
+              "cpp": 2.690131,
+              "parent": 5.558599
+            },
+            {
+              "candidate": 4.312977,
+              "cpp": 2.706844,
+              "parent": 3.452177
+            },
+            {
+              "candidate": 3.258415,
+              "cpp": 2.590573,
+              "parent": 4.014061
+            },
+            {
+              "candidate": 13.884111,
+              "cpp": 3.962642,
+              "parent": 3.397461
+            },
+            {
+              "candidate": 5.467847,
+              "cpp": 3.106085,
+              "parent": 3.401014
+            },
+            {
+              "candidate": 3.201799,
+              "cpp": 2.831673,
+              "parent": 3.252546
+            },
+            {
+              "candidate": 4.085413,
+              "cpp": 2.708936,
+              "parent": 3.662734
+            },
+            {
+              "candidate": 3.246176,
+              "cpp": 2.650281,
+              "parent": 3.145571
+            },
+            {
+              "candidate": 3.042613,
+              "cpp": 2.542999,
+              "parent": 3.166821
+            },
+            {
+              "candidate": 3.19524,
+              "cpp": 2.53194,
+              "parent": 3.467277
+            },
+            {
+              "candidate": 3.082092,
+              "cpp": 2.5897,
+              "parent": 3.369917
+            },
+            {
+              "candidate": 3.206427,
+              "cpp": 2.562483,
+              "parent": 3.457076
+            },
+            {
+              "candidate": 3.114721,
+              "cpp": 2.396237,
+              "parent": 3.454394
+            },
+            {
+              "candidate": 3.439873,
+              "cpp": 3.275404,
+              "parent": 3.486943
+            },
+            {
+              "candidate": 3.138792,
+              "cpp": 2.399164,
+              "parent": 3.210207
+            },
+            {
+              "candidate": 3.392102,
+              "cpp": 2.412856,
+              "parent": 3.275079
+            },
+            {
+              "candidate": 3.42143,
+              "cpp": 2.599273,
+              "parent": 5.908294
+            },
+            {
+              "candidate": 3.256651,
+              "cpp": 13.159161,
+              "parent": 3.512172
+            },
+            {
+              "candidate": 3.162174,
+              "cpp": 2.511635,
+              "parent": 3.256139
+            },
+            {
+              "candidate": 3.37744,
+              "cpp": 2.953195,
+              "parent": 3.250343
+            },
+            {
+              "candidate": 17.939574,
+              "cpp": 2.639644,
+              "parent": 3.620531
+            },
+            {
+              "candidate": 3.33233,
+              "cpp": 2.621393,
+              "parent": 3.402792
+            },
+            {
+              "candidate": 3.417482,
+              "cpp": 2.294157,
+              "parent": 3.402645
+            }
+          ]
+        },
+        {
+          "candidate_wins": 23,
+          "cpu": 8,
+          "median_ms": {
+            "candidate": 3.0931420000000003,
+            "cpp": 2.392117,
+            "parent": 3.1703520000000003
+          },
+          "paired_parent_over_candidate": 1.0337019619327952,
+          "rounds": 32,
+          "rows_ms": [
+            {
+              "candidate": 3.03087,
+              "cpp": 2.216462,
+              "parent": 3.135195
+            },
+            {
+              "candidate": 2.968075,
+              "cpp": 2.624973,
+              "parent": 3.104611
+            },
+            {
+              "candidate": 3.177104,
+              "cpp": 2.441785,
+              "parent": 3.516279
+            },
+            {
+              "candidate": 2.913148,
+              "cpp": 2.348203,
+              "parent": 3.525628
+            },
+            {
+              "candidate": 2.883616,
+              "cpp": 2.541295,
+              "parent": 3.292117
+            },
+            {
+              "candidate": 3.083181,
+              "cpp": 2.70353,
+              "parent": 3.174856
+            },
+            {
+              "candidate": 2.88619,
+              "cpp": 2.508019,
+              "parent": 3.53283
+            },
+            {
+              "candidate": 3.762574,
+              "cpp": 2.326321,
+              "parent": 3.478854
+            },
+            {
+              "candidate": 3.26351,
+              "cpp": 2.245624,
+              "parent": 3.453953
+            },
+            {
+              "candidate": 2.963667,
+              "cpp": 2.64452,
+              "parent": 3.165848
+            },
+            {
+              "candidate": 3.133575,
+              "cpp": 2.403942,
+              "parent": 3.060502
+            },
+            {
+              "candidate": 3.105875,
+              "cpp": 2.4034,
+              "parent": 3.120101
+            },
+            {
+              "candidate": 3.064831,
+              "cpp": 2.445057,
+              "parent": 3.16397
+            },
+            {
+              "candidate": 3.309801,
+              "cpp": 2.45938,
+              "parent": 3.009379
+            },
+            {
+              "candidate": 3.110347,
+              "cpp": 2.379871,
+              "parent": 3.135569
+            },
+            {
+              "candidate": 3.211632,
+              "cpp": 2.852654,
+              "parent": 3.419323
+            },
+            {
+              "candidate": 5.023536,
+              "cpp": 2.835171,
+              "parent": 3.180082
+            },
+            {
+              "candidate": 2.949217,
+              "cpp": 2.379823,
+              "parent": 3.451403
+            },
+            {
+              "candidate": 3.029193,
+              "cpp": 2.750198,
+              "parent": 3.479293
+            },
+            {
+              "candidate": 3.032352,
+              "cpp": 2.196149,
+              "parent": 3.530998
+            },
+            {
+              "candidate": 3.320973,
+              "cpp": 2.282184,
+              "parent": 3.245044
+            },
+            {
+              "candidate": 3.177272,
+              "cpp": 2.224828,
+              "parent": 2.9542
+            },
+            {
+              "candidate": 2.913269,
+              "cpp": 2.454085,
+              "parent": 2.970843
+            },
+            {
+              "candidate": 3.162154,
+              "cpp": 2.249009,
+              "parent": 3.091362
+            },
+            {
+              "candidate": 3.052496,
+              "cpp": 2.251645,
+              "parent": 3.131932
+            },
+            {
+              "candidate": 3.252142,
+              "cpp": 2.318002,
+              "parent": 3.141033
+            },
+            {
+              "candidate": 2.793725,
+              "cpp": 2.174047,
+              "parent": 2.997223
+            },
+            {
+              "candidate": 3.514347,
+              "cpp": 2.325225,
+              "parent": 3.273387
+            },
+            {
+              "candidate": 3.040798,
+              "cpp": 2.712944,
+              "parent": 3.153906
+            },
+            {
+              "candidate": 3.112901,
+              "cpp": 2.538465,
+              "parent": 3.459642
+            },
+            {
+              "candidate": 3.103103,
+              "cpp": 2.380834,
+              "parent": 3.205453
+            },
+            {
+              "candidate": 2.876054,
+              "cpp": 2.163516,
+              "parent": 3.138832
+            }
+          ]
+        }
+      ]
+    },
+    "room": {
+      "binary_bytes": {
+        "candidate": 21080,
+        "cpp": 32992,
+        "parent": 21080
+      },
+      "binary_sha256": {
+        "candidate": "7283f9a837a46793a2e43340933eb82b1071eb5cb3fdc1bf18f89786d91fb10b",
+        "cpp": "867dec2098eb0cd3253f38741fb2cd527421c61a2f839d7b8fbdb167a4ed67c7",
+        "parent": "b297144684db95afafda169ea171e5d035b829f703be0e25838936f952a514d6"
+      },
+      "counts": {
+        "fixed_buffer_region_accesses": 25,
+        "fixed_buffer_region_nodes": 270,
+        "fixed_buffer_regions": 3
+      },
+      "cpp_sha256": "44e34163765534ceb972c0093678d264b44e650e792b471c0352b2c9c815b611",
+      "exact_output": "814910394356\n",
+      "executable_segment_bytes": {
+        "candidate": 18520,
+        "cpp": 18765,
+        "parent": 17336
+      },
+      "pixels": 64000,
+      "rgb_sha256": "0d8ee8959a90218447b444f4054398211a5adadd7a62944106f1992ec6a31d87",
+      "source_sha256": "a2b0548ae64ed19b5054ee7c0b8fc4374b2ef25c4c32bbce454162dd6da87387",
+      "timings": [
+        {
+          "candidate_wins": 20,
+          "cpu": 5,
+          "median_ms": {
+            "candidate": 27.1149195,
+            "cpp": 22.558401500000002,
+            "parent": 27.55719
+          },
+          "paired_parent_over_candidate": 1.0091163070387952,
+          "rounds": 32,
+          "rows_ms": [
+            {
+              "candidate": 27.610252,
+              "cpp": 22.001695,
+              "parent": 27.852702
+            },
+            {
+              "candidate": 29.49653,
+              "cpp": 23.382037,
+              "parent": 26.690379
+            },
+            {
+              "candidate": 26.028149,
+              "cpp": 22.208808,
+              "parent": 26.649541
+            },
+            {
+              "candidate": 26.635106,
+              "cpp": 22.528828,
+              "parent": 25.929771
+            },
+            {
+              "candidate": 26.171532,
+              "cpp": 22.164626,
+              "parent": 27.085781
+            },
+            {
+              "candidate": 27.02989,
+              "cpp": 22.226866,
+              "parent": 30.28354
+            },
+            {
+              "candidate": 26.93242,
+              "cpp": 21.858095,
+              "parent": 26.483022
+            },
+            {
+              "candidate": 27.316952,
+              "cpp": 23.530305,
+              "parent": 27.468055
+            },
+            {
+              "candidate": 26.987025,
+              "cpp": 22.226123,
+              "parent": 28.103885
+            },
+            {
+              "candidate": 27.614213,
+              "cpp": 23.653421,
+              "parent": 26.836381
+            },
+            {
+              "candidate": 27.799625,
+              "cpp": 22.772264,
+              "parent": 27.917021
+            },
+            {
+              "candidate": 27.199949,
+              "cpp": 23.705111,
+              "parent": 28.384395
+            },
+            {
+              "candidate": 28.157799,
+              "cpp": 22.081164,
+              "parent": 26.667967
+            },
+            {
+              "candidate": 27.322592,
+              "cpp": 21.641089,
+              "parent": 27.580754
+            },
+            {
+              "candidate": 26.46042,
+              "cpp": 21.937718,
+              "parent": 26.692847
+            },
+            {
+              "candidate": 26.599006,
+              "cpp": 22.334662,
+              "parent": 28.235413
+            },
+            {
+              "candidate": 26.670561,
+              "cpp": 22.280812,
+              "parent": 26.553527
+            },
+            {
+              "candidate": 26.268631,
+              "cpp": 21.766546,
+              "parent": 27.533626
+            },
+            {
+              "candidate": 38.017626,
+              "cpp": 26.259611,
+              "parent": 28.090607
+            },
+            {
+              "candidate": 26.656981,
+              "cpp": 23.217309,
+              "parent": 27.013028
+            },
+            {
+              "candidate": 27.324519,
+              "cpp": 23.789028,
+              "parent": 27.313092
+            },
+            {
+              "candidate": 26.938808,
+              "cpp": 22.084884,
+              "parent": 28.836368
+            },
+            {
+              "candidate": 26.942242,
+              "cpp": 22.186707,
+              "parent": 27.370382
+            },
+            {
+              "candidate": 27.535912,
+              "cpp": 24.390411,
+              "parent": 27.118607
+            },
+            {
+              "candidate": 26.82376,
+              "cpp": 22.597504,
+              "parent": 28.146142
+            },
+            {
+              "candidate": 26.576836,
+              "cpp": 22.778705,
+              "parent": 29.449887
+            },
+            {
+              "candidate": 31.068002,
+              "cpp": 24.507053,
+              "parent": 27.352128
+            },
+            {
+              "candidate": 27.814794,
+              "cpp": 31.952341,
+              "parent": 29.138283
+            },
+            {
+              "candidate": 27.865183,
+              "cpp": 22.298504,
+              "parent": 27.733053
+            },
+            {
+              "candidate": 27.325709,
+              "cpp": 22.587975,
+              "parent": 28.71162
+            },
+            {
+              "candidate": 30.197812,
+              "cpp": 22.901089,
+              "parent": 27.952542
+            },
+            {
+              "candidate": 26.301965,
+              "cpp": 23.163439,
+              "parent": 28.711368
+            }
+          ]
+        },
+        {
+          "candidate_wins": 21,
+          "cpu": 8,
+          "median_ms": {
+            "candidate": 26.806427499999998,
+            "cpp": 22.3674205,
+            "parent": 27.199178500000002
+          },
+          "paired_parent_over_candidate": 1.0139392709664192,
+          "rounds": 32,
+          "rows_ms": [
+            {
+              "candidate": 26.092041,
+              "cpp": 23.355565,
+              "parent": 27.607719
+            },
+            {
+              "candidate": 26.297913,
+              "cpp": 21.993908,
+              "parent": 26.040753
+            },
+            {
+              "candidate": 26.704323,
+              "cpp": 22.281253,
+              "parent": 26.752844
+            },
+            {
+              "candidate": 27.132607,
+              "cpp": 22.758875,
+              "parent": 27.382359
+            },
+            {
+              "candidate": 25.853856,
+              "cpp": 22.221636,
+              "parent": 27.236745
+            },
+            {
+              "candidate": 25.872219,
+              "cpp": 22.060689,
+              "parent": 27.222445
+            },
+            {
+              "candidate": 27.438005,
+              "cpp": 22.485837,
+              "parent": 28.077033
+            },
+            {
+              "candidate": 26.79317,
+              "cpp": 23.561553,
+              "parent": 27.281949
+            },
+            {
+              "candidate": 25.935842,
+              "cpp": 22.11551,
+              "parent": 26.943234
+            },
+            {
+              "candidate": 29.756203,
+              "cpp": 23.133537,
+              "parent": 34.70407
+            },
+            {
+              "candidate": 26.26067,
+              "cpp": 21.843815,
+              "parent": 26.606774
+            },
+            {
+              "candidate": 26.957489,
+              "cpp": 22.085098,
+              "parent": 26.907008
+            },
+            {
+              "candidate": 26.716329,
+              "cpp": 22.780976,
+              "parent": 26.415746
+            },
+            {
+              "candidate": 26.320493,
+              "cpp": 21.764979,
+              "parent": 27.707104
+            },
+            {
+              "candidate": 26.855169,
+              "cpp": 21.583996,
+              "parent": 26.777767
+            },
+            {
+              "candidate": 26.216899,
+              "cpp": 22.653728,
+              "parent": 27.175912
+            },
+            {
+              "candidate": 26.819685,
+              "cpp": 23.019451,
+              "parent": 26.273253
+            },
+            {
+              "candidate": 27.186095,
+              "cpp": 21.5574,
+              "parent": 26.780322
+            },
+            {
+              "candidate": 26.205531,
+              "cpp": 22.748134,
+              "parent": 26.576288
+            },
+            {
+              "candidate": 27.904052,
+              "cpp": 21.865302,
+              "parent": 27.030404
+            },
+            {
+              "candidate": 26.931288,
+              "cpp": 21.899402,
+              "parent": 27.301068
+            },
+            {
+              "candidate": 26.504733,
+              "cpp": 22.137056,
+              "parent": 26.76992
+            },
+            {
+              "candidate": 26.900163,
+              "cpp": 23.552462,
+              "parent": 28.062541
+            },
+            {
+              "candidate": 27.327098,
+              "cpp": 22.609642,
+              "parent": 26.228318
+            },
+            {
+              "candidate": 26.430021,
+              "cpp": 22.295649,
+              "parent": 26.877266
+            },
+            {
+              "candidate": 27.514159,
+              "cpp": 21.668577,
+              "parent": 27.363505
+            },
+            {
+              "candidate": 29.92535,
+              "cpp": 23.126262,
+              "parent": 31.578079
+            },
+            {
+              "candidate": 30.512093,
+              "cpp": 22.784593,
+              "parent": 29.968365
+            },
+            {
+              "candidate": 28.805936,
+              "cpp": 22.157007,
+              "parent": 28.051308
+            },
+            {
+              "candidate": 26.49718,
+              "cpp": 23.498264,
+              "parent": 27.996413
+            },
+            {
+              "candidate": 26.822378,
+              "cpp": 22.439192,
+              "parent": 27.597495
+            },
+            {
+              "candidate": 26.222644,
+              "cpp": 23.058957,
+              "parent": 26.689327
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

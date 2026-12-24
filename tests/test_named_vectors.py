@@ -99,7 +99,7 @@ class NamedVectors(unittest.TestCase):
             ('@1()d{v:v2=v3(1.0);^v.x;}','requires v2'),
             ('@1(v:v2)d=v.x @2()d=@1(v3(1.0))','requires v2'),
             ('@1(v:v2)d=v.x @2()d=@1(1.0,2.0)','wrong vector signature'),
-            ('@1(v:v2)v2=v','vector returns are not supported'),
+            ('@1(v:v2)v3=v','requires v3'),
             ('@1(v:v2)d=extern("libm.so.6","sqrt")','foreign ABI'),
             ('@1()d{using v:=v3(1.0);^v.x;}','do not use using'),
             ('@1()d=v3(1.0)','needs a scalar'),

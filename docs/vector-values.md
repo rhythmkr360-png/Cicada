@@ -3,8 +3,10 @@
 The named-source frontend supports fixed binary64 vectors for geometry,
 lighting and numerical code. Star Thought lowers them to ordinary scalar
 local values and parameters before checking, packing and optimization.
-There is no hidden heap allocation, array handle, runtime vector library,
-or new packed opcode for these operations.
+Local vector operations and internal named vector-helper calls do not
+implicitly allocate arrays or records. There is no runtime vector library
+or new packed opcode. The ordinary retained record boundary for an
+internal vector helper is explained below.
 
 ```text
 :names
@@ -72,13 +74,82 @@ Generic specialization and named source patching retain exact vector
 parameter grouping: a patch cannot silently replace a vector parameter
 with unrelated scalar arguments.
 
-Vector return signatures, vector arrays, dynamic lane indexing,
-swizzles, vector equality, and vector foreign declarations are not yet
-supported. Use explicit components or an ordinary record at a needed
-aggregate return boundary. That record follows the existing allocation
-and ownership rules; only local vector values and flattened parameters
-are allocation-free. This is a checked source-language value facility,
-not yet a hardware SIMD type or general register-vector ABI.
+## Internal vector-return helpers
+
+A named-source helper may return `v2`, `v3` or `v4`. The compiler
+expands each same-module named or numeric call into fresh scalar locals:
+all arguments evaluate once, left to right, then the selected function
+body runs once and its returned lanes are evaluated in order. No
+implicitly allocated record, per-lane recomputation or hidden output
+buffer is used along that call path. Calling with a vector parameter
+passes its value; assigning a parameter cannot change the caller's local.
+
+```text
+:names
+@1:reflect(dir:v3,normal:v3)v3=dir-2.0*dot(normal,dir)*normal
+@0(){
+ ray:=v3(1.0,-2.0,3.0);
+ out:=reflect(ray,v3(0.0,1.0,0.0));
+ !out.x,out.y,out.z;
+ ^0;
+}
+```
+
+Expression bodies, scalar locals, ordinary loops, local vector
+assignments, nested helper calls and structured early returns outside
+loops are supported. Each return must have the declared vector width;
+all paths must return. The compiler rejects a recursive call cycle
+through a vector helper, including cycles involving scalar functions,
+and rejects returns inside its loops, managed local owners and rolling
+loans. Bounded expansion rejects helpers above 8,192 lowered AST nodes,
+more than 32,768 expansion nodes in a caller, or more than 16 nested
+vector-helper expansions; it does not silently fall back to allocation.
+
+A helper can read a typed borrowed array or record directly (e.g.
+`@2:rgb(scene:D)v3=v3(scene[0],scene[1],scene[2])`). Supply a named
+local of the same type, declaring its type if inference cannot establish
+it. The helper may read a parameter with indexing or `l(param)`, but
+cannot rebind, release, write or pass it to an ordinary function. Every
+aggregate parameter must have at least one direct read in the expanded
+body. Nested vector helpers with the same read-only restriction can be
+expanded. The checker sees those original-position reads, including
+bounds, dead-owner and rolling-loan checks. Local aggregate owners are
+not supported in the helper; ordinary scalar calls can still have
+their own explicit effects. A scalar argument may be evaluated before
+these reads, including a preceding call that updates the array.
+
+This is a **local source feature**, not a new public multi-register ABI.
+The helper retains its original numeric function ID, flattened
+parameters and an ordinary `r(dd...)` return definition in the packed
+AST for inspection, stable symbol identity and unpack/repack. Its
+same-module source calls have already been expanded, so that retained
+definition is not invoked by those calls; the executable may still
+contain unused record/runtime code. Named project exports and direct
+calls from a separate source file to such a helper are rejected. Use a
+scalar or explicit record wrapper for a public/imported or GPU-stage
+interface. If deliberately calling the retained numeric function from
+a packed library, its displayed ordinary record return allocates and
+must be owned/released under existing record rules. No existing
+record semantics or binary tags have changed. The scalar-only Wasm
+backend cannot yet accept the retained record definition.
+
+Source edit-context tracks the original helper and the declarations
+whose expanded bodies depend on it. A guarded edit can update these
+derived trees without rewriting their source text; a patch cannot
+change a helper's vector shape into an ordinary record signature.
+Packed inspection shows the actual flattened record ABI, not the
+source-only vector metadata.
+
+Vector arrays, dynamic indexing, swizzles, vector equality, vector
+foreign declarations and cross-module vector returns are not supported.
+Local vector values may benefit from the compiler's normal scalar and
+SIMD optimizations; the syntax itself does not imply a particular
+hardware register layout.
+
+See [vector-return helper benchmarks](../benchmarks/vector-return-helpers/)
+for the measured room and numerical recurrence comparisons. These are
+workload-specific full program measurements, not a general C++ speed
+or AI-token billing guarantee.
 
 Native and reference C backends receive the exact same scalarized AST.
 The f32 and f64 GPU image/graphics profiles can compile the same
@@ -90,6 +161,7 @@ arithmetic, rather than silently changing native precision.
 
 ```sh
 python3 -m unittest discover -s tests -p test_named_vectors.py -v
+python3 -m unittest discover -s tests -p test_vector_returns.py -v
 ```
 
 These checks exercise legacy callable names and packed identity, no
@@ -98,3 +170,12 @@ generics, copy/alias/evaluation order, splats, lazy conditions, native
 O0/O3 and reference C, diagnostic failures, guarded source patches,
 linked flattened ABI, and actual validated f32/f64 image shader
 source/packed parity when the Vulkan shader tools are installed.
+
+Vector-return checks also cover single-evaluation argument order,
+nested helpers, structured returns, zero/multiple iterations,
+component selection, lazy boolean and loop conditions, record-free
+local call paths, borrowed input reads after side-effectful argument
+evaluation, bounds/ownership failures, recursive and oversized
+expansion rejection, generic helpers, guarded edits and dependency
+retrieval, project wrapper exports, intentional packed record ABI,
+and scalarized f32/f64 image SPIR-V equality when tools are present.
