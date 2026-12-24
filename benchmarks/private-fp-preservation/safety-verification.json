@@ -1,0 +1,98 @@
+{
+  "baseline": "8b16243c5c6e2ac72011404d9799a014af83b22e",
+  "candidate_options": [],
+  "compiler_sha256": {
+    "native_x64.py": "c8a6f358efa7057816d7b6649fd2c68c094eb5dd771be9c87a5ff7097bfc10bd",
+    "niral.py": "2402203362c8acb335ee529566bbd3e00dd6e83733bff0a97665578ee1563d96",
+    "private_fp_preservation.py": "28dd958f3bb210df8aa9dd282fa073ae39ae06d872e604beb89adb57c1c41ad3",
+    "typed_x64.py": "a79eb6d68ea5a57a10ad46065908fb9685911ae9162bb7f6594859b12cc081cf"
+  },
+  "integrated_verification": {
+    "baseline": "8b16243c5c6e2ac72011404d9799a014af83b22e",
+    "candidate_options": [],
+    "compiler_sha256": {
+      "native_x64.py": "2b7d75f6f33990113cc816f6d1626e2b2fc99581fd6f724cc69ce5fb77e0c3bc",
+      "niral.py": "cfa370958592df48c8ca2f3c2e97ec3a2665b9f151f3256668f94479c533efe0",
+      "private_fp_preservation.py": "28dd958f3bb210df8aa9dd282fa073ae39ae06d872e604beb89adb57c1c41ad3",
+      "typed_x64.py": "00b6072d6b93dc718910dc14c7fb82eb18d7f432267ee280af6a8022355c50be"
+    },
+    "room": {
+      "binaries_sha256": {
+        "cpp": "867dec2098eb0cd3253f38741fb2cd527421c61a2f839d7b8fbdb167a4ed67c7",
+        "parent": "16d517e3539b5f3094b748563572d529ef53b1d2c31b6d2c4f977252af85a60e",
+        "safety": "16d517e3539b5f3094b748563572d529ef53b1d2c31b6d2c4f977252af85a60e"
+      },
+      "checksum": 814910394356,
+      "pixels": 64000,
+      "rgb_sha256": "0d8ee8959a90218447b444f4054398211a5adadd7a62944106f1992ec6a31d87",
+      "safety_equals_parent": true,
+      "source_sha256": "a2b0548ae64ed19b5054ee7c0b8fc4374b2ef25c4c32bbce454162dd6da87387"
+    },
+    "status": "safety_only",
+    "training": {
+      "batch": 128,
+      "binaries_sha256": {
+        "cpp": "4c2b5cb3ec12edc78affe1ed1ee404f2055504cec1a4902bf35f021af380ee3e",
+        "parent": "637c578f28cbb0890545f6e8cf3576234100597f9b98e024499a8329ece6cefb",
+        "safety": "637c578f28cbb0890545f6e8cf3576234100597f9b98e024499a8329ece6cefb"
+      },
+      "input_sha256": [
+        "2035efc3eb2890c299747167d406ca2a1e76d4d7faa0945b04adb20643aadb87",
+        "e30dbf9f5eaf9d5843967462422b266d5f0dbc3dc2257438b307c4a0013c37ef",
+        "035345b2de97c53d2ef0dff605d265699969ff44edcb6dc1a2f4eb280ddd3ac7"
+      ],
+      "loss_history": [
+        0.3654537246480487,
+        0.3649151817938751,
+        0.364387104083542,
+        0.3638692254776859
+      ],
+      "output_sha256": [
+        "0a55dfc365787f2916a1ce2593858d7cf154cb8711dec04ad19aa01b816c76f9",
+        "fa8eb1ed70503b524d1a6c996ce8214665d43eb186e7ee48993c9e9b4bae8866",
+        "0f46c2baf88ab97c1f0d0ca6cc48183638c429613d51aa90ccf9c4b02bea652b",
+        "bb90d9f642784add2903102879b97f1c3cf5172061ad6d1866c644453aac83d9"
+      ],
+      "safety_equals_parent": true
+    }
+  },
+  "room": {
+    "binaries_sha256": {
+      "cpp": "867dec2098eb0cd3253f38741fb2cd527421c61a2f839d7b8fbdb167a4ed67c7",
+      "parent": "16d517e3539b5f3094b748563572d529ef53b1d2c31b6d2c4f977252af85a60e",
+      "safety": "16d517e3539b5f3094b748563572d529ef53b1d2c31b6d2c4f977252af85a60e"
+    },
+    "checksum": 814910394356,
+    "pixels": 64000,
+    "rgb_sha256": "0d8ee8959a90218447b444f4054398211a5adadd7a62944106f1992ec6a31d87",
+    "safety_equals_parent": true,
+    "source_sha256": "a2b0548ae64ed19b5054ee7c0b8fc4374b2ef25c4c32bbce454162dd6da87387"
+  },
+  "status": "safety_only",
+  "training": {
+    "batch": 32,
+    "binaries_sha256": {
+      "cpp": "4c2b5cb3ec12edc78affe1ed1ee404f2055504cec1a4902bf35f021af380ee3e",
+      "parent": "637c578f28cbb0890545f6e8cf3576234100597f9b98e024499a8329ece6cefb",
+      "safety": "637c578f28cbb0890545f6e8cf3576234100597f9b98e024499a8329ece6cefb"
+    },
+    "input_sha256": [
+      "52eaa41907e4c39ba3daf71712575bf900826b7dc6de9710dc7c07038049ec22",
+      "2eab1a1fb151961cc1c56a7cf5a664dd86de5d51f11dfd5a7318d3683b584b6d",
+      "035345b2de97c53d2ef0dff605d265699969ff44edcb6dc1a2f4eb280ddd3ac7"
+    ],
+    "loss_history": [
+      0.3651059983934033,
+      0.36399086657687046,
+      0.3628933988590554,
+      0.3618131464613752
+    ],
+    "output_sha256": [
+      "872dfb2b6cc3886b040920d28ebf1aa266542603cf61cf3e5be51b1b6aaa672d",
+      "65a7974f381b034a74dced8a030df1ff41bfdfdf4f561acb60c01435e2f61600",
+      "d10bc4b06036b3d315f313e518d93847ce6933b78618d7fe9f93219f2590fb38",
+      "937e06421c64fcc686fa4c50662eae0eae6ea1c7edc754361772e7868a9ca56a"
+    ],
+    "safety_equals_parent": true
+  }
+}

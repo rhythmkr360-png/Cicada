@@ -28,6 +28,7 @@ class TypedCompiler(Compiler):
         super().__init__(*a,**kw)
         self.fp_regs={};self.fp_saved=[];self.fp_constants={}
         self.fp_scratch=FP_ARG_REGS
+        self.private_fp_prepared=None;self.private_fp_plan=None
         self.fnmap={f.id:f for f in self.fs}
         self.current_ret='i';self.current_types={};self.inline_returns=[]
         self.slice_cache={}
@@ -58,6 +59,9 @@ class TypedCompiler(Compiler):
                 todo.append(caller)
         return self.fnmap.keys()-unsafe
     def loop(self,cond,body):
+        if self.opt=='3' and self.local_lane_simd and self.fp_scratch==FP_ARG_REGS and not getattr(self,'_skip_local_lane_simd',False):
+            from local_lane_simd import emit as emit_local_lanes
+            if emit_local_lanes(self,cond,body):return
         if self.fp_scratch==FP_ARG_REGS and getattr(cond,'_packed_reduction_trip',None) and not getattr(self,'_skip_packed_reductions',False):
             from packed_reductions import emit
             if emit(self,cond,body):return
@@ -220,12 +224,17 @@ class TypedCompiler(Compiler):
         if slot in self.fp_regs:self.fmove(reg,self.fp_regs[slot])
         elif slot in self.registers:self.fbits(reg,self.registers[slot])
         else:self.fsave(self.slots[slot],reg)
-    def enter(self,slots,hot=(),constants=(),fhot=(),extra_fp=0):
+    def enter(self,slots,hot=(),constants=(),fhot=(),extra_fp=0,preserve_high=None):
         self.fp_scratch=FP_ARG_REGS-extra_fp
         pool=[*range(FP_ARG_REGS,16),*range(FP_ARG_REGS-1,self.fp_scratch-1,-1)]
         self.fp_regs={slot:reg for slot,reg in zip(fhot,pool)}
         super().enter([x for x in slots if x not in self.fp_regs],hot,constants)
-        self.fp_saved=[(reg,self.allocate()) for reg in self.fp_regs.values() if reg>=FP_ARG_REGS]
+        own_high=tuple(reg for reg in self.fp_regs.values() if reg>=FP_ARG_REGS)
+        if preserve_high is None:save_high=own_high
+        else:
+            save_high=preserve_high
+            self.hit('private_fp_ancestor_preservations_added',len(set(save_high)-set(own_high)))
+        self.fp_saved=[(reg,self.allocate()) for reg in save_high]
         for r,k in self.fp_saved:self.fsave(k,r)
         self.hit('floating_register_slots',len(self.fp_regs))
         if extra_fp:self.hit('borrowed_volatile_float_slots',extra_fp)
@@ -562,6 +571,9 @@ class TypedCompiler(Compiler):
         from indexed_records import plan as index_plan
         for loop in loops:
             cond,body=loop.a
+            if self.local_lane_simd:
+                from local_lane_simd import plan as lane_plan
+                if lane_plan(cond,body,exact_scales=self.exact_fp_scales):return 0
             if (getattr(cond,'_packed_reduction_trip',None) or dot_plan(cond,body) or row_shape(cond,body)
                     or span_plan(cond,body) or index_plan(cond,body)):
                 return 0
@@ -589,11 +601,9 @@ class TypedCompiler(Compiler):
             return cost+sum(call_cost(z,w) for z in children(x))
         threshold=max(64,16+2*call_cost(f.body))
         return min(8-need,sum(counts.get(s,0)>=threshold for s in fhot[8:]))
-    def function(self,f):
-        if self.batch_workers>1:
-            from parallel_records import eligible,analyze,emit_function
-            if eligible(self) and (p:=analyze(f)) is not None:
-                emit_function(self,f,p);return
+    def prepare_function(self,f):
+        # Compute the exact same compacted IR and allocation as function()
+        # did previously. Cached only for the closed-world ABI proof.
         if self.prove_division_ranges:
             if self.opt == '3':
                 from integer_cse import reuse_integer_quotients
@@ -604,7 +614,6 @@ class TypedCompiler(Compiler):
             from bounded_reciprocals import annotate
             f=annotate(f,self.report)
         if self.opt=='3':f=compact(f,self.report,split_slots=self.split_slots)
-        self.m.label('fn:'+str(f.id))
         allslots=set(range(len(f.args)));self.collect(f.body,allslots)
         tys={i:{t} for i,t in enumerate(f.args)}
         for x in walk(f.body):
@@ -617,8 +626,49 @@ class TypedCompiler(Compiler):
         extra=self.extra_float_slots(f,candidates,counts)
         fhot=candidates[:16-FP_ARG_REGS+extra]
         cached=sorted(constants,key=lambda v:-constants[v])
-        if extra:self.enter(sorted(allslots),hot,cached,fhot,extra_fp=extra)
-        else:self.enter(sorted(allslots),hot,cached,fhot)
+        return f,sorted(allslots),hot,cached,fhot,extra
+    def prepare_private_fp(self):
+        # All high-register use is in this private, closed, direct-call ABI.
+        # Foreign adapters and threaded callbacks retain the old convention.
+        if (self.opt not in ('2','3') or self.target!='linux-x64'
+                or self.freestanding
+                or self.runtime_ops&{21,22,23} or len(self.fs)>4096
+                or any(f.body.op=='foreign' for f in self.fs)):
+            return
+        # A parallel worker request alone does not introduce a callback.
+        # When every function fails the actual dispatch proof, retain the
+        # same closed direct-call ABI and executable as the serial build.
+        if self.batch_workers>1:
+            from parallel_records import eligible,analyze as parallel_plan
+            if eligible(self) and any(parallel_plan(f) is not None for f in self.fs):return
+        count=0
+        for f in self.fs:
+            for _ in walk(f.body):
+                count+=1
+                if count>250000:return
+        prepared={f.id:self.prepare_function(f) for f in self.fs}
+        from private_fp_preservation import analyze
+        self.private_fp_prepared=prepared
+        self.private_fp_plan=analyze({fid:(p[0],min(8,len(p[4]))) for fid,p in prepared.items()})
+        if self.private_fp_plan is None:self.hit('private_fp_proof_fallbacks')
+    def function(self,f):
+        if self.batch_workers>1:
+            from parallel_records import eligible,analyze,emit_function
+            if eligible(self) and (p:=analyze(f)) is not None:
+                emit_function(self,f,p);return
+        prepared=self.prepare_function(f) if self.private_fp_prepared is None else self.private_fp_prepared[f.id]
+        f,allslots,hot,cached,fhot,extra=prepared
+        self.m.label('fn:'+str(f.id))
+        save_high=None if self.private_fp_plan is None else self.private_fp_plan[f.id]
+        if self.private_fp_plan is None and self.target=='linux-x64' and not self.freestanding:
+            from private_fp_preservation import direct_external
+            # Closed-world proof unavailable: retain old owned high saves
+            # and protect every possible unallocated incoming high register
+            # if the function can make a normal caller-clobbering OS call.
+            if direct_external(f):save_high=tuple(range(FP_ARG_REGS,16))
+        if save_high is not None:self.enter(allslots,hot,cached,fhot,extra_fp=extra,preserve_high=save_high)
+        elif extra:self.enter(allslots,hot,cached,fhot,extra_fp=extra)
+        else:self.enter(allslots,hot,cached,fhot)
         plan,_=self.abi(f.args)
         # A borrowed XMM may initially contain a later incoming argument.
         # Snapshot only overlapping incoming lanes before any parameter copy.
@@ -649,6 +699,7 @@ class TypedCompiler(Compiler):
             self.leave()
         self.finish_frame()
     def generate(self):
+        self.prepare_private_fp()
         # The base image writer calls append_strings before resolving relocations.
         orig=self.m.append_strings
         def append():

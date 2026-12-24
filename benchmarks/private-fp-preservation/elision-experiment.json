@@ -1,0 +1,588 @@
+{
+  "baseline": "8b16243c5c6e2ac72011404d9799a014af83b22e",
+  "compiler_sha256": {
+    "native_x64.py": "5d1b50643002933532668757f821c1205637ec244702dbdefa5b1a92503ae665",
+    "niral.py": "a5171984f4f041da18db834f8773edb04dc9e535921ac48e5d1657b99d2bfa1f",
+    "private_fp_preservation.py": "1fb51f468b75f808abcda953d81672e166cdc37f950d5939f1d929b655b36c2c",
+    "typed_x64.py": "4b82d396c6e0e472702f28a348dd7cf0628f2b02a84d2fe13b7cb99f0d1b9598"
+  },
+  "cpp_version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "note": "Experimental private callee high-XMM save elision: exact outputs but room neutral and training slower. Timing is for the discarded prototype, not the shipped correctness-only repair. Disabled prototype retained the ABI repair and was byte-identical to pinned parent for these workloads.",
+  "room": {
+    "binaries_sha256": {
+      "candidate": "3f9482b8437a05c4105e9492c0fcb2bf6ff995b584de79e49b4234eac974a448",
+      "cpp": "867dec2098eb0cd3253f38741fb2cd527421c61a2f839d7b8fbdb167a4ed67c7",
+      "disabled": "16d517e3539b5f3094b748563572d529ef53b1d2c31b6d2c4f977252af85a60e",
+      "parent": "16d517e3539b5f3094b748563572d529ef53b1d2c31b6d2c4f977252af85a60e"
+    },
+    "checksum": 814910394356,
+    "disabled_equals_parent": true,
+    "pixels": 64000,
+    "rgb_sha256": "0d8ee8959a90218447b444f4054398211a5adadd7a62944106f1992ec6a31d87",
+    "source_sha256": "a2b0548ae64ed19b5054ee7c0b8fc4374b2ef25c4c32bbce454162dd6da87387",
+    "timings": [
+      {
+        "candidate_wins": 10,
+        "cpu": 5,
+        "median_ms": {
+          "candidate": 26.919993499999997,
+          "cpp": 21.888838999999997,
+          "parent": 26.839198500000002
+        },
+        "paired_parent_over_candidate": 0.9920827640179002,
+        "rounds": 24,
+        "rows_ms": [
+          {
+            "candidate": 26.688634,
+            "cpp": 24.264582,
+            "parent": 26.478484
+          },
+          {
+            "candidate": 25.949161,
+            "cpp": 20.663051,
+            "parent": 26.805686
+          },
+          {
+            "candidate": 27.604387,
+            "cpp": 22.112685,
+            "parent": 27.28031
+          },
+          {
+            "candidate": 28.015194,
+            "cpp": 22.139859,
+            "parent": 35.948754
+          },
+          {
+            "candidate": 27.772843,
+            "cpp": 22.712192,
+            "parent": 28.35222
+          },
+          {
+            "candidate": 30.565394,
+            "cpp": 27.205895,
+            "parent": 31.358525
+          },
+          {
+            "candidate": 33.59282,
+            "cpp": 35.630314,
+            "parent": 27.524657
+          },
+          {
+            "candidate": 33.918611,
+            "cpp": 25.606987,
+            "parent": 34.461914
+          },
+          {
+            "candidate": 30.554599,
+            "cpp": 20.680369,
+            "parent": 27.41058
+          },
+          {
+            "candidate": 28.959937,
+            "cpp": 20.963793,
+            "parent": 27.815432
+          },
+          {
+            "candidate": 27.064192,
+            "cpp": 22.420851,
+            "parent": 26.745767
+          },
+          {
+            "candidate": 27.926599,
+            "cpp": 21.664993,
+            "parent": 26.2359
+          },
+          {
+            "candidate": 25.651867,
+            "cpp": 23.871323,
+            "parent": 27.595517
+          },
+          {
+            "candidate": 26.125525,
+            "cpp": 20.663791,
+            "parent": 25.794212
+          },
+          {
+            "candidate": 25.901501,
+            "cpp": 21.380074,
+            "parent": 25.617323
+          },
+          {
+            "candidate": 27.177732,
+            "cpp": 20.884766,
+            "parent": 26.187584
+          },
+          {
+            "candidate": 25.784758,
+            "cpp": 22.159825,
+            "parent": 27.18195
+          },
+          {
+            "candidate": 26.045514,
+            "cpp": 23.121842,
+            "parent": 25.848321
+          },
+          {
+            "candidate": 27.899245,
+            "cpp": 24.07287,
+            "parent": 28.021319
+          },
+          {
+            "candidate": 26.616946,
+            "cpp": 20.667615,
+            "parent": 26.872711
+          },
+          {
+            "candidate": 25.593777,
+            "cpp": 20.839233,
+            "parent": 25.390042
+          },
+          {
+            "candidate": 26.775795,
+            "cpp": 21.187357,
+            "parent": 26.277631
+          },
+          {
+            "candidate": 25.836182,
+            "cpp": 21.336268,
+            "parent": 26.056149
+          },
+          {
+            "candidate": 26.492544,
+            "cpp": 20.697907,
+            "parent": 25.660251
+          }
+        ]
+      },
+      {
+        "candidate_wins": 13,
+        "cpu": 8,
+        "median_ms": {
+          "candidate": 26.840433,
+          "cpp": 21.6237155,
+          "parent": 26.848955
+        },
+        "paired_parent_over_candidate": 1.0061351292933358,
+        "rounds": 24,
+        "rows_ms": [
+          {
+            "candidate": 25.463064,
+            "cpp": 21.58014,
+            "parent": 27.840472
+          },
+          {
+            "candidate": 26.860638,
+            "cpp": 24.096441,
+            "parent": 26.898126
+          },
+          {
+            "candidate": 27.497626,
+            "cpp": 21.668377,
+            "parent": 26.237246
+          },
+          {
+            "candidate": 26.820228,
+            "cpp": 20.762756,
+            "parent": 27.939539
+          },
+          {
+            "candidate": 25.851041,
+            "cpp": 21.282361,
+            "parent": 26.132161
+          },
+          {
+            "candidate": 26.024887,
+            "cpp": 22.272957,
+            "parent": 27.706624
+          },
+          {
+            "candidate": 27.683709,
+            "cpp": 21.736303,
+            "parent": 26.051099
+          },
+          {
+            "candidate": 27.422991,
+            "cpp": 21.035213,
+            "parent": 26.242323
+          },
+          {
+            "candidate": 25.818957,
+            "cpp": 22.382827,
+            "parent": 26.215601
+          },
+          {
+            "candidate": 26.635635,
+            "cpp": 22.235498,
+            "parent": 26.0707
+          },
+          {
+            "candidate": 28.12126,
+            "cpp": 21.296929,
+            "parent": 27.003598
+          },
+          {
+            "candidate": 27.694304,
+            "cpp": 22.234285,
+            "parent": 26.564442
+          },
+          {
+            "candidate": 26.269837,
+            "cpp": 21.371755,
+            "parent": 27.530283
+          },
+          {
+            "candidate": 25.615064,
+            "cpp": 20.970856,
+            "parent": 26.799784
+          },
+          {
+            "candidate": 26.750305,
+            "cpp": 21.667291,
+            "parent": 25.891353
+          },
+          {
+            "candidate": 27.610801,
+            "cpp": 22.012802,
+            "parent": 27.367018
+          },
+          {
+            "candidate": 25.252361,
+            "cpp": 20.914142,
+            "parent": 26.679423
+          },
+          {
+            "candidate": 27.175237,
+            "cpp": 20.494599,
+            "parent": 26.05231
+          },
+          {
+            "candidate": 27.325138,
+            "cpp": 22.329485,
+            "parent": 26.755221
+          },
+          {
+            "candidate": 25.89074,
+            "cpp": 21.32442,
+            "parent": 27.547737
+          },
+          {
+            "candidate": 27.159752,
+            "cpp": 21.497145,
+            "parent": 27.55374
+          },
+          {
+            "candidate": 26.205335,
+            "cpp": 21.14051,
+            "parent": 28.132994
+          },
+          {
+            "candidate": 26.965826,
+            "cpp": 22.19558,
+            "parent": 26.899614
+          },
+          {
+            "candidate": 27.425675,
+            "cpp": 21.973428,
+            "parent": 28.84955
+          }
+        ]
+      }
+    ]
+  },
+  "status": "rejected_not_shipped",
+  "training": {
+    "batch": 128,
+    "binaries_sha256": {
+      "candidate": "4df4ee086c47eb68156034cd55cf8f6dde1d5eed16016990e63ae6409354e793",
+      "cpp": "4c2b5cb3ec12edc78affe1ed1ee404f2055504cec1a4902bf35f021af380ee3e",
+      "disabled": "637c578f28cbb0890545f6e8cf3576234100597f9b98e024499a8329ece6cefb",
+      "parent": "637c578f28cbb0890545f6e8cf3576234100597f9b98e024499a8329ece6cefb"
+    },
+    "disabled_equals_parent": true,
+    "input_sha256": [
+      "2035efc3eb2890c299747167d406ca2a1e76d4d7faa0945b04adb20643aadb87",
+      "e30dbf9f5eaf9d5843967462422b266d5f0dbc3dc2257438b307c4a0013c37ef",
+      "035345b2de97c53d2ef0dff605d265699969ff44edcb6dc1a2f4eb280ddd3ac7"
+    ],
+    "loss_history": [
+      0.3654537246480487,
+      0.3649151817938751,
+      0.364387104083542,
+      0.3638692254776859
+    ],
+    "output_sha256": [
+      "0a55dfc365787f2916a1ce2593858d7cf154cb8711dec04ad19aa01b816c76f9",
+      "fa8eb1ed70503b524d1a6c996ce8214665d43eb186e7ee48993c9e9b4bae8866",
+      "0f46c2baf88ab97c1f0d0ca6cc48183638c429613d51aa90ccf9c4b02bea652b",
+      "bb90d9f642784add2903102879b97f1c3cf5172061ad6d1866c644453aac83d9"
+    ],
+    "timings": [
+      {
+        "candidate_wins": 5,
+        "cpu": 5,
+        "median_ms": {
+          "candidate": 0.6413995,
+          "cpp": 0.6945619999999999,
+          "parent": 0.619866
+        },
+        "paired_parent_over_candidate": 0.9667132078502518,
+        "rounds": 24,
+        "rows_ms": [
+          {
+            "candidate": 0.638654,
+            "cpp": 0.690602,
+            "parent": 0.627177
+          },
+          {
+            "candidate": 0.690951,
+            "cpp": 0.750434,
+            "parent": 0.704322
+          },
+          {
+            "candidate": 0.624343,
+            "cpp": 0.691355,
+            "parent": 0.603937
+          },
+          {
+            "candidate": 0.647599,
+            "cpp": 0.69245,
+            "parent": 0.604744
+          },
+          {
+            "candidate": 0.620181,
+            "cpp": 0.693776,
+            "parent": 0.602234
+          },
+          {
+            "candidate": 0.639317,
+            "cpp": 0.702256,
+            "parent": 0.614848
+          },
+          {
+            "candidate": 0.725092,
+            "cpp": 0.695348,
+            "parent": 0.671878
+          },
+          {
+            "candidate": 0.650376,
+            "cpp": 0.739328,
+            "parent": 0.628335
+          },
+          {
+            "candidate": 0.705543,
+            "cpp": 0.66264,
+            "parent": 0.661952
+          },
+          {
+            "candidate": 0.620029,
+            "cpp": 0.692476,
+            "parent": 0.601491
+          },
+          {
+            "candidate": 0.63707,
+            "cpp": 0.698912,
+            "parent": 0.614851
+          },
+          {
+            "candidate": 0.739174,
+            "cpp": 0.679991,
+            "parent": 0.678723
+          },
+          {
+            "candidate": 0.619232,
+            "cpp": 0.715729,
+            "parent": 0.602541
+          },
+          {
+            "candidate": 0.621339,
+            "cpp": 0.700058,
+            "parent": 0.622877
+          },
+          {
+            "candidate": 0.626211,
+            "cpp": 0.679702,
+            "parent": 0.603534
+          },
+          {
+            "candidate": 0.619786,
+            "cpp": 0.712884,
+            "parent": 0.689821
+          },
+          {
+            "candidate": 0.646213,
+            "cpp": 0.681188,
+            "parent": 0.599341
+          },
+          {
+            "candidate": 0.749118,
+            "cpp": 0.711149,
+            "parent": 0.615281
+          },
+          {
+            "candidate": 0.653596,
+            "cpp": 0.697259,
+            "parent": 0.623617
+          },
+          {
+            "candidate": 0.843164,
+            "cpp": 0.877464,
+            "parent": 0.625275
+          },
+          {
+            "candidate": 0.643482,
+            "cpp": 0.704236,
+            "parent": 0.689965
+          },
+          {
+            "candidate": 0.67532,
+            "cpp": 0.68243,
+            "parent": 0.680038
+          },
+          {
+            "candidate": 0.621808,
+            "cpp": 0.678485,
+            "parent": 0.616296
+          },
+          {
+            "candidate": 0.618726,
+            "cpp": 0.692562,
+            "parent": 0.616855
+          }
+        ]
+      },
+      {
+        "candidate_wins": 4,
+        "cpu": 8,
+        "median_ms": {
+          "candidate": 0.6400805,
+          "cpp": 0.699072,
+          "parent": 0.6156465
+        },
+        "paired_parent_over_candidate": 0.9675767408896276,
+        "rounds": 24,
+        "rows_ms": [
+          {
+            "candidate": 0.621514,
+            "cpp": 0.712033,
+            "parent": 0.650402
+          },
+          {
+            "candidate": 0.619658,
+            "cpp": 0.679254,
+            "parent": 0.618173
+          },
+          {
+            "candidate": 0.618637,
+            "cpp": 0.697976,
+            "parent": 0.599151
+          },
+          {
+            "candidate": 0.640461,
+            "cpp": 0.874572,
+            "parent": 0.622646
+          },
+          {
+            "candidate": 0.637275,
+            "cpp": 0.681034,
+            "parent": 0.616023
+          },
+          {
+            "candidate": 0.664172,
+            "cpp": 0.769922,
+            "parent": 0.618927
+          },
+          {
+            "candidate": 1.140549,
+            "cpp": 0.767954,
+            "parent": 0.619971
+          },
+          {
+            "candidate": 0.62017,
+            "cpp": 0.697944,
+            "parent": 0.601638
+          },
+          {
+            "candidate": 0.682751,
+            "cpp": 2.456787,
+            "parent": 0.602192
+          },
+          {
+            "candidate": 0.737845,
+            "cpp": 0.703038,
+            "parent": 0.612939
+          },
+          {
+            "candidate": 0.688671,
+            "cpp": 0.678478,
+            "parent": 0.775935
+          },
+          {
+            "candidate": 0.708083,
+            "cpp": 0.704777,
+            "parent": 0.619611
+          },
+          {
+            "candidate": 0.644159,
+            "cpp": 0.68254,
+            "parent": 0.64805
+          },
+          {
+            "candidate": 0.631273,
+            "cpp": 0.700168,
+            "parent": 0.616536
+          },
+          {
+            "candidate": 0.679753,
+            "cpp": 0.658717,
+            "parent": 0.584939
+          },
+          {
+            "candidate": 0.697473,
+            "cpp": 0.67887,
+            "parent": 0.600097
+          },
+          {
+            "candidate": 0.621399,
+            "cpp": 0.678741,
+            "parent": 0.587139
+          },
+          {
+            "candidate": 0.627508,
+            "cpp": 0.675294,
+            "parent": 0.599671
+          },
+          {
+            "candidate": 0.623268,
+            "cpp": 0.67271,
+            "parent": 0.61527
+          },
+          {
+            "candidate": 0.6397,
+            "cpp": 0.703873,
+            "parent": 0.602946
+          },
+          {
+            "candidate": 0.637589,
+            "cpp": 0.746297,
+            "parent": 0.655792
+          },
+          {
+            "candidate": 0.71145,
+            "cpp": 0.683512,
+            "parent": 0.605899
+          },
+          {
+            "candidate": 0.61845,
+            "cpp": 0.724012,
+            "parent": 0.601605
+          },
+          {
+            "candidate": 0.645178,
+            "cpp": 1.300655,
+            "parent": 0.644834
+          }
+        ]
+      }
+    ]
+  }
+}

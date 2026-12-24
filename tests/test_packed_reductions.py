@@ -113,7 +113,7 @@ class Execute(unittest.TestCase):
         s=SECOND.replace('?$1>0.0{$7=$7+i($1*8.0);} ?0.0<$2{$8=$8+i(4.0*$2);}', '$10:=$1;$11:=$2;?$10>0.0{$7=$7+i($10*8.0);} ?0.0<$11{$8=$8+i(4.0*$11);}')
         co=(129,220,190,40,0,255)
         enter=typed_x64.TypedCompiler.enter
-        with patch.object(typed_x64.TypedCompiler,'enter',lambda self,slots,hot=(),constants=(),fhot=():enter(self,slots,(),constants,())):
+        with patch.object(typed_x64.TypedCompiler,'enter',lambda self,slots,hot=(),constants=(),fhot=(),**kwargs:enter(self,slots,(),constants,(),**kwargs)):
             e=self.exes(s)
         self.assertEqual(self.compare(e,blob(co))[-1],oracle(co,0,0,32,True))
     def test_int32_cutoff_and_non_power_of_two_scales(self):

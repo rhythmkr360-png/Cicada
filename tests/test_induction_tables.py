@@ -75,8 +75,8 @@ class InductionExecution(unittest.TestCase):
     def test_two_live_buffer_bases_spilled_index(self):
         src='@0()i{$0:=x0(256);$1:=x0(256);$2:=0;~$2<32{$3:=$2*8;$4:=d($2-12)/8.0;x17($0,$3,$4*$4);x17($1,$3,($4+0.5)*0.25);$2=$2+1;}x6(x11(1),$0);!x16($1,248);^0;}'
         ordinary=TypedCompiler.enter
-        def spill_ints(self,slots,hot=(),constants=(),fhot=()):
-            return ordinary(self,slots,(),constants,fhot)
+        def spill_ints(self,slots,hot=(),constants=(),fhot=(),**kwargs):
+            return ordinary(self,slots,(),constants,fhot,**kwargs)
         with patch.object(TypedCompiler,'enter',spill_ints):
             ex,r=self.binaries(src,prove_indexed_records=True)
         self.assertGreater(r.get('frame_induction_table_indexes',0),0);self.assertGreater(r.get('checked_indexed_record_loops',0),0)
