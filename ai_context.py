@@ -404,6 +404,9 @@ def shortcut_card(units):
     if 'single_body' in kinds:parts.append('?/~ /for :stmt; scoped, :else nearest if.')
     if 'map_block' in kinds:parts.append('map {S;yield E;}: readonly j, one store before local drops; no return.')
     if 'divmod' in kinds:parts.append(integer_pairs.CARD)
+    if 'vectors' in kinds:
+        import named_vectors
+        parts.append(named_vectors.CARD)
     if 'stream_map' in kinds:parts.append('Stream map: fresh typed result, one output per pair/block in order.')
     updates=aggregate_updates.card(kinds)
     if updates:parts.append(updates)

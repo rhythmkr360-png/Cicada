@@ -1,0 +1,10 @@
+:names
+# Vector parameters are by value, scalarized into d lanes.
+@1:distance(a:v3,b:v3)d=length(a-b)
+@0(){
+ a:=v3(3.0,4.0,0.0);origin:=v3(0.0);
+ unit:=normalize(a);
+ axis:=cross(a,v3(0.0,0.0,1.0));
+ !distance(a,origin),unit.x,unit.y,axis.x,axis.y;
+ ^0;
+}

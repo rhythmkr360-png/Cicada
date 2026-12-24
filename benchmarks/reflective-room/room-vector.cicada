@@ -1,0 +1,95 @@
+:names
+@1:hit(o:v3,dir:v3,c:v3,radius:d)d{
+ a:=o-c;
+ b:=dot(a,dir);h:=b*b-(dot(a,a)-radius*radius);
+ ?h<0.0{^1000000.0;}q:=s(h);t:=-b-q;?t>0.001{^t;}
+ t=-b+q;?t>0.001{^t;}^1000000.0;
+}
+@2:clip(v:d)d{?v<0.0{^0.0;}?v>1.0{^1.0;}^v;}
+@3:ab(v:d)d{?v<0.0{^-v;}^v;}
+# Same binary64 intersections, lights, room and reflection equations
+# as scene.cicada, using allocation-free local vector values.
+@4:pixel(x:i,y:i,width:i,height:i,scene:D)r(dddd){
+ dir:=normalize(v3((2.0*(d(x)+0.5)-d(width))/d(height),
+                  (d(height)-2.0*(d(y)+0.5))/d(height)-0.13,2.1));
+ o:=v3(0.0,0.35,0.0);acc:=v3(0.0);weight:=v3(1.0);active:=T;
+ c0:=v3(scene[0],scene[1],scene[2]);c1:=v3(scene[7],scene[8],scene[9]);
+ radius0:=scene[3];radius1:=scene[10];
+ for bounce in 4{
+  ?active{
+   t:=1000000.0;kind:=0.0;
+   ?dir.x>0.000001{q:=(4.0-o.x)/dir.x;?q>0.001&&q<t{t=q;kind=1.0;}}
+   ?dir.x<(-0.000001){q:=(-4.0-o.x)/dir.x;?q>0.001&&q<t{t=q;kind=2.0;}}
+   ?dir.y>0.000001{q:=(2.8-o.y)/dir.y;?q>0.001&&q<t{t=q;kind=3.0;}}
+   ?dir.y<(-0.000001){q:=(-1.6-o.y)/dir.y;?q>0.001&&q<t{t=q;kind=4.0;}}
+   ?dir.z>0.000001{q:=(9.0-o.z)/dir.z;?q>0.001&&q<t{t=q;kind=5.0;}}
+   ?dir.z<(-0.000001){q:=(-1.0-o.z)/dir.z;?q>0.001&&q<t{t=q;kind=6.0;}}
+   a:=hit(o,dir,c0,radius0);
+   b:=hit(o,dir,c1,radius1);
+   ?a<t{t=a;kind=7.0;}?b<t{t=b;kind=8.0;}
+   ?kind==0.0{active=F;}
+   :{
+    p:=o+t*dir;n:=v3(0.0);
+    base:=v3(0.83,0.85,0.88);refl:=0.18;emission:=0.0;
+    ?kind==1.0{n.x=-1.0;}?kind==2.0{n.x=1.0;}
+    ?kind==3.0{
+     n.y=-1.0;refl=0.10;
+     ?(ab(p.x-1.55)<0.72||ab(p.x+1.55)<0.72)&&p.z>1.6&&p.z<7.7{emission=1.75;}
+    }
+    ?kind==4.0{
+     n.y=1.0;refl=0.48;base=v3(0.86,0.87,0.89);
+     ux:=(p.x+8.0)*1.25;uz:=(p.z+4.0)*1.25;
+     ?ux>=0.0&&ux<32.0&&uz>=0.0&&uz<32.0{
+      ix:=i(ux);iz:=i(uz);
+      ?ux-d(ix)<0.018||uz-d(iz)<0.018{base=v3(0.35,0.37,0.40);refl=0.18;}
+     }
+    }
+    ?kind==5.0{
+     n.z=-1.0;
+     ?(ab(p.x-2.55)<0.16||ab(p.x+2.55)<0.16)&&p.y>-0.7&&p.y<2.2{emission=1.6;}
+    }
+    ?kind==6.0{n.z=1.0;}
+    ?kind==7.0{n=(p-c0)/radius0;base=v3(scene[4],scene[5],scene[6]);refl=0.88;}
+    ?kind==8.0{n=(p-c1)/radius1;base=v3(scene[11],scene[12],scene[13]);refl=0.90;}
+    ?emission>0.0{acc=acc+weight*emission;active=F;}
+    :{
+     start:=p+n*0.010;light:=0.20;specular:=0.0;
+     for j in 4{
+      lx:=-1.55;?j%2==1{lx=1.55;}
+      lz:=2.7;?j>=2{lz=6.5;}
+      q:=v3(lx,2.78,lz)-p;ll:=length(q);
+      ?ll>0.001{
+       ldir:=q/ll;lam:=clip(dot(n,ldir));
+       ?lam>0.0{
+        blocked:=hit(start,ldir,c0,radius0)<ll||
+                 hit(start,ldir,c1,radius1)<ll;
+        ?!blocked{
+         li:=5.2/(ll*ll+1.0);light+=lam*li;
+         h:=ldir-dir;hl:=length(h);
+         ?hl>0.0{
+          v:=clip(dot(n,h)/hl);
+          v=v*v;v=v*v;v=v*v;v=v*v;v=v*v;v=v*v;
+          specular+=v*li*2.0;
+         }
+        }
+       }
+      }
+     }
+     ?kind>=7.0{
+      facing:=clip(-dot(n,dir));q:=1.0-facing;
+      refl=refl+(1.0-refl)*q*q*q*q*q;
+     }
+     diffuse:=(1.0-refl)*light;sp:=specular*refl;
+     acc=acc+weight*(base*diffuse+v3(sp));
+     weight=weight*(refl*(v3(0.7)+0.3*base));
+     nd:=2.0*dot(n,dir);dir=dir-nd*n;
+     norm:=length(dir);?norm>0.0{dir=dir/norm;}
+     o=start;
+     ?weight.x+weight.y+weight.z<0.015{active=F;}
+    }
+   }
+  }
+ }
+ acc=acc+weight*0.18;
+ ^r(dddd)(s(clip(acc.x*1.06)),s(clip(acc.y*1.06)),s(clip(acc.z*1.06)),1.0);
+}

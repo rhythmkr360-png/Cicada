@@ -21,6 +21,7 @@ import aggregate_updates
 import integer_pairs
 import declarative
 import scoped_cleanup
+import named_vectors
 
 MAGIC = b'NRL\x01'
 TYPES = 'ibd'
@@ -57,6 +58,9 @@ class Fn:
     shortcuts: tuple[str, ...] = field(default=(), compare=False, repr=False)
     # Source-only (fresh rolling-body marker slot, borrowed input slot).
     rolling_loans: tuple[tuple[int, int], ...] = field(default=(), compare=False, repr=False)
+
+    # Original named parameter grouping, source-only.
+    vector_args: tuple[str, ...] = field(default=(), compare=False, repr=False)
 
     @property
     def requires_checked(self):
@@ -203,7 +207,7 @@ class Parser:
         if t in ('t','a'):
             if not self.in_template:self.fail('generic type parameter outside a template')
             return self.take()
-        if agg.scalar(t) or agg.array(t):return self.take()
+        if agg.scalar(t) or agg.array(t) or self.named_mode and t in named_vectors.WIDTHS:return self.take()
         if self.accept('r'):
             self.need('(');fields=''
             allowed = 'ibdt' if self.in_template else 'ibd'
@@ -241,6 +245,7 @@ class Parser:
         if self.named_mode:
             from named_source import resolve_calls
             resolve_calls(fs,self.aliases,Error)
+            fs=named_vectors.lower(fs,Error,n,MAX_ID)
         return fs
 
 
@@ -262,7 +267,7 @@ class Parser:
             elif token==')':depth-=1
             k+=1
         if depth:return True  # let the declaration parser diagnose malformed syntax
-        return self.ts[k].val in ('i','d','b','I','D','B','r','a','t','{','=')
+        return self.ts[k].val in ('i','d','b','I','D','B','r','a','t','{','=',*named_vectors.WIDTHS)
 
     @staticmethod
     def returns(x):
@@ -320,7 +325,7 @@ class Parser:
         finally:
             self.in_template = False
         from generic_functions import expand
-        concrete=expand(proto, tuple(aliases.items()), self.src, args_type=agg.args_type, error=Error)
+        concrete=expand(proto, tuple(aliases.items()), self.src, args_type=lambda ts:named_vectors.args_type(ts,agg.args_type), error=Error)
         self.annotate_named(concrete,alias)
         return concrete
 
@@ -360,12 +365,13 @@ class Parser:
             else:
                 while self.peek() != ')':
                     types.append(self.typ())
-            args=tuple(types) if self.in_template else agg.args_type(types)
+            args=tuple(types) if self.in_template else named_vectors.args_type(types,agg.args_type)
             self.need(')')
             if self.named_mode and self.peek() in ('{','='):
                 ret='i'
                 self.shortcuts.add('default_i')
             else:ret = self.typ()
+        if ret in named_vectors.WIDTHS:self.fail("vector returns are not supported; return a scalar or explicit record of lanes")
         self.return_type=ret
         body_start = self.ts[self.i].start
         if self.accept('='):
@@ -462,6 +468,15 @@ class Parser:
         if scoped_cleanup.form_at(self):return scoped_cleanup.declaration(self,n)
         if declarative.form_at(self,('for',)):return declarative.for_stmt(self,n)
         if aggregate_updates.form_at(self):return aggregate_updates.statement(self,n)
+        if (self.named_mode and IDENTIFIER.fullmatch(self.peek()) and self.i+3<len(self.ts) and
+                self.ts[self.i+1].val=='.' and self.ts[self.i+2].val in ('x','y','z','w') and
+                self.ts[self.i+3].val in ('=','+=','-=','*=','/=','%=')):
+            name=self.name();slot=self.local_name(name);self.need('.');component=self.take()
+            if slot in self.readonly_slots:self.fail('iteration binding is read-only: '+name)
+            if slot in self.managed_slots:self.fail('using owner cannot be rebound: '+name)
+            op=self.take();value=self.expr();self.need(';')
+            if op!='=':value=n(op[0],n('vector_component',n('var',slot),component),value)
+            return n('vector_set_component',slot,component,value)
         if self.named_mode and IDENTIFIER.fullmatch(self.peek()) and self.ts[self.i+1].val in (':','=','[','+=','-=','*=','/=','%='):
             name=self.name()
             if self.accept(':'):
@@ -546,7 +561,9 @@ class Parser:
 
     def expr(self, minimum=1):
         t = self.take()
-        if self.named_mode and IDENTIFIER.fullmatch(t) and t not in ('T','F') and self.peek() not in ('(','.'):
+        if (self.named_mode and IDENTIFIER.fullmatch(t) and t not in ('T','F') and
+            (self.peek() not in ('(','.') or self.peek()=='.' and self.i+2<len(self.ts) and
+             self.ts[self.i+1].val in ('x','y','z','w') and self.ts[self.i+2].val!='(')):
             lhs=n('var',self.local_name(t))
         elif self.named_mode and re.fullmatch(r'x[0-9]+',t) and self.peek()=='(':
             try:fid=int(t[1:])
@@ -633,8 +650,14 @@ class Parser:
             lhs = n('float', float(t))
         else:
             self.fail(f'expected expression; got {t!r}')
-        while self.accept('['):
-            j=self.expr();self.need(']');lhs=n('element',lhs,j)
+        while True:
+            if self.accept('['):
+                j=self.expr();self.need(']');lhs=n('element',lhs,j)
+            elif self.named_mode and self.accept('.'):
+                component=self.take()
+                if component not in ('x','y','z','w'):self.fail('vector component must be x, y, z or w')
+                lhs=n('vector_component',lhs,component)
+            else:break
         while PREC.get(self.peek(), 0) >= minimum:
             op = self.take()
             rhs = self.expr(PREC[op] + 1)

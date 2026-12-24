@@ -61,3 +61,12 @@ See the [raw benchmark receipt](../benchmarks/reflective-room/verification.json)
 and [regression tests](../tests/test_reflective_room.py). The results
 motivate first-class value-vector math and general register/SIMD
 optimization, rather than a special-case room-rendering optimization.
+
+## Value-vector follow-up
+
+The [vector rewrite and matched comparison](reflective-room-vector.md)
+reduces complete source from 2,447 to 1,920 o200k tokens while preserving
+all pixels. It also compiles in both Vulkan shader precision profiles:
+on the llvmpipe software adapter, the 1600×1000 f32 vector version
+matched the scalar image byte-for-byte. The native C++ comparison and
+hoisted scalar control are in the linked follow-up.

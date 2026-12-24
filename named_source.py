@@ -1,5 +1,6 @@
 """Opt-in readable front-end aliases; ordinary concrete function AST output."""
 from __future__ import annotations
+from named_vectors import BUILTINS
 
 
 def alias_key(f):
@@ -25,7 +26,9 @@ def resolve_calls(fs,aliases,error):
             if x.op=='named_call':
                 name,selector,params=x.a
                 targets=aliases.get(name)
-                if targets is None:raise error(f'@{f.id}: unknown function alias {name}; use numeric ID for imports')
+                if targets is None:
+                    if name in BUILTINS and not selector:return type(x)('vector_builtin',(name,arg(params)))
+                    raise error(f'@{f.id}: unknown function alias {name}; use numeric ID for imports')
                 if selector not in targets:
                     if not selector:raise error(f'@{f.id}: generic alias {name} needs a concrete .i, .d or .b selector (or .t inside a template)')
                     raise error(f'@{f.id}: alias {name}.{selector} is not a declared specialization')
@@ -60,7 +63,7 @@ def patch_source(original, source, expr, definition, expect, parser, error):
         if prev.id in ids:
             if (not next_.named or prev.named[:2]!=next_.named[:2]
                 or prev.test!=next_.test or prev.script!=next_.script or prev.args!=next_.args or prev.ret!=next_.ret
-                or prev.generic[:2]!=next_.generic[:2]):
+                or prev.generic[:2]!=next_.generic[:2] or prev.vector_args!=next_.vector_args):
                 raise error('named patch must preserve IDs, aliases, variants and signatures')
         elif prev!=next_ or prev.named!=next_.named:
             raise error('named replacement changed a different declaration')
