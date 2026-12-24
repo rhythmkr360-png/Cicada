@@ -107,10 +107,11 @@ def compile_glsl(fs,kernel,error):
             '}']
     return '\n'.join(lines)+'\n'
 
-def build_spirv(glsl,error):
+def build_spirv(glsl,error,*,stage='comp'):
+    if stage not in ('comp','vert','frag'):raise error('unsupported SPIR-V stage')
     with tempfile.TemporaryDirectory(prefix='niral-gpu-') as t:
-        src=Path(t)/'kernel.comp';out=Path(t)/'kernel.spv';src.write_text(glsl,encoding='utf-8')
-        for tool,args in [('glslangValidator',['-V','--target-env','vulkan1.1','-S','comp',src,'-o',out]),('spirv-val',['--target-env','vulkan1.1',out])]:
+        src=Path(t)/('kernel.'+stage);out=Path(t)/'kernel.spv';src.write_text(glsl,encoding='utf-8')
+        for tool,args in [('glslangValidator',['-V','--target-env','vulkan1.1','-S',stage,src,'-o',out]),('spirv-val',['--target-env','vulkan1.1',out])]:
             cmd=shutil.which(tool)
             if not cmd:raise error(f'{tool} is required to emit validated SPIR-V; --format glsl needs neither external tool')
             try:p=subprocess.run([cmd,*map(str,args)],capture_output=True,text=True,timeout=45)

@@ -1,5 +1,7 @@
 # Run a Niral x23 kernel on Vulkan (experimental)
 
+For the separate vertex/fragment graphics pipeline, see the [Cicada Vulkan mesh scene](vulkan-mesh-scene.md).
+
 Previously accepted CPU programs still generate the same native executables. The separate `gpu-kernel` command compiles **one actual Niral function referenced by x23** into a Vulkan compute shader. It works from Niral source or the packed AST. A small native Linux runner embeds the validated shader and submits it to Vulkan; it does **not** translate the entire host program, automatically offload loops, or silently run a CPU fallback.
 
 **Tested here:** real Vulkan command submission and exact results on **Mesa llvmpipe, a software CPU adapter**. This machine had no hardware GPU exposed. No physical GPU speed or device compatibility claim has been verified. For the newer counted-loop and floating-point workload, see [two-volume ray marching and matched CPU comparisons](bounded-volume-kernels.md).

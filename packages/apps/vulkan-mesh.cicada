@@ -1,0 +1,19 @@
+:names
+:use mat4;
+:use mesh3;
+# Prepare an indexed box in camera space for a general GPU pipeline.
+@0()i{
+ using xyz:=mesh3.box_vertices(1.0,1.0,1.0);
+ using camera:=D(l(xyz));
+ using faces:=mesh3.box_indices();
+ using yaw:=mat4.rotation_y(0.8419009751622688,0.5396320487339692);
+ using pitch:=mat4.rotation_x(0.9323273456060345,-0.361615431964962);
+ using turn:=mat4.mul(pitch,yaw);
+ using move:=mat4.translation(0.0,0.0,4.8);
+ using model:=mat4.mul(move,turn);
+ ?mesh3.transform_into(model,xyz,camera)!=8{^1;}
+ !l(camera)/3;!l(faces);
+ for j in l(camera){!camera[j];}
+ for j in l(faces){!faces[j];}
+ ^0;
+}

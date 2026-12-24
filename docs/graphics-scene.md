@@ -58,9 +58,10 @@ and the C reference backend, checking all 27,648 pixels. A separate
 continuous ray/box intersection oracle verifies over 26,000 pixel centers
 away from ambiguous fixed-point edges. Neither test requires a GPU.
 
-This first foundation uses flat RGB colors and CPU rasterization. Hardware
+This first foundation uses flat RGB colors and CPU rasterization. The [Vulkan mesh scene](vulkan-mesh-scene.md) adds an experimental
+offscreen hardware-class adapter path using a separate native bridge. Hardware
 graphics presentation, textures and UVs, programmable material/lighting
-pipelines, scene graphs, GPU resource lifetimes, animation and physics
+pipelines, scene graphs, advanced GPU resource scheduling, animation and physics
 integration remain separate work. The existing
 [experimental Vulkan compute path](vulkan-kernels.md) is not a hardware
 rasterizer, and the [scalar Wasm Canvas target](wasm.md) cannot yet compile

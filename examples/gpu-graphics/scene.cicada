@@ -1,0 +1,6 @@
+:names
+# Camera xyz (+Z forward, +Y up) and linear RGB. Return clip xyzw and RGB.
+# Use --precision f32 explicitly for portable Vulkan graphics stages.
+@1:vertex(x:d,y:d,z:d,red:d,green:d,blue:d)r(ddddddd)=r(ddddddd)(x*1.875,y*2.5,z*1.0256410256410255-0.5128205128205128,z,red,green,blue)
+# Perspective-correct interpolated RGB -> RGBA.
+@2:fragment(red:d,green:d,blue:d)r(dddd)=r(dddd)(red,green,blue,1.0)

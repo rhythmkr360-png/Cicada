@@ -87,6 +87,10 @@ python3 examples/graphics-scene/render.py /tmp/cicada-box.ppm
 
 This is not a full game engine or a physical GPU performance claim.
 
+The experimental [Vulkan mesh scene](docs/vulkan-mesh-scene.md) also
+compiles Cicada vertex and fragment functions into validated SPIR-V and
+renders the same geometry with an explicitly selected Vulkan adapter.
+
 ## Benchmarks: measured, not universal
 
 A matched repeated integer audit computes five exact statistics over 256 rounds of 1,024 readings. The three implementations were built and timed on the same host with randomized interleaving. Output was checked on every run.
