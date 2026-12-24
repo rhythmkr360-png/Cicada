@@ -5,6 +5,7 @@ conservative proof of every integer intermediate. Scene length is an
 explicit compile-time contract; every read is proved in bounds and both
 descriptor lengths are guarded at dispatch. No native runtime is emitted.
 """
+import math
 import struct
 from graphics_shader import Lower,PRECISIONS,literal
 from optimizer import walk,writes
@@ -14,7 +15,8 @@ MAX_DIM=16384
 MAX_PIXELS=16777216
 MAX_SCENE=1048576
 MAX_LOOP=256
-MAX_WORK=65536
+MAX_WORK=262144
+MAX_PROOF=2097152
 I_MIN=-(1<<31)
 I_MAX=(1<<31)-1
 ARGS='iiiiD'
@@ -22,6 +24,17 @@ RESULT='r(dddd)'
 
 
 def join(a,b):return min(a[0],b[0]),max(a[1],b[1])
+
+
+UNKNOWN_D=(-math.inf,math.inf)
+
+
+def exits(x):
+    """True only when every path through this statement returns."""
+    if x.op=='return':return True
+    if x.op=='block':return any(exits(y) for y in x.a[0])
+    if x.op=='if':return exits(x.a[1]) and exits(x.a[2])
+    return False
 
 
 class ImageLower(Lower):
@@ -47,8 +60,9 @@ class ImageLower(Lower):
         self.work={}
         for f in self.order:
             self.in_entry=f.id==self.entry
-            self.steps=0
+            self.steps=0;self.proof_steps=0
             env={0:(0,MAX_DIM-1),1:(0,MAX_DIM-1),2:(1,MAX_DIM),3:(1,MAX_DIM)} if self.in_entry else {}
+            env.update({(slot,'d'):UNKNOWN_D for slot,t in enumerate(f.args) if t=='d'})
             if f.body.op=='block':self.check_block(f.body,env)
             else:self.check_return(f.body,env)
             self.work[f.id]=self.steps
@@ -65,6 +79,12 @@ class ImageLower(Lower):
         self.steps+=cost
         if self.steps>MAX_WORK:self.reject(f'expanded bounded-loop work exceeds {MAX_WORK} AST operations')
 
+    def proof_step(self):
+        # Refinement explores alternatives as well as executed expressions.
+        # Bound compilation independently of the per-invocation work limit.
+        self.proof_steps+=1
+        if self.proof_steps>MAX_PROOF:self.reject(f'expanded guard proof exceeds {MAX_PROOF} operations')
+
     def bounded(self,lo,hi):
         if not I_MIN<=lo<=hi<=I_MAX:
             self.reject('integer operation is not proved within signed32 range')
@@ -73,6 +93,96 @@ class ImageLower(Lower):
     def scene(self,x):
         if not self.in_entry or x.op!='var' or x.typ!='D' or x.a[0]!=4:
             self.reject('only the read-only entry scene parameter may be read')
+
+    def profile_float(self,v):
+        # Round a bound exactly like the selected shader profile. In
+        # particular 2147483647 rounds UP in f32, so treating that decimal
+        # bound as an i32 maximum would admit an invalid GLSL conversion.
+        v=float(v)
+        return struct.unpack('<f',struct.pack('<f',v))[0] if self.precision=='f32' else v
+
+    def fact(self,x,env):
+        """Bounds for already-validated side-effect-free comparison operands.
+        Deliberately no FP arithmetic estimates or correlations. Unknown d
+        includes NaN; only a true ordered comparison can exclude it.
+        """
+        self.proof_step()
+        op,a=x.op,x.a
+        if x.typ=='d':
+            if op=='float':v=self.profile_float(a[0]);return v,v
+            if op=='var':return env.get((a[0],'d'),UNKNOWN_D)
+            if op=='cast' and a[1].typ=='i':
+                q=self.fact(a[1],env)
+                if q is not None:return tuple(self.profile_float(v) for v in q)
+            if op=='neg':
+                q=self.fact(a[0],env)
+                if q is not None:return -q[1],-q[0]
+            return UNKNOWN_D
+        if x.typ!='i':return None
+        if op=='int':return a[0],a[0]
+        if op=='var':return env.get(a[0])
+        if op=='length':return self.scene_count,self.scene_count
+        if op=='cast' and a[1].typ=='i':return self.fact(a[1],env)
+        if op=='cast' and a[1].typ=='b':return 0,1
+        if op=='neg':
+            q=self.fact(a[0],env)
+            if q is not None:return -q[1],-q[0]
+        if op in ('+','-','*','/','%'):
+            l,r=(self.fact(v,env) for v in a)
+            if l is None or r is None:return None
+            if op=='+':return l[0]+r[0],l[1]+r[1]
+            if op=='-':return l[0]-r[1],l[1]-r[0]
+            if op=='*':
+                p=[a*b for a in l for b in r];return min(p),max(p)
+            if l[0]>=0 and r[0]>0:
+                if op=='/':return l[0]//r[1],l[1]//r[0]
+                return 0,min(l[1],r[1]-1)
+        return None
+
+    def refine(self,x,env,truth):
+        """Range facts on the selected branch; unsupported facts stay unknown.
+
+        Both operands have already been checked. We intersect only locals'
+        intervals and never infer a d lower/upper bound from a false ordered
+        comparison (NaN may make that comparison false). Mutations replace
+        the stored facts. Compound bools merge alternative paths.
+        """
+        self.proof_step()
+        op,a=x.op,x.a
+        if op=='not':return self.refine(a[0],env,not truth)
+        if op in ('&&','||'):
+            if (op=='&&')==truth:
+                return self.refine(a[1],self.refine(a[0],env,truth),truth)
+            # A=false OR (A=true and B=false) for a false conjunction,
+            # and the dual for a true disjunction.
+            l=self.refine(a[0],env,truth)
+            r=self.refine(a[1],self.refine(a[0],env,not truth),truth)
+            return {k:join(l[k],r[k]) for k in env}
+        if op not in ('<','<=','>','>=','==','!=') or a[0].typ not in ('i','d'):
+            return dict(env)
+        typ=a[0].typ
+        if not truth:
+            if typ=='d':
+                if op!='!=':return dict(env)
+                op='=='
+            else:op={'<':'>=','<=':'>','>':'<=','>=':'<','==':'!=','!=':'=='}[op]
+        out=dict(env)
+        for var,other,cmp in ((a[0],a[1],op),(a[1],a[0],{'<':'>','<=':'>=','>':'<','>=':'<=','==':'==','!=':'!='}[op])):
+            if var.op!='var' or cmp=='!=':continue
+            key=var.a[0] if typ=='i' else (var.a[0],'d')
+            old=out.get(key);q=self.fact(other,out)
+            if old is None or q is None:continue
+            # Integer strict bounds differ by one. For d, step through
+            # binary64 representables: every f32 value is also binary64,
+            # so this is conservative even in the narrower profile.
+            lower=q[0];upper=q[1]
+            if cmp=='>':lower=lower+1 if typ=='i' else math.nextafter(lower,math.inf)
+            if cmp=='<':upper=upper-1 if typ=='i' else math.nextafter(upper,-math.inf)
+            lo=max(old[0],lower) if cmp in ('>','>=','==') else old[0]
+            hi=min(old[1],upper) if cmp in ('<','<=','==') else old[1]
+            # Do not rely on an unreachable branch to excuse unsafe code.
+            if lo<=hi:out[key]=(lo,hi)
+        return out
 
     def check_expr(self,x,env):
         self.step()
@@ -108,7 +218,12 @@ class ImageLower(Lower):
             if t=='i':
                 if y.typ=='b':return 0,1
                 if y.typ=='i':return q
-                self.reject('d-to-i casts are unsupported (native cast traps)')
+                if y.typ=='d' and y.op=='var':
+                    bounds=env.get((y.a[0],'d'),UNKNOWN_D)
+                    if all(math.isfinite(v) for v in bounds):
+                        lo,hi=map(math.trunc,bounds)
+                        if I_MIN<=lo<=hi<=I_MAX:return lo,hi
+                self.reject('d-to-i casts need a finite signed32 truncation range proved by local guards (native cast traps)')
             if t in ('d','b') and y.typ in self.types:return None
             self.reject('unsupported scalar cast')
         if op in ('sqrt','not','neg'):
@@ -118,7 +233,10 @@ class ImageLower(Lower):
                 return self.bounded(-q[1],-q[0])
             return None
         if op in ('+','-','*','/','%','<','<=','>','>=','==','!=','&&','||'):
-            l=self.check_expr(a[0],env);r=self.check_expr(a[1],env)
+            l=self.check_expr(a[0],env)
+            # Short-circuit tests prove facts on their right-hand operand.
+            rhs=self.refine(a[0],env,op=='&&') if op in ('&&','||') else env
+            r=self.check_expr(a[1],rhs)
             if x.typ!='i':return None
             if l is None or r is None:self.reject('unproved integer operands')
             if op=='+':return self.bounded(l[0]+r[0],l[1]+r[1])
@@ -148,13 +266,18 @@ class ImageLower(Lower):
             if op in ('decl','set'):
                 q=self.check_expr(a[-1],env)
                 if a[-1].typ=='i':env[a[0]]=q
-                elif a[-1].typ not in ('d','b'):self.reject('only scalar locals may be assigned')
+                elif a[-1].typ=='d':env[(a[0],'d')]=UNKNOWN_D
+                elif a[-1].typ!='b':self.reject('only scalar locals may be assigned')
             elif op=='return':self.check_return(a[0],env)
             elif op=='block':env=self.check_block(x,env)
             elif op=='if':
                 self.check_expr(a[0],env)
-                y=self.check_block(a[1],env);n=self.check_block(a[2],env)
-                for k in list(env):env[k]=join(y[k],n[k])
+                y=self.check_block(a[1],self.refine(a[0],env,True))
+                n=self.check_block(a[2],self.refine(a[0],env,False))
+                if exits(a[1]) and not exits(a[2]):env=n
+                elif exits(a[2]) and not exits(a[1]):env=y
+                else:
+                    for k in list(env):env[k]=join(y[k],n[k])
             elif op=='while':env=self.check_loop(x,env)
             else:self.reject('unsupported statement '+op)
         return {k:env[k] for k in outer}
@@ -205,6 +328,7 @@ class ImageLower(Lower):
             if op=='length':return str(self.scene_count)
             if op=='cast':
                 t,y=a;s=self.expr(y)
+                if y.typ=='d':return f'int({s})'
                 return f'({s}?1:0)' if y.typ=='b' else s
             if op=='neg':return '(-'+self.expr(a[0])+')'
             if op in ('+','-','*','/','%'):return '('+self.expr(a[0])+op+self.expr(a[1])+')'

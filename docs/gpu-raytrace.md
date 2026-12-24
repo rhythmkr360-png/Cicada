@@ -84,7 +84,7 @@ python3 -m unittest discover -s tests -p test_gpu_raytrace_scene.py -v
 
 This is compute ray tracing with real shadow/reflection geometry, not
 dedicated RTX/RDNA ray-tracing acceleration, path tracing, full global
-illumination or a complete renderer. General triangle acceleration
-structures, dynamically sized arbitrary mesh geometry, multisample accumulation,
+illumination or a complete renderer. The [triangle BVH path](gpu-bvh.md) adds reusable native hierarchy construction
+and checked GPU triangle traversal. Larger arbitrary mesh geometry, multisample accumulation,
 temporal reuse and physical GPU benchmarks remain future work. Timings
 from llvmpipe are CPU software measurements, not GPU FPS.

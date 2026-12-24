@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "modules": {
+    "app": {"id": 0, "file": "apps/gpu-bvh.cicada"}
+  },
+  "packages": {
+    "geometry3d": {"path": "geometry3d/geometry3d.npkg", "version": "0.1.0"},
+    "bvh": {"path": "bvh/bvh.npkg", "version": "0.1.0"}
+  }
+}

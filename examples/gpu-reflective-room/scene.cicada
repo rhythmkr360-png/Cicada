@@ -1,0 +1,120 @@
+:names
+@1:hit(ox:d,oy:d,oz:d,dx:d,dy:d,dz:d,cx:d,cy:d,cz:d,radius:d)d{
+ ax:=ox-cx;ay:=oy-cy;az:=oz-cz;b:=ax*dx+ay*dy+az*dz;
+ h:=b*b-(ax*ax+ay*ay+az*az-radius*radius);
+ ?h<0.0{^1000000.0;}q:=s(h);t:=-b-q;?t>0.001{^t;}
+ t=-b+q;?t>0.001{^t;}^1000000.0;
+}
+@2:clip(v:d)d{?v<0.0{^0.0;}?v>1.0{^1.0;}^v;}
+@3:ab(v:d)d{?v<0.0{^-v;}^v;}
+# Two sphere records: center xyz, radius, metallic RGB tint.
+# A white box room, rectangular emissive panels, soft sampled visibility,
+# and four bounded specular reflection bounces.
+@4:pixel(x:i,y:i,width:i,height:i,scene:D)r(dddd){
+ vx:=(2.0*(d(x)+0.5)-d(width))/d(height);
+ vy:=(d(height)-2.0*(d(y)+0.5))/d(height)-0.13;
+ vz:=2.1;len:=s(vx*vx+vy*vy+vz*vz);
+ dx:=vx/len;dy:=vy/len;dz:=vz/len;
+ ox:=0.0;oy:=0.35;oz:=0.0;
+ accR:=0.0;accG:=0.0;accB:=0.0;
+ weightR:=1.0;weightG:=1.0;weightB:=1.0;active:=T;
+ for bounce in 4{
+  ?active{
+   t:=1000000.0;kind:=0.0;
+   # Intersect the six room planes.
+   ?dx>0.000001{q:=(4.0-ox)/dx;?q>0.001&&q<t{t=q;kind=1.0;}}
+   ?dx<(-0.000001){q:=(-4.0-ox)/dx;?q>0.001&&q<t{t=q;kind=2.0;}}
+   ?dy>0.000001{q:=(2.8-oy)/dy;?q>0.001&&q<t{t=q;kind=3.0;}}
+   ?dy<(-0.000001){q:=(-1.6-oy)/dy;?q>0.001&&q<t{t=q;kind=4.0;}}
+   ?dz>0.000001{q:=(9.0-oz)/dz;?q>0.001&&q<t{t=q;kind=5.0;}}
+   ?dz<(-0.000001){q:=(-1.0-oz)/dz;?q>0.001&&q<t{t=q;kind=6.0;}}
+   a:=hit(ox,oy,oz,dx,dy,dz,scene[0],scene[1],scene[2],scene[3]);
+   b:=hit(ox,oy,oz,dx,dy,dz,scene[7],scene[8],scene[9],scene[10]);
+   ?a<t{t=a;kind=7.0;}?b<t{t=b;kind=8.0;}
+   ?kind==0.0{active=F;}
+   :{
+    px:=ox+t*dx;py:=oy+t*dy;pz:=oz+t*dz;
+    nx:=0.0;ny:=0.0;nz:=0.0;
+    rr:=0.83;gg:=0.85;bb:=0.88;refl:=0.18;emission:=0.0;
+    ?kind==1.0{nx=-1.0;}?kind==2.0{nx=1.0;}
+    ?kind==3.0{
+     ny=-1.0;refl=0.10;
+     ?(ab(px-1.55)<0.72||ab(px+1.55)<0.72)&&pz>1.6&&pz<7.7{emission=1.75;}
+    }
+    ?kind==4.0{
+     ny=1.0;refl=0.48;rr=0.86;gg=0.87;bb=0.89;
+     # Narrow tile joints on a polished, off-white floor.
+     ux:=(px+8.0)*1.25;uz:=(pz+4.0)*1.25;
+     ?ux>=0.0&&ux<32.0&&uz>=0.0&&uz<32.0{
+      ix:=i(ux);iz:=i(uz);
+      ?ux-d(ix)<0.018||uz-d(iz)<0.018{rr=0.35;gg=0.37;bb=0.40;refl=0.18;}
+     }
+    }
+    ?kind==5.0{
+     nz=-1.0;
+     ?(ab(px-2.55)<0.16||ab(px+2.55)<0.16)&&py>-0.7&&py<2.2{emission=1.6;}
+    }
+    ?kind==6.0{nz=1.0;}
+    ?kind==7.0{
+     nx=(px-scene[0])/scene[3];ny=(py-scene[1])/scene[3];nz=(pz-scene[2])/scene[3];
+     rr=scene[4];gg=scene[5];bb=scene[6];refl=0.88;
+    }
+    ?kind==8.0{
+     nx=(px-scene[7])/scene[10];ny=(py-scene[8])/scene[10];nz=(pz-scene[9])/scene[10];
+     rr=scene[11];gg=scene[12];bb=scene[13];refl=0.90;
+    }
+    ?emission>0.0{
+     accR+=weightR*emission;accG+=weightG*emission;accB+=weightB*emission;active=F;
+    }:{
+     sx:=px+nx*0.010;sy:=py+ny*0.010;sz:=pz+nz*0.010;
+     light:=0.20;specular:=0.0;
+     # Four fixed samples across two rectangular ceiling luminaires.
+     for j in 4{
+      lx:=-1.55;?j%2==1{lx=1.55;}
+      lz:=2.7;?j>=2{lz=6.5;}
+      qx:=lx-px;qy:=2.78-py;qz:=lz-pz;
+      ll:=s(qx*qx+qy*qy+qz*qz);
+      ?ll>0.001{
+       lx=qx/ll;ly:=qy/ll;lz=qz/ll;
+       lam:=clip(nx*lx+ny*ly+nz*lz);
+       ?lam>0.0{
+        blocked:=hit(sx,sy,sz,lx,ly,lz,scene[0],scene[1],scene[2],scene[3])<ll||
+                 hit(sx,sy,sz,lx,ly,lz,scene[7],scene[8],scene[9],scene[10])<ll;
+        ?!blocked{
+         li:=5.2/(ll*ll+1.0);light+=lam*li;
+         hx:=lx-dx;hy:=ly-dy;hz:=lz-dz;hl:=s(hx*hx+hy*hy+hz*hz);
+         ?hl>0.0{
+          h:=clip((nx*hx+ny*hy+nz*hz)/hl);
+          h=h*h;h=h*h;h=h*h;h=h*h;h=h*h;h=h*h;
+          specular+=h*li*2.0;
+         }
+        }
+       }
+      }
+     }
+     ?kind>=7.0{
+      # Reflective Fresnel edge on metallic spheres.
+      facing:=clip(-(nx*dx+ny*dy+nz*dz));q:=1.0-facing;
+      refl=refl+(1.0-refl)*q*q*q*q*q;
+     }
+     diffuse:=(1.0-refl)*light;
+     accR+=weightR*(rr*diffuse+specular*refl);
+     accG+=weightG*(gg*diffuse+specular*refl);
+     accB+=weightB*(bb*diffuse+specular*refl);
+     weightR*=refl*(0.7+0.3*rr);
+     weightG*=refl*(0.7+0.3*gg);
+     weightB*=refl*(0.7+0.3*bb);
+     nd:=2.0*(nx*dx+ny*dy+nz*dz);dx-=nd*nx;dy-=nd*ny;dz-=nd*nz;
+     norm:=s(dx*dx+dy*dy+dz*dz);
+     ?norm>0.0{dx/=norm;dy/=norm;dz/=norm;}
+     ox=sx;oy=sy;oz=sz;
+     ?weightR+weightG+weightB<0.015{active=F;}
+    }
+   }
+  }
+ }
+ # Bounded remainder plus exposure and display transfer.
+ accR+=weightR*0.18;accG+=weightG*0.18;accB+=weightB*0.18;
+ red:=s(clip(accR*1.06));green:=s(clip(accG*1.06));blue:=s(clip(accB*1.06));
+ ^r(dddd)(red,green,blue,1.0);
+}

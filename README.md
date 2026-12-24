@@ -98,6 +98,13 @@ The [portable compute ray tracer](docs/gpu-raytrace.md) uses authored
 Cicada image kernels for sphere intersections, cast shadows and reflected
 rays, without requiring dedicated hardware ray-tracing instructions.
 
+The [triangle BVH acceleration path](docs/gpu-bvh.md) combines native
+geometry hierarchy construction with guarded data-dependent Vulkan
+compute traversal, producing the same image with fewer triangle tests.
+
+The [reflective white-room example](docs/reflective-room.md) traces four
+reflection bounces and includes an exact native C++ comparison.
+
 ## Benchmarks: measured, not universal
 
 A matched repeated integer audit computes five exact statistics over 256 rounds of 1,024 readings. The three implementations were built and timed on the same host with randomized interleaving. Output was checked on every run.

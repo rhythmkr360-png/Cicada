@@ -1,0 +1,41 @@
+:names
+:use mat4;
+:use mesh3;
+:use bvh;
+# Store one camera-space box in the shared indexed triangle scene.
+@1:box(p:D,idx:I,color:D,obj:i,hx:d,hy:d,hz:d,c:d,sine:d,x:d,y:d,z:d,r:d,g:d,b:d)i{
+ using local:=mesh3.box_vertices(hx,hy,hz);
+ using faces:=mesh3.box_indices();
+ using yaw:=mat4.rotation_y(c,sine);
+ using pos:=mat4.translation(x,y,z);
+ using model:=mat4.mul(pos,yaw);
+ using points:=mesh3.transform(model,local);
+ ?l(points)!=24{^1;}
+ for j in 24{p[obj*24+j]=points[j];}
+ for j in 36{idx[obj*36+j]=obj*8+faces[j];}
+ for j in 12{
+  k:=obj*36+j*3;color[k]=r;color[k+1]=g;color[k+2]=b;
+ }
+ ^0;
+}
+@0()i{
+ using p:=D(156);using idx:=I(222);using color:=D(222);
+ ?box(p,idx,color,0,0.9,0.9,0.9,0.921060994,0.389418342,-1.5,-0.7,5.1,0.08,0.55,0.65)!=0{^1;}
+ ?box(p,idx,color,1,0.8,1.05,0.8,0.939372713,-0.342897807,1.2,-0.55,5.8,0.9,0.42,0.09)!=0{^2;}
+ ?box(p,idx,color,2,0.45,0.45,0.45,0.866025404,0.5,0.0,-1.15,3.6,0.5,0.17,0.65)!=0{^3;}
+ ?box(p,idx,color,3,0.6,0.7,0.7,1.0,0.0,-2.5,-0.9,7.1,0.12,0.28,0.75)!=0{^4;}
+ ?box(p,idx,color,4,0.6,0.8,0.6,0.980066578,0.198669331,2.6,-0.8,8.0,0.9,0.62,0.12)!=0{^5;}
+ ?box(p,idx,color,5,0.7,1.2,0.7,0.955336489,-0.295520207,0.2,-0.4,8.5,0.64,0.34,0.40)!=0{^6;}
+ # Broad floor (two triangles), oriented up in +Y.
+ p[144]=-7.0;p[145]=-1.6;p[146]=2.0;
+ p[147]=7.0;p[148]=-1.6;p[149]=2.0;
+ p[150]=-7.0;p[151]=-1.6;p[152]=16.0;
+ p[153]=7.0;p[154]=-1.6;p[155]=16.0;
+ idx[216]=48;idx[217]=50;idx[218]=49;idx[219]=49;idx[220]=50;idx[221]=51;
+ color[216]=0.22;color[217]=0.28;color[218]=0.36;
+ color[219]=0.22;color[220]=0.28;color[221]=0.36;
+ using scene:=bvh.build(p,idx,color);
+ ?!bvh.valid(scene)||l(scene)<2{^7;}
+ !l(scene);for j in l(scene){!scene[j];}
+ ^0;
+}

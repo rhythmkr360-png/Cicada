@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "packages": {
+    "bvh": {
+      "files": {
+        "bvh/bvh.nmod": "5c37a0f9311e40715b12c129dd7a9f87f6f93f1f6333664e85da43c42189b9bd",
+        "bvh/bvh.npkg": "016bd82a717e4d134c25fb66ba6abff7109e432c7d4ee7427475837cd334a6f2",
+        "bvh/bvh.nr": "ef8bd997f5b36ca85a9adb543025eb77ba4e97bdb710193548bdaa5c4027f2c9"
+      },
+      "path": "bvh/bvh.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

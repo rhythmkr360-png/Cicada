@@ -1,0 +1,100 @@
+:names
+# Slab test, with exact handling of zero-direction components.
+@1:boxhit(dx:d,dy:d,dz:d,ax:d,ay:d,az:d,bx:d,by:d,bz:d,tmax:d)b{
+ lo:=0.0;hi:=tmax;
+ ?dx==0.0{?ax>0.0||bx<0.0{^F;}}
+ :{a:=ax/dx;b:=bx/dx;?a>b{q:=a;a=b;b=q;}?a>lo{lo=a;}?b<hi{hi=b;}}
+ ?hi<lo{^F;}
+ ?dy==0.0{?ay>0.0||by<0.0{^F;}}
+ :{a:=ay/dy;b:=by/dy;?a>b{q:=a;a=b;b=q;}?a>lo{lo=a;}?b<hi{hi=b;}}
+ ?hi<lo{^F;}
+ ?dz==0.0{?az>0.0||bz<0.0{^F;}}
+ :{a:=az/dz;b:=bz/dz;?a>b{q:=a;a=b;b=q;}?a>lo{lo=a;}?b<hi{hi=b;}}
+ ^hi>=lo&&hi>0.0;
+}
+# Moller-Trumbore triangle intersection, camera origin (0,0,0).
+@2:tri(dx:d,dy:d,dz:d,ax:d,ay:d,az:d,bx:d,by:d,bz:d,cx:d,cy:d,cz:d)d{
+ ux:=bx-ax;uy:=by-ay;uz:=bz-az;
+ vx:=cx-ax;vy:=cy-ay;vz:=cz-az;
+ px:=dy*vz-dz*vy;py:=dz*vx-dx*vz;pz:=dx*vy-dy*vx;
+ det:=ux*px+uy*py+uz*pz;
+ ?det>(-0.000001)&&det<0.000001{^1000000.0;}
+ u:=(-ax*px-ay*py-az*pz)/det;
+ ?u<0.0||u>1.0{^1000000.0;}
+ qx:=-ay*uz+az*uy;qy:=-az*ux+ax*uz;qz:=-ax*uy+ay*ux;
+ v:=(dx*qx+dy*qy+dz*qz)/det;
+ ?v<0.0||u+v>1.0{^1000000.0;}
+ t:=(vx*qx+vy*qy+vz*qz)/det;?t>0.001{^t;}^1000000.0;
+}
+@3:clamp01(v:d)d{?v<0.0{^0.0;}?v>1.0{^1.0;}^v;}
+# Native BVH export followed by one demo control value:
+# 0 BVH color, 1 brute-force color, 2 BVH counts, 3 brute-force counts.
+@4:pixel(x:i,y:i,width:i,height:i,scene:D)r(dddd){
+ nr:=scene[0];tr:=scene[1];mode:=scene[l(scene)-1];
+ ?nr>=1.0&&nr<=64.0&&tr>=1.0&&tr<=128.0{
+  nodes:=i(nr);triangles:=i(tr);
+  ?nr==d(nodes)&&tr==d(triangles)&&2+9*nodes+13*triangles+1==l(scene){
+   brute:=mode==1.0||mode==3.0;
+   vx:=(2.0*(d(x)+0.5)-d(width))/d(height);
+   vy:=(d(height)-2.0*(d(y)+0.5))/d(height)-0.20;
+   len:=s(vx*vx+vy*vy+3.4225);dx:=vx/len;dy:=vy/len;dz:=1.85/len;
+   best:=1000000.0;bestOffset:=-1;cursor:=0;limit:=nodes;
+   tested:=0;visited:=0;bad:=F;
+   ?brute{limit=(triangles+3)/4;}
+   for step in 64{
+    ?cursor>=0&&cursor<limit&&cursor<64&&!bad{
+     first:=0;count:=0;escape:=cursor+1;
+     ?brute{first=cursor*4;count=4;}
+     :{
+      visited+=1;base:=2+9*cursor;
+      ?base>=2&&base<=l(scene)-9{
+       er:=scene[base+6];fr:=scene[base+7];cr:=scene[base+8];
+       ?er>=1.0&&er<=64.0&&fr>=0.0&&fr<128.0&&cr>=0.0&&cr<=4.0{
+        en:=i(er);f:=i(fr);n:=i(cr);
+        ?er==d(en)&&fr==d(f)&&cr==d(n)&&en>cursor&&en<=nodes{
+         ?boxhit(dx,dy,dz,scene[base],scene[base+1],scene[base+2],scene[base+3],scene[base+4],scene[base+5],best){
+          ?n>0{first=f;count=n;escape=en;}
+         }:{escape=en;}
+        }:{bad=T;}
+       }:{bad=T;}
+      }:{bad=T;}
+     }
+     for j in 4{
+      ?j<count&&first>=0&&first<128&&!bad{
+       face:=first+j;
+       ?face>=0&&face<triangles&&face<128{
+        k:=2+9*nodes+13*face;
+        ?k>=2&&k<=l(scene)-14{
+         tested+=1;
+         t:=tri(dx,dy,dz,scene[k],scene[k+1],scene[k+2],scene[k+3],scene[k+4],scene[k+5],scene[k+6],scene[k+7],scene[k+8]);
+         ?t<best{best=t;bestOffset=k;}
+        }:{bad=T;}
+       }
+      }
+     }
+     cursor=escape;
+    }
+   }
+   ?bad||cursor<limit{^r(dddd)(1.0,0.0,1.0,1.0);}
+   ?mode>=2.0{^r(dddd)(d(tested)/255.0,d(visited)/255.0,0.0,1.0);}
+   sky:=clamp01(0.5+dy*0.8);
+   sr:=0.07+0.04*(1.0-sky);sg:=0.10+0.06*(1.0-sky);sb:=0.18+0.06*(1.0-sky);
+   ?bestOffset>=2&&bestOffset<=l(scene)-14{
+    k:=bestOffset;
+    ax:=scene[k];ay:=scene[k+1];az:=scene[k+2];
+    ux:=scene[k+3]-ax;uy:=scene[k+4]-ay;uz:=scene[k+5]-az;
+    vx2:=scene[k+6]-ax;vy2:=scene[k+7]-ay;vz2:=scene[k+8]-az;
+    nx:=uy*vz2-uz*vy2;ny:=uz*vx2-ux*vz2;nz:=ux*vy2-uy*vx2;
+    l:=s(nx*nx+ny*ny+nz*nz);light:=0.15;
+    ?l>0.0{light+=0.85*clamp01((-0.451219943*nx+0.802168788*ny-0.391057284*nz)/l);}
+    fog:=1.0/(1.0+0.007*best*best);
+    red:=scene[k+9]*light*fog+sr*(1.0-fog);
+    green:=scene[k+10]*light*fog+sg*(1.0-fog);
+    blue:=scene[k+11]*light*fog+sb*(1.0-fog);
+    ^r(dddd)(s(clamp01(red)),s(clamp01(green)),s(clamp01(blue)),1.0);
+   }
+   ^r(dddd)(s(sr),s(sg),s(sb),1.0);
+  }
+ }
+ ^r(dddd)(1.0,0.0,1.0,1.0);
+}

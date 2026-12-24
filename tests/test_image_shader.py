@@ -166,6 +166,132 @@ class ImageCompiler(unittest.TestCase):
         self.assertIn('recursive',self.compile(ok=False).stderr)
         self.assertEqual(self.out.read_bytes(),b'existing artifact')
 
+    def test_guarded_integer_and_float_metadata_proof(self):
+        # Guards refine a local or an explicitly compared computed bound,
+        # across conjunctions, disjunctions, the continuing side of a
+        # returning branch, and a bounded loop with a changing cursor.
+        body="""{
+ cursor:=x-width;
+ ?cursor<0||cursor>=l(scene){^r(dddd)(0.0,0.0,0.0,1.0);}
+ value:=scene[cursor];
+ ?!(value>=0.0&&value<d(l(scene))){^r(dddd)(0.0,0.0,0.0,1.0);}
+ idx:=i(value);
+ ?idx>=0&&idx<=l(scene)-2{
+  val:=scene[idx+1];
+  for visit in 4{
+   ?cursor>=0&&cursor<l(scene)&&scene[cursor]>0.0{
+    nr:=scene[cursor];
+    ?nr>=0.0&&nr<d(l(scene))&&i(nr)>=0{cursor=i(nr);}
+   }
+  }
+  ^r(dddd)(val,scene[idx],0.0,1.0);
+ }
+ ^r(dddd)(0.0,0.0,0.0,1.0);
+}"""
+        self.source(body)
+        for fp in ('f32','f64'):
+            self.compile(precision=fp,count=12)
+            gl=self.out.read_text()
+            self.assertIn('int(v',gl)
+            self.assertIn('scene_values[',gl)
+        packed=self.d/'guards.nb';self.cli('pack',self.src,'--ownership','checked','-o',packed)
+        if TOOLS:
+            for fp in ('f32','f64'):
+                self.compile(precision=fp,count=12,fmt='spirv');data=self.out.read_bytes()
+                self.compile('@1',precision=fp,count=12,fmt='spirv',src=packed)
+                self.assertEqual(data,self.out.read_bytes())
+                _,required=inspect_spirv(data,fp,nr.Error)
+                self.assertEqual(required,fp=='f64')
+                self.assertTrue(any(op==110 for _,op,_ in ins(data))) # OpConvertFToS
+                self.assertTrue(any(op==245 for _,op,_ in ins(data))) # OpPhi: lazy RHS
+
+    def test_guards_fail_closed_after_mutation_join_and_fp_rounding(self):
+        self.out.write_bytes(b'previous')
+        tail='^r(dddd)(0.0,0.0,0.0,1.0);}'
+        cases=[
+            ('{v:=scene[0];?v<4.0{z:=i(v);}', 'd-to-i casts'),
+            ('{v:=scene[0];?v>=0.0||v<4.0{z:=i(v);}', 'd-to-i casts'),
+            ('{v:=scene[0];?!(v<0.0)&&!(v>=4.0){z:=i(v);}', 'd-to-i casts'),
+            ('{v:=scene[0];?v>=0.0&&v<4.0{v=scene[1];z:=i(v);}', 'd-to-i casts'),
+            ('{v:=scene[0];?v>=0.0&&v<4.0{?x>0{v=scene[1];}z:=i(v);}', 'd-to-i casts'),
+            ('{v:=scene[0];?v>=0.0&&v<4.0{z:=i(scene[0]);}', 'd-to-i casts'),
+            ('{v:=scene[0];?v>=0.0&&v<=4.0{z:=i(v);a:=scene[z];}', 'scene index'),
+            ('{idx:=x-width;?idx>=0&&idx<4{idx=x;a:=scene[idx];}', 'scene index'),
+            ('{idx:=x-width;?idx>=0&&idx<4{?x>0{idx=x;}a:=scene[idx];}', 'scene index'),
+            ('{idx:=x-width;?idx>=0||idx<4{a:=scene[idx];}', 'scene index'),
+            ('{idx:=x-width;?idx>=0&&idx<4{a:=scene[idx+1];}', 'scene index'),
+            ('{v:=scene[0];?v>=0.0&&v<4.0{for j in 2{z:=i(v);v=scene[1];}}', 'd-to-i casts'),
+        ]
+        for body,reason in cases:
+            with self.subTest(body=body):
+                self.source(body+tail);r=self.compile(count=4,ok=False)
+                self.assertIn(reason,r.stderr);self.assertEqual(self.out.read_bytes(),b'previous')
+        # This decimal upper bound rounds to 2^31 in the f32 profile.
+        self.source('{v:=scene[0];?v>=(-2147483648.0)&&v<=2147483647.0{z:=i(v);}'+tail)
+        self.assertIn('d-to-i casts',self.compile(count=4,ok=False).stderr)
+        self.assertEqual(self.out.read_bytes(),b'previous')
+        self.compile(precision='f64',count=4)
+        # A strict 2^31 upper bound is safe in both profiles.
+        self.source('{v:=scene[0];?v>=(-2147483648.0)&&v<2147483648.0{z:=i(v);}'+tail)
+        for fp in ('f32','f64'):self.compile(precision=fp,count=4)
+
+    @unittest.skipUnless(TOOLS and sys.platform.startswith('linux'),'optional Linux Vulkan SDK')
+    def test_actual_guarded_lookup_invalid_metadata_and_nan(self):
+        # Real compiled shader, independent byte oracle: rounded profile
+        # arithmetic, valid fractional truncation, dynamic-lane reads,
+        # malformed finite metadata, and internally generated NaN/Inf.
+        import shlex
+        cc=shlex.split(os.environ.get('CC','cc'));ld=shlex.split(os.environ.get('NIRAL_VULKAN_LIB','-lvulkan'))
+        if not shutil.which(cc[0]):self.skipTest('optional Vulkan C compiler unavailable')
+        probe=self.d/'probe.c'
+        probe.write_text('#include <vulkan/vulkan.h>\nint main(void){return !vkGetInstanceProcAddr(0,"vkCreateInstance");}')
+        q=subprocess.run([*cc,str(probe),*ld,'-o',str(self.d/'probe')],capture_output=True)
+        if q.returncode:self.skipTest('optional Vulkan headers/loader unavailable')
+        self.source("""{
+ ?x>=0&&x<12{
+  v:=scene[x];z:=d(x-x);
+  ?v==(-777.0){v=z/z;}
+  ?v==(-778.0){v=1.0/z;}
+  ?v>=(-2147483648.0)&&v<2147483648.0&&i(v)<0{^r(dddd)(0.0,0.0,1.0,1.0);}
+  ?v>=12.0&&v<d(l(scene))&&i(v)>=12{
+   idx:=i(v);
+   ?idx>=12&&idx<l(scene)&&scene[idx]>0.0{
+    ^r(dddd)(scene[idx],d(idx-12)/3.0,1.0,1.0);
+   }
+  }
+ }
+ ^r(dddd)(0.0,0.0,0.0,1.0);
+}""")
+        scene=self.d/'scene.f32'
+        scene.write_bytes(struct.pack('<16f',12.,13.75,-1.,16.,15.99,2147483648.,-2147483648.,-777.,0.,14.,12.999,-778.,.2,.4,0.,1.))
+        black=(0,0,0,255);blue=(0,0,255,255);red=(51,0,255,255)
+        expected=bytes(c for pixel in [red,(102,85,255,255),blue,black,(255,255,255,255),black,
+                                      blue,black,black,black,red,black]+[black]*6 for c in pixel)
+        ran=0
+        for fp in ('f32','f64'):
+            with self.subTest(precision=fp):
+                exe=self.d/('renderer-'+fp);frame=self.d/('frame-'+fp)
+                q=subprocess.run([sys.executable,str(ROOT/'gpu/build_image_runner.py'),str(self.src),'pixel',
+                                  '--precision',fp,'--scene-count','16','-o',str(exe)],capture_output=True,text=True,timeout=60)
+                self.assertEqual(q.returncode,0,q.stderr)
+                q=subprocess.run([str(exe),'--list'],capture_output=True,text=True,timeout=30)
+                if q.returncode and ('vkCreateInstance' in q.stderr or 'vkEnumeratePhysicalDevices' in q.stderr):
+                    self.skipTest('Vulkan loader/ICD could not enumerate adapters')
+                self.assertEqual(q.returncode,0,q.stderr)
+                if not any(d['eligible'] for d in json.loads(q.stdout)):
+                    continue
+                env=dict(os.environ);layer=env.get('NIRAL_TEST_VULKAN_VALIDATION')=='1'
+                if layer:
+                    env.update(VK_INSTANCE_LAYERS='VK_LAYER_KHRONOS_validation',VK_LOADER_DEBUG='layer',
+                               VK_LAYER_ENABLES='VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT')
+                q=subprocess.run([str(exe),'--allow-software',str(scene),str(frame),'18','1'],
+                                  capture_output=True,text=True,timeout=30,env=env)
+                self.assertEqual(q.returncode,0,q.stderr)
+                self.assertEqual(frame.read_bytes(),expected)
+                if layer:self.assertFalse(any(t in q.stdout+q.stderr for t in ('VUID-','SYNC-HAZARD','Validation Error','Validation Warning')),q.stderr)
+                ran+=1
+        if not ran:self.skipTest('no eligible Vulkan image adapter')
+
     def test_nested_expanded_work_budget(self):
         self.out.write_bytes(b'preserve')
         self.source('{total:=0.0;for j in 256{for k in 256{total+=d(j)+d(k);}}^r(dddd)(total,0.0,0.0,1.0);}')

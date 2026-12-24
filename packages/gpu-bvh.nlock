@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "packages": {
+    "bvh": {
+      "files": {
+        "bvh/bvh.nmod": "5c37a0f9311e40715b12c129dd7a9f87f6f93f1f6333664e85da43c42189b9bd",
+        "bvh/bvh.npkg": "016bd82a717e4d134c25fb66ba6abff7109e432c7d4ee7427475837cd334a6f2",
+        "bvh/bvh.nr": "ef8bd997f5b36ca85a9adb543025eb77ba4e97bdb710193548bdaa5c4027f2c9"
+      },
+      "path": "bvh/bvh.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    },
+    "geometry3d": {
+      "files": {
+        "geometry3d/geometry3d.npkg": "e2820189868a99809ac8dfebc09ab7c310d63a0cfac011d9e07a24e6a6e90c52",
+        "geometry3d/mat4.nmod": "befec0b52a3f7b55730943962a408de729fe04282875cd1b94c1d6c77ae8c910",
+        "geometry3d/mat4.nr": "bc8c8b8b5c5cb07b098787e97bc073397697ae70fc777c90f1d703e800ca40df",
+        "geometry3d/mesh3.nmod": "a39b4265bf72e1c52bdd5ddd5c52c5ae7f18955bc38267f6321a94e15962aada",
+        "geometry3d/mesh3.nr": "ed6b967af3b8f88ee115d80f29a0f6ae4508a1801e1e137fbcee5c591d4d7414",
+        "geometry3d/vec3.nmod": "cfeb7d2e6112ee25853ce3d03adc48daf4e91dc2104bd8e0fc1a5795844fe835",
+        "geometry3d/vec3.nr": "b0980a9de00dd330d5dd7998221dd81beaa9b2b8128d28d6b00d5de22c2770e4"
+      },
+      "path": "geometry3d/geometry3d.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

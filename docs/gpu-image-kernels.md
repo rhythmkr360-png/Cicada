@@ -109,8 +109,11 @@ unchanged. This is a separate explicit shader ABI:
   ranges are externally guaranteed by the wrapper. Arithmetic +, −, ×,
   negation, comparisons, and i/b casts use the proof; integer division
   and remainder additionally require nonnegative dividend and positive
-  divisor. d-to-i is rejected rather than dropping native conversion
-  traps. Explicit casts to d from bounded i/b and conversions to b work.
+  divisor. A guarded d-to-i cast is admitted only for a local whose
+  finite truncation result is proved inside signed32 in the selected
+  precision profile. It truncates toward zero, like the native cast;
+  values outside the proved subset are rejected at compile time.
+  Explicit casts to d from bounded i/b and conversions to b work.
 
 Each output field converts explicitly to f32, then NaN or a nonpositive
 value maps to 0, values ≥1 map to 255, and intermediate values map to
@@ -125,9 +128,43 @@ of bit-identical CPU or cross-device floating arithmetic.
 Image kernels support pure reachable scalar d/b helpers, proved i
 locals, floating constants, arithmetic, comparisons, explicit d/b
 casts, sqrt, short-circuit booleans, assignments, and structured
-if/else. A conservative interval analysis merges integer ranges at
-conditional branches. For example, a dynamic x constrained by a
-conditional test is not automatically a proved scene index.
+if/else. Flow-sensitive interval analysis refines direct local numeric
+comparisons on the corresponding branch (including lazy &&, ||, ! and
+continuing paths after a return). A write invalidates the old floating-point
+fact, and joins keep only conservative ranges covering all continuing paths.
+An arbitrary value-dependent memory access or cast still fails closed.
+
+For example, a scene cell can encode a data-dependent offset. First
+snapshot the float, then guard the conversion and the final integer
+offset before reading:
+
+```text
+:names
+@1:pixel(x:i,y:i,width:i,height:i,scene:D)r(dddd){
+ indexValue:=scene[0];
+ ?indexValue>=0.0&&indexValue<d(l(scene)){
+  index:=i(indexValue);
+  ?indexValue==d(index)&&index>=0&&index<l(scene){
+   ^r(dddd)(scene[index],0.0,0.0,1.0);
+  }
+ }
+ ^r(dddd)(0.0,0.0,0.0,1.0);
+}
+```
+
+This requires a nonempty fixed scene. Fractional values normally truncate;
+the equality test explicitly rejects fractional metadata when exact integer
+indices are required. Values in the scene are f32, so consecutive integers
+through 16,777,216 are exactly representable; the fixed scene-count limit
+is smaller still. Cast guards are interpreted in the selected shader
+precision: in f32, the bound `2147483647.0` rounds UP to 2^31, so an
+inclusive comparison against it is **not** a proof of a valid signed32 cast.
+Use the strict bound `value<2147483648.0`. False ordered floating-point
+comparisons alone do not establish a finite range (NaN may cause them to be
+false). Two true finite bounds, or appropriate equality, are needed.
+The analysis does not infer arbitrary arithmetic relations, runtime lengths,
+or array-content properties. Invalid scene metadata can be handled explicitly
+in the source, without an unchecked cast or memory read.
 
 A counted loop must have an exact initial counter and fixed stable
 exclusive upper bound with one direct unconditional +1 update,
@@ -135,15 +172,21 @@ including the ordinary literal counted-for lowering. The compiler
 checks integer intervals for each abstract iteration and the
 continuing/final update; it does not unroll the emitted shader.
 Nested bounded loops work within the expanded work limits. Limits:
-256 fixed iterations per loop, 65,536 expanded checked AST
-operations per function, 32 call-depth, 64 reachable functions,
-4,096 nodes per function and 8,192 expanded call-graph nodes. These
-bounds reject unproved integer overflow and uncontrolled loop work,
-not a sandbox guarantee.
+256 fixed iterations per loop, 262,144 expanded checked AST
+operations per function, 2,097,152 auxiliary guard-proof operations,
+32 call-depth, 64 reachable functions, 4,096 nodes per function and
+8,192 expanded call-graph nodes. The larger bounded work limit supports
+moderate stackless scene traversal with nested leaf tests. A fixed
+traversal loop can carry a changing cursor and execute work only when its
+source guards establish a valid active index. It does not certify that
+metadata encodes a valid hierarchy or that the chosen step budget visits
+every object; validate those conditions in the scene builder and shader.
+These bounds reject unproved integer overflow and uncontrolled loop work,
+not a sandbox or frame-time guarantee.
 
-Runtime-dependent loops, recursion, scene writes, unproved
-indices, array allocation, record locals, arbitrary GPU resource
-declarations, d-to-i conversions, native effects/FFI/prints, textures,
+Unbounded or runtime-dependent trip counts, recursion, scene writes,
+unproved indices or casts, array allocation, record locals, arbitrary GPU
+resource declarations, native effects/FFI/prints, textures,
 synchronization and arbitrary storage writes are not supported.
 Existing x23 and graphics shader paths are unchanged.
 
@@ -153,14 +196,18 @@ Existing x23 and graphics shader paths are unchanged.
 python3 -m unittest discover -s tests -p test_image_shader.py -v
 ```
 
-All eight focused tests cover the guarded resource/layout ABI,
+Eleven focused tests cover the guarded resource/layout ABI,
 actual f32/f64 SPIR-V and source/packed byte equality, empty/max
-scene counts, bounded nested and loop-carried index proof,
-out-of-bounds/overflow/trapping/unsupported source rejection,
-expanded work budget, malformed SPIR-V descriptor/stride/local-size
-defensive rejection, linked project helper calls and non-overwriting
-failure. The inspector checks exact read-only f32 and write-only
-uint32 buffer types, stride, push layout and 64-lane compute mode
-in addition to spirv-val. Actual software Vulkan rendering is tested
-separately. This is ordinary compute-shader ray tracing, not a
-hardware ray-tracing extension or a physical-GPU performance claim.
+scene counts, bounded nested and loop-carried index proof, guarded
+dynamic scene offsets and float-to-int conversions, mutation/branch
+joins, precision rounding and unproved bounds, expanded work budget,
+malformed SPIR-V descriptor/stride/local-size defensive rejection,
+linked project helper calls and non-overwriting failure.
+With the optional Vulkan SDK/adapter the test suite also renders an
+18-pixel scene per eligible precision profile and compares every RGBA byte
+against an independent oracle, including fractional offsets, negative and
+out-of-range metadata and arithmetically generated NaN/Inf. The inspector
+checks exact read-only f32 and write-only uint32 buffer types, stride, push
+layout and 64-lane compute mode in addition to spirv-val. This is ordinary
+compute-shader ray tracing, not a hardware ray-tracing extension or a
+physical-GPU performance claim.
