@@ -1,0 +1,15 @@
+{
+  "identical": true,
+  "pixels": 27648,
+  "ppm_sha256": "b317cbbcee0545b002447027357996661679dd82facc26d50f3c691cd71bbef2",
+  "source_tokens": {
+    "cl100k_base": {
+      "compact": 378,
+      "explicit": 653
+    },
+    "o200k_base": {
+      "compact": 379,
+      "explicit": 654
+    }
+  }
+}

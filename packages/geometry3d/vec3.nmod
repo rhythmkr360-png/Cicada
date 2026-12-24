@@ -1,0 +1,9 @@
+{
+  "id": 16110,
+  "file": "vec3.nr",
+  "exports": {
+    "finite3": 1, "max_abs": 2, "add": 3, "sub": 4, "scale": 5,
+    "dot": 6, "cross": 7, "length2": 8, "length_xyz": 9, "length": 10,
+    "unit_xyz": 11, "unit": 12, "distance": 13, "lerp": 14
+  }
+}

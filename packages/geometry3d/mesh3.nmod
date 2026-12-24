@@ -1,0 +1,9 @@
+{
+  "id": 16112,
+  "file": "mesh3.nr",
+  "exports": {
+    "positions_valid": 1, "valid": 2, "transform_into": 3,
+    "transform": 4, "project_into": 5, "bounds": 6, "face_normals": 7,
+    "box_vertices": 8, "box_indices": 9
+  }
+}

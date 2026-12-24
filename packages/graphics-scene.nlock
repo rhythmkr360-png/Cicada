@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "packages": {
+    "geometry3d": {
+      "files": {
+        "geometry3d/geometry3d.npkg": "e2820189868a99809ac8dfebc09ab7c310d63a0cfac011d9e07a24e6a6e90c52",
+        "geometry3d/mat4.nmod": "befec0b52a3f7b55730943962a408de729fe04282875cd1b94c1d6c77ae8c910",
+        "geometry3d/mat4.nr": "bc8c8b8b5c5cb07b098787e97bc073397697ae70fc777c90f1d703e800ca40df",
+        "geometry3d/mesh3.nmod": "a39b4265bf72e1c52bdd5ddd5c52c5ae7f18955bc38267f6321a94e15962aada",
+        "geometry3d/mesh3.nr": "ed6b967af3b8f88ee115d80f29a0f6ae4508a1801e1e137fbcee5c591d4d7414",
+        "geometry3d/vec3.nmod": "cfeb7d2e6112ee25853ce3d03adc48daf4e91dc2104bd8e0fc1a5795844fe835",
+        "geometry3d/vec3.nr": "b0980a9de00dd330d5dd7998221dd81beaa9b2b8128d28d6b00d5de22c2770e4"
+      },
+      "path": "geometry3d/geometry3d.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    },
+    "gfx": {
+      "files": {
+        "gfx/gfx.nmod": "4e832bfddc80831df1d98653656c96ae8598a4b2f8df498973711ade6037b931",
+        "gfx/gfx.npkg": "4d5821a749328338eedd351cfff6f48c0ab5b99539de2b5e191c69f8dd0c7f15",
+        "gfx/raster.nr": "3f8aa104ad024f49445e6196f44c7bd086030442e49dea0f54cba2e3eba775d5"
+      },
+      "path": "gfx/gfx.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

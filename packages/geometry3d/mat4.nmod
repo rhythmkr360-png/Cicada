@@ -1,0 +1,10 @@
+{
+  "id": 16111,
+  "file": "mat4.nr",
+  "exports": {
+    "identity": 1, "finite": 2, "affine": 3, "translation": 4,
+    "scale": 5, "rotation_x": 6, "rotation_y": 7, "rotation_z": 8,
+    "mul": 9, "transpose": 10, "apply": 11, "project": 12,
+    "perspective": 13, "orthographic": 14, "look_at": 15
+  }
+}

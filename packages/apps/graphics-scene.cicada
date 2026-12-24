@@ -1,0 +1,27 @@
+:names
+:use mat4;
+:use mesh3;
+:use gfx;
+# Native CPU example: project and depth-test a colored indexed box.
+@0()i{
+ w:=192;h:=144;
+ using xyz:=mesh3.box_vertices(1.0,1.0,1.0);using camera:=D(l(xyz));
+ using faces:=mesh3.box_indices();using paint:=I(l(faces)/3);
+ using color:=I(w*h);using depth:=D(w*h);
+ using yaw:=mat4.rotation_y(0.8419009751622688,0.5396320487339692);
+ using pitch:=mat4.rotation_x(0.9323273456060345,-0.361615431964962);
+ using turn:=mat4.mul(pitch,yaw);
+ using move:=mat4.translation(0.0,0.0,4.8);
+ using model:=mat4.mul(move,turn);
+ paint[0]=5817304;paint[1]=5817304;
+ paint[2]=5734844;paint[3]=5734844;
+ paint[4]=1933983;paint[5]=1933983;
+ paint[6]=4094638;paint[7]=4094638;
+ paint[8]=2322567;paint[9]=2322567;
+ paint[10]=10807531;paint[11]=10807531;
+ ?mesh3.transform_into(model,xyz,camera)!=8{^1;}
+ ?gfx.clear(color,depth,w,h,1054240)!=0{^2;}
+ ?gfx.mesh_camera(color,depth,w,h,camera,faces,paint,180.0,0.5,20.0)<0{^3;}
+ !w;!h;for j in l(color){!color[j];}
+ ^0;
+}

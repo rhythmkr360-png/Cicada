@@ -75,6 +75,18 @@ Open [examples/browser-animation/standalone.html](examples/browser-animation/sta
 
 For a served development version, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/examples/browser-animation/`. To build your own exported scalar functions, see `python3 cicada.py wasm --help` and the [Wasm guide](docs/wasm.md).
 
+## Native 3D graphics
+
+The [3D graphics foundation](docs/graphics-scene.md) combines reusable
+geometry and CPU rasterization packages. It includes an actual depth-tested
+indexed-mesh example authored in Cicada.
+
+```sh
+python3 examples/graphics-scene/render.py /tmp/cicada-box.ppm
+```
+
+This is not a full game engine or a physical GPU performance claim.
+
 ## Benchmarks: measured, not universal
 
 A matched repeated integer audit computes five exact statistics over 256 rounds of 1,024 readings. The three implementations were built and timed on the same host with randomized interleaving. Output was checked on every run.

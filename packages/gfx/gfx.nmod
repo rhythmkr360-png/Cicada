@@ -1,0 +1,11 @@
+{
+  "id": 16101,
+  "file": "raster.nr",
+  "exports": {
+    "clear": 1,
+    "project": 2,
+    "triangle": 3,
+    "mesh": 4,
+    "mesh_camera": 5
+  }
+}

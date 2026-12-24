@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "packages": {
+    "gfx": {
+      "files": {
+        "gfx/gfx.nmod": "4e832bfddc80831df1d98653656c96ae8598a4b2f8df498973711ade6037b931",
+        "gfx/gfx.npkg": "4d5821a749328338eedd351cfff6f48c0ab5b99539de2b5e191c69f8dd0c7f15",
+        "gfx/raster.nr": "3f8aa104ad024f49445e6196f44c7bd086030442e49dea0f54cba2e3eba775d5"
+      },
+      "path": "gfx/gfx.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

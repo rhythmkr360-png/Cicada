@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "geometry3d",
+  "version": "0.1.0",
+  "modules": {
+    "vec3": "vec3.nmod",
+    "mat4": "mat4.nmod",
+    "mesh3": "mesh3.nmod"
+  }
+}

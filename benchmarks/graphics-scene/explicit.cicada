@@ -1,0 +1,35 @@
+:names
+:use mat4;
+:use mesh3;
+:use gfx;
+# Native CPU example: project and depth-test a colored indexed box.
+@0()i{
+ w:=192;h:=144;
+ using xyz:=D(24);using camera:=D(24);using screen:=D(24);
+ using faces:=I(36);using paint:=I(12);
+ using color:=I(w*h);using depth:=D(w*h);
+ for j in 8{xyz[3*j]=d(2*(j%2)-1);xyz[3*j+1]=d(2*(j/2%2)-1);xyz[3*j+2]=d(2*(j/4)-1);}
+ using yaw:=mat4.rotation_y(0.8419009751622688,0.5396320487339692);
+ using pitch:=mat4.rotation_x(0.9323273456060345,-0.361615431964962);
+ using turn:=mat4.mul(pitch,yaw);
+ using move:=mat4.translation(0.0,0.0,4.8);
+ using model:=mat4.mul(move,turn);
+ faces[0]=0;faces[1]=1;faces[2]=3;faces[3]=0;faces[4]=3;faces[5]=2;
+ paint[0]=5817304;paint[1]=5817304;
+ faces[6]=4;faces[7]=6;faces[8]=7;faces[9]=4;faces[10]=7;faces[11]=5;
+ paint[2]=5734844;paint[3]=5734844;
+ faces[12]=0;faces[13]=2;faces[14]=6;faces[15]=0;faces[16]=6;faces[17]=4;
+ paint[4]=1933983;paint[5]=1933983;
+ faces[18]=1;faces[19]=5;faces[20]=7;faces[21]=1;faces[22]=7;faces[23]=3;
+ paint[6]=4094638;paint[7]=4094638;
+ faces[24]=0;faces[25]=4;faces[26]=5;faces[27]=0;faces[28]=5;faces[29]=1;
+ paint[8]=2322567;paint[9]=2322567;
+ faces[30]=2;faces[31]=3;faces[32]=7;faces[33]=2;faces[34]=7;faces[35]=6;
+ paint[10]=10807531;paint[11]=10807531;
+ ?mesh3.transform_into(model,xyz,camera)!=8{^1;}
+ ?gfx.clear(color,depth,w,h,1054240)!=0{^2;}
+ ?gfx.project(camera,screen,w,h,180.0,0.5,20.0)!=0{^3;}
+ ?gfx.mesh(color,depth,w,h,screen,faces,paint)<0{^4;}
+ !w;!h;for j in l(color){!color[j];}
+ ^0;
+}
