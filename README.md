@@ -120,6 +120,7 @@ An exact general constant-division optimization also cut an independent 587,776-
 - [Full audit sources, methodology, timings and checks](docs/bounded-reciprocals.md)
 - [Standalone public reproduction instructions](docs/benchmark-repro.md)
 - [3D benchmarks](docs/benchmark-3d.md), [CPU neural inference](docs/independent-dot-rows.md), [training step](docs/checked-array-streams.md), [Vulkan kernels](docs/vulkan-kernels.md)
+- [Native floating-point register allocation](docs/extra-fp-registers.md)
 - [Historical development overview](docs/development-history.md)
 
 ## Maturity and limitations

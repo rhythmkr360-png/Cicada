@@ -27,6 +27,7 @@ class TypedCompiler(Compiler):
     def __init__(self,*a,**kw):
         super().__init__(*a,**kw)
         self.fp_regs={};self.fp_saved=[];self.fp_constants={}
+        self.fp_scratch=FP_ARG_REGS
         self.fnmap={f.id:f for f in self.fs}
         self.current_ret='i';self.current_types={};self.inline_returns=[]
         self.slice_cache={}
@@ -57,13 +58,13 @@ class TypedCompiler(Compiler):
                 todo.append(caller)
         return self.fnmap.keys()-unsafe
     def loop(self,cond,body):
-        if getattr(cond,'_packed_reduction_trip',None) and not getattr(self,'_skip_packed_reductions',False):
+        if self.fp_scratch==FP_ARG_REGS and getattr(cond,'_packed_reduction_trip',None) and not getattr(self,'_skip_packed_reductions',False):
             from packed_reductions import emit
             if emit(self,cond,body):return
         if not (self.enable_buffer_slices() and self.runtime_ops&SLICE_ACCESS_OPS):
             return super().loop(cond,body)
         from buffer_ranges import emit_proved_buffer_loop
-        if not getattr(self,'_skip_span_proof',False):
+        if self.fp_scratch==FP_ARG_REGS and not getattr(self,'_skip_span_proof',False):
             from row_tiles import emit as emit_rows
             if emit_rows(self,cond,body):return
             from ordered_dots import emit as emit_dots
@@ -219,12 +220,15 @@ class TypedCompiler(Compiler):
         if slot in self.fp_regs:self.fmove(reg,self.fp_regs[slot])
         elif slot in self.registers:self.fbits(reg,self.registers[slot])
         else:self.fsave(self.slots[slot],reg)
-    def enter(self,slots,hot=(),constants=(),fhot=()):
-        self.fp_regs={slot:reg for slot,reg in zip(fhot,range(FP_ARG_REGS,16))}
+    def enter(self,slots,hot=(),constants=(),fhot=(),extra_fp=0):
+        self.fp_scratch=FP_ARG_REGS-extra_fp
+        pool=[*range(FP_ARG_REGS,16),*range(FP_ARG_REGS-1,self.fp_scratch-1,-1)]
+        self.fp_regs={slot:reg for slot,reg in zip(fhot,pool)}
         super().enter([x for x in slots if x not in self.fp_regs],hot,constants)
-        self.fp_saved=[(reg,self.allocate()) for reg in self.fp_regs.values()]
+        self.fp_saved=[(reg,self.allocate()) for reg in self.fp_regs.values() if reg>=FP_ARG_REGS]
         for r,k in self.fp_saved:self.fsave(k,r)
         self.hit('floating_register_slots',len(self.fp_regs))
+        if extra_fp:self.hit('borrowed_volatile_float_slots',extra_fp)
     def runtime_invoke(self,name):
         # These pure memory operations do not call libc on the success path.
         if name in (1,2,3,7,8,10,16,17):
@@ -321,7 +325,7 @@ class TypedCompiler(Compiler):
         if self.emit_literal_inline_pair(l,r,dst,opcode,prefix,reserved):return
         self.fexpr(l,dst,reserved)
         if self.fop_leaf(opcode,dst,r,prefix):return
-        available=[k for k in range(FP_ARG_REGS) if k!=dst and k not in reserved]
+        available=[k for k in range(self.fp_scratch) if k!=dst and k not in reserved]
         if available and self.fsafe(r):
             tmp=available[0]
             self.fexpr(r,tmp,(*reserved,dst))
@@ -537,6 +541,54 @@ class TypedCompiler(Compiler):
                 else:self.m.lea_string('%.17g\n',7);self.m.code('b0 01')
                 self.extern('printf')
             else:super().statements((s,))
+    def extra_float_slots(self,f,fhot,counts):
+        """Borrow unused volatile XMMs only for hot, call-free scalar IR.
+
+        The existing scalar emitter is exact; no arithmetic is reordered.
+        Keep old dedicated SSE loop emitters on their full scratch pool, and
+        account for volatile saves at runtime/libc calls.
+        """
+        if (not self.extra_fp_registers or self.opt!='3' or self.target!='linux-x64'
+                or self.freestanding or self.batch_workers>1 or self.runtime_ops&{21,22,23}
+                or len(fhot)<=8):return 0
+        nodes=list(walk(f.body))
+        if len(nodes)>20000:return 0
+        if any(x.op in ('call','foreign','bytes') for x in nodes):return 0
+        loops=[x for x in nodes if x.op=='while']
+        if not loops:return 0
+        from ordered_dots import plan as dot_plan
+        from row_tiles import shape as row_shape
+        from buffer_ranges import plan as span_plan
+        from indexed_records import plan as index_plan
+        for loop in loops:
+            cond,body=loop.a
+            if (getattr(cond,'_packed_reduction_trip',None) or dot_plan(cond,body) or row_shape(cond,body)
+                    or span_plan(cond,body) or index_plan(cond,body)):
+                return 0
+            # Array stream emitter starts with an explicit double store.
+            st=body.a[0]
+            if st and st[0].op=='callstmt' and st[0].a[0].op=='sys' and st[0].a[0].a[0]==17:return 0
+        # Bound the original left-to-right expression scratch demand; leaves
+        # can be used directly as arithmetic memory/register operands.
+        demands={}
+        def demand(x):
+            if id(x) not in demands:demands[id(x)]=calculate_demand(x)
+            return demands[id(x)]
+        def calculate_demand(x):
+            if x.op in ('neg','sqrt'):return demand(x.a[0])
+            if x.op in (*FLOAT_OP,*CC_FLOAT) and x.a[0].typ=='d':
+                l,r=x.a
+                return max(demand(l),demand(r)+(r.op not in ('float','var','induction_lut') and self.fsafe(r)))
+            return 1
+        need=max(4,max((demand(x) for x in nodes if x.typ=='d' or x.op in CC_FLOAT),default=1))
+        if need>=8:return 0
+        def call_cost(x,w=1):
+            cost=w if x.op=='print' or x.op=='sys' and x.a[0] not in (1,2,3,7,8,10,16,17) else 0
+            if x.op=='while':w=min(4096,w*16)
+            from optimizer import children
+            return cost+sum(call_cost(z,w) for z in children(x))
+        threshold=max(64,16+2*call_cost(f.body))
+        return min(8-need,sum(counts.get(s,0)>=threshold for s in fhot[8:]))
     def function(self,f):
         if self.batch_workers>1:
             from parallel_records import eligible,analyze,emit_function
@@ -561,12 +613,24 @@ class TypedCompiler(Compiler):
         counts={};constants={};self.frequency(f.body,counts,constants)
         ranked=sorted(counts,key=lambda v:(-counts[v],v))
         hot=[v for v in ranked if tys.get(v,set()) in ({'i'},{'b'})][:5]
-        fhot=[v for v in ranked if tys.get(v,set())=={'d'}][:16-FP_ARG_REGS]
+        candidates=[v for v in ranked if tys.get(v,set())=={'d'}]
+        extra=self.extra_float_slots(f,candidates,counts)
+        fhot=candidates[:16-FP_ARG_REGS+extra]
         cached=sorted(constants,key=lambda v:-constants[v])
-        self.enter(sorted(allslots),hot,cached,fhot)
+        if extra:self.enter(sorted(allslots),hot,cached,fhot,extra_fp=extra)
+        else:self.enter(sorted(allslots),hot,cached,fhot)
         plan,_=self.abi(f.args)
+        # A borrowed XMM may initially contain a later incoming argument.
+        # Snapshot only overlapping incoming lanes before any parameter copy.
+        incoming={}
+        if extra:
+            for kind,reg in plan:
+                if kind=='f' and self.fp_scratch<=reg<FP_ARG_REGS:
+                    incoming[reg]=self.allocate();self.fsave(incoming[reg],reg)
         for i,(ty,(kind,reg)) in enumerate(zip(f.args,plan)):
-            if kind=='f':self.fput(i,reg)
+            if kind=='f':
+                if reg in incoming:self.fload(incoming[reg],0);self.fput(i,0)
+                else:self.fput(i,reg)
             elif kind=='g':self.gsave(i,reg)
             else:
                 d=-8*reg
@@ -576,6 +640,7 @@ class TypedCompiler(Compiler):
                 else:
                     self.m.code('49 8b '+('42' if d>=-128 else '82'))
                     self.m.raw(struct.pack('<b',d) if d>=-128 else s32(d));self.gsave(i,0)
+        if incoming:self.free(len(incoming))
         if f.body.op=='block':
             self.block(f.body);self.m.code('0f 0b')
         else:

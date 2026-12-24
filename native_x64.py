@@ -153,7 +153,7 @@ def signed_magic(d):
     return magic,p-64
 
 class Compiler:
-    def __init__(self,fs,target,tests=False,opt='3',freestanding=False,report=None,*,inline_buffers=True,hoist_buffer_ranges=True,register_arithmetic=True,prove_division_ranges=False, prove_indexed_records=False, bind_reused_args=True, split_slots=True, exact_fp_scales=True, eager_buffer_descriptors=True, packed_bytes=True, packed_doubles=True, ordered_dots=True, row_tiles=True, array_streams=True, batch_workers=1, batch_min_records=0, schedule_float_inlines=True, bounded_reciprocals=True):
+    def __init__(self,fs,target,tests=False,opt='3',freestanding=False,report=None,*,inline_buffers=True,hoist_buffer_ranges=True,register_arithmetic=True,prove_division_ranges=False, prove_indexed_records=False, bind_reused_args=True, split_slots=True, exact_fp_scales=True, eager_buffer_descriptors=True, packed_bytes=True, packed_doubles=True, ordered_dots=True, row_tiles=True, array_streams=True, batch_workers=1, batch_min_records=0, schedule_float_inlines=True, bounded_reciprocals=True, extra_fp_registers=True):
         self.m=Machine()
         self.fs=fs
         self.target=target
@@ -165,6 +165,7 @@ class Compiler:
         self.hoist_buffer_ranges=hoist_buffer_ranges
         self.register_arithmetic=register_arithmetic
         self.bounded_reciprocals=bounded_reciprocals
+        self.extra_fp_registers=extra_fp_registers
         self.prove_division_ranges=prove_division_ranges
         self.prove_indexed_records=prove_indexed_records
         self.split_slots=split_slots
@@ -854,7 +855,7 @@ def host_target():
     if sys.platform=='win32': return 'windows-x64'
     raise NativeError('direct backend supports Linux and Windows x86-64; use --backend c or --target')
 
-def generate(fs,target=None,tests=False,opt='3',freestanding=False,report=None,*,allow_ffi=(),inline_buffers=True,hoist_buffer_ranges=True,register_arithmetic=True,prove_division_ranges=False, prove_indexed_records=False, bind_reused_args=True, split_slots=True, exact_fp_scales=True, hoist_loop_values=True, eager_buffer_descriptors=True, packed_bytes=True, packed_doubles=True, ordered_dots=True, row_tiles=True, array_streams=True, batch_workers=1, batch_min_records=0, schedule_float_inlines=True, induction_tables=True, polynomial_loops=True, packed_reductions=True, bounded_reciprocals=True):
+def generate(fs,target=None,tests=False,opt='3',freestanding=False,report=None,*,allow_ffi=(),inline_buffers=True,hoist_buffer_ranges=True,register_arithmetic=True,prove_division_ranges=False, prove_indexed_records=False, bind_reused_args=True, split_slots=True, exact_fp_scales=True, hoist_loop_values=True, eager_buffer_descriptors=True, packed_bytes=True, packed_doubles=True, ordered_dots=True, row_tiles=True, array_streams=True, batch_workers=1, batch_min_records=0, schedule_float_inlines=True, induction_tables=True, polynomial_loops=True, packed_reductions=True, bounded_reciprocals=True, extra_fp_registers=True):
     target=target or host_target()
     if target not in ('linux-x64','windows-x64'): raise NativeError('unsupported native target '+target)
     stats=report if report is not None else {}
@@ -928,5 +929,5 @@ def generate(fs,target=None,tests=False,opt='3',freestanding=False,report=None,*
             fs=[annotate_packed_reductions(f,budget) if f.id in candidates else f for f in fs]
     if opt in ('2','3'):
         from typed_x64 import TypedCompiler
-        return TypedCompiler(fs,target,tests,opt,freestanding,stats,inline_buffers=inline_buffers,hoist_buffer_ranges=hoist_buffer_ranges,register_arithmetic=register_arithmetic,prove_division_ranges=prove_division_ranges,prove_indexed_records=prove_indexed_records,split_slots=split_slots,exact_fp_scales=exact_fp_scales,eager_buffer_descriptors=eager_buffer_descriptors,packed_bytes=packed_bytes,packed_doubles=packed_doubles,ordered_dots=ordered_dots,row_tiles=row_tiles,array_streams=array_streams,batch_workers=batch_workers,batch_min_records=batch_min_records,schedule_float_inlines=schedule_float_inlines,bounded_reciprocals=bounded_reciprocals).generate()
+        return TypedCompiler(fs,target,tests,opt,freestanding,stats,inline_buffers=inline_buffers,hoist_buffer_ranges=hoist_buffer_ranges,register_arithmetic=register_arithmetic,prove_division_ranges=prove_division_ranges,prove_indexed_records=prove_indexed_records,split_slots=split_slots,exact_fp_scales=exact_fp_scales,eager_buffer_descriptors=eager_buffer_descriptors,packed_bytes=packed_bytes,packed_doubles=packed_doubles,ordered_dots=ordered_dots,row_tiles=row_tiles,array_streams=array_streams,batch_workers=batch_workers,batch_min_records=batch_min_records,schedule_float_inlines=schedule_float_inlines,bounded_reciprocals=bounded_reciprocals,extra_fp_registers=extra_fp_registers).generate()
     return Compiler(fs,target,tests,opt,freestanding,stats).generate()
