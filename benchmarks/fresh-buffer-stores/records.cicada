@@ -1,0 +1,22 @@
+:names
+# Independent short-lived fixed-size records: aggregate valid readings,
+# temperatures, humidity and timestamp checks from 60,000 samples.
+@1:reading(k:i)r(iddib){
+ temp:=d(k%2048)*0.125-48.0;
+ humidity:=d(k%101)*0.5;
+ stamp:=k*17+3;
+ valid:=k%7!=0;
+ ^r(iddib)(k,temp,humidity,stamp,valid);
+}
+@0()i{
+ count:=0;temps:=0.0;humidity:=0.0;stamps:=0;sequence:=0;
+ for j in 60000{
+  using sample:=reading(j);
+  ?sample[4]{
+   count+=1;temps+=sample[1];humidity+=sample[2];stamps+=sample[3];
+   sequence+=sample[0];
+  }
+ }
+ !count,temps,humidity,stamps,sequence;
+ ^0;
+}

@@ -83,6 +83,9 @@ class Runtime:
         self.mov(0,2);self.m.rel('48 8b 05','rt:next');self.table()
         self.code('48 89 c1 48 c1 e1 04 49 01 cb 49 89 13')
         self.load(0,2);self.code('49 89 53 08 48 ff c0')
+        # Internal return contract: RAX=live handle, R11=its table entry.
+        # A proven fresh initial-store group can use the checked allocation's
+        # address immediately, without changing any handle-table semantics.
         self.m.rel('48 89 05','rt:next');self.ret()
     def access(self,op):
         write=op in (3,8,17);wide=op in (7,8,16,17)

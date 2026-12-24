@@ -519,9 +519,10 @@ class TypedCompiler(Compiler):
         return False
     def statements(self,stmts):
         from buffer_reads import emit_read_group
+        from fresh_buffer_stores import emit as emit_fresh_stores
         i=0
         while i<len(stmts):
-            grouped=emit_read_group(self,stmts,i)
+            grouped=emit_fresh_stores(self,stmts,i) or emit_read_group(self,stmts,i)
             if grouped:
                 i+=grouped
                 continue
