@@ -1,0 +1,31 @@
+{
+  "adapter": {
+    "device_id": 0,
+    "eligible": true,
+    "hardware_class": false,
+    "index": 0,
+    "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "shader_float64": true,
+    "shader_int64": true,
+    "type": "cpu",
+    "vendor_id": 65541
+  },
+  "counted": {
+    "spirv_bytes": 38920
+  },
+  "explicit": {
+    "spirv_bytes": 47024
+  },
+  "pixels": 230400,
+  "rgba_sha256": "fd4f2d6dc084ff0b3ba006b12de32daeea2af816c7a8d789c1d754ffa0f6d521",
+  "source_tokens": {
+    "cl100k_base": {
+      "counted": 1483,
+      "explicit": 1956
+    },
+    "o200k_base": {
+      "counted": 1486,
+      "explicit": 1959
+    }
+  }
+}

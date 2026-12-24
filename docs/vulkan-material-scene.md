@@ -81,4 +81,4 @@ fix explicitly initializes the queue-family selection local that an older
 hosted GCC diagnosed as possibly uninitialized; warning checks remain
 enabled.
 
-No physical GPU speed or mobile support has been verified yet.
+The [compute ray tracing example](gpu-raytrace.md) demonstrates a separate image-kernel path for ray-based cast shadows and reflections. No physical GPU speed or mobile support has been verified yet.

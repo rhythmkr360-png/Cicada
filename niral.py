@@ -1503,6 +1503,12 @@ def cli(language_name='Niral'):
     a.add_argument('--precision',choices=('f32','f64'),required=True,help='explicit shader arithmetic profile; graphics inputs/outputs are f32 in both modes')
     a.add_argument('-o','--output',required=True);a.add_argument('--format',choices=('spirv','glsl','header'),default='spirv')
     a.add_argument('--lib',action='append',default=[])
+    a=sub.add_parser('gpu-image',help='compile a checked portable 2D per-pixel kernel for Vulkan 1.1 compute')
+    a.add_argument('file');a.add_argument('entry',help='stable numeric @ID, standalone alias or qualified project export')
+    a.add_argument('--precision',choices=('f32','f64'),required=True,help='explicit shader arithmetic profile; scene and RGBA boundary f32')
+    a.add_argument('--scene-count',type=int,required=True,help='exact number of read-only f32 scene entries (0..1048576)')
+    a.add_argument('-o','--output',required=True);a.add_argument('--format',choices=('spirv','glsl','header'),default='spirv')
+    a.add_argument('--lib',action='append',default=[])
     a=sub.add_parser('opt-report');a.add_argument('file');a.add_argument('-O',choices=['0','1','2','3','s'],default='3');a.add_argument('--target',choices=['linux-x64','windows-x64']);a.add_argument('--tests',action='store_true')
     a.add_argument('--lib',action='append',default=[])
     a.add_argument('--no-inline-buffers',action='store_true',help='keep native buffer helpers as calls at -O3')
@@ -1611,8 +1617,8 @@ def cli(language_name='Niral'):
         sub.choices[name].add_argument('--allow-ffi', action='append', default=[], metavar='SONAME:SYMBOL(ARGS)RET',
                                        help='trust one exact external C declaration; repeat per reviewed prototype')
     for command in sub.choices.values():
-        if command is sub.choices['gpu-shader']:
-            command.add_argument('--ownership',choices=('checked',),default='checked',help='graphics shaders always validate checked ownership')
+        if command in (sub.choices['gpu-shader'],sub.choices['gpu-image']):
+            command.add_argument('--ownership',choices=('checked',),default='checked',help='GPU graphics/image shaders always validate checked ownership')
         else:
             command.add_argument('--ownership', choices=('manual','checked'), default='manual',
                                  help='check typed aggregate moves, borrows and explicit releases before lowering (default: manual)')
@@ -1716,6 +1722,15 @@ def cli(language_name='Niral'):
         glsl=compile_glsl(fs,entry,args.stage,args.precision,Error,profile=args.profile)
         data=glsl.encode('utf-8') if args.format=='glsl' else build_glsl_spirv(glsl,args.stage,args.precision,Error,profile=args.profile)
         atomic(args.output,c_header(data,entry,args.stage,args.precision,Error,profile=args.profile) if args.format=='header' else data)
+    elif args.cmd=='gpu-image':
+        from graphics_shader import select_entry
+        from image_shader import compile_glsl,build_glsl_spirv,c_header
+        selector=args.entry
+        entry=project.select(selector.lstrip('@') if selector.startswith('@') and selector[1:].isdigit() else selector) if project else select_entry(fs,selector,Error)
+        if Path(args.output).resolve() in inputs:raise Error('GPU image output must not overwrite input source')
+        glsl=compile_glsl(fs,entry,args.precision,args.scene_count,Error)
+        data=glsl.encode('utf-8') if args.format=='glsl' else build_glsl_spirv(glsl,args.precision,Error)
+        atomic(args.output,c_header(data,entry,args.precision,args.scene_count,Error) if args.format=='header' else data)
     elif args.cmd=='opt-report':
         from native_x64 import generate
         counters={}

@@ -94,6 +94,10 @@ renders the same geometry with an explicitly selected Vulkan adapter.
 The [Vulkan material scene](docs/vulkan-material-scene.md) extends that
 pipeline with texture sampling, lighting and multiple indexed draws.
 
+The [portable compute ray tracer](docs/gpu-raytrace.md) uses authored
+Cicada image kernels for sphere intersections, cast shadows and reflected
+rays, without requiring dedicated hardware ray-tracing instructions.
+
 ## Benchmarks: measured, not universal
 
 A matched repeated integer audit computes five exact statistics over 256 rounds of 1,024 readings. The three implementations were built and timed on the same host with randomized interleaving. Output was checked on every run.

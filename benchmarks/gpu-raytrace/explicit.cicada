@@ -1,0 +1,105 @@
+:names
+# Ray/sphere intersection with normalized direction, positive-near root.
+@1:hit(ox:d,oy:d,oz:d,dx:d,dy:d,dz:d,cx:d,cy:d,cz:d,radius:d)d{
+ ax:=ox-cx;ay:=oy-cy;az:=oz-cz;
+ b:=ax*dx+ay*dy+az*dz;
+ h:=b*b-(ax*ax+ay*ay+az*az-radius*radius);
+ ?h<0.0{^1000000.0;}
+ q:=s(h);t:=-b-q;
+ ?t>0.002{^t;}
+ t=-b+q;?t>0.002{^t;}^1000000.0;
+}
+@2:positive(v:d)d{?v>0.0{^v;}^0.0;}
+@3:unit(v:d)d{?v<0.0{^0.0;}?v>1.0{^1.0;}^v;}
+# Scene input: three records of center XYZ, radius, linear RGB.
+# Each invocation independently traces one pixel through geometry.
+@4:pixel(x:i,y:i,width:i,height:i,scene:D)r(dddd){
+ vx:=(2.0*(d(x)+0.5)-d(width))/d(height);
+ vy:=(d(height)-2.0*(d(y)+0.5))/d(height)-0.15;
+ vz:=1.85;len:=s(vx*vx+vy*vy+vz*vz);
+ dx:=vx/len;dy:=vy/len;dz:=vz/len;
+ ox:=0.0;oy:=0.35;oz:=0.0;
+ t1:=hit(ox,oy,oz,dx,dy,dz,scene[0],scene[1],scene[2],scene[3]);
+ t2:=hit(ox,oy,oz,dx,dy,dz,scene[7],scene[8],scene[9],scene[10]);
+ t3:=hit(ox,oy,oz,dx,dy,dz,scene[14],scene[15],scene[16],scene[17]);
+ t:=t1;kind:=1.0;
+ ?t2<t{t=t2;kind=2.0;}
+ ?t3<t{t=t3;kind=3.0;}
+ ?dy<(-0.0001){
+  ground:=(-1.0-oy)/dy;
+  ?ground<t{t=ground;kind=4.0;}
+ }
+ sky:=unit(0.5+dy*0.9);
+ skyR:=0.035+0.075*(1.0-sky);skyG:=0.075+0.085*(1.0-sky);skyB:=0.16+0.10*(1.0-sky);
+ ?t>=1000000.0{^r(dddd)(s(skyR),s(skyG),s(skyB),1.0);}
+ px:=ox+t*dx;py:=oy+t*dy;pz:=oz+t*dz;
+ nx:=0.0;ny:=1.0;nz:=0.0;
+ red:=0.24;green:=0.28;blue:=0.34;
+ ?kind==1.0{
+  nx=(px-scene[0])/scene[3];ny=(py-scene[1])/scene[3];nz=(pz-scene[2])/scene[3];
+  red=scene[4];green=scene[5];blue=scene[6];
+ }
+ ?kind==2.0{
+  nx=(px-scene[7])/scene[10];ny=(py-scene[8])/scene[10];nz=(pz-scene[9])/scene[10];
+  red=scene[11];green=scene[12];blue=scene[13];
+ }
+ ?kind==3.0{
+  nx=(px-scene[14])/scene[17];ny=(py-scene[15])/scene[17];nz=(pz-scene[16])/scene[17];
+  red=scene[18];green=scene[19];blue=scene[20];
+ }
+ # Direction toward a distant soft-white key light.
+ lx:=-0.4512199429985135;ly:=0.8021687875529129;lz:=-0.39105728393204503;
+ light:=positive(nx*lx+ny*ly+nz*lz);
+ sx:=px+nx*0.004;sy:=py+ny*0.004;sz:=pz+nz*0.004;
+ # Secondary shadow rays are traced against the same input sphere geometry.
+ shadow:=hit(sx,sy,sz,lx,ly,lz,scene[0],scene[1],scene[2],scene[3])<1000000.0||
+         hit(sx,sy,sz,lx,ly,lz,scene[7],scene[8],scene[9],scene[10])<1000000.0||
+         hit(sx,sy,sz,lx,ly,lz,scene[14],scene[15],scene[16],scene[17])<1000000.0;
+ ?shadow{light=0.0;}
+ intensity:=0.12+0.88*light;
+ # Blinn highlight, evaluated without approximate integer powers.
+ hx:=lx-dx;hy:=ly-dy;hz:=lz-dz;hl:=s(hx*hx+hy*hy+hz*hz);
+ shiny:=0.0;
+ ?hl>0.0&&!shadow&&light>0.0{
+  q:=positive((nx*hx+ny*hy+nz*hz)/hl);
+  q=q*q;q=q*q;q=q*q;q=q*q;q=q*q;
+  shiny=0.55*q;
+ }
+ red=red*intensity+shiny;green=green*intensity+shiny;blue=blue*intensity+shiny;
+ # One reflected ray on the floor: find the closest sphere, then shade it.
+ ?kind==4.0{
+  ry:=-dy;
+  r1:=hit(px,py+0.004,pz,dx,ry,dz,scene[0],scene[1],scene[2],scene[3]);
+  r2:=hit(px,py+0.004,pz,dx,ry,dz,scene[7],scene[8],scene[9],scene[10]);
+  r3:=hit(px,py+0.004,pz,dx,ry,dz,scene[14],scene[15],scene[16],scene[17]);
+  rt:=r1;material:=1.0;
+  ?r2<rt{rt=r2;material=2.0;}?r3<rt{rt=r3;material=3.0;}
+  rr:=skyR;rg:=skyG;rb:=skyB;
+  ?rt<1000000.0{
+   rx:=px+rt*dx;yy:=py+0.004+rt*ry;rz:=pz+rt*dz;
+   snx:=0.0;sny:=0.0;snz:=0.0;
+   ?material==1.0{
+    snx=(rx-scene[0])/scene[3];sny=(yy-scene[1])/scene[3];snz=(rz-scene[2])/scene[3];
+    rr=scene[4];rg=scene[5];rb=scene[6];
+   }
+   ?material==2.0{
+    snx=(rx-scene[7])/scene[10];sny=(yy-scene[8])/scene[10];snz=(rz-scene[9])/scene[10];
+    rr=scene[11];rg=scene[12];rb=scene[13];
+   }
+   ?material==3.0{
+    snx=(rx-scene[14])/scene[17];sny=(yy-scene[15])/scene[17];snz=(rz-scene[16])/scene[17];
+    rr=scene[18];rg=scene[19];rb=scene[20];
+   }
+   ri:=0.12+0.88*positive(snx*lx+sny*ly+snz*lz);
+   rr=rr*ri;rg=rg*ri;rb=rb*ri;
+  }
+  fresnel:=0.20+0.35*(1.0+dy)*(1.0+dy);
+  red=red*(1.0-fresnel)+rr*fresnel;
+  green=green*(1.0-fresnel)+rg*fresnel;
+  blue=blue*(1.0-fresnel)+rb*fresnel;
+ }
+ # Atmospheric distance attenuation and simple display transfer.
+ fog:=1.0/(1.0+0.012*t*t);
+ red=red*fog+skyR*(1.0-fog);green=green*fog+skyG*(1.0-fog);blue=blue*fog+skyB*(1.0-fog);
+ ^r(dddd)(s(unit(red)),s(unit(green)),s(unit(blue)),1.0);
+}
