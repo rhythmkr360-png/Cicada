@@ -124,6 +124,7 @@ An exact general constant-division optimization also cut an independent 587,776-
 - [GCC comparison: checked pointer induction](docs/affine-streams.md) · [exact outputs and paired timing receipt](benchmarks/affine-streams/verification.json)
 - [Reflective-room lighting math: Cicada versus C](docs/prepared-ray.md) · [exact scene and paired timings](benchmarks/prepared-ray/verification.json)
 - [World-space adaptive lighting cache, C and native Cicada](docs/adaptive-light-cache.md) · [native exact-pixel receipt](benchmarks/adaptive-light-cache/cicada-verification.json)
+- [Fused reflective-room light mathematics](docs/unnormalized-lighting.md) · [native/C exact scene and timing receipt](benchmarks/unnormalized-lighting/verification.json)
 - [Historical development overview](docs/development-history.md)
 
 ## Maturity and limitations
