@@ -1,0 +1,15 @@
+:names
+# Exposure band score: count bright channels and weight clipped channels more.
+@0()i{
+ src:=x5(x11(1));n:=x1(src)/3;out:=x0(n);total:=0;
+ for pass in 12{for j in n{
+  r:=x2(src,j*3);g:=x2(src,j*3+1);b:=x2(src,j*3+2);
+  score:=0;
+  ?r>=128{score+=1;}?g>=128{score+=1;}?b>=128{score+=1;}
+  ?r>=240{score+=4;}?g>=240{score+=4;}?b>=240{score+=4;}
+  ?r<16{score+=2;}?g<16{score+=2;}?b<16{score+=2;}
+  x3(out,j,score);total+=score;
+ }}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(src);^0;
+}

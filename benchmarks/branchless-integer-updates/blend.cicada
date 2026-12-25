@@ -1,0 +1,14 @@
+:names
+# Reconcile signed monthly meter totals and tariff adjustments.
+@0()i{
+ src:=x5(x11(1));n:=x1(src)/32;out:=x0(n*8);total:=0;
+ for pass in 12{for j in n{
+  a:=x7(src,j*32);b:=x7(src,j*32+8);
+  c:=x7(src,j*32+16);d:=x7(src,j*32+24);
+  # Use this exact signed remainder to retain credit as well as debits.
+  bill:=(a*7-b*3)+(c*5-d%97)*2;
+  x8(out,j*8,bill);total+=bill;
+ }}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(src);^0;
+}

@@ -540,7 +540,7 @@ class TypedCompiler(Compiler):
                 if a[0].typ=='d':self.fexpr(a[0])
                 else:self.expr(a[0])
                 self.m.jump(self.inline_returns[-1])
-            elif self.enable_integer_scheduling() and integer_registers.emit_conditional_select(self,s):
+            elif self.enable_integer_scheduling() and (integer_registers.emit_conditional_delta(self,stmts,i-1) or integer_registers.emit_conditional_select(self,s)):
                 pass
             elif (op in ('decl','set') and self.enable_integer_scheduling()
                   and integer_registers.emit_assignment(self,a[0],a[-1])):

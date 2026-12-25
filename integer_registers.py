@@ -5,9 +5,10 @@ are used only inside trees with no calls, conversions, runtime effects or
 traps; other expressions keep the ordinary sequencing/spill path.
 """
 import struct
+from itertools import islice
 
 from native_x64 import CC_SIGN, p32, p64, s32
-from optimizer import reads
+from optimizer import reads, walk
 
 BIN = {
     '+': (0x03,),
@@ -18,19 +19,19 @@ BIN = {
 SCRATCH = (0, 1, 2, 8, 9)
 
 
-def schedule(x, costs):
+def schedule(x, costs, precomputed=frozenset()):
     """Check purity and memoize each tree's estimated scratch pressure."""
     if x.typ != 'i':
         return False
     op, args = x.op, x.a
-    if op in ('int', 'var'):
+    if id(x) in precomputed or op in ('int', 'var'):
         n = 0
-    elif op == 'neg' and schedule(args[0], costs):
+    elif op == 'neg' and schedule(args[0], costs, precomputed):
         n = costs[id(args[0])]
     elif (op in ('/','%') and (plan:=getattr(x,'_bounded_reciprocal',None)) is not None
             and not plan.signed and schedule(args[0],costs)):
         n=max(costs[id(args[0])],int(op=='%' and bool(plan.multiplier)))
-    elif op in BIN and all(schedule(a, costs) for a in args):
+    elif op in BIN and all(schedule(a, costs, precomputed) for a in args):
         l, r = (costs[id(a)] for a in args)
         n = max(l, r + (args[1].op not in ('int', 'var')), 1)
     else:
@@ -101,12 +102,15 @@ def _arith_imm(c, op, dst, value):
     return True
 
 
-def _direct_operand(c, x):
-    return (x.op == 'var' and _slot(c, x.a[0]) is not None
+def _direct_operand(c, x, precomputed):
+    return (id(x) in precomputed or x.op == 'var' and _slot(c, x.a[0]) is not None
             or x.op == 'int' and -(1 << 31) <= x.a[0] < (1 << 31))
 
 
-def _emit(c, x, dst, free, costs, preserve_lhs=False):
+def _emit(c, x, dst, free, costs, preserve_lhs=False, precomputed=None):
+    precomputed = {} if precomputed is None else precomputed
+    if id(x) in precomputed:
+        c.move_reg(precomputed[id(x)],dst);return
     op, args = x.op, x.a
     if op == 'int':
         _imm(c, args[0], dst)
@@ -115,12 +119,12 @@ def _emit(c, x, dst, free, costs, preserve_lhs=False):
         c.gload(args[0], dst)
         return
     if op == 'neg':
-        _emit(c, args[0], dst, free, costs)
+        _emit(c, args[0], dst, free, costs, precomputed=precomputed)
         _ins(c, (0xf7,), 3, _reg(dst))
         return
     if op in ('/','%'):
         plan=x._bounded_reciprocal
-        _emit(c,args[0],dst,free,costs)
+        _emit(c,args[0],dst,free,costs,precomputed=precomputed)
         from bounded_reciprocals import emit
         if op=='%' and plan.multiplier and not free:
             spill=c.allocate();c.reg_frame(dst,spill,True)
@@ -134,10 +138,12 @@ def _emit(c, x, dst, free, costs, preserve_lhs=False):
     if not preserve_lhs and op in ('+', '*'):
         # Pure wrapping arithmetic lets us put a direct operand on the
         # machine's right side or schedule a heavier subtree first.
-        if (_direct_operand(c, l) and not _direct_operand(c, r)
-                or not _direct_operand(c, r) and costs[id(l)] < costs[id(r)]):
+        if (_direct_operand(c, l, precomputed) and not _direct_operand(c, r, precomputed)
+                or not _direct_operand(c, r, precomputed) and costs[id(l)] < costs[id(r)]):
             l, r = r, l
-    _emit(c, l, dst, free, costs)
+    _emit(c, l, dst, free, costs, precomputed=precomputed)
+    if id(r) in precomputed:
+        _ins(c,BIN[op],dst,_reg(precomputed[id(r)]));return
     if r.op == 'int' and _arith_imm(c, op, dst, r.a[0]):
         return
     if r.op == 'var':
@@ -147,7 +153,7 @@ def _emit(c, x, dst, free, costs, preserve_lhs=False):
             return
     if free:
         tmp, *scratch = free
-        _emit(c, r, tmp, scratch, costs)
+        _emit(c, r, tmp, scratch, costs, precomputed=precomputed)
         _ins(c, BIN[op], dst, _reg(tmp))
         c.hit('integer_scratch_subtrees')
         return
@@ -156,7 +162,7 @@ def _emit(c, x, dst, free, costs, preserve_lhs=False):
     # including INT64_MIN where the arithmetic deliberately wraps.
     spill = c.allocate()
     c.reg_frame(dst, spill, True)
-    _emit(c, r, dst, free, costs)
+    _emit(c, r, dst, free, costs, precomputed=precomputed)
     if op == '-':
         _ins(c, (0xf7,), 3, _reg(dst))
         op = '+'
@@ -165,12 +171,40 @@ def _emit(c, x, dst, free, costs, preserve_lhs=False):
     c.hit('integer_tree_spills')
 
 
+def emit_quotient_tree(c,x):
+    # A positive literal division/remainder cannot trap, including INT64_MIN.
+    # Existing high-product sequences clobber fixed volatile registers. Lift
+    # one such *pure* subtree ahead of the remaining wrapping arithmetic,
+    # where no temporary values are live. Reserve R9 until the tree ends.
+    if not c.scheduled_quotient_trees or x.op not in BIN:return False
+    nodes=list(islice(walk(x),97))
+    if not 7<=len(nodes)<=96:return False
+    def wide(n):
+        return (n.typ=='i' and n.op in ('/','%') and n.a[1].op=='int'
+                and n.a[1].a[0]>1
+                and ((p:=getattr(n,'_bounded_reciprocal',None)) is None or p.signed))
+    choices=[n for n in nodes if wide(n)]
+    if not choices:return False
+    q=choices[0]
+    if any(n!=q for n in choices[1:]) or not schedule(q.a[0],{}):return False
+    locs={id(n):9 for n in choices};costs={}
+    if not schedule(x,costs,locs):return False
+    # Reject an expression with an effect or a potentially trapping
+    # subexpression anywhere, even when the quotient itself is pure.
+    c.expr(q)
+    c.move_reg(0,9)
+    _emit(c,x,0,[r for r in SCRATCH[1:] if r!=9],costs,precomputed=locs)
+    c.hit('scheduled_quotient_trees')
+    c.hit('scheduled_quotient_tree_uses',len(choices))
+    return True
+
+
 def emit_expr(c, x):
     if x.op not in ('neg', '/', '%', *BIN):
         return False
     costs = {}
     if not schedule(x, costs):
-        return False
+        return emit_quotient_tree(c,x)
     _emit(c, x, 0, SCRATCH[1:], costs)
     c.hit('scheduled_integer_expressions')
     return True
@@ -310,4 +344,61 @@ def emit_conditional_select(c, stmt):
     if not dst[0]:
         c.gsave(slot, reg)
     c.hit('integer_conditional_selects')
+    return True
+
+
+def emit_conditional_delta(c,stmts,i):
+    """If a stream field controls a tiny wrapping increment, select its delta."""
+    if not c.branchless_integer_updates or not (c.slice_cache or c.eager_descriptors):return False
+    x=stmts[i]
+    if x.op!='if':return False
+    cond,yes,no=x.a
+    if (cond.op not in CC_SIGN or no.a[0] or len(yes.a[0])!=1
+            or yes.a[0][0].op!='set'):return False
+    slot,value=yes.a[0][0].a
+    if value.typ!='i' or value.op not in ('+','-'):return False
+    left,k=value.a
+    if left.op!='var' or left.a[0]!=slot or k.op!='int':return False
+    delta=k.a[0] if value.op=='+' else -k.a[0]
+    if not -(1<<31)<=delta<(1<<31) or not delta:return False
+    l,r=cond.a;op=cond.op
+    if l.op=='int' and r.op=='var':
+        l,r=r,l;op={'<':'>','>':'<','<=':'>=','>=':'<=','==':'==','!=':'!='}[op]
+    if l.op!='var' or l.typ!='i' or r.typ!='i' or r.op not in ('var','int'):return False
+    lhs=_slot(c,l.a[0]);dest=_slot(c,slot)
+    rhs=_slot(c,r.a[0]) if r.op=='var' else None
+    if lhs is None or dest is None or r.op=='var' and rhs is None:return False
+    if set(c.registers.values()) & {0,1,2}:return False
+
+    # A recent checked data load is a useful (conservative) profitability
+    # signal: don't transform predictable induction/control-flow branches.
+    # Stop following a local at its most recent write.
+    wanted={l.a[0]} | ({r.a[0]} if r.op=='var' else set())
+    from optimizer import writes
+    found=False
+    for st in reversed(stmts[max(0,i-24):i]):
+        if not wanted:break
+        if st.op in ('decl','set') and st.a[0] in wanted:
+            v=st.a[-1]
+            if (v.op=='sys' and v.a[0] in (2,7) and v.a[1][0].op=='var'
+                    and c.has_buffer_descriptor(v.a[1][0].a[0])):
+                found=True;break
+        wanted-=writes(st)
+    if not found:return False
+
+    # Prepare the two pure alternative deltas before CMP sets flags. RAX
+    # receives zero or delta with CMOV; the original target is changed only
+    # by the final wrapping addition. An unselected zero is an exact no-op.
+    m=c.m;m.code('31 c0');_imm(c,delta,2)
+    if r.op=='int' and -(1<<31)<=r.a[0]<(1<<31):
+        _group_imm(c,7,lhs,r.a[0])
+    elif r.op=='int':
+        _imm(c,r.a[0],1);_ins(c,(0x39,),1,lhs)
+    elif lhs[0]:_ins(c,(0x3b,),lhs[1],rhs)
+    elif rhs[0]:_ins(c,(0x39,),rhs[1],lhs)
+    else:
+        c.gload(l.a[0],1);_ins(c,(0x3b,),1,rhs)
+    _ins(c,(0x0f,0x40+CC_SIGN[op]),0,_reg(2))
+    _ins(c,(0x01,),0,dest)
+    c.hit('branchless_integer_updates')
     return True
