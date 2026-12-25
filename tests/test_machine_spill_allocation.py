@@ -16,7 +16,7 @@ def fmem(m,opcode,reg,slot=0):
     start=m.pos();m.raw(b'\xf2'+(b'\x44' if reg>=8 else b'')+bytes((0xf,opcode,0x45|((reg&7)<<3),256-8*(slot+1))))
     fp_memory(m,start,'f2',opcode,reg,slot)
 def sse(m,prefix,opcode,dst,src):
-    start=m.pos();m.raw(_reg(prefix,opcode,dst,src));record(m,start,*sse_roles(prefix,opcode,dst,src))
+    start=m.pos();m.raw(_reg(prefix,opcode,dst,src));record(m,start,*sse_roles(prefix,opcode,dst,src),kind='sse_reg',prefix=prefix,opcode=opcode,reg=dst,src=src)
 def execute(m,a,b,n):
     code=m.finalize(0,{})
     # Actual emitted x86-64 instructions, no assembler or interpreter.
@@ -121,7 +121,9 @@ class OptInExact(affine.AffineStreams):
     def test_compile_gates_and_unmodified_unsafe_loops(self):
         train=ROOT/'benchmarks/training-step/train.nr'
         counts=json.loads(self.cli('opt-report',train,FLAG))['counts']
-        self.assertGreater(counts.get('machine_spill_cross_block_webs',0),0)
+        self.assertGreater(counts.get('machine_spill_allocated_webs',0),0)
+        self.assertGreater(counts.get('machine_spill_cost_rejections',0),0)
+        self.assertGreater(counts.get('machine_spill_natural_loops',0),0)
         default=self.d/'default';active=self.d/'active';packed=self.d/'t.nb';out=self.d/'packed'
         self.cli('build',train,'-o',default);self.cli('build',train,FLAG,'-o',active)
         self.assertNotEqual(default.read_bytes(),active.read_bytes())

@@ -192,7 +192,7 @@ class TypedCompiler(Compiler):
         self.rex(dst,src);self.m.raw(bytes([0x0f,opcode,0xc0|((dst&7)<<3)|(src&7)]))
         if self.m.spill_ops is not None:
             from machine_spills import record,sse_roles
-            record(self.m,start,*sse_roles(prefix,opcode,dst,src))
+            record(self.m,start,*sse_roles(prefix,opcode,dst,src),kind='sse_reg',prefix=prefix,opcode=opcode,reg=dst,src=src)
     def fmove(self,src,dst):
         if src==dst:return
         # Only the low 64 bits are a Niral scalar. A reg-to-reg MOVSD
@@ -224,7 +224,7 @@ class TypedCompiler(Compiler):
         self.m.rel((pre+rex+bytes([0x0f,opcode,0x05|((reg&7)<<3)])).hex(),self.fconstant(bits))
         if self.m.spill_ops is not None:
             from machine_spills import record,sse_roles
-            record(self.m,start,*sse_roles(prefix,opcode,reg))
+            record(self.m,start,*sse_roles(prefix,opcode,reg),kind='sse_rip',prefix=prefix,opcode=opcode,reg=reg)
     def fimm(self,v,reg):
         if self.opt=='3' and struct.pack('<d',v)==p64(0):
             self.sse('66',0x57,reg,reg);self.hit('zero_register_loads');return

@@ -32,6 +32,7 @@ class Op:
     reg: int = 0
     slot: int = -1
     target: int = -1
+    src: int = -1
 
 def bit(n): return 1 << n
 def record(m, start, use=0, defs=0, read=0, write=0, **kw):
@@ -52,6 +53,19 @@ def sse_roles(prefix, opcode, dst, src=None):
     if (prefix,opcode)==('66',0x28):return full(src),full(dst)
     if (prefix,opcode)==('66',0x57) and src==dst:return 0,full(dst)
     return full(src)|full(dst),full(dst)
+
+def xmm_before(x,out):
+    """Backward physical lane transfer. A pure copy has no observable
+    evaluation when its destination lane is dead. Transfer only the demanded
+    lanes instead of artificially making an entire chain of upper lanes live.
+    Arithmetic/comparisons still read operands even when their result is dead
+    (they may raise an FP exception or update the MXCSR status flags)."""
+    if x.kind=='sse_reg' and (x.prefix,x.opcode) in (('66',0x28),('f2',0x10)):
+        need=out&~x.defs
+        if out&bit(x.reg):need|=bit(x.src)
+        if x.prefix=='66' and out&bit(x.reg+16):need|=bit(x.src+16)
+        return need
+    return x.use|out&~x.defs
 
 def fp_memory(m,start,prefix,opcode,reg,slot):
     if (prefix,opcode) not in {('f2',0x10),('f2',0x11),('f2',0x58),('f2',0x5c),
@@ -187,8 +201,170 @@ def _copy(dst,src,zero_upper=False):
     # equally (including signaling NaN) and reproduces upper-lane zeroing.
     return _reg('f3',0x7e,dst,src) if zero_upper else b'' if dst==src else _reg('f2',0x10,dst,src)
 
-def _read_as_reg(op,r):
-    return _copy(op.reg,r,True) if op.prefix=='f2' and op.opcode==0x10 else _reg(op.prefix,op.opcode,op.reg,r)
+def _read_as_reg(op,r,upper_live=True):
+    if op.prefix=='f2' and op.opcode==0x10:
+        if upper_live:return _copy(op.reg,r,True)
+        return b'' if op.reg==r else _reg('66',0x28,op.reg,r)
+    return _reg(op.prefix,op.opcode,op.reg,r)
+
+def _frame_operand(prefix,opcode,reg,slot):
+    d=-8*(slot+1)
+    p=bytes.fromhex(prefix)+(b'\x44' if reg>=8 else b'')
+    return p+bytes((0x0f,opcode,(0x45 if d>=-128 else 0x85)|((reg&7)<<3)))+struct.pack('<b' if d>=-128 else '<i',d)
+
+def natural_weights(blocks,succ,preds):
+    """Static natural-loop weights from the actual CFG (not profiled counts)."""
+    n=len(blocks)
+    if n>4096:return [1]*n,0
+    reach=1;todo=[0];rpo=[]
+    while todo:
+        i=todo.pop();rpo.append(i)
+        for j in succ[i][0]:
+            if not reach&bit(j):reach|=bit(j);todo.append(j)
+    dom=[reach if reach&bit(i) else 0 for i in range(n)];dom[0]=1
+    for _ in range(64):
+        changed=False
+        for i in rpo[1:]:
+            d=reach
+            for j in preds[i]:
+                if reach&bit(j):d&=dom[j]
+            d|=bit(i)
+            if d!=dom[i]:dom[i]=d;changed=True
+        if not changed:break
+    else:return [1]*n,0
+    loops={}
+    for i in rpo:
+        for h in succ[i][0]:
+            if not dom[i]&bit(h):continue
+            members=loops.setdefault(h,{h})
+            if i in members:continue
+            members.add(i);todo=[i]
+            while todo:
+                for j in preds[todo.pop()]:
+                    if reach&bit(j) and j not in members:
+                        members.add(j);todo.append(j)
+    depth=[0]*n
+    for loop in loops.values():
+        for i in loop:depth[i]+=1
+    return [1<<min(12,3*d) for d in depth],len(loops)
+
+def _retarget(m,op,old,reg):
+    """Retarget a fully recorded, nontrapping move or unchanged SSE op.
+    The operation order and mathematical operands are not changed."""
+    if op.reg!=old:return None
+    pair=(op.prefix,op.opcode)
+    scalar=op.prefix=='f2' and op.opcode in (0x10,0x51,0x58,0x59,0x5c,0x5e,0x5d,0x5f)
+    if op.kind=='sse_reg' and (scalar or pair in (('66',0x28),('66',0x57))):
+        return _reg(op.prefix,op.opcode,reg,reg if op.src==old else op.src),False
+    if op.kind=='fp_read' and scalar:
+        return _frame_operand(op.prefix,op.opcode,reg,op.slot),False
+    if op.kind=='sse_rip' and (scalar or pair==('66',0x57)):
+        # Same-length ModRM register substitution leaves the existing RIP
+        # displacement/fixup position intact. Never infer a relocation from
+        # arbitrary bytes or change its encoded width.
+        if (old>=8)!=(reg>=8):return None
+        orig=bytes(m.buf[op.lo:op.hi]);p=bytes.fromhex(op.prefix)+(b'\x44' if old>=8 else b'')+bytes((0x0f,op.opcode))
+        if len(orig)!=len(p)+5 or orig[:len(p)]!=p or orig[len(p)]!=5|((old&7)<<3):return None
+        return p+bytes((5|((reg&7)<<3),))+orig[-4:],True
+    return None
+
+def producer_chain(m,blocks,succ,preds,end,reg,busy,after,allocated,changes,old_override=None):
+    """Retarget every reaching original two-address producer.
+
+    Walk backwards from the copy/stack-store, across machine CFG edges only
+    when each predecessor has this sole normal successor. At a join all
+    predecessor chains must be proven, even if they define different data.
+    Cycles, live-ins, side exits, unsupported effects, and overlap with an
+    existing allocation stop the attempt. No instruction is reordered.
+    """
+    bi,store=end;old=blocks[bi][store].reg if old_override is None else old_override
+    if old==reg:return None
+    om=bit(old)|bit(old+16);rm=bit(reg);rh=bit(reg+16)
+    if after[bi][store]&om or allocated[bi][store]&bit(old):return None
+    edits={};relocs=set();places=set();roots=set();clobber_high=False
+    todo=[(bi,store)];seen=set()
+    while todo:
+        b,last=todo.pop()
+        if b in seen or len(seen)>=32:return None
+        seen.add(b);block=blocks[b];root=False
+        for j in range(last-1,-1,-1):
+            if len(places)>=256:return None
+            places.add((b,j));x=block[j]
+            if allocated[b][j]&bit(old):return None
+            if not (x.use|x.defs)&om:continue
+            if not x.defs&bit(old) or (x.lo,x.hi) in changes:return None
+            encoded=_retarget(m,x,old,reg)
+            if encoded is None:return None
+            data,rip=encoded
+            # A producer rooted in a copy of the intended destination can
+            # consume that register's original value in place. The root
+            # copy becomes an identity; subsequent original uses of the
+            # destination must be absent until the endpoint.
+            if (x.kind=='sse_reg' and (x.prefix,x.opcode) in (('66',0x28),('f2',0x10))
+                    and x.src==reg and not x.use&bit(old)):
+                data=b'';roots.add((b,j))
+            else:clobber_high|=bool(x.defs&bit(old+16))
+            edits[x.lo,x.hi]=data
+            if rip:relocs.add((x.lo,x.hi))
+            if not x.use&bit(old):
+                root=True;break
+        if not root:
+            if b==0 or not preds[b]:return None
+            for p in preds[b]:
+                ss,external=succ[p]
+                if external or set(ss)!={b}:return None
+                todo.append((p,len(blocks[p])))
+    for b,j in places:
+        if allocated[b][j]&rm:return None
+        if busy[b][j]&rm and not ((b,j) in roots and not after[b][j]&rm):return None
+        if clobber_high and busy[b][j]&rh:return None
+    if clobber_high and after[bi][store]&rh:return None
+    return places,edits,relocs,len(seen)>1
+
+def _score_web(m,blocks,succ,preds,ds,rs,escape,reg,weights,places,live_after,busy,after,allocated,changes):
+    edits={};relocs=set();extra=set();saved=mem=merges=moves=retargeted=retargeted_edges=0
+    for bi,j in ds:
+        x=blocks[bi][j];w=weights[bi]
+        chain=None if escape else producer_chain(m,blocks,succ,preds,(bi,j),reg,busy,after,allocated,changes)
+        if chain is not None and (chain[0]&places or chain[0]&extra):
+            # The new producer must not overwrite an older reaching value
+            # of the same allocated web before its last use or another
+            # extended producer. Fall back to the ordinary endpoint copy.
+            chain=None
+        if chain is not None:
+            pp,p,r,cross=chain
+            if any(k in edits for k in p):return None
+            edits.update(p);relocs.update(r)
+            extra.update(pp)
+            retargeted+=1;retargeted_edges+=int(cross);data=b''
+        elif reg==x.reg:data=b''
+        elif after[bi][j]&bit(reg+16):
+            data=_copy(reg,x.reg);merges+=w;moves+=w
+        else:
+            data=_reg('66',0x28,reg,x.reg);moves+=w
+        if escape:
+            if data:saved-=w
+            data=bytes(m.buf[x.lo:x.hi])+data
+        else:
+            mem+=w
+            if not data:saved+=w
+        edits[x.lo,x.hi]=data
+    for bi,j in rs:
+        x=blocks[bi][j];w=weights[bi]
+        if (x.lo,x.hi) in edits:return None
+        load=x.prefix=='f2' and x.opcode==0x10
+        data=_read_as_reg(x,reg,bool(after[bi][j]&bit(x.reg+16)));mem+=w
+        if load:
+            if data:moves+=w
+            else:saved+=w
+        edits[x.lo,x.hi]=data
+    # This intentionally discounts memory-to-register copies: the previous
+    # ray ablation showed that exchanging two stack operations for two
+    # dependent copies can be worse. Reward elimination and folded memory
+    # operands, penalize each introduced copy and scalar merge dependency.
+    score=2*saved+mem-moves-merges
+    if score<=0:return None
+    return (score,saved,-moves,-merges,-sum(map(len,edits.values())),-reg),edits,relocs,extra,retargeted,mem,moves,merges,retargeted_edges
 
 def _patch(m,changes):
     if not changes:return
@@ -267,23 +443,25 @@ def allocate(m,lo,hi,frame,report,traps=()):
         for j in ss:preds[j].add(i)
     use_def=[]
     for block in blocks:
-        ur=dr=um=dm=0
-        for x in block:
-            ur|=x.use&~dr;dr|=x.defs;um|=x.read&~dm;dm|=x.write
-        use_def.append((ur,dr,um,dm))
+        um=dm=0
+        for x in block:um|=x.read&~dm;dm|=x.write
+        use_def.append((um,dm))
     # Monotone backward liveness of physical XMM lanes and canonical words.
-    todo=list(range(n));queued=set(todo);steps=0
+    todo=list(range(n));queued=set(todo);steps=0;work=0
     while todo:
         i=todo.pop();queued.remove(i);steps+=1
         if steps>max(10000,n*100):return
         ss,external=succ[i];r=ALL_XMM if external else 0;f=all_slots if external else 0
         for j in ss:r|=ins[j][0];f|=ins[j][1]
         outs[i]=(r,f)
-        ur,dr,um,dm=use_def[i];new=(ur|r&~dr,um|f&~dm)
+        um,dm=use_def[i];work+=len(blocks[i])
+        if work>MAX_SLOT_WORK:return
+        for x in reversed(blocks[i]):r=xmm_before(x,r)
+        new=(r,um|f&~dm)
         if new!=ins[i]:
             ins[i]=new
             for j in preds[i]-queued:todo.append(j);queued.add(j)
-    changes={};stats=defaultdict(int)
+    changes={};safe_rip=set();stats=defaultdict(int)
     stats['machine_spill_blocks']=n
     stats['machine_spill_opaque_spans']=sum(x.kind=='opaque' for b in blocks for x in b)
     # Form actual reaching-definition webs for frame words, allowing the same
@@ -296,8 +474,8 @@ def allocate(m,lo,hi,frame,report,traps=()):
         r,f=outs[bi];bb=[0]*len(block);ra=[0]*len(block)
         for i in range(len(block)-1,-1,-1):
             x=block[i];ra[i]=r;old=r
-            r=x.use|r&~x.defs;f=x.read|f&~x.write
-            bb[i]=r|old|x.use|x.defs
+            r=xmm_before(x,r);f=x.read|f&~x.write
+            bb[i]=r|old|x.defs
         busy.append(bb);reg_after.append(ra);allocated.append([0]*len(block))
     candidates_by_slot=defaultdict(list)
     for bi,block in enumerate(blocks):
@@ -380,9 +558,10 @@ def allocate(m,lo,hi,frame,report,traps=()):
                 continue
             webs.append((slot,ds,rs,escape))
     stats['machine_spill_candidate_webs']=len(webs)
-    # Larger use-def webs first; each physical register can be reused by
-    # any noninterfering web, including within a single lexical variable.
-    webs.sort(key=lambda w:(-len(w[1])-len(w[2]),w[0],w[1][0]))
+    weights,loops=natural_weights(blocks,succ,preds)
+    stats['machine_spill_natural_loops']=loops
+    # Prioritize machine natural-loop-weighted uses, not flat source slots.
+    webs.sort(key=lambda w:(-sum(weights[bi] for bi,_ in (*w[1],*w[2])),w[0],w[1][0]))
     for slot,ds,rs,escape in webs:
         # Walk backwards from uses, stopping at each reaching definition.
         # Opaque paths force canonical storage, and no physical register can
@@ -391,11 +570,12 @@ def allocate(m,lo,hi,frame,report,traps=()):
         for bi,j in ds:defines[bi].add(j)
         for bi,j in rs:uses[bi].add(j)
         live_in=[False]*n;live_out=[False]*n;todo=list(uses);queued=set(todo)
-        places=set();blocked=0
+        places=set();live_after=set();blocked=0
         while todo:
             bi=todo.pop();queued.remove(bi);live=live_out[bi]
             for j in range(len(blocks[bi])-1,-1,-1):
                 x=blocks[bi][j]
+                if live:live_after.add((bi,j))
                 if j in defines[bi]:
                     if live:
                         mask=busy[bi][j]
@@ -419,30 +599,82 @@ def allocate(m,lo,hi,frame,report,traps=()):
         # A dead reaching definition may be encountered on another path.
         # It still needs its own storage decision, not a guessed register.
         if any(p not in places for p in ds):continue
+        if any((blocks[bi][j].lo,blocks[bi][j].hi) in changes for bi,j in (*ds,*rs)):continue
         avail=LOW_XMM&~blocked
+        # Physical coalescing has a stronger legality proof than simple
+        # interference: if every reaching store originally read the same
+        # physical register, that register already contains the web value.
+        # Its original reads can coexist; only an intervening low definition
+        # (except a same-web reload) can invalidate that identity.
+        source_regs={blocks[bi][j].reg for bi,j in ds}
+        if len(source_regs)==1:
+            r=next(iter(source_regs));flag=bit(r)
+            if all(not allocated[bi][j]&flag and
+                   (not (bi,j) in live_after or not blocks[bi][j].defs&flag or
+                    (j in uses[bi] and blocks[bi][j].prefix=='f2' and blocks[bi][j].opcode==0x10 and blocks[bi][j].reg==r))
+                   for bi,j in places):
+                avail|=flag
         if not avail:continue
-        # Prefer an endpoint register to coalesce its defining copy.
-        preference=defaultdict(int)
-        for bi,j in ds:preference[blocks[bi][j].reg]+=1
-        for bi,j in rs:
-            x=blocks[bi][j]
-            if x.prefix=='f2' and x.opcode==0x10:preference[x.reg]+=1
-        reg=max((r for r in range(16) if avail&bit(r)),key=lambda r:(preference[r],-r))
-        for bi,j in places:allocated[bi][j]|=bit(reg)
-        for bi,j in ds:
-            x=blocks[bi][j];changes[x.lo,x.hi]=(bytes(m.buf[x.lo:x.hi]) if escape else b'')+_copy(reg,x.reg)
-        for bi,j in rs:
-            x=blocks[bi][j];changes[x.lo,x.hi]=_read_as_reg(x,reg)
+        best=None
+        for r in range(16):
+            if not avail&bit(r):continue
+            proposal=_score_web(m,blocks,succ,preds,ds,rs,escape,r,weights,places,live_after,busy,reg_after,allocated,changes)
+            if proposal is not None and (best is None or proposal[0]>best[0]):
+                best=proposal;reg=r
+        if best is None:
+            stats['machine_spill_cost_rejections']+=1
+            continue
+        key,edits,rip,extra,retargeted,mem,moves,merges,retargeted_edges=best
+        for bi,j in places|extra:allocated[bi][j]|=bit(reg)
+        changes.update(edits);safe_rip.update(rip)
         stats['machine_spill_allocated_webs']+=1
         stats['machine_spill_memory_ops_removed']+=len(rs)+(0 if escape else len(ds))
         stats['machine_spill_write_through_webs']+=int(escape)
         stats['machine_spill_cross_block_webs']+=len({bi for bi,_ in places})>1
+        stats['machine_spill_retargeted_producers']+=retargeted
+        stats['machine_spill_retargeted_producer_edges']+=retargeted_edges
+        stats['machine_spill_weighted_memory_removed']+=mem
+        stats['machine_spill_weighted_copies_inserted']+=moves
+        stats['machine_spill_weighted_merge_copies']+=merges
+        stats['machine_spill_weighted_instruction_savings']+=key[1]
+    # Coalesce an actual physical-register copy by retargeting its original
+    # reaching producer chain. No frame spill is required for this case.
+    # This covers two-address update chains such as move a->tmp, add tmp,
+    # move tmp->a. All original uses of the source and destination must
+    # remain valid; unknown effects, live upper values, or intersecting
+    # allocations conservatively leave the original copy intact.
+    copies=[]
+    for bi,block in enumerate(blocks):
+        for j,x in enumerate(block):
+            if (x.kind=='sse_reg' and (x.prefix,x.opcode) in (('66',0x28),('f2',0x10))
+                    and x.src!=x.reg and x.src>=0):
+                copies.append((bi,j))
+    copies.sort(key=lambda p:(-weights[p[0]],p[0],p[1]))
+    for bi,j in copies:
+        x=blocks[bi][j];old=x.src;reg=x.reg
+        if (x.lo,x.hi) in changes or allocated[bi][j]&(bit(old)|bit(reg)):continue
+        if x.prefix=='66' and reg_after[bi][j]&bit(reg+16):continue
+        chain=producer_chain(m,blocks,succ,preds,(bi,j),reg,busy,reg_after,allocated,changes,old_override=old)
+        if chain is None:continue
+        pp,edits,rips,cross=chain
+        before=x.hi-x.lo+sum(b-a for a,b in edits)
+        if sum(map(len,edits.values()))>before:continue
+        changes.update(edits);safe_rip.update(rips);changes[x.lo,x.hi]=b''
+        for b,k in pp|{(bi,j)}:allocated[b][k]|=bit(reg)
+        stats['machine_spill_coalesced_physical_copies']+=1
+        stats['machine_spill_coalesced_copy_edges']+=int(cross)
+        stats['machine_spill_weighted_instruction_savings']+=weights[bi]+sum(weights[b] for b,k in pp if (blocks[b][k].lo,blocks[b][k].hi) in edits and not edits[blocks[b][k].lo,blocks[b][k].hi])
     if changes:
-        # Every edit is a recorded frame SSE instruction. No labels or fixups
+        # Every edit is a fully recorded SSE instruction. No labels or fixups
         # can reside inside, including on a not-taken trap edge.
         points=set(m.labels.values())|{off for off,_ in m.fix}
         fixes={off for off,_ in m.fix}
-        if any(a in fixes or any(a<p<b for p in points) for a,b in changes):return
+        labels=set(m.labels.values())
+        for (a,b),data in changes.items():
+            if any(a<p<b for p in labels):return
+            interior=[p for p in fixes if a<=p<b]
+            if interior and ((a,b) not in safe_rip or len(data)!=b-a or interior!=[b-4] or data[-4:]!=m.buf[b-4:b]):
+                return
         _patch(m,changes)
         stats['machine_spill_changed_functions']=1
     for k,v in stats.items():report[k]=report.get(k,0)+v
