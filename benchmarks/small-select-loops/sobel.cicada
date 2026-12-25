@@ -1,0 +1,22 @@
+:names
+# 3x3 Sobel magnitude on the interior of a 640x360 grayscale image.
+@0()i{
+ data:=x5(x11(1)); width:=640;height:=360;
+ ?x1(data)!=width*height{!(-1);^1;}
+ out:=x0((width-2)*(height-2));total:=0;
+ for y in 1,height-1{for x in 1,width-1{
+  gx:=0;gy:=0;
+  for tap in 9{
+   dx:=tap%3-1;dy:=tap/3-1;
+   wx:=dx;?dy==0{wx=2*dx;}
+   wy:=dy;?dx==0{wy=2*dy;}
+   val:=x2(data,(y+dy)*width+x+dx);
+   gx+=wx*val;gy+=wy*val;
+  }
+  ?gx<0{gx=-gx;}?gy<0{gy=-gy;}
+  mag:=gx+gy;?mag>255{mag=255;}
+  x3(out,(y-1)*(width-2)+x-1,mag);total+=mag;
+ }}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(data);^0;
+}
