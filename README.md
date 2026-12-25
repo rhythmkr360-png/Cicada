@@ -53,7 +53,7 @@ python3 cicada.py --help
 - **Native code.** The optimizing compiler writes x86-64 machine-code bytes directly into Linux ELF64 or Windows PE32+ files. Checked runtime operations, scalar arithmetic, register scheduling, vectorized loops and CPU parallel paths have exact differential tests. The optional C backend is a reference, not the default execution engine.
 - **Reusable language foundations.** [Typed arrays and records](docs/typed-aggregates.md), opt-in [checked ownership](docs/checked-ownership.md), [generic functions](docs/generic-functions.md), [local modules and pinned packages](docs/local-packages.md), and a [standard library](docs/stdlib-v02.md) are implemented and tested. [Allocation-free vector values](docs/vector-values.md) provide concise geometry arithmetic, flattened parameters and bounded local vector-return helpers.
 - **Native self-hosting subset.** The [Stage 1 compiler](docs/self-host-v07.md), itself written in Cicada, can rebuild its shipped Linux executable byte-for-byte from source and packed AST. The full optimizing compiler still runs in Python; Stage 1 is not yet a replacement for all frontend features.
-- **Experimental browser target.** The [WebAssembly backend](docs/wasm.md) emits checked scalar Wasm and a restricted Canvas 2D interface. It does not translate Cicada into JavaScript.
+- **Experimental browser target.** The [WebAssembly backend](docs/wasm.md) emits checked scalar Wasm, with a Canvas 2D interface and [borrowed numeric arrays](docs/web-arrays.md) for batch processing. It does not translate Cicada into JavaScript.
 
 ## Try AI-oriented editing
 
@@ -74,6 +74,16 @@ python3 examples/browser-animation/build.py
 Open [examples/browser-animation/standalone.html](examples/browser-animation/standalone.html) locally in a browser. It contains the real compiled Wasm and reusable Canvas host, with no external network resources. The animation's easing, orbit calculations and drawing loop are implemented in Cicada; JavaScript supplies the browser API.
 
 For a served development version, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/examples/browser-animation/`. To build your own exported scalar functions, see `python3 cicada.py wasm --help` and the [Wasm guide](docs/wasm.md).
+
+### Process browser data in Cicada
+
+`python3 examples/web-photo/build.py` builds [Light Table](examples/web-photo/standalone.html),
+an offline photo lab. Its 792-byte Wasm kernel adjusts exposure/contrast and
+computes a brightness histogram in one call. Open a local photo or try the
+sample; nothing is uploaded. The [browser array guide](docs/web-arrays.md)
+shows how to call ordinary checked Cicada functions on typed arrays, with
+native/JS correctness checks and timing against both matching-type and
+byte-optimized JavaScript.
 
 ## Native 3D graphics
 

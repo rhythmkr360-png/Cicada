@@ -1,7 +1,7 @@
 # WebAssembly and browser animation
 
 Cicada's experimental WebAssembly target compiles the **checked scalar
-language** directly into standard Wasm binary instructions. It uses the
+language** (and opt-in borrowed numeric arrays) directly into standard Wasm binary instructions. It uses the
 existing parser, declarative lowering and checker; it does not translate
 the program into JavaScript, use a C compiler, or replace the native
 x86-64 compiler. Browsers and Node provide the Wasm execution engine.
@@ -168,10 +168,12 @@ process exit 70. Execution recursion/stack limits are engine-dependent.
 No automatic instruction budget is implemented: synchronous frame
 functions must do bounded work to keep the browser responsive.
 
-The initial backend **does not yet support** arrays/records/linear
-memory, aggregate ownership operations, runtime syscalls, package/project
-linking, native FFI, persistent Wasm state, strings, threads, WebGPU,
-DOM binding generation or the complete native compiler instruction set.
+With `--web-arrays`, checked functions can borrow typed arrays backed by
+persistent module linear memory. See [browser arrays, the photo lab, and
+measured results](web-arrays.md). Wasm-local owned array allocation, records,
+runtime syscalls, project linking, native FFI, strings, threads, WebGPU,
+general DOM bindings and the complete native compiler instruction set are
+not yet supported.
 It rejects unsupported forms; it never silently emits JS or stubbed
 output. This is a reusable Canvas 2D integration, not a full TypeScript
 replacement, and no frame-rate or speed advantage over JavaScript

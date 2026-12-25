@@ -1,0 +1,292 @@
+{
+  "browser": "156.0.8078.159",
+  "wasm_bytes": 792,
+  "wasm_sha256": "2d055644ebfebd9e3e039c2a7c62e07d464ee0d3cd13e05848d9593ce17522db",
+  "standalone_bytes": 16266,
+  "standalone_sha256": "c0d902cfaa53bb61189dabf806c99329eb8ee7bfe05720abecc652c066b2b791",
+  "checks": [
+    {
+      "mode": "standalone",
+      "size": "desktop",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    },
+    {
+      "mode": "served",
+      "size": "desktop",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    },
+    {
+      "mode": "standalone",
+      "size": "phone",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    },
+    {
+      "mode": "served",
+      "size": "phone",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    }
+  ],
+  "performance": {
+    "scope": "Desktop Chromium; one warm thumbnail operation. Wasm and same-type JS reuse F64 pixels/I64 histogram, lean JS uses bytes/U32. Transfer row includes JS copies in/out; no DOM, decode or paint in any row.",
+    "pixels": 92160,
+    "batch": 6,
+    "count": 22,
+    "imports": [],
+    "medianMs": {
+      "wasm": 1.6083333333372138,
+      "jsSameTypes": 3.4083333333255723,
+      "jsBytes": 1.2916666666860692,
+      "wasmWithTransfers": 1.9249999999883585
+    },
+    "rows": [
+      {
+        "jsBytes": 1.300000000007761,
+        "wasmWithTransfers": 1.8999999999844779,
+        "jsSameTypes": 3.383333333341094,
+        "wasm": 1.5833333333333333
+      },
+      {
+        "wasm": 1.6166666666589056,
+        "wasmWithTransfers": 1.9666666666744277,
+        "jsBytes": 1.4333333333100502,
+        "jsSameTypes": 3.449999999992239
+      },
+      {
+        "jsSameTypes": 3.3333333333333335,
+        "wasmWithTransfers": 1.8999999999844779,
+        "wasm": 1.5666666666511446,
+        "jsBytes": 1.25
+      },
+      {
+        "jsBytes": 1.2833333333643775,
+        "jsSameTypes": 3.5666666666511446,
+        "wasm": 1.6499999999844779,
+        "wasmWithTransfers": 1.9333333333100502
+      },
+      {
+        "jsSameTypes": 3.3166666666511446,
+        "jsBytes": 1.3333333333333333,
+        "wasmWithTransfers": 1.8833333333410944,
+        "wasm": 1.6333333333410944
+      },
+      {
+        "wasm": 1.7333333333566163,
+        "wasmWithTransfers": 2,
+        "jsBytes": 1.4333333333100502,
+        "jsSameTypes": 3.383333333341094
+      },
+      {
+        "wasmWithTransfers": 1.8666666666977108,
+        "wasm": 1.599999999976717,
+        "jsSameTypes": 3.633333333341094,
+        "jsBytes": 1.3666666666589056
+      },
+      {
+        "jsBytes": 1.3833333333410944,
+        "jsSameTypes": 3.4666666666744277,
+        "wasm": 1.6666666666666667,
+        "wasmWithTransfers": 1.949999999992239
+      },
+      {
+        "jsSameTypes": 3.4333333333488554,
+        "jsBytes": 1.2833333333255723,
+        "wasmWithTransfers": 1.9166666666666667,
+        "wasm": 2.100000000015522
+      },
+      {
+        "wasm": 1.699999999992239,
+        "wasmWithTransfers": 2.050000000007761,
+        "jsBytes": 1.3999999999844779,
+        "jsSameTypes": 3.516666666682189
+      },
+      {
+        "jsSameTypes": 3.383333333341094,
+        "wasmWithTransfers": 1.8833333333410944,
+        "wasm": 1.5833333333333333,
+        "jsBytes": 1.2666666666433837
+      },
+      {
+        "jsBytes": 1.2833333333255723,
+        "jsSameTypes": 3.633333333341094,
+        "wasm": 2.050000000007761,
+        "wasmWithTransfers": 1.9666666666744277
+      },
+      {
+        "jsSameTypes": 3.4166666666666665,
+        "jsBytes": 1.4166666666666667,
+        "wasmWithTransfers": 1.9333333333100502,
+        "wasm": 1.6000000000155221
+      },
+      {
+        "wasm": 1.5833333333333333,
+        "jsBytes": 1.3333333333333333,
+        "wasmWithTransfers": 1.9333333333100502,
+        "jsSameTypes": 3.5666666666899496
+      },
+      {
+        "wasmWithTransfers": 1.849999999976717,
+        "wasm": 1.6000000000155221,
+        "jsSameTypes": 3.399999999984478,
+        "jsBytes": 1.3166666666899498
+      },
+      {
+        "wasm": 1.599999999976717,
+        "jsSameTypes": 3.550000000007761,
+        "jsBytes": 1.4166666666666667,
+        "wasmWithTransfers": 1.9666666666744277
+      },
+      {
+        "jsSameTypes": 3.0666666666899496,
+        "wasmWithTransfers": 1.8833333333022892,
+        "jsBytes": 1.150000000023283,
+        "wasm": 1.5833333333333333
+      },
+      {
+        "wasm": 1.5833333333333333,
+        "jsBytes": 1.1666666666666667,
+        "wasmWithTransfers": 1.8666666666589056,
+        "jsSameTypes": 3.199999999992239
+      },
+      {
+        "wasmWithTransfers": 2.116666666658906,
+        "wasm": 1.650000000023283,
+        "jsSameTypes": 2.949999999992239,
+        "jsBytes": 1.1333333333410944
+      },
+      {
+        "wasm": 1.6000000000155221,
+        "jsSameTypes": 3.016666666682189,
+        "jsBytes": 1.1666666666666667,
+        "wasmWithTransfers": 1.949999999992239
+      },
+      {
+        "jsSameTypes": 3.2166666666744277,
+        "jsBytes": 1.199999999992239,
+        "wasmWithTransfers": 1.900000000023283,
+        "wasm": 1.6166666666589056
+      },
+      {
+        "wasm": 1.6333333333022892,
+        "wasmWithTransfers": 1.9166666666666667,
+        "jsBytes": 1.1833333333488554,
+        "jsSameTypes": 4.316666666651145
+      }
+    ]
+  }
+}
