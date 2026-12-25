@@ -14,6 +14,7 @@ import struct
 
 LOW_XMM = (1 << 16) - 1
 ALL_XMM = (1 << 32) - 1
+ALL_GPR = (1 << 16) - 1
 MAX_EVENTS = 40000
 MAX_FRAME = 512
 MAX_SLOT_WORK = 2_000_000
@@ -33,6 +34,13 @@ class Op:
     slot: int = -1
     target: int = -1
     src: int = -1
+    literal: int = -1
+    gdefs: int = 0
+    gdst: int = -1
+    gsrc: int = -1
+    gp_raw: bytes = b''
+    gp_modrm: int = -1
+    gp_disp: int = 0
 
 def bit(n): return 1 << n
 def record(m, start, use=0, defs=0, read=0, write=0, **kw):
@@ -79,8 +87,10 @@ def fp_memory(m,start,prefix,opcode,reg,slot):
         record(m,start,use,defs,read=bit(slot),kind='fp_read',
                prefix=prefix,opcode=opcode,reg=reg,slot=slot)
 
-def gpr_frame(m,start,slot,store):
-    record(m,start,read=0 if store else bit(slot),write=bit(slot) if store else 0)
+def gpr_frame(m,start,slot,store,reg=0):
+    record(m,start,read=0 if store else bit(slot),write=bit(slot) if store else 0,
+           kind='gp_store' if store else 'gp_load',slot=slot,
+           gsrc=reg if store else -1,gdst=-1 if store else reg,gdefs=0 if store else bit(reg))
 
 # Explicitly recognize normal register-only GP instructions and direct frame
 # accesses. No external disassembler, assembler, or dependency. An unsupported
@@ -92,6 +102,28 @@ RM_IMM = {0x80:1,0x81:4,0x83:1,0xc0:1,0xc1:1,0xc6:1,0xc7:4,0x69:4,0x6b:1}
 RM_OTHER = {0xd0,0xd1,0xd2,0xd3,0xf6,0xf7,0xfe,0xff}
 ACC_IMM = {0x04:1,0x05:4,0x0c:1,0x0d:4,0x24:1,0x25:4,0x2c:1,0x2d:4,
            0x34:1,0x35:4,0x3c:1,0x3d:4,0xa8:1,0xa9:4}
+
+def gp_defs(op,ext,group,reg,rm,mod):
+    # Raw GPR bit identity is killed by every possible partial or full
+    # write. Unknown byte-register encodings are not guessed (AH vs SPL).
+    memory=mod!=3
+    if ext is not None:
+        if ext in (0xaf,0xb6,0xb7,0xbe,0xbf) or 0x40<=ext<=0x4f:return bit(reg)
+        if 0x90<=ext<=0x9f:return 0 if memory else ALL_GPR
+        return ALL_GPR
+    if op in (0x39,0x3b,0x84,0x85):return 0
+    if op in (0x03,0x0b,0x23,0x2b,0x33,0x8b,0x8d,0x69,0x6b):return bit(reg)
+    if op in (0x01,0x09,0x21,0x29,0x31,0x89,0xc7,0xc1,0xd1,0xd3,0xff):
+        return 0 if memory else bit(rm)
+    if op==0x87:return bit(reg)|(0 if memory else bit(rm))
+    if op in (0x80,0x81,0x83):
+        return 0 if memory or group==7 else ALL_GPR if op==0x80 else bit(rm)
+    if op in (0xf6,0xf7):
+        if group==0:return 0
+        if group in (2,3):return 0 if memory else ALL_GPR if op==0xf6 else bit(rm)
+        return bit(0)|bit(2)
+    if op in (0x08,0x20,0x88,0xc6,0xc0,0xd0,0xd2,0xfe):return 0 if memory else ALL_GPR
+    return ALL_GPR
 
 def gp_instruction(code,lo,hi,all_slots):
     i=lo
@@ -114,12 +146,16 @@ def gp_instruction(code,lo,hi,all_slots):
     elif opcode in ACC_IMM:
         imm=ACC_IMM[opcode]
         if word and imm==4:imm=2
-        return Op(lo,i+imm) if i+imm<=hi else None
+        return Op(lo,i+imm,gdefs=0 if opcode in (0x3c,0x3d,0xa8,0xa9) else bit(0)) if i+imm<=hi else None
     elif 0xb0<=opcode<=0xbf:
         imm=1 if opcode<0xb8 else 8 if rex&8 else 2 if word else 4
-        return Op(lo,i+imm) if i+imm<=hi else None
+        if i+imm>hi:return None
+        d=(opcode&7)+(8 if rex&1 else 0)
+        if opcode>=0xb8 and imm in (4,8):
+            return Op(lo,i+imm,kind='gp_literal',literal=int.from_bytes(code[i:i+imm],'little'),gdefs=bit(d),gdst=d)
+        return Op(lo,i+imm,gdefs=ALL_GPR if opcode<0xb8 else bit(d))
     elif opcode in (0x90,0x98,0x99):
-        return Op(lo,i)
+        return Op(lo,i,gdefs=(bit(0)|bit(8)) if opcode==0x90 and rex&1 else 0 if opcode==0x90 else bit(0) if opcode==0x98 else bit(2))
     elif opcode==0xc9 and i<hi and code[i]==0xc3:
         return Op(lo,i+1,use=0xff01,kind='ret')
     elif opcode in REG_RM or opcode in RM_OTHER or opcode in RM_IMM:
@@ -127,7 +163,7 @@ def gp_instruction(code,lo,hi,all_slots):
         if word and imm==4:imm=2
     else:return None
     if i>=hi:return None
-    modrm=code[i];i+=1
+    modrm_at=i;modrm=code[i];i+=1
     mod=modrm>>6;rm=modrm&7;group=(modrm>>3)&7
     if opcode==0xff and group not in (0,1):return None
     if opcode==0xfe and group not in (0,1):return None
@@ -135,17 +171,29 @@ def gp_instruction(code,lo,hi,all_slots):
         if group==1:return None
         imm=1 if opcode==0xf6 else 2 if word else 4
     if opcode in (0xc6,0xc7) and group!=0:return None
+    gr=group+(8 if rex&4 else 0);gm=rm+(8 if rex&1 else 0)
     if mod==3:
         if i+imm>hi:return None
         if scalar:
             reg=group+(8 if rex&4 else 0);src=rm+(8 if rex&1 else 0)
             if ext==0x2a:return Op(lo,i,defs=bit(reg))
-            if ext==0x2c:return Op(lo,i,use=bit(src))
+            if ext==0x2c:return Op(lo,i,use=bit(src),gdefs=bit(reg))
             # Register MOVSD preserves the destination's upper lane.
-            if ext==0x10:return Op(lo,i,use=bit(src),defs=bit(reg))
-            if ext==0x11:return Op(lo,i,use=bit(reg),defs=bit(src))
+            if ext==0x10:return Op(lo,i,use=bit(src),defs=bit(reg),kind='raw_sse_copy',prefix='f2',opcode=0x10,reg=reg,src=src)
+            if ext==0x11:return Op(lo,i,use=bit(reg),defs=bit(src),kind='raw_sse_copy',prefix='f2',opcode=0x10,reg=src,src=reg)
             return None
-        return Op(lo,i+imm)
+        g=gp_defs(opcode,ext,group,gr,gm,mod)
+        if rex&8 and opcode in (0x89,0x8b):
+            d,r=(gm,gr) if opcode==0x89 else (gr,gm)
+            return Op(lo,i,kind='gp_copy',gdefs=bit(d),gdst=d,gsrc=r)
+        if opcode in (0x31,0x33) and not word and gr==gm:
+            # XOR r,r defines a full zero (including a 32-bit zero
+            # extension), but its flags still matter; never delete it.
+            return Op(lo,i,kind='gp_zero',literal=0,gdefs=bit(gr),gdst=gr)
+        if opcode==0xc7 and imm==4:
+            v=int.from_bytes(code[i:i+imm],'little',signed=bool(rex&8))&((1<<64)-1)
+            return Op(lo,i+imm,kind='gp_literal',literal=v,gdefs=bit(gm),gdst=gm)
+        return Op(lo,i+imm,gdefs=g)
     # Read through an arbitrary pointer is an alias barrier for stack data.
     # RBP simple direct accesses can instead name a canonical word.
     direct=rm==5 and mod!=0 and not (rex&1)
@@ -164,31 +212,44 @@ def gp_instruction(code,lo,hi,all_slots):
         if ext==0x10:return Op(lo,end,defs=bit(reg)|bit(reg+16),read=all_slots,kind='memory_barrier')
         if ext==0x11:return Op(lo,end,use=bit(reg),read=all_slots,kind='memory_barrier')
         if ext==0x2a:return Op(lo,end,defs=bit(reg),read=all_slots,kind='memory_barrier')
-        if ext==0x2c:return Op(lo,end,read=all_slots,kind='memory_barrier')
+        if ext==0x2c:return Op(lo,end,read=all_slots,kind='memory_barrier',gdefs=bit(reg))
         return None
+    g=gp_defs(opcode,ext,group,gr,gm,mod)
     if opcode==0x8d:
         # Address creation does not touch frame data, but later dereference
         # or call is opaque/read-all and will require canonical stores.
-        return Op(lo,end)
+        return Op(lo,end,gdefs=g)
     if mod==0 and rm==5:
         # RIP-relative image data (not a frame alias).
-        return Op(lo,end)
+        return Op(lo,end,gdefs=g)
     if direct and d<0 and d%8==0:
         s=-d//8-1
         if bit(s)&all_slots:
             # Frame operations in the GP allowlist read at most this one word.
             # Only complete-width stores/updates kill the previous value.
-            store = opcode in (0x01,0x09,0x21,0x29,0x31,0x87,0x88,0x89,
+            store = opcode in (0x01,0x08,0x09,0x20,0x21,0x29,0x31,0x87,0x88,0x89,
                                0xc6,0xc7,0xc0,0xc1,0xd0,0xd1,0xd2,0xd3,0xfe,0xff)
             store |= opcode in (0x80,0x81,0x83) and group!=7
             store |= opcode in (0xf6,0xf7) and group in (2,3)
             if ext is not None:store=0x90<=ext<=0x9f
-            full=bool(rex&8) and opcode not in (0x88,0x80,0xc6,0xc0,0xd0,0xd2,0xfe,0xf6) and ext is None
+            full=bool(rex&8) and opcode not in (0x08,0x20,0x88,0x80,0xc6,0xc0,0xd0,0xd2,0xfe,0xf6) and ext is None
             kill=store and full
             pure_store=kill and opcode in (0x89,0xc7)
-            return Op(lo,end,read=0 if pure_store else bit(s),write=bit(s) if kill else 0,
-                      kind='partial_frame_store' if store and not kill else '')
-    return Op(lo,end,read=all_slots,kind='memory_barrier')
+            if full and opcode in (0x89,0x8b):
+                return Op(lo,end,read=0 if store else bit(s),write=bit(s) if store else 0,
+                          kind='gp_store' if store else 'gp_load',slot=s,
+                          gdefs=0 if store else bit(gr),gsrc=gr if store else -1,gdst=-1 if store else gr)
+            # Only exact 64-bit register/memory read forms, never an
+            # RMW, partial access, address creation, or RIP relocation.
+            foldable=rex&8 and not store and (opcode in (0x03,0x0b,0x23,0x2b,0x33,0x39,0x3b,0x85)
+                       or opcode in (0x81,0x83) and group==7 or opcode==0xf7 and group==0
+                       or ext==0xaf or ext is not None and 0x40<=ext<=0x4f)
+            if foldable:
+                return Op(lo,end,read=bit(s),gdefs=g,kind='gp_frame_operand',slot=s,
+                          gp_raw=bytes(code[lo:end]),gp_modrm=modrm_at-lo,gp_disp=disp)
+            return Op(lo,end,read=0 if pure_store else bit(s),write=bit(s) if kill else 0,gdefs=g,
+                      kind='partial_frame_store' if store and not kill else 'frame_store' if pure_store else '',slot=s)
+    return Op(lo,end,read=all_slots,kind='memory_barrier',gdefs=g)
 
 def _reg(prefix,opcode,dst,src):
     p=bytes.fromhex(prefix)
@@ -405,7 +466,7 @@ def _blocks(m,lo,hi,frame,events,traps=()):
             end=cuts[bisect_right(cuts,current)]
             op=gp_instruction(m.buf,current,end,all_slots)
             if op is None:
-                op=Op(current,end,ALL_XMM,ALL_XMM,all_slots,kind='opaque')
+                op=Op(current,end,ALL_XMM,ALL_XMM,all_slots,kind='opaque',gdefs=ALL_GPR)
         if op.hi<=current or op.hi>cuts[bisect_right(cuts,current)]:return None
         ordered.append(op)
         if op.kind in ('ret','terminate'):boundaries.add(op.hi)
@@ -431,7 +492,7 @@ def _blocks(m,lo,hi,frame,events,traps=()):
         succ.append((s,external))
     return blocks,succ
 
-def allocate(m,lo,hi,frame,report,traps=()):
+def allocate(m,lo,hi,frame,report,traps=(),*,spill=True,values=False):
     events=m.spill_ops
     if not events or frame>MAX_FRAME or len(events)>MAX_EVENTS:return
     data=_blocks(m,lo,hi,frame,events,traps)
@@ -441,6 +502,19 @@ def allocate(m,lo,hi,frame,report,traps=()):
     preds=[set() for _ in blocks]
     for i,(ss,_) in enumerate(succ):
         for j in ss:preds[j].add(i)
+    changes={};safe_rip=set();drop_fixes=set();stats=defaultdict(int);value_stats={}
+    if values:
+        from machine_values import simplify
+        blocks,changes,drop_fixes=simplify(blocks,succ,preds,frame,value_stats)
+    value_edits=dict(changes)
+    def add_value_stats():
+        for k,v in value_stats.items():report[k]=report.get(k,0)+v
+    def finish_values():
+        if not value_edits or _finish(m,value_edits,set(),drop_fixes):add_value_stats()
+        else:report['machine_value_validation_fallbacks']=report.get('machine_value_validation_fallbacks',0)+1
+    if not spill:
+        finish_values()
+        return
     use_def=[]
     for block in blocks:
         um=dm=0
@@ -450,18 +524,17 @@ def allocate(m,lo,hi,frame,report,traps=()):
     todo=list(range(n));queued=set(todo);steps=0;work=0
     while todo:
         i=todo.pop();queued.remove(i);steps+=1
-        if steps>max(10000,n*100):return
+        if steps>max(10000,n*100):return finish_values()
         ss,external=succ[i];r=ALL_XMM if external else 0;f=all_slots if external else 0
         for j in ss:r|=ins[j][0];f|=ins[j][1]
         outs[i]=(r,f)
         um,dm=use_def[i];work+=len(blocks[i])
-        if work>MAX_SLOT_WORK:return
+        if work>MAX_SLOT_WORK:return finish_values()
         for x in reversed(blocks[i]):r=xmm_before(x,r)
         new=(r,um|f&~dm)
         if new!=ins[i]:
             ins[i]=new
             for j in preds[i]-queued:todo.append(j);queued.add(j)
-    changes={};safe_rip=set();stats=defaultdict(int)
     stats['machine_spill_blocks']=n
     stats['machine_spill_opaque_spans']=sum(x.kind=='opaque' for b in blocks for x in b)
     # Form actual reaching-definition webs for frame words, allowing the same
@@ -482,7 +555,7 @@ def allocate(m,lo,hi,frame,report,traps=()):
         for i,x in enumerate(block):
             if x.kind=='fp_store':candidates_by_slot[x.slot].append((bi,i))
     webs=[]
-    if len(events)*len(candidates_by_slot)>MAX_SLOT_WORK:return
+    if len(events)*len(candidates_by_slot)>MAX_SLOT_WORK:return finish_values()
     for slot,defs in candidates_by_slot.items():
         if len(defs)>256:continue
         flag=bit(slot);D={p:bit(i+1) for i,p in enumerate(defs)}
@@ -507,7 +580,7 @@ def allocate(m,lo,hi,frame,report,traps=()):
         sin=[0]*n;sout=[0]*n;todo=[0];queued={0};steps=0
         while todo:
             bi=todo.pop();queued.remove(bi);steps+=1
-            if steps>max(10000,n*100):return
+            if steps>max(10000,n*100):return finish_values()
             r=1 if bi==0 else 0
             for j in preds[bi]:r|=sout[j]
             new=(trans[bi] or r) if r else 0
@@ -665,16 +738,27 @@ def allocate(m,lo,hi,frame,report,traps=()):
         stats['machine_spill_coalesced_copy_edges']+=int(cross)
         stats['machine_spill_weighted_instruction_savings']+=weights[bi]+sum(weights[b] for b,k in pp if (blocks[b][k].lo,blocks[b][k].hi) in edits and not edits[blocks[b][k].lo,blocks[b][k].hi])
     if changes:
-        # Every edit is a fully recorded SSE instruction. No labels or fixups
-        # can reside inside, including on a not-taken trap edge.
-        points=set(m.labels.values())|{off for off,_ in m.fix}
-        fixes={off for off,_ in m.fix}
-        labels=set(m.labels.values())
-        for (a,b),data in changes.items():
-            if any(a<p<b for p in labels):return
-            interior=[p for p in fixes if a<=p<b]
-            if interior and ((a,b) not in safe_rip or len(data)!=b-a or interior!=[b-4] or data[-4:]!=m.buf[b-4:b]):
-                return
-        _patch(m,changes)
-        stats['machine_spill_changed_functions']=1
+        if _finish(m,changes,safe_rip,drop_fixes):
+            if any(k.startswith('machine_spill_') for k in stats):stats['machine_spill_changed_functions']=1
+            add_value_stats()
+        else:return finish_values()
+    else:add_value_stats()
     for k,v in stats.items():report[k]=report.get(k,0)+v
+
+def _finish(m,changes,safe_rip,drop_fixes):
+    if not changes:return False
+    fixes={off for off,_ in m.fix};labels=set(m.labels.values())
+    if not drop_fixes<=fixes:return False
+    actual_drops=set()
+    for (a,b),data in changes.items():
+        if any(a<p<b for p in labels):return False
+        interior=[p for p in fixes if a<=p<b]
+        if interior:
+            if interior==[b-4] and b-4 in drop_fixes:
+                actual_drops.add(b-4)
+            elif ((a,b) not in safe_rip or len(data)!=b-a or interior!=[b-4] or data[-4:]!=m.buf[b-4:b]):
+                return False
+    if actual_drops!=drop_fixes:return False
+    if drop_fixes:m.fix=[(p,name) for p,name in m.fix if p not in drop_fixes]
+    _patch(m,changes)
+    return True

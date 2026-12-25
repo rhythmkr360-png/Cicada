@@ -37,11 +37,12 @@ class TypedCompiler(Compiler):
         # A worker count alone does not imply a parallel dispatch. Preserve
         # the identical serial code when the existing driver proof admits no
         # function; actual threaded callbacks retain the previous emitter.
-        if (self.direct_fp_memory or self.machine_spill_allocation) and self.batch_workers>1:
+        if (self.direct_fp_memory or self.machine_spill_allocation or self.machine_value_dce) and self.batch_workers>1:
             from parallel_records import eligible,analyze
             if eligible(self) and any(analyze(f) is not None for f in self.fs):
                 self.direct_fp_memory=False
                 self.machine_spill_allocation=False
+                self.machine_value_dce=False
     def enable_buffer_slices(self):
         return (self.opt=='3' and self.inline_buffers and
                 getattr(self,'hoist_buffer_ranges',True))
@@ -224,7 +225,8 @@ class TypedCompiler(Compiler):
         self.m.rel((pre+rex+bytes([0x0f,opcode,0x05|((reg&7)<<3)])).hex(),self.fconstant(bits))
         if self.m.spill_ops is not None:
             from machine_spills import record,sse_roles
-            record(self.m,start,*sse_roles(prefix,opcode,reg),kind='sse_rip',prefix=prefix,opcode=opcode,reg=reg)
+            record(self.m,start,*sse_roles(prefix,opcode,reg),kind='sse_rip',prefix=prefix,opcode=opcode,reg=reg,
+                   literal=int.from_bytes(bits,'little') if prefix=='f2' and opcode==0x10 and len(bits)==8 else -1)
     def fimm(self,v,reg):
         if self.opt=='3' and struct.pack('<d',v)==p64(0):
             self.sse('66',0x57,reg,reg);self.hit('zero_register_loads');return
@@ -235,14 +237,14 @@ class TypedCompiler(Compiler):
         self.m.raw(bytes([0x0f,0x7e,0xc0|((reg&7)<<3)|(gpr&7)]))
         if self.m.spill_ops is not None:
             from machine_spills import record
-            record(self.m,start,use=1<<reg)
+            record(self.m,start,use=1<<reg,kind='fbits',reg=reg,gdst=gpr,gdefs=1<<gpr)
     def gtofp(self,gpr,reg):
         start=self.m.pos()
         self.m.code('66');self.rex(reg,gpr,True)
         self.m.raw(bytes([0x0f,0x6e,0xc0|((reg&7)<<3)|(gpr&7)]))
         if self.m.spill_ops is not None:
             from machine_spills import record
-            record(self.m,start,defs=(1<<reg)|(1<<(reg+16)))
+            record(self.m,start,defs=(1<<reg)|(1<<(reg+16)),kind='gtofp',reg=reg,gsrc=gpr)
     def gmem(self,reg,slot,store=False):
         self.reg_frame(reg,slot,store)
     def gload(self,slot,reg):
@@ -747,7 +749,7 @@ class TypedCompiler(Compiler):
         if incoming:self.free(len(incoming))
         # Only ordinary scalar Linux functions; foreign adapters, GPU host
         # programs and parallel callbacks have deliberately unchanged ABI.
-        if (self.machine_spill_allocation and self.opt=='3' and not self.win
+        if ((self.machine_spill_allocation or self.machine_value_dce) and self.opt=='3' and not self.win
                 and not self.freestanding and not self.runtime_ops&{21,22,23}
                 and not any(z.body.op=='foreign' for z in self.fs)):
             self.m.spill_ops=[];spill_start=self.m.pos()
@@ -760,7 +762,7 @@ class TypedCompiler(Compiler):
         self.finish_frame()
         if self.m.spill_ops is not None:
             from machine_spills import allocate
-            allocate(self.m,spill_start,self.m.pos(),self.maximum,self.report,self.traps.values())
+            allocate(self.m,spill_start,self.m.pos(),self.maximum,self.report,self.traps.values(),spill=self.machine_spill_allocation,values=self.machine_value_dce)
             self.m.spill_ops=None
     def generate(self):
         self.prepare_private_fp()
