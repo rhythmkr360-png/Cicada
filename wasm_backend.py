@@ -137,8 +137,9 @@ def select_exports(fs,foreign,requested):
 
 
 class Function:
-    def __init__(self,f,indices,prints,helpers,writers,exported,compact=False,fixed=None,contract=None):
+    def __init__(self,f,indices,prints,helpers,writers,exported,compact=False,fixed=None,contract=None,ranges=None,plans=None):
         self.compact=compact;self.fixed=fixed or {};self.contract=contract or {};self.scratch={};self.array_parts={}
+        self.ranges=ranges or {};self.plans=plans or {};self.proven=set();self.counters={'loops':0,'bounds':0,'narrow':0,'shifts':0,'selects':0,'casts32':0}
         self.f=f;self.indices=indices;self.prints=prints;self.locals=[]
         self.helpers=helpers;self.writers=writers;self.exported=exported
     def local(self,t):
@@ -158,7 +159,10 @@ class Function:
         # cannot rebind. Evaluate j once (it may call or trap); compare its
         # full i64 value before wrapping to a byte address.
         idx=self.temp('index','i');g=lambda k:indexed(0x20,k);length,base=self.parts(h.a[0])
-        return (self.expr(j,env)+indexed(0x21,idx)+g(idx)+g(length)+b'\x5a\x04\x40\x00\x0b'
+        check=g(idx)+g(length)+b'\x5a\x04\x40\x00\x0b'
+        if (h.a[0],id(j)) in self.proven:
+            check=b'';self.counters['bounds']+=1
+        return (self.expr(j,env)+indexed(0x21,idx)+check
                 +g(base)+g(idx)+b'\xa7'+(b'\x41'+s(stride)+b'\x74' if stride else b'')+b'\x6a')
 
     def fixed_store(self,a,env,stride):
@@ -167,10 +171,17 @@ class Function:
         h,j,v=a;idx=self.temp('store_index','i');g=lambda k:indexed(0x20,k);length,base=self.parts(h.a[0])
         t=v.typ;val=self.temp('store_value_'+t,t)
         head=self.expr(j,env)+indexed(0x21,idx)+self.expr(v,env)+indexed(0x21,val)
-        addr=(g(idx)+g(length)+b'\x5a\x04\x40\x00\x0b'
+        check=g(idx)+g(length)+b'\x5a\x04\x40\x00\x0b'
+        if (h.a[0],id(j)) in self.proven:
+            check=b'';self.counters['bounds']+=1
+        addr=(check
               +g(base)+g(idx)+b'\xa7'+(b'\x41'+s(stride)+b'\x74' if stride else b'')+b'\x6a')
         if t=='i':
-            cap=g(val)+intconst(255 if stride==0 else 0xffffffff)+b'\x56\x04\x40\x00\x0b' if stride!=3 else b''
+            maxval=255 if stride==0 else 0xffffffff
+            cap=g(val)+intconst(maxval)+b'\x56\x04\x40\x00\x0b' if stride!=3 else b''
+            vrange=self.ranges.get(id(v))
+            if cap and vrange is not None and vrange.lo>=0 and vrange.hi<=maxval:
+                cap=b'';self.counters['narrow']+=1
             store={0:b'\x3c\x00\x00',2:b'\x3e\x02\x00',3:b'\x37\x03\x00'}[stride]
         elif t=='d':cap=b'';store=b'\x39\x03\x00'
         else:cap=b'';store=b'\x3a\x00\x00'
@@ -219,16 +230,81 @@ class Function:
                 head+=b'\xad'
                 return head if dest=='i' else head+b'\xb9'
             if src=='i' and dest=='d':return head+b'\xb9'
-            if src=='d' and dest=='i':return head+b'\xb0'
+            if src=='d' and dest=='i':
+                r=self.ranges.get(id(v))
+                # Non-NaN values proven within the signed i32 truncation
+                # range. i32.trunc_f64_s still traps on NaN exactly as i64.
+                if r is not None and r.lo>=-(1<<31) and r.hi<=(1<<31)-1:
+                    self.counters['casts32']+=1
+                    return head+b'\xaa\xac'
+                return head+b'\xb0'
             fail(self.f,'unsupported cast')
         if op=='&&':
             return e(a[0])+b'\x04\x7f'+e(a[1])+b'\x05'+boolconst(False)+END
         if op=='||':
             return e(a[0])+b'\x04\x7f'+boolconst(True)+b'\x05'+e(a[1])+END
         if op in nr.BIN:
+            # Positive power-of-two signed division equals logical shift
+            # when the dividend is known nonnegative. The right operand is
+            # a literal, not an expression with effects.
+            divisor=a[1].a[0] if op=='/' and a[1].op=='int' else 0
+            r=self.ranges.get(id(a[0]))
+            if x.typ=='i' and divisor>0 and divisor&(divisor-1)==0 and r is not None and r.lo>=0:
+                self.counters['shifts']+=1
+                return e(a[0])+intconst(divisor.bit_length()-1)+b'\x88'
             code={'i':INT,'d':FLOAT,'b':BOOL}[a[0].typ][op]
             return e(a[0])+e(a[1])+raw(code)
         fail(self.f,'unsupported expression '+op)
+
+    def select_assignment(self,a,env):
+        # Pure local/literal operands are safe to evaluate on both paths,
+        # even if the condition traps or calls a host function. Locals
+        # cannot be changed by a callee. Select preserves raw FP values,
+        # including NaNs and signed zero, unlike f64 min/max.
+        if not self.ranges:return None
+        cond,yes,no=a
+        y,n=yes.a[0],no.a[0]
+        if len(y)>1 or len(n)>1 or not (y or n):return None
+        first=(y or n)[0]
+        if first.op!='set' or first.a[0] not in env:return None
+        slot=first.a[0];idx=env[slot]
+        vals=[]
+        for branch in (y,n):
+            if not branch:vals.append(indexed(0x20,idx));continue
+            stmt=branch[0]
+            if stmt.op!='set' or stmt.a[0]!=slot or stmt.a[1].op not in ('var','int','float','bool') or stmt.a[1].typ not in VT:return None
+            vals.append(self.expr(stmt.a[1],env))
+        self.counters['selects']+=1
+        return vals[0]+vals[1]+self.expr(cond,env)+b'\x1b'+indexed(0x21,idx)
+
+    def loop(self,x,env):
+        a=x.a
+        return (b'\x02\x40\x03\x40'+self.expr(a[0],env)+b'\x45\x0d\x01'
+                +self.block(a[1],env)+b'\x0c\x00'+END+END)
+
+    def guarded_loop(self,plan,env):
+        from wasm_ranges import MAX_TRIPS
+        count=indexed(0x20,env[plan.limit])
+        # Unsigned <= cap rejects every negative count. Evaluate endpoint
+        # arithmetic only after this cap check has succeeded.
+        check=count+b'\x50\x45'+count+intconst(MAX_TRIPS)+b'\x58\x71'
+        endpoint_checks=[]
+        for slot,slope,intercept in sorted(plan.endpoints):
+            n=indexed(0x20,self.parts(slot)[0])
+            term=intconst(intercept) if not slope else (count+intconst(1)+b'\x7d'+intconst(slope)+b'\x7e'+intconst(intercept)+b'\x7c')
+            endpoint_checks.append(term+n+b'\x54') # full unsigned i64 < len
+        # Each endpoint computation is pure and bounded. All must pass.
+        conditions=endpoint_checks[0]+b''.join(v+b'\x71' for v in endpoint_checks[1:])
+        check+=b'\x04\x7f'+conditions+b'\x05'+boolconst(False)+END
+        old=self.proven
+        self.proven=old|plan.sites
+        fast=self.loop(plan.loop,env)
+        self.proven=old
+        saved_ranges=self.ranges;self.ranges={}
+        slow=self.loop(plan.loop,env)
+        self.ranges=saved_ranges
+        self.counters['loops']+=1
+        return check+b'\x04\x40'+fast+b'\x05'+slow+END
 
     def block(self,x,outer):
         # Numeric slots can be reused at different types in separate scopes.
@@ -253,10 +329,11 @@ class Function:
             elif op=='callstmt':out.append(e(a[0])+b'\x1a')
             elif op=='block':out.append(self.block(y,env))
             elif op=='if':
-                out.append(e(a[0])+b'\x04\x40'+self.block(a[1],env)+b'\x05'+self.block(a[2],env)+END)
+                selected=self.select_assignment(a,env)
+                out.append(selected if selected is not None else e(a[0])+b'\x04\x40'+self.block(a[1],env)+b'\x05'+self.block(a[2],env)+END)
             elif op=='while':
-                out.append(b'\x02\x40\x03\x40'+e(a[0])+b'\x45\x0d\x01'
-                    +self.block(a[1],env)+b'\x0c\x00'+END+END)
+                plan=self.plans.get(id(x))
+                out.append(self.guarded_loop(plan,env) if plan and plan.loop is y else self.loop(y,env))
             else:fail(self.f,'unsupported statement '+op)
         return b''.join(out)
 
@@ -431,7 +508,8 @@ def layout_contracts(fs,selected,requests):
     return fixed,contracts,names
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=()):
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False):
+    if web_opt_ranges and not web_compact:raise nr.Error('--web-opt-ranges requires --web-compact')
     if web_layouts and not web_compact:raise nr.Error('--web-layout requires --web-compact')
     web_arrays=web_arrays or web_compact
     foreign=checked(fs,browser,web_arrays)
@@ -482,7 +560,16 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
         custom=section(0,name(COMPACT_ABI if web_compact else WEB_ABI)+json.dumps(abi,separators=(',',':'),ensure_ascii=True).encode())
     if web_layouts and not enabled:raise nr.Error('--web-layout needs array parameters')
     public=set(selected.values())
-    bodies=[Function(f,indices,prints,helpers,writers,f.id in public,web_compact and enabled,fixed.get(f.id),contracts.get(f.id)).body() for f in defined]+helper_bodies
+    analysis=None
+    if web_opt_ranges and enabled:
+        from wasm_ranges import Analyzer
+        analysis=Analyzer(defined,fixed)
+    generators=[Function(f,indices,prints,helpers,writers,f.id in public,web_compact and enabled,fixed.get(f.id),contracts.get(f.id),
+                         analysis.ranges.get(f.id) if analysis else None,analysis.plans.get(f.id) if analysis else None) for f in defined]
+    bodies=[g.body() for g in generators]+helper_bodies
+    if analysis:
+        counters={k:sum(g.counters[k] for g in generators) for k in ('loops','bounds','narrow','shifts','selects','casts32')}
+        custom+=section(0,name('cicada.web-ranges.v1')+json.dumps(counters,separators=(',',':')).encode())
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
@@ -496,6 +583,7 @@ def main(argv):
     p.add_argument('--web-arrays',action='store_true',help='accept checked host-borrowed I/D/B array parameters in linear memory')
     p.add_argument('--web-compact',action='store_true',help='opt in to tagged compact borrowed-array storage (v2, enables --web-arrays)')
     p.add_argument('--web-layout',action='append',default=[],metavar='EXPORT=LAYOUT,...',help='check and specialize compact array storage at a named export')
+    p.add_argument('--web-opt-ranges',action='store_true',help='experimental guarded affine loops and proven scalar ranges on compact arrays')
     p.add_argument('--export',action='append',default=[],metavar='SYMBOL',help='export only selected alias or @ID; repeat (tests via &ID)')
     p.add_argument('--ownership',choices=('checked',),default='checked',help='Wasm always validates checked ownership')
     args=p.parse_args(argv)
@@ -503,7 +591,7 @@ def main(argv):
         if args.file.resolve()==args.output.resolve():raise nr.Error('Wasm output must not overwrite input')
         if args.file.suffix=='.nproj':raise nr.Error('Wasm v1 accepts standalone source or packed .nb; projects unsupported')
         fs,_=nr.parse_bytes(args.file.read_bytes())
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges)
         nr.atomic(args.output,code)
     except (nr.Error,OSError,RecursionError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2

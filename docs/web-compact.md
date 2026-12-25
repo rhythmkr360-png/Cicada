@@ -162,7 +162,9 @@ histogram, explicit copies included where indicated:
 
 Fixed-width specialization is about 9% faster than dynamic v2 in this test,
 but **compact storage is not a speed improvement over v1 or optimized JS**.
-The primary win is memory. All versions must do the same work; the compiler
+The primary win of the compact ABI by itself is memory. The subsequent opt-in
+[range optimization](web-ranges.md) speeds up these compact kernels and includes
+new matched photo, sensor and integer tests. All versions must do the same work; the compiler
 still performs checked narrow writes and integer bookkeeping, and the
 browser engine has its own optimization behavior. Do not compare these
 algorithm-only measurements to device FPS, UI latency or whole-program

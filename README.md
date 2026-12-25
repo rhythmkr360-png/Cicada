@@ -87,8 +87,11 @@ byte-optimized JavaScript.
 
 The [compact browser target](docs/web-compact.md) reduces the photo kernel’s
 RGB/histogram storage from 4.42 MB to 0.55 MB (87.5% smaller) with the same
-output. It preserves v1 and offers checked u8/u32 arrays; JavaScript remains
-faster in the measured photo task. Try [the compact photo lab](examples/web-photo-compact/standalone.html).
+output. It preserves v1 and offers checked u8/u32 arrays. The opt-in
+[guarded range optimizer](docs/web-ranges.md) reduced the compact photo kernel
+from 2.208 ms to 0.975 ms versus 1.225 ms for byte JavaScript in a matched
+desktop-browser test; performance is workload-specific. Try [the compact
+photo lab](examples/web-photo-compact/standalone.html).
 
 ## Native 3D graphics
 

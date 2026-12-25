@@ -171,7 +171,9 @@ functions must do bounded work to keep the browser responsive.
 With `--web-arrays`, checked functions can borrow typed arrays backed by
 persistent module linear memory. See [browser arrays, the photo lab, and
 measured results](web-arrays.md). The opt-in [compact v2 target](web-compact.md)
-adds byte/u32 integer storage, byte booleans and checked layout specialization. Wasm-local owned array allocation, records,
+adds byte/u32 integer storage, byte booleans and checked layout specialization.
+The experimental [guarded range optimizer](web-ranges.md) improves those
+compact kernels without removing checked fallback paths. Wasm-local owned array allocation, records,
 runtime syscalls, project linking, native FFI, strings, threads, WebGPU,
 general DOM bindings and the complete native compiler instruction set are
 not yet supported.

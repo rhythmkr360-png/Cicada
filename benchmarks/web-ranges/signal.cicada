@@ -1,0 +1,22 @@
+:names
+# Independent sensor calibration, including fractional and signed readings.
+@1:calibrate(v:d,gain:d,offset:d)i{
+ x:=v*gain+offset;
+ c:=clamp of x,0.0,65535.0;^i(c+0.5);
+}
+@2:condition(src:D,out:I,gain:d,offset:d)i{
+ n:=l(src);?n!=l(out):^-1;
+ total:=0;
+ for j in n{
+  v:=calibrate(src[j],gain,offset);out[j]=v;total+=v;
+ }
+ ^total;
+}
+# Integer neighbor average: no floating-point clamp or casts.
+@3:average(src:I,out:I,n){
+ ?n<0:^-1;
+ for j in n{
+  out[j]=(src[j]+src[j+1])/2;
+ }
+ ^n;
+}
