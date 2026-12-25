@@ -34,6 +34,13 @@ class TypedCompiler(Compiler):
         self.slice_cache={}
         self.eager_descriptors={}
         self.slice_safe_functions=None
+        # A worker count alone does not imply a parallel dispatch. Preserve
+        # the identical serial code when the existing driver proof admits no
+        # function; actual threaded callbacks retain the previous emitter.
+        if self.direct_fp_memory and self.batch_workers>1:
+            from parallel_records import eligible,analyze
+            if eligible(self) and any(analyze(f) is not None for f in self.fs):
+                self.direct_fp_memory=False
     def enable_buffer_slices(self):
         return (self.opt=='3' and self.inline_buffers and
                 getattr(self,'hoist_buffer_ranges',True))
@@ -133,6 +140,9 @@ class TypedCompiler(Compiler):
         self.slice_cache=old
         self.free(nslots)
     def runtime_expr(self,x):
+        if self.direct_fp_memory:
+            from direct_fp_memory import emit
+            if emit(self,x):return
         if getattr(self,'_fixed_buffer_region',None):
             from fixed_buffer_regions import emit_access
             if emit_access(self,x):return
@@ -395,6 +405,9 @@ class TypedCompiler(Compiler):
         if op=='call':
             self.typed_call(a[0],a[1]);self.fmove(0,dst);return
         if op=='sys':
+            if self.direct_fp_memory:
+                from direct_fp_memory import emit
+                if emit(self,x,dst):return
             if getattr(self,'_fixed_buffer_region',None):
                 from fixed_buffer_regions import emit_float
                 if emit_float(self,x,dst):return

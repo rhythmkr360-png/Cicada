@@ -1,0 +1,21 @@
+:names
+# A softened central-force particle step with implicit drag in two axes.
+@0()i{
+ src:=x5(x11(1));n:=x1(src)/48;out:=x0(n*32);total:=0;
+ for pass in 8{for j in n{
+  px:=x16(src,j*48);py:=x16(src,j*48+8);
+  vx:=x16(src,j*48+16);vy:=x16(src,j*48+24);
+  strength:=x16(src,j*48+32);drag:=x16(src,j*48+40);
+  dx:=0.25-px;dy:=(-0.5)-py;
+  distance:=s(dx*dx+dy*dy+0.125);
+  force:=strength/(distance*distance+0.25);
+  ax:=dx/distance*force;ay:=dy/distance*force;
+  dt:=0.015625;den:=1.0+drag*dt;
+  ux:=(vx+ax*dt)/den;uy:=(vy+ay*dt)/den;
+  nx:=px+ux*dt;ny:=py+uy*dt;
+  x17(out,j*32,nx);x17(out,j*32+8,ny);x17(out,j*32+16,ux);x17(out,j*32+24,uy);
+  total+=i((nx+ny+ux+uy)*1024.0);
+ }}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(src);^0;
+}

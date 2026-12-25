@@ -1,0 +1,16 @@
+:names
+# Compute a binary64 2D heat/Laplacian update of the interior pixels.
+@0()i{
+ src:=x5(x11(1));w:=640;h:=360;
+ ?x1(src)!=w*h*8{!(-1);^1;}
+ out:=x0((w-2)*(h-2)*8);total:=0;
+ for pass in 8{for y in h-2{for x in w-2{
+  p:=(y+1)*w+x+1;
+  a:=x16(src,(p-w)*8);b:=x16(src,(p+w)*8);
+  c:=x16(src,(p-1)*8);d:=x16(src,(p+1)*8);m:=x16(src,p*8);
+  v:=m+0.125*((a+b)+(c+d)-4.0*m);
+  x17(out,(y*(w-2)+x)*8,v);total+=i(v*1024.0);
+ }}}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(src);^0;
+}
