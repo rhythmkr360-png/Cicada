@@ -10,6 +10,11 @@ class Runtime:
     def __init__(self,c):
         self.c=c;self.m=c.m
     def code(self,h):self.m.code(h)
+    def checked_heap_code(self,h):
+        start=self.m.pos();self.code(h)
+        if self.m.spill_ops is not None:
+            from machine_spills import record
+            record(self.m,start)
     def frame(self,name,n=0):
         self.m.label('rt:'+str(name));self.code('55 48 89 e5 48 81 ec')
         self.m.raw(s32((n*8+15)&-16))
@@ -33,9 +38,9 @@ class Runtime:
         # Preserve RSI (offset) and R8 (staged value for inline stores).
         self.code('48 83 ff 01');self.trap(B,'invalid buffer handle')
         self.code('48 81 ff');self.m.raw(s32(MAX_HANDLES));self.trap(A,'invalid buffer handle')
-        self.table();self.code('48 8d 4f ff 48 c1 e1 04 49 01 cb 49 8b 03')
+        self.table();self.code('48 8d 4f ff 48 c1 e1 04 49 01 cb');self.checked_heap_code('49 8b 03')
         self.nonzero('invalid buffer handle')
-        self.code('49 8b 53 08')
+        self.checked_heap_code('49 8b 53 08')
     def check(self):
         self.frame('check');self.check_body();self.ret()
     def access_bounds(self,wide):
@@ -72,10 +77,10 @@ class Runtime:
         if write:
             if not wide:
                 self.code('49 81 f8 ff 00 00 00');self.trap(A,'byte out of range')
-            self.code('4c 89 04 30' if wide else '44 88 04 30')
+            self.checked_heap_code('4c 89 04 30' if wide else '44 88 04 30')
             if op==17:self.code('31 c0')
             else:self.mov(8,0)
-        else:self.code('48 8b 04 30' if wide else '0f b6 04 30')
+        else:self.checked_heap_code('48 8b 04 30' if wide else '0f b6 04 30')
     def alloc(self):
         self.frame(0,1);self.size();self.save(0,7)
         self.m.rel('48 8b 05','rt:next');self.code('48 3d');self.m.raw(s32(MAX_HANDLES));self.trap(AE,'buffer handle limit')

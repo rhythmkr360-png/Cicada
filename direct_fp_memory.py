@@ -55,10 +55,13 @@ def emit(c,x,dest=None):
         rt.access_bounds(True)
     # MOVSD copies the exact 64 bits, including signed zero, denormals and
     # signalling NaN payloads, without executing FP arithmetic.
-    m.code('f2')
+    start=m.pos();m.code('f2')
     rex=0x40|(4 if dest>=8 else 0)|(2 if idx>=8 else 0)|(1 if base>=8 else 0)
     if rex!=0x40:m.raw(bytes((rex,)))
     m.raw(bytes((0x0f,0x11 if write else 0x10,0x04|((dest&7)<<3),((idx&7)<<3)|(base&7))))
+    if m.spill_ops is not None:
+        from machine_spills import record
+        record(m,start,use=1<<dest if write else 0,defs=0 if write else (1<<dest)|(1<<(dest+16)))
     if write:m.code('31 c0')
     c.hit('inlined_checked_buffer_accesses')
     c.hit('direct_fp_stores' if write else 'direct_fp_loads')

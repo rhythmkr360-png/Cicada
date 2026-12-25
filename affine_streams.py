@@ -157,9 +157,12 @@ def access(c,x,dst=None):
         if v.op=='var' and v.a[0] in c.fp_regs:dst=c.fp_regs[v.a[0]]
         else:dst=0;c.fexpr(v,dst)
     mod=0 if disp==0 else 0x40 if disp<128 else 0x80
-    m=c.m;m.raw(bytes((0xf2,0x41|(4 if dst>=8 else 0),0x0f,0x11 if op==17 else 0x10,mod|((dst&7)<<3)|(reg&7))))
+    m=c.m;start=m.pos();m.raw(bytes((0xf2,0x41|(4 if dst>=8 else 0),0x0f,0x11 if op==17 else 0x10,mod|((dst&7)<<3)|(reg&7))))
     if mod==0x40:m.raw(bytes((disp,)))
     elif mod:m.raw(s32(disp))
+    if m.spill_ops is not None:
+        from machine_spills import record
+        record(m,start,use=1<<dst if op==17 else 0,defs=0 if op==17 else (1<<dst)|(1<<(dst+16)))
     if op==17:m.code('31 c0')
     c.hit('affine_stream_accesses')
     return True

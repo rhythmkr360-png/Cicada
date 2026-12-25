@@ -37,10 +37,11 @@ class TypedCompiler(Compiler):
         # A worker count alone does not imply a parallel dispatch. Preserve
         # the identical serial code when the existing driver proof admits no
         # function; actual threaded callbacks retain the previous emitter.
-        if self.direct_fp_memory and self.batch_workers>1:
+        if (self.direct_fp_memory or self.machine_spill_allocation) and self.batch_workers>1:
             from parallel_records import eligible,analyze
             if eligible(self) and any(analyze(f) is not None for f in self.fs):
                 self.direct_fp_memory=False
+                self.machine_spill_allocation=False
     def enable_buffer_slices(self):
         return (self.opt=='3' and self.inline_buffers and
                 getattr(self,'hoist_buffer_ranges',True))
@@ -186,8 +187,12 @@ class TypedCompiler(Compiler):
         x=0x40|(8 if w else 0)|(4 if reg>=8 else 0)|(1 if rm>=8 else 0)
         if x!=0x40:self.m.raw(bytes([x]))
     def sse(self,prefix,opcode,dst,src):
+        start=self.m.pos()
         if prefix:self.m.code(prefix)
         self.rex(dst,src);self.m.raw(bytes([0x0f,opcode,0xc0|((dst&7)<<3)|(src&7)]))
+        if self.m.spill_ops is not None:
+            from machine_spills import record,sse_roles
+            record(self.m,start,*sse_roles(prefix,opcode,dst,src))
     def fmove(self,src,dst):
         if src==dst:return
         # Only the low 64 bits are a Niral scalar. A reg-to-reg MOVSD
@@ -198,30 +203,46 @@ class TypedCompiler(Compiler):
         if self.win and dst>=6:self.sse('f2',0x10,dst,src)
         else:self.sse('66',0x28,dst,src)
     def fmem(self,prefix,opcode,reg,slot):
+        start=self.m.pos()
         d=-8*(slot+1)
         if prefix:self.m.code(prefix)
         self.rex(reg,5)
         self.m.raw(bytes([0x0f,opcode,(0x45 if d>=-128 else 0x85)|((reg&7)<<3)]))
         self.m.raw(struct.pack('<b',d) if d>=-128 else s32(d))
+        if self.m.spill_ops is not None:
+            from machine_spills import fp_memory
+            fp_memory(self.m,start,prefix,opcode,reg,slot)
     def fload(self,slot,reg):self.fmem('f2',0x10,reg,slot)
     def fsave(self,slot,reg):self.fmem('f2',0x11,reg,slot)
     def fconstant(self,bits):
         if bits not in self.fp_constants:self.fp_constants[bits]='k:'+str(len(self.fp_constants))
         return self.fp_constants[bits]
     def frip(self,prefix,opcode,reg,bits):
+        start=self.m.pos()
         pre=bytes.fromhex(prefix) if prefix else b''
         rex=bytes([0x44]) if reg>=8 else b''
         self.m.rel((pre+rex+bytes([0x0f,opcode,0x05|((reg&7)<<3)])).hex(),self.fconstant(bits))
+        if self.m.spill_ops is not None:
+            from machine_spills import record,sse_roles
+            record(self.m,start,*sse_roles(prefix,opcode,reg))
     def fimm(self,v,reg):
         if self.opt=='3' and struct.pack('<d',v)==p64(0):
             self.sse('66',0x57,reg,reg);self.hit('zero_register_loads');return
         self.frip('f2',0x10,reg,struct.pack('<d',v))
     def fbits(self,reg,gpr=0):
+        start=self.m.pos()
         self.m.code('66');self.rex(reg,gpr,True)
         self.m.raw(bytes([0x0f,0x7e,0xc0|((reg&7)<<3)|(gpr&7)]))
+        if self.m.spill_ops is not None:
+            from machine_spills import record
+            record(self.m,start,use=1<<reg)
     def gtofp(self,gpr,reg):
+        start=self.m.pos()
         self.m.code('66');self.rex(reg,gpr,True)
         self.m.raw(bytes([0x0f,0x6e,0xc0|((reg&7)<<3)|(gpr&7)]))
+        if self.m.spill_ops is not None:
+            from machine_spills import record
+            record(self.m,start,defs=(1<<reg)|(1<<(reg+16)))
     def gmem(self,reg,slot,store=False):
         self.reg_frame(reg,slot,store)
     def gload(self,slot,reg):
@@ -724,6 +745,12 @@ class TypedCompiler(Compiler):
                     self.m.code('49 8b '+('42' if d>=-128 else '82'))
                     self.m.raw(struct.pack('<b',d) if d>=-128 else s32(d));self.gsave(i,0)
         if incoming:self.free(len(incoming))
+        # Only ordinary scalar Linux functions; foreign adapters, GPU host
+        # programs and parallel callbacks have deliberately unchanged ABI.
+        if (self.machine_spill_allocation and self.opt=='3' and not self.win
+                and not self.freestanding and not self.runtime_ops&{21,22,23}
+                and not any(z.body.op=='foreign' for z in self.fs)):
+            self.m.spill_ops=[];spill_start=self.m.pos()
         if f.body.op=='block':
             self.block(f.body);self.m.code('0f 0b')
         else:
@@ -731,6 +758,10 @@ class TypedCompiler(Compiler):
             else:self.expr(f.body)
             self.leave()
         self.finish_frame()
+        if self.m.spill_ops is not None:
+            from machine_spills import allocate
+            allocate(self.m,spill_start,self.m.pos(),self.maximum,self.report,self.traps.values())
+            self.m.spill_ops=None
     def generate(self):
         self.prepare_private_fp()
         # The base image writer calls append_strings before resolving relocations.

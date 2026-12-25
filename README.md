@@ -126,6 +126,7 @@ An exact general constant-division optimization also cut an independent 587,776-
 - [World-space adaptive lighting cache, C and native Cicada](docs/adaptive-light-cache.md) · [native exact-pixel receipt](benchmarks/adaptive-light-cache/cicada-verification.json)
 - [Fused reflective-room light mathematics](docs/unnormalized-lighting.md) · [native/C exact scene and timing receipt](benchmarks/unnormalized-lighting/verification.json)
 - [GCC/Star Thought matched machine-code audit](docs/c-codegen-audit.md) · [static counts and paired controls](benchmarks/c-codegen-audit/verification.json)
+- [Experimental machine spill allocation](docs/machine-spill-allocation.md): opt-in physical CFG webs, exact output, measured limitations. Off by default.
 - [Historical development overview](docs/development-history.md)
 
 ## Maturity and limitations
