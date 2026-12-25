@@ -525,11 +525,12 @@ class TypedCompiler(Compiler):
         return False
     def statements(self,stmts):
         from buffer_reads import emit_read_group
+        from cached_field_spans import emit as emit_cached_fields
         from fresh_buffer_stores import emit as emit_fresh_stores
         from fixed_buffer_regions import emit as emit_fixed_region
         i=0
         while i<len(stmts):
-            grouped=emit_fresh_stores(self,stmts,i) or emit_read_group(self,stmts,i) or emit_fixed_region(self,stmts,i)
+            grouped=emit_fresh_stores(self,stmts,i) or emit_cached_fields(self,stmts,i) or emit_read_group(self,stmts,i) or emit_fixed_region(self,stmts,i)
             if grouped:
                 i+=grouped
                 continue

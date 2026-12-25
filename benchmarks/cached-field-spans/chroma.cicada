@@ -1,0 +1,16 @@
+:names
+# Map RGB channel spread (HSV chroma scaled to a byte) for a packed RGB image.
+@0()i{
+ src:=x5(x11(1));size:=x1(src);
+ ?size%3!=0{!(-1);^1;}
+ n:=size/3;out:=x0(n);total:=0;
+ for repeat in 8{for pixel in n{
+  base:=pixel*3;
+  blue:=x2(src,base+2);red:=x2(src,base);green:=x2(src,base+1);
+  low:=red;?green<low{low=green;}?blue<low{low=blue;}
+  high:=red;?green>high{high=green;}?blue>high{high=blue;}
+  chroma:=high-low;x3(out,pixel,chroma);total+=chroma;
+ }}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(src);^0;
+}
