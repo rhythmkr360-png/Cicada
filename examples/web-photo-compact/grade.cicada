@@ -1,0 +1,20 @@
+:names
+# RGB channels in [0,255]; 32 output bins count whole pixels. No per-pixel host calls.
+@1:tone(v:d,gain:d,contrast:d)i{
+ x:=(v*gain-127.5)*contrast+127.5;
+ cap:=clamp of x,0.0,255.0;^i(cap+0.5);
+}
+@2:grade(src:I,out:I,bins:I,gain:d,contrast:d)i{
+ n:=l(src);
+ ?n!=l(out)||n%3!=0||l(bins)!=32:^-1;
+ for j in 32{bins[j]=0;}
+ for j in n/3{
+  k:=j*3;
+  r:=tone(d(src[k]),gain,contrast);g:=tone(d(src[k+1]),gain,contrast);b:=tone(d(src[k+2]),gain,contrast);
+  out[k]=r;out[k+1]=g;out[k+2]=b;
+  # Weighted byte luma: coefficients add to 256, so 0 <= bin <= 31.
+  bin:=(54*r+183*g+19*b)/2048;
+  bins[bin]=bins[bin]+1;
+ }
+ ^n/3;
+}

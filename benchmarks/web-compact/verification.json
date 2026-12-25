@@ -1,0 +1,363 @@
+{
+  "browser": "156.0.8078.159",
+  "wasm_bytes": 1564,
+  "wasm_sha256": "bfb23d84f312e0d2199a8ec0519bc05e3f9ac8480be16ff0c44ff6da285c611b",
+  "standalone_bytes": 18173,
+  "standalone_sha256": "59fa1e74f959b3f7d8c4de831ce5dc61f876688c5e52a30270646d5591829721",
+  "checks": [
+    {
+      "mode": "standalone",
+      "size": "desktop",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    },
+    {
+      "mode": "served",
+      "size": "desktop",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    },
+    {
+      "mode": "standalone",
+      "size": "phone",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    },
+    {
+      "mode": "served",
+      "size": "phone",
+      "initial": {
+        "w": 384,
+        "h": 240,
+        "pixels": 92160,
+        "hist": "Brightness histogram for 92160 pixels, darkest on the left",
+        "noHorizontalOverflow": true
+      },
+      "control": {
+        "ev": 0.9,
+        "contrast": 110
+      },
+      "after": {
+        "differences": 0,
+        "changed": 273275,
+        "components": 276480
+      },
+      "imported": {
+        "size": [
+          512,
+          256
+        ],
+        "pixel": [
+          20,
+          40,
+          60,
+          255
+        ],
+        "hist": "Brightness histogram for 131072 pixels, darkest on the left"
+      },
+      "externalRequests": 0
+    }
+  ],
+  "performance": {
+    "scope": "Desktop Chromium; warm thumbnail operation; transfers include JS copies in/out; excludes decode and paint.",
+    "pixels": 92160,
+    "batch": 10,
+    "count": 24,
+    "componentsCompared": 13271040,
+    "binsCompared": 1536,
+    "imports": [],
+    "storage": {
+      "v1Bytes": 4423936,
+      "compactBytes": 553088,
+      "jsBytes": 553088,
+      "v1MinimumReservedBytes": 4456448,
+      "compactReservedBytes": 589824
+    },
+    "medianMs": {
+      "v1": 1.6550000000046565,
+      "v2Dynamic": 2.38499999998603,
+      "v2Fixed": 2.1699999999720605,
+      "jsBytes": 1.2350000000093133,
+      "v1Transfers": 1.974999999976717,
+      "v2Transfers": 2.189999999990687
+    },
+    "rows": [
+      {
+        "v2Dynamic": 2.5,
+        "jsBytes": 1.5599999999627472,
+        "v2Transfers": 2.2100000000093134,
+        "v2Fixed": 2.1200000000186265,
+        "v1": 1.7299999999813735,
+        "v1Transfers": 1.9800000000279396
+      },
+      {
+        "v2Fixed": 2.1699999999720605,
+        "v1Transfers": 1.890000000037253,
+        "v1": 1.6399999999906867,
+        "v2Transfers": 2.2600000000093132,
+        "jsBytes": 1.4399999999906867,
+        "v2Dynamic": 2.5399999999906866
+      },
+      {
+        "v2Dynamic": 2.45,
+        "v1Transfers": 2.0300000000279397,
+        "jsBytes": 1.5799999999813736,
+        "v2Transfers": 2.2200000000186266,
+        "v2Fixed": 2.189999999990687,
+        "v1": 1.6299999999813735
+      },
+      {
+        "v1": 1.6899999999906867,
+        "v2Fixed": 2.3200000000186263,
+        "v2Dynamic": 2.4799999999813735,
+        "v1Transfers": 1.9200000000186264,
+        "v2Transfers": 2.1199999999720602,
+        "jsBytes": 1.3899999999906867
+      },
+      {
+        "v1Transfers": 2.190000000037253,
+        "jsBytes": 1.5199999999720604,
+        "v2Transfers": 2.1200000000186265,
+        "v2Fixed": 2.0799999999813736,
+        "v2Dynamic": 2.3600000000093133,
+        "v1": 1.6899999999906867
+      },
+      {
+        "v1": 1.7699999999720604,
+        "v2Transfers": 2.140000000037253,
+        "v2Fixed": 2.1299999999813735,
+        "v1Transfers": 1.9200000000186264,
+        "v2Dynamic": 2.5299999999813734,
+        "jsBytes": 1.3899999999906867
+      },
+      {
+        "v2Fixed": 2.25,
+        "v1Transfers": 1.9300000000279396,
+        "v2Dynamic": 2.310000000009313,
+        "v2Transfers": 2.3799999999813735,
+        "jsBytes": 1.4100000000093131,
+        "v1": 1.6100000000093133
+      },
+      {
+        "v2Fixed": 2.2200000000186266,
+        "v2Dynamic": 2.3600000000093133,
+        "v1": 1.6,
+        "v1Transfers": 2.109999999962747,
+        "v2Transfers": 2.25,
+        "jsBytes": 1.2800000000279397
+      },
+      {
+        "jsBytes": 1.25,
+        "v1": 1.65,
+        "v2Transfers": 2.2,
+        "v2Fixed": 2.2799999999813734,
+        "v2Dynamic": 2.3200000000186263,
+        "v1Transfers": 1.8799999999813735
+      },
+      {
+        "v1": 1.5899999999906869,
+        "v1Transfers": 1.9,
+        "jsBytes": 1.1899999999906867,
+        "v2Transfers": 2.2200000000186266,
+        "v2Fixed": 2.1100000000093133,
+        "v2Dynamic": 2.309999999962747
+      },
+      {
+        "v2Dynamic": 2.3,
+        "jsBytes": 1.3200000000186265,
+        "v1Transfers": 2.0100000000093132,
+        "v2Transfers": 2.1399999999906867,
+        "v2Fixed": 2.0699999999720604,
+        "v1": 1.65
+      },
+      {
+        "v1": 1.6300000000279398,
+        "v1Transfers": 1.9799999999813735,
+        "v2Fixed": 2.0800000000279395,
+        "jsBytes": 1.2,
+        "v2Transfers": 2.2,
+        "v2Dynamic": 2.309999999962747
+      },
+      {
+        "jsBytes": 1.2299999999813735,
+        "v2Transfers": 2.1700000000186264,
+        "v2Dynamic": 2.3899999999906867,
+        "v2Fixed": 2.0700000000186263,
+        "v1": 1.6699999999720603,
+        "v1Transfers": 2.0200000000186265
+      },
+      {
+        "v1": 1.7,
+        "v2Fixed": 2.1699999999720605,
+        "v2Transfers": 2.1300000000279398,
+        "v1Transfers": 1.9,
+        "v2Dynamic": 2.509999999962747,
+        "jsBytes": 1.2400000000372529
+      },
+      {
+        "v1Transfers": 1.9299999999813735,
+        "jsBytes": 1.1399999999906867,
+        "v2Transfers": 2.2899999999906866,
+        "v1": 1.6700000000186264,
+        "v2Dynamic": 2.4799999999813735,
+        "v2Fixed": 2.2
+      },
+      {
+        "v1": 1.6600000000093131,
+        "v2Dynamic": 2.410000000009313,
+        "v2Fixed": 2.1799999999813737,
+        "v1Transfers": 2.1,
+        "jsBytes": 1.2200000000186264,
+        "v2Transfers": 2.2600000000093132
+      },
+      {
+        "v1Transfers": 1.9900000000372529,
+        "v2Transfers": 2.1799999999813737,
+        "v2Dynamic": 2.35,
+        "v2Fixed": 2.15,
+        "jsBytes": 1.2200000000186264,
+        "v1": 2.209999999962747
+      },
+      {
+        "v1Transfers": 2.1200000000186265,
+        "v2Fixed": 2.1799999999813737,
+        "v2Transfers": 2.1700000000186264,
+        "v2Dynamic": 2.2799999999813734,
+        "v1": 1.5700000000186265,
+        "jsBytes": 1.1600000000093131
+      },
+      {
+        "v2Dynamic": 2.3699999999720602,
+        "v2Transfers": 2.1399999999906867,
+        "jsBytes": 1.15,
+        "v1": 1.6300000000279398,
+        "v1Transfers": 1.9199999999720603,
+        "v2Fixed": 2.2200000000186266
+      },
+      {
+        "v1": 1.6600000000093131,
+        "v2Dynamic": 2.439999999990687,
+        "v1Transfers": 1.9799999999813735,
+        "jsBytes": 1.2,
+        "v2Fixed": 2.0900000000372527,
+        "v2Transfers": 2.1599999999627473
+      },
+      {
+        "v2Dynamic": 2.4600000000093134,
+        "jsBytes": 1.3699999999720602,
+        "v1": 1.7,
+        "v1Transfers": 1.9100000000093131,
+        "v2Transfers": 2.1700000000186264,
+        "v2Fixed": 2.2799999999813734
+      },
+      {
+        "v1Transfers": 1.9699999999720603,
+        "jsBytes": 1.1399999999906867,
+        "v1": 1.6200000000186265,
+        "v2Transfers": 2.1799999999813737,
+        "v2Fixed": 2.23000000002794,
+        "v2Dynamic": 2.4
+      },
+      {
+        "v2Fixed": 2.1299999999813735,
+        "v2Transfers": 2.2,
+        "v2Dynamic": 2.3799999999813735,
+        "v1": 1.6600000000093131,
+        "jsBytes": 1.2200000000186264,
+        "v1Transfers": 1.9199999999720603
+      },
+      {
+        "v1": 1.65,
+        "v1Transfers": 2.0200000000186265,
+        "v2Dynamic": 2.310000000009313,
+        "v2Transfers": 2.309999999962747,
+        "v2Fixed": 2.1200000000186265,
+        "jsBytes": 1.1699999999720603
+      }
+    ]
+  }
+}

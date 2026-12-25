@@ -95,6 +95,9 @@ headers, shared memory, worker, browser plugin, GPU or C toolchain is needed.
   a module and a host that deliberately edits the module's memory. Prefer
   the bridge. There is no runtime file/network capability in the array ABI.
 
+The optional [compact v2 ABI](web-compact.md) now adds byte and u32 storage
+without changing the v1 target. These are separate, explicit representations.
+
 This release does **not** add Wasm-local constructors/owned arrays, records,
 first-class UTF-8 strings, byte-packed pixel types, arbitrary DOM manipulation,
 project/package linking, threads or GPU support. JavaScript still connects
@@ -139,9 +142,8 @@ The narrower JavaScript implementation is a fair option for this photo task
 and **was faster**. This is a scalar bounded-array foundation, not a claim
 that Wasm, Cicada or JS is generally faster. All outputs were compared each
 round. Numbers exclude image decoding, UI drawing, startup and compilation;
-they are not FPS or phone hardware timings. The current format deliberately
-uses eight-byte elements, even for booleans. Real-byte storage is an important
-next comparison before recommending a browser image pipeline.
+they are not FPS or phone hardware timings. The v1 format deliberately uses eight-byte elements, even for booleans.
+The separate [compact ABI](web-compact.md) includes that direct comparison.
 
 [Regression tests](../tests/test_wasm_arrays.py) compare native/Node Wasm
 and packed output across four edits, release/reuse, raw bounds, read/write

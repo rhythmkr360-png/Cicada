@@ -69,6 +69,7 @@ def fail(f,what):raise nr.Error(f'Wasm @{f.id}: {what}')
 WEB_ARRAYS={'I','D','B'}
 ARRAY_OPS={'element','element_set','length'}
 WEB_ABI='cicada.web-arrays.v1'
+COMPACT_ABI='cicada.web-arrays.v2'
 
 def checked(fs,browser,web_arrays):
     """Reuse the checked frontend, permitting only an exact scalar host ABI.
@@ -136,11 +137,44 @@ def select_exports(fs,foreign,requested):
 
 
 class Function:
-    def __init__(self,f,indices,prints,helpers,writers,exported):
+    def __init__(self,f,indices,prints,helpers,writers,exported,compact=False,fixed=None,contract=None):
+        self.compact=compact;self.fixed=fixed or {};self.contract=contract or {};self.scratch={};self.array_parts={}
         self.f=f;self.indices=indices;self.prints=prints;self.locals=[]
         self.helpers=helpers;self.writers=writers;self.exported=exported
     def local(self,t):
         idx=len(self.f.args)+len(self.locals);self.locals.append(t);return idx
+
+    def temp(self,key,t):
+        if key not in self.scratch:self.scratch[key]=self.local(t)
+        return self.scratch[key]
+
+    def parts(self,slot):
+        if slot not in self.array_parts:
+            self.array_parts[slot]=(self.local('i'),self.local('b'))
+        return self.array_parts[slot]
+
+    def fixed_address(self,h,j,env,stride):
+        # The checked frontend guarantees h is a borrowed parameter and
+        # cannot rebind. Evaluate j once (it may call or trap); compare its
+        # full i64 value before wrapping to a byte address.
+        idx=self.temp('index','i');g=lambda k:indexed(0x20,k);length,base=self.parts(h.a[0])
+        return (self.expr(j,env)+indexed(0x21,idx)+g(idx)+g(length)+b'\x5a\x04\x40\x00\x0b'
+                +g(base)+g(idx)+b'\xa7'+(b'\x41'+s(stride)+b'\x74' if stride else b'')+b'\x6a')
+
+    def fixed_store(self,a,env,stride):
+        # Preserve reference/index/value evaluation order; reserve an
+        # independent pending index across evaluation of a nested RHS.
+        h,j,v=a;idx=self.temp('store_index','i');g=lambda k:indexed(0x20,k);length,base=self.parts(h.a[0])
+        t=v.typ;val=self.temp('store_value_'+t,t)
+        head=self.expr(j,env)+indexed(0x21,idx)+self.expr(v,env)+indexed(0x21,val)
+        addr=(g(idx)+g(length)+b'\x5a\x04\x40\x00\x0b'
+              +g(base)+g(idx)+b'\xa7'+(b'\x41'+s(stride)+b'\x74' if stride else b'')+b'\x6a')
+        if t=='i':
+            cap=g(val)+intconst(255 if stride==0 else 0xffffffff)+b'\x56\x04\x40\x00\x0b' if stride!=3 else b''
+            store={0:b'\x3c\x00\x00',2:b'\x3e\x02\x00',3:b'\x37\x03\x00'}[stride]
+        elif t=='d':cap=b'';store=b'\x39\x03\x00'
+        else:cap=b'';store=b'\x3a\x00\x00'
+        return head+addr+cap+g(val)+store
 
     def expr(self,x,env):
         op,a=x.op,x.a
@@ -149,11 +183,19 @@ class Function:
         if op=='float':return floatconst(a[0])
         if op=='bool':return boolconst(a[0])
         if op=='var':return indexed(0x20,env[a[0]])
-        if op=='length':return e(a[0])+intconst(32)+b'\x88'
+        if op=='length':
+            if self.compact and a[0].a[0] in self.fixed:return indexed(0x20,self.parts(a[0].a[0])[0])
+            return e(a[0])+intconst(32)+b'\x88'+(intconst(0x3fffffff)+b'\x83' if self.compact else b'')
         if op=='element':
             # Array parameters have already been validated as spans at entry.
-            addr=e(a[0])+e(a[1])+indexed(0x10,self.helpers['address'])
+            args=e(a[0])+e(a[1])
+            stride=self.fixed.get(a[0].a[0]) if self.compact else None
+            addr=args+indexed(0x10,self.helpers['address']) if stride is None else self.fixed_address(a[0],a[1],env,stride)
             if x.typ=='d':return addr+b'\x2b\x03\x00'
+            if self.compact:
+                if x.typ=='b':return addr+b'\x2d\x00\x00\x45\x45'
+                if stride is not None:return addr+{0:b'\x31\x00\x00',2:b'\x35\x02\x00',3:b'\x29\x03\x00'}[stride]
+                return args+indexed(0x10,self.helpers['get_i'])
             return addr+b'\x29\x03\x00'+(b'\x50\x45' if x.typ=='b' else b'')
         if op=='call':return b''.join(e(v) for v in a[1])+indexed(0x10,self.indices[a[0]])
         if op=='sqrt':return e(a[0])+b'\x9f'
@@ -162,7 +204,14 @@ class Function:
             return e(a[0])+b'\x9a'
         if op=='not':return e(a[0])+b'\x45'
         if op=='cast':
-            dest,v=a;src=v.typ;head=e(v)
+            dest,v=a;src=v.typ
+            # For proven compact unsigned loads, conversion to f64 is exact
+            # directly from i32 (all u32 values fit exactly in binary64).
+            if self.compact and dest=='d' and src=='i' and v.op=='element':
+                h,j=v.a;stride=self.fixed.get(h.a[0])
+                if stride in (0,2):
+                    return self.fixed_address(h,j,env,stride)+(b'\x2d\x00\x00' if stride==0 else b'\x28\x02\x00')+b'\xb8'
+            head=e(v)
             if src==dest:return head
             if dest=='b':
                 return head+(b'\x50\x45' if src=='i' else floatconst(0.0)+b'\x62')
@@ -195,7 +244,9 @@ class Function:
             elif op=='element_set':
                 # Exactly once and left to right, including RHS before the
                 # bounds check, just like checked native array stores.
-                out.append(b''.join(e(v) for v in a)+indexed(0x10,self.helpers['put_'+a[-1].typ]))
+                stride=self.fixed.get(a[0].a[0]) if self.compact else None
+                key='put_'+a[-1].typ
+                out.append(self.fixed_store(a,env,stride) if stride is not None else b''.join(e(v) for v in a)+indexed(0x10,self.helpers[key]))
             elif op=='set':out.append(e(a[1])+indexed(0x21,env[a[0]]))
             elif op=='return':out.append(e(a[0])+b'\x0f')
             elif op=='print':out.append(e(a[0])+indexed(0x10,self.prints[a[0].typ]))
@@ -218,7 +269,10 @@ class Function:
         if self.exported and self.helpers:
             owned=[i for i,t in enumerate(self.f.args) if t in WEB_ARRAYS]
             if len(owned)>64:fail(self.f,'web-array exports support at most 64 array parameters')
-            prologue+=b''.join(indexed(0x20,i)+indexed(0x10,self.helpers['validate']) for i in owned)
+            prologue+=b''.join(indexed(0x20,i)+indexed(0x10,self.helpers['validate_'+self.f.args[i] if self.compact else 'validate']) for i in owned)
+            if self.compact:
+                for i,tag in self.contract.items():
+                    prologue+=indexed(0x20,i)+intconst(62)+b'\x88'+intconst(tag)+b'\x52\x04\x40\x00\x0b'
             for k,i in enumerate(owned):
                 for j in owned[k+1:]:
                     if (self.f.id,i) in self.writers or (self.f.id,j) in self.writers:
@@ -226,6 +280,9 @@ class Function:
         if self.f.body.op=='block':
             code=self.block(self.f.body,env)+b'\x00' # checker proved every path returns
         else:code=self.expr(self.f.body,env)
+        for param,(length,base) in self.array_parts.items():
+            prologue+=(indexed(0x20,param)+intconst(32)+b'\x88'+intconst(0x3fffffff)+b'\x83'+indexed(0x21,length)
+                       +indexed(0x20,param)+b'\xa7'+indexed(0x21,base))
         groups=[]
         for t in self.locals:
             if groups and groups[-1][1]==t:groups[-1]=(groups[-1][0]+1,t)
@@ -266,7 +323,117 @@ def array_helpers(start):
     return ops
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False):
+def compact_helpers(start):
+    """v2 descriptors: 2 high tag bits (log2 stride), 30 count bits, 32 address bits.
+    Tags 0,2,3 encode u8, u32 and i64/f64. Tag 1 remains reserved. All tag,
+    alignment, extent, and overlap checks are on the complete byte range.
+    """
+    ops={}
+    g=lambda n:indexed(0x20,n)
+    length=lambda a:g(a)+intconst(32)+b'\x88'+intconst(0x3fffffff)+b'\x83'
+    base=lambda a:g(a)+intconst(0xffffffff)+b'\x83'
+    tag=lambda a:g(a)+intconst(62)+b'\x88'
+    mask=lambda a:intconst(1)+tag(a)+b'\x86'+intconst(1)+b'\x7d'
+    size=lambda a:length(a)+tag(a)+b'\x86'
+    end=lambda a:base(a)+size(a)+b'\x7c'
+    trap_if=b'\x04\x40\x00\x0b'
+    # validate_I permits u8,u32,i64; D can only be 8 bytes, B can only be 1.
+    for t,check in [('I',tag(0)+intconst(1)+b'\x51'),('D',tag(0)+intconst(3)+b'\x52'),
+                    ('B',tag(0)+intconst(0)+b'\x52')]:
+        ops['validate_'+t]=('i',None,check+trap_if
+            +base(0)+mask(0)+b'\x83\x50\x45'+trap_if
+            +size(0)+intconst(MAX_BUFFER)+b'\x56'+trap_if
+            +end(0)+b'\x3f\x00\xad'+intconst(16)+b'\x86\x56'+trap_if)
+    ops['disjoint']=('ii',None,length(0)+b'\x50'+length(1)+b'\x50\x72\x04\x40\x0f\x0b'
+        +base(0)+end(1)+b'\x54'+base(1)+end(0)+b'\x54\x71'+trap_if)
+    ops['address']=('ii','b',g(1)+length(0)+b'\x5a'+trap_if
+        +g(0)+b'\xa7'+g(1)+b'\xa7'+tag(0)+b'\xa7\x74\x6a')
+    address=g(0)+g(1)+indexed(0x10,start+list(ops).index('address'))
+    # Call address first in put helpers: a bad index traps before a bad
+    # representational value. Operand evaluation remains left to right.
+    # Use type-specialized fixed-width ops for D and B. Integer storage
+    # may differ between arrays in the same function, and is runtime-tagged.
+    def branch(which,yes,no,result=False):
+        return tag(0)+intconst(which)+b'\x51'+(b'\x04\x7e' if result else b'\x04\x40')+yes+b'\x05'+no+END
+    ops['get_i']=('ii','i',branch(0,address+b'\x31\x00\x00',
+        branch(2,address+b'\x35\x02\x00',address+b'\x29\x03\x00',True),True))
+    # Bounds and value checks before store. Unsigned greater-than rejects
+    # negative i64 as well as out-of-range positive values.
+    def range_check(stride):
+        return g(2)+intconst(255 if stride==0 else 0xffffffff)+b'\x56'+trap_if if stride!=3 else b''
+    store={0:b'\x3c\x00\x00',2:b'\x3e\x02\x00',3:b'\x37\x03\x00'}
+    # Spill just the proven address in an i32 local so it is computed once.
+    def put(stride):
+        return range_check(stride)+g(3)+g(2)+store[stride]
+    ops['put_i']=('iii',None,address+indexed(0x21,3)+branch(0,put(0),branch(2,put(2),put(3))), 'b')
+    ops['put_b']=('iib',None,address+g(2)+b'\x3a\x00\x00')
+    ops['put_d']=('iid',None,address+g(2)+b'\x39\x03\x00')
+    return ops
+
+
+STORAGES={'u8':0,'u32':2,'i64':3,'f64':3,'bool':0}
+VALID_STORAGE={'I':{'u8','u32','i64'},'D':{'f64'},'B':{'bool'}}
+
+def layout_contracts(fs,selected,requests):
+    """Select storage at external boundaries, then propagate possible
+    strides through all checked internal array-parameter calls. A singleton
+    proof permits direct constant-width loads/stores; joins/cycles with
+    mixed layouts retain dynamic tag dispatch. Unreachable functions still
+    compile safely with generic dispatch. All contracts are checked at entry.
+    """
+    from collections import defaultdict,deque
+    params={f.id:{i:t for i,t in enumerate(f.args) if t in WEB_ARRAYS} for f in fs}
+    contracts={};names={};byid={f.id:f for f in fs}
+    for request in requests:
+        label,sep,values=request.partition('=')
+        if not sep or label not in selected or label in names:
+            raise nr.Error('expected --web-layout EXPORTED_NAME=LAYOUT[,LAYOUT...] (no duplicate export)')
+        fid=selected[label];types=params[fid]
+        parts=values.split(',')
+        if not types or len(parts)!=len(types) or any(v not in VALID_STORAGE[t] for v,t in zip(parts,types.values())):
+            raise nr.Error('wrong compact layouts for '+label)
+        names[label]=dict(zip(types,parts));contracts[fid]={i:STORAGES[v] for i,v in names[label].items()}
+    possible=defaultdict(set);edges=defaultdict(set);todo=deque()
+    for fid,ps in params.items():
+        for i,t in ps.items():
+            if t in ('B','D'):
+                possible[fid,i].add(0 if t=='B' else 3);todo.append((fid,i))
+    for fid in selected.values():
+        for i,t in params[fid].items():
+            known=contracts.get(fid,{}).get(i)
+            if known is not None:possible[fid,i].add(known)
+            else:possible[fid,i].update(STORAGES[v] for v in VALID_STORAGE[t])
+            todo.append((fid,i))
+    for f in fs:
+        for x in nr.walk(f.body):
+            if x.op!='call':continue
+            dest,vs=x.a
+            for i,t in params.get(dest,{}).items():
+                v=vs[i]
+                if v.op!='var' or v.a[0] not in params[f.id]:
+                    fail(f,'compact array calls must pass a borrowed parameter')
+                edges[f.id,v.a[0]].add((dest,i))
+    while todo:
+        src=todo.popleft()
+        for dest in edges.get(src,()):
+            if not possible[src]<=possible[dest]:
+                possible[dest].update(possible[src]);todo.append(dest)
+    fixed=defaultdict(dict)
+    for (fid,i),tags in possible.items():
+        if len(tags)==1:fixed[fid][i]=next(iter(tags))
+    # An exported function can also be called internally. Its ABI contract
+    # applies only at the export boundary in user intent, but the same
+    # emitted entry guard runs for both. Reject reachable incompatible
+    # callers rather than allowing an exported contract to change silently.
+    for fid,contract in contracts.items():
+        for i,tag in contract.items():
+            if possible[fid,i]!={tag}:fail(byid[fid],'a call can violate its export compact layout')
+    return fixed,contracts,names
+
+
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=()):
+    if web_layouts and not web_compact:raise nr.Error('--web-layout requires --web-compact')
+    web_arrays=web_arrays or web_compact
     foreign=checked(fs,browser,web_arrays)
     fs=sorted(fs,key=lambda f:f.id)
     selected=select_exports(fs,foreign,exports)
@@ -294,23 +461,28 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False):
     func_types=[u(type_id(f.args,f.ret)) for f in defined]
     rows=[name(label)+b'\x00'+u(indices[fid]) for label,fid in selected.items()]
     enabled=web_arrays and any(t in WEB_ARRAYS for f in defined for t in f.args)
-    helpers={};writers=set();memory=b'';custom=b'';helper_bodies=[]
+    helpers={};writers=set();memory=b'';custom=b'';helper_bodies=[];fixed={};contracts={};layout_names={}
     if enabled:
         # One local non-shared linear memory per module instance. The JS side
         # owns allocation. 1 initial page, at most 4096 (256 MiB).
         memory=section(5,vec([b'\x01'+u(1)+u(4096)]))
         rows.append(name('cicada.memory')+b'\x02\x00')
         first=len(import_rows)+len(defined)
-        for i,(key,(args,result,code)) in enumerate(array_helpers(first).items()):
+        for i,(key,spec) in enumerate((compact_helpers if web_compact else array_helpers)(first).items()):
+            args,result,code,*locals_=spec
             helpers[key]=first+i;func_types.append(u(type_id(args,result)))
-            body=b'\x00'+code+END
+            body=vec(u(1)+raw(VT[t]) for t in locals_)+code+END
             helper_bodies.append(u(len(body))+body)
         writers=_writer_params(defined)
         byid={f.id:f for f in defined}
-        abi=[[label,''.join(byid[fid].args),byid[fid].ret] for label,fid in selected.items()]
-        custom=section(0,name(WEB_ABI)+json.dumps(abi,separators=(',',':'),ensure_ascii=True).encode())
+        if web_compact:fixed,contracts,layout_names=layout_contracts(defined,selected,web_layouts)
+        abi=[[label,''.join(byid[fid].args),byid[fid].ret]+
+             ([[layout_names[label].get(i) for i in range(len(byid[fid].args))]] if label in layout_names else [])
+             for label,fid in selected.items()]
+        custom=section(0,name(COMPACT_ABI if web_compact else WEB_ABI)+json.dumps(abi,separators=(',',':'),ensure_ascii=True).encode())
+    if web_layouts and not enabled:raise nr.Error('--web-layout needs array parameters')
     public=set(selected.values())
-    bodies=[Function(f,indices,prints,helpers,writers,f.id in public).body() for f in defined]+helper_bodies
+    bodies=[Function(f,indices,prints,helpers,writers,f.id in public,web_compact and enabled,fixed.get(f.id),contracts.get(f.id)).body() for f in defined]+helper_bodies
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
@@ -322,6 +494,8 @@ def main(argv):
     p.add_argument('-o','--output',type=Path,required=True)
     p.add_argument('--browser',action='store_true',help='permit the documented scalar cicada.browser imports')
     p.add_argument('--web-arrays',action='store_true',help='accept checked host-borrowed I/D/B array parameters in linear memory')
+    p.add_argument('--web-compact',action='store_true',help='opt in to tagged compact borrowed-array storage (v2, enables --web-arrays)')
+    p.add_argument('--web-layout',action='append',default=[],metavar='EXPORT=LAYOUT,...',help='check and specialize compact array storage at a named export')
     p.add_argument('--export',action='append',default=[],metavar='SYMBOL',help='export only selected alias or @ID; repeat (tests via &ID)')
     p.add_argument('--ownership',choices=('checked',),default='checked',help='Wasm always validates checked ownership')
     args=p.parse_args(argv)
@@ -329,7 +503,7 @@ def main(argv):
         if args.file.resolve()==args.output.resolve():raise nr.Error('Wasm output must not overwrite input')
         if args.file.suffix=='.nproj':raise nr.Error('Wasm v1 accepts standalone source or packed .nb; projects unsupported')
         fs,_=nr.parse_bytes(args.file.read_bytes())
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout)
         nr.atomic(args.output,code)
     except (nr.Error,OSError,RecursionError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2

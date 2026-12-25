@@ -85,6 +85,11 @@ shows how to call ordinary checked Cicada functions on typed arrays, with
 native/JS correctness checks and timing against both matching-type and
 byte-optimized JavaScript.
 
+The [compact browser target](docs/web-compact.md) reduces the photo kernel’s
+RGB/histogram storage from 4.42 MB to 0.55 MB (87.5% smaller) with the same
+output. It preserves v1 and offers checked u8/u32 arrays; JavaScript remains
+faster in the measured photo task. Try [the compact photo lab](examples/web-photo-compact/standalone.html).
+
 ## Native 3D graphics
 
 The [3D graphics foundation](docs/graphics-scene.md) combines reusable
