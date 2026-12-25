@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Fair Share · Cicada web controls</title>
+<style>
+:root{color:#24382e;background:#f4f3ec;font:16px/1.5 system-ui,sans-serif;--ink:#24382e;--accent:#267652;--line:#c9d5c8;--paper:#fbfaf4}
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:clamp(16px,4vw,48px)}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:.88rem}
+.brand{font-weight:750;display:flex;align-items:center;gap:8px}.mark{width:19px;height:19px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center}.mark:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.kicker{color:#64756a;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font:500 clamp(2.8rem,7vw,5.4rem)/.98 Georgia,serif;letter-spacing:-.07em;margin:clamp(25px,5vw,48px) 0 10px}
+.intro{color:#52665a;max-width:58ch;margin:0 0 clamp(17px,3vw,30px)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(14px,2.6vw,26px)}
+.panel{padding:clamp(18px,3vw,28px);background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend,h2{font-size:1.12rem;font-weight:720;margin:0 0 18px;padding:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.field{font-weight:650}.field small{font-weight:400;color:#607368}
+input[type=number]{font:inherit;font-variant-numeric:tabular-nums;color:var(--ink);width:100%;padding:11px 12px;border:1px solid #9daf9f;background:#fff;border-radius:7px;min-height:44px}
+input[aria-invalid=true]{border-color:#a7422e;background:#fff5ee}.numeric{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:20px}
+input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0 0 8px;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);margin:0;cursor:pointer}
+.check{display:flex;align-items:center;gap:9px;min-height:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:10px 0 16px;padding:10px 0}
+button{font:inherit;font-weight:655;color:var(--ink);border:1px solid #a4b6a7;border-radius:7px;background:transparent;padding:9px 12px;min-height:44px;cursor:pointer}
+button:hover{background:#e3e9dd}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button:first-child{color:#fff;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:2px solid #23764e;outline-offset:3px}
+.result{background:var(--ink);color:#f5f6eb;border-color:var(--ink);display:flex;flex-direction:column}.result .kicker{color:#a7c5af}
+.amount{margin:10px 0 4px;line-height:1;font-size:clamp(2rem,5.5vw,3.6rem);font-weight:730;font-variant-numeric:tabular-nums;letter-spacing:-.05em;overflow-wrap:anywhere}
+#extra{margin:12px 0 0;color:#c9e1cc;background:#385345;border-radius:6px;padding:10px 11px;font-size:.88rem}
+dl{margin:22px 0 0;font-variant-numeric:tabular-nums}.line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;color:#cedbcf}.line dd{margin:0;text-align:right;color:#fff}.total{margin-top:8px;border-top:1px solid #728f7a;padding-top:13px;font-size:1.15rem;color:#fff;font-weight:700}
+#status{font-size:.87rem;color:#c7e4ce;margin:15px 0 0;padding-top:13px;border-top:1px solid #728f7a}
+#load{font-size:.83rem;color:#536b58;margin:15px 0}.small{color:#607368;font-size:.8rem;margin:14px 0 0}
+[hidden]{display:none!important}[disabled]{opacity:.7}
+@media(max-width:720px){#app{grid-template-columns:1fr}.numeric{gap:9px}.amount{font-size:2.7rem}legend,h2{margin-bottom:12px}}
+</style>
+<header><span class="brand"><span class="mark" aria-hidden="true"></span>Cicada Studio</span><span class="kicker">Browser experiment 03</span></header>
+<h1>Fair Share</h1><p class="intro">Split a bill with friends, add a tip, and make sure every last paise is accounted for.</p>
+<main id="app">
+<section class="panel"><fieldset id="controls" disabled><legend>Bill details</legend>
+<div class="numeric">
+<div><label class="field" for="bill">Bill (₹)</label><input id="bill" type="number" data-ci="1 number write-number invalid input" value="1200" min="0" max="1000000" step=".01" inputmode="decimal"></div>
+<div><label class="field" for="people">People</label><input id="people" type="number" data-ci="2 number write-number invalid input" value="3" min="1" max="100" step="1" inputmode="numeric"></div>
+</div>
+<div class="row"><label class="field" for="tip">Tip</label><strong><output data-ci="16 text" id="tipValue">10</output>%</strong></div>
+<input id="tip" type="range" data-ci="3 number write-number invalid input" min="0" max="30" step="1" value="10">
+<label class="check"><input id="service" type="checkbox" data-ci="4 checked write-checked change">Add 5% service charge</label>
+<div class="actions"><button type="button" id="toggle" data-ci="5 click"><span data-ci="17 text" id="toggleText">Remove tip</span></button>
+<button type="button" id="reset" data-ci="6 click">Reset</button></div>
+<p class="small">Tip and service charge are calculated separately from the original bill.</p></fieldset></section>
+<section class="panel result" aria-label="Your split">
+<span class="kicker">Each person's share</span><p class="amount">₹<output data-ci="14 text" id="each" aria-label="Each person pays">—</output></p>
+<div id="extra" data-ci="20 hidden" hidden><span data-ci="21 text" id="extraPeople"></span> people pay ₹<span data-ci="22 text" id="extraEach"></span> instead to cover the remaining paise.</div>
+<dl><div class="line"><dt>Bill</dt><dd>₹<span data-ci="10 text" id="base">—</span></dd></div>
+<div class="line"><dt>Tip</dt><dd>₹<span data-ci="11 text" id="gratuity">—</span></dd></div>
+<div class="line"><dt>Service</dt><dd>₹<span data-ci="12 text" id="fee">—</span></dd></div>
+<div class="line total"><dt>Total to pay</dt><dd>₹<span data-ci="13 text" id="total">—</span></dd></div></dl>
+<p id="status" data-ci="15 text" role="status">Calculating your split…</p></section>
+</main>
+<p id="load" role="status">Loading the compiled Cicada UI…</p>
+<noscript>Enable JavaScript to connect the native form controls to the WebAssembly app.</noscript>
+<script type="module">
+import {mountUI} from "../../web/cicada-ui.mjs";
+const moduleSource = "./split.wasm";
+const controls=document.querySelector('#controls'),load=document.querySelector('#load');
+try {
+  const controller=await mountUI(document.querySelector('#app'),moduleSource,{
+    texts:["Every paise is accounted for.","Enter ₹0–₹1,000,000 with at most two decimal places.","Enter 1–100 whole people.","Enter a tip between 0 and 30%.","—","Remove tip","Restore tip"],
+    state:[10n],
+    onError:error=>{controls.disabled=true;load.textContent='The calculation stopped: '+error.message;}
+  });
+  controls.disabled=false;load.textContent='Computed locally in Cicada / WebAssembly. No data is submitted.';
+  window.addEventListener('pagehide',event=>{if(!event.persisted)controller.destroy();});
+} catch(error){load.textContent='The compiled app could not start: '+error.message;}
+</script></html>

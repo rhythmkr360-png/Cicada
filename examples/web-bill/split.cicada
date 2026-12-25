@@ -1,0 +1,43 @@
+:names
+# Calculation and control behavior: money in integer paise, not floats.
+@1:money(id,paise)i=display(id,d(paise)/100.0,2)
+@2:clearOutputs()i{
+ for id in 5{label(id+10,4);}^hide(20,T);
+}
+@3:refresh()i{
+ bill:=num(1);people:=num(2);tip:=num(3);
+ badBill:=!(bill>=0.0&&bill<=1000000.0);base:=0;
+ ?!badBill{scaled:=bill*100.0;base=i(scaled+0.5);err:=scaled-d(base);badBill=err < -0.000001||err>0.000001;}
+ badPeople:=!whole(people,1.0,100.0);badTip:=!whole(tip,0.0,30.0);
+ invalid(1,badBill);invalid(2,badPeople);invalid(3,badTip);
+ ?badTip:label(16,4);:display(16,tip,0);
+ label(17,6-i(!badTip&&tip>0.0));
+ ?badBill||badPeople||badTip{
+  clearOutputs();?badBill:label(15,1);:?badPeople:label(15,2);:label(15,3);
+  ^0;
+ }
+ p:=i(people);t:=i(tip);
+ gratuity:=(base*t+50)/100;
+ service:=0;?flag(4):service=(base*5+50)/100;
+ total:=base+gratuity+service;each:=total/p;extra:=total%p;
+ money(10,base);money(11,gratuity);money(12,service);money(13,total);money(14,each);
+ label(15,0);hide(20,extra==0);
+ ?extra>0{display(21,d(extra),0);money(22,each+1);}
+ ^0;
+}
+@4:reset()i{
+ setNum(1,1200.0);setNum(2,3.0);setNum(3,10.0);setFlag(4,F);remember(0,10);^refresh();
+}
+@5:init()i=reset()
+@6:event(id,kind)i{
+ ?kind==3&&id==5{
+  prev:=num(3);
+  ?whole(prev,1.0,30.0){remember(0,i(prev));setNum(3,0.0);}:
+  {setNum(3,d(memory(0)));}
+ }:?kind==3&&id==6{^reset();}
+ ?id==3&&(kind==1||kind==2){
+  t:=num(3);?whole(t,1.0,30.0):remember(0,i(t));
+ }
+ ^refresh();
+}
+@7:whole(x:d,lo:d,hi:d)b=x>=lo&&x<=hi&&d(i(x))==x

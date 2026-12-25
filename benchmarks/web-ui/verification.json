@@ -1,0 +1,221 @@
+{
+  "browser": "156.0.8078.159",
+  "wasm": {
+    "bytes": 1229,
+    "sha256": "2b3b96bca99d71f460dfade83cd6eb8113a8ca5b7f9fad4254d577231902f9f0",
+    "imports": [
+      {
+        "module": "cicada.ui",
+        "name": "get_number",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "set_number",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "get_checked",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "set_checked",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "set_text",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "format_number",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "set_hidden",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "set_invalid",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "state_i",
+        "kind": "function"
+      },
+      {
+        "module": "cicada.ui",
+        "name": "put_i",
+        "kind": "function"
+      }
+    ]
+  },
+  "standalone": {
+    "bytes": 18381,
+    "sha256": "1cee4c621edc50feed36ce2759f7e8ead63a87cd43364543148fd8c1a2850af9"
+  },
+  "checks": [
+    {
+      "mode": "offline",
+      "mobile": false,
+      "initial": {
+        "base": 120000,
+        "gratuity": 12000,
+        "fee": 0,
+        "total": 132000,
+        "each": 44000,
+        "extra": 0,
+        "high": null,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "tiny": {
+        "base": 1,
+        "gratuity": 0,
+        "fee": 0,
+        "total": 1,
+        "each": 0,
+        "extra": 1,
+        "high": 1,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "randomizedCases": 20,
+      "typedAndTouch": true,
+      "ariaInvalidVerified": true,
+      "labelsVerified": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "served",
+      "mobile": false,
+      "initial": {
+        "base": 120000,
+        "gratuity": 12000,
+        "fee": 0,
+        "total": 132000,
+        "each": 44000,
+        "extra": 0,
+        "high": null,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "tiny": {
+        "base": 1,
+        "gratuity": 0,
+        "fee": 0,
+        "total": 1,
+        "each": 0,
+        "extra": 1,
+        "high": 1,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "randomizedCases": 20,
+      "typedAndTouch": true,
+      "ariaInvalidVerified": true,
+      "labelsVerified": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "offline",
+      "mobile": true,
+      "initial": {
+        "base": 120000,
+        "gratuity": 12000,
+        "fee": 0,
+        "total": 132000,
+        "each": 44000,
+        "extra": 0,
+        "high": null,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "tiny": {
+        "base": 1,
+        "gratuity": 0,
+        "fee": 0,
+        "total": 1,
+        "each": 0,
+        "extra": 1,
+        "high": 1,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "randomizedCases": 20,
+      "typedAndTouch": true,
+      "ariaInvalidVerified": true,
+      "labelsVerified": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "served",
+      "mobile": true,
+      "initial": {
+        "base": 120000,
+        "gratuity": 12000,
+        "fee": 0,
+        "total": 132000,
+        "each": 44000,
+        "extra": 0,
+        "high": null,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "tiny": {
+        "base": 1,
+        "gratuity": 0,
+        "fee": 0,
+        "total": 1,
+        "each": 0,
+        "extra": 1,
+        "high": 1,
+        "status": "Every paise is accounted for.",
+        "aria": []
+      },
+      "randomizedCases": 20,
+      "typedAndTouch": true,
+      "ariaInvalidVerified": true,
+      "labelsVerified": true,
+      "unexpectedRequests": 0
+    }
+  ],
+  "safety": {
+    "checks": [
+      "duplicate root denied",
+      "literal text does not insert markup",
+      "invalid write leaves input unchanged and unmounts",
+      "listeners removed after error",
+      "moved target cannot be written",
+      "changed ID does not grant access",
+      "changed sensitive input denied",
+      "detached root denied",
+      "password binding denied at mount"
+    ],
+    "unexpectedRequests": 0
+  },
+  "sourceSize": {
+    "scope": "Complete app controller sources; both rely on generic host bindings. Counts include comments and whitespace. Not model billing or runtime comparison.",
+    "cicada_with_prelude": {
+      "utf8Bytes": 1499,
+      "o200k_base": 635,
+      "cl100k_base": 632
+    },
+    "cicada_explicit_declarations": {
+      "utf8Bytes": 2112,
+      "o200k_base": 868,
+      "cl100k_base": 865
+    },
+    "matched_js_reference": {
+      "utf8Bytes": 1937,
+      "o200k_base": 630,
+      "cl100k_base": 627
+    }
+  }
+}

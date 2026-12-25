@@ -175,8 +175,10 @@ adds byte/u32 integer storage, byte booleans and checked layout specialization.
 The experimental [guarded range optimizer](web-ranges.md) improves those
 compact kernels without removing checked fallback paths. Wasm-local owned array allocation, records,
 runtime syscalls, project linking, native FFI, strings, threads, WebGPU,
-general DOM bindings and the complete native compiler instruction set are
-not yet supported.
+general DOM manipulation and the complete native compiler instruction set are
+not yet supported. The separate [scoped UI target](web-ui.md) now supports
+number/checkbox controls, literal and numeric output, typed state and
+input/change/click handlers without exposing arbitrary DOM or JS access.
 It rejects unsupported forms; it never silently emits JS or stubbed
 output. This is a reusable Canvas 2D integration, not a full TypeScript
 replacement, and no frame-rate or speed advantage over JavaScript

@@ -34,6 +34,44 @@ BROWSER={
  'cos':('d','d'),
  'atan2':('dd','d'),
 }
+# Explicit UI ABI. This is not a native FFI, DOM selector engine, or
+# arbitrary JavaScript gateway. The host owns numeric control bindings.
+UI={
+ 'get_number':('i','d'), 'set_number':('id','i'),
+ 'get_checked':('i','b'), 'set_checked':('ib','i'),
+ 'set_text':('ii','i'), 'format_number':('idi','i'),
+ 'set_hidden':('ib','i'), 'set_enabled':('ib','i'), 'set_invalid':('ib','i'),
+ 'state_i':('i','i'), 'state_d':('i','d'), 'state_b':('i','b'),
+ 'put_i':('ii','i'), 'put_d':('id','i'), 'put_b':('ib','i'),
+}
+UI_PRELUDE=(
+ ('num','get_number'),('setNum','set_number'),('flag','get_checked'),('setFlag','set_checked'),
+ ('label','set_text'),('display','format_number'),('hide','set_hidden'),('enable','set_enabled'),('invalid','set_invalid'),
+ ('memory','state_i'),('remember','put_i'),('memoryD','state_d'),('rememberD','put_d'),
+ ('memoryB','state_b'),('rememberB','put_b'),
+)
+UI_PRELUDE_BASE=900000000
+
+def ui_source(data):
+    """Inject known aliases only when requested; no arbitrary source or
+    external files are loaded. The unused standard imports are omitted.
+    """
+    import re
+    match=re.match(rb'\s*:names(?=[\s@&]|$)',data)
+    if not match:raise nr.Error('--ui-prelude requires standalone :names source, not packed input')
+    lines=[]
+    for i,(alias,symbol) in enumerate(UI_PRELUDE):
+        args,result=UI[symbol]
+        params=','.join(f'v{j}:{t}' for j,t in enumerate(args))
+        lines.append(f'@{UI_PRELUDE_BASE+i}:{alias}({params}){result}=extern("cicada.ui","{symbol}")')
+    injected=data[:match.end()]+b'\n'+('\n'.join(lines)+'\n').encode()+data[match.end():]
+    fs,_=nr.parse_bytes(injected)
+    ids={UI_PRELUDE_BASE+i for i in range(len(UI_PRELUDE))}
+    if len({f.id for f in fs})!=len(fs):raise nr.Error('UI prelude declaration ID collision')
+    used={x.a[0] for f in fs for x in nr.walk(f.body) if x.op=='call'}
+    return [f for f in fs if f.id not in ids or f.id in used]
+
+UI_ABI='cicada.ui.v1'
 SCALAR_EXPR={'int','float','bool','var','call','cast','neg','not','sqrt',*nr.BIN}
 SCALAR_STMT={'decl','set','return','print','if','while','block','callstmt'}
 
@@ -71,7 +109,7 @@ ARRAY_OPS={'element','element_set','length'}
 WEB_ABI='cicada.web-arrays.v1'
 COMPACT_ABI='cicada.web-arrays.v2'
 
-def checked(fs,browser,web_arrays):
+def checked(fs,browser,web_arrays,web_ui=False):
     """Reuse the checked frontend, permitting only an exact scalar host ABI.
 
     Browser imports are shadowed with a typed constant *only for validation*:
@@ -86,13 +124,14 @@ def checked(fs,browser,web_arrays):
             fail(f,'Wasm supports scalar results and i/d/b arguments (borrowed I/D/B inputs require --web-arrays)')
         if f.body.op=='foreign':
             lib,symbol=f.body.a
-            if not browser:fail(f,'browser imports require --browser; native extern is unsupported')
-            if f.id==0 or f.test or lib!='cicada.browser' or symbol not in BROWSER:
-                fail(f,'only documented cicada.browser imports are permitted')
-            if (tuple(f.args),f.ret)!=(tuple(BROWSER[symbol][0]),BROWSER[symbol][1]):
-                fail(f,'wrong signature for cicada.browser.'+symbol)
-            imports[f.id]=symbol
-            stub=nr.n('int',0) if f.ret=='i' else nr.n('float',0.0)
+            allowed=BROWSER if lib=='cicada.browser' and browser else UI if lib=='cicada.ui' and web_ui else {}
+            if not allowed:fail(f,'host imports require the explicit --browser or --web-ui target; native extern is unsupported')
+            if f.id==0 or f.test or symbol not in allowed:
+                fail(f,'only documented '+lib+' imports are permitted')
+            if (tuple(f.args),f.ret)!=(tuple(allowed[symbol][0]),allowed[symbol][1]):
+                fail(f,'wrong signature for '+lib+'.'+symbol)
+            imports[f.id]=(lib,symbol)
+            stub={'i':nr.n('int',0),'d':nr.n('float',0.0),'b':nr.n('bool',False)}[f.ret]
             shadow.append(replace(f,body=stub))
         else:shadow.append(f)
     nr.Checker(shadow).check('checked')
@@ -508,14 +547,29 @@ def layout_contracts(fs,selected,requests):
     return fixed,contracts,names
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False):
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None):
+    if web_ui and (browser or web_arrays or web_compact or web_opt_ranges or web_layouts):
+        raise nr.Error('--web-ui v1 is a separate scalar target; Canvas and borrowed arrays are not combined yet')
+    if (ui_init is not None or ui_event is not None) and not web_ui:raise nr.Error('--ui-init/--ui-event require --web-ui')
     if web_opt_ranges and not web_compact:raise nr.Error('--web-opt-ranges requires --web-compact')
     if web_layouts and not web_compact:raise nr.Error('--web-layout requires --web-compact')
     web_arrays=web_arrays or web_compact
-    foreign=checked(fs,browser,web_arrays)
+    foreign=checked(fs,browser,web_arrays,web_ui)
     fs=sorted(fs,key=lambda f:f.id)
     selected=select_exports(fs,foreign,exports)
     defined=[f for f in fs if f.id not in foreign]
+    ui_metadata=None
+    if web_ui:
+        ui_names=[ui_init or 'init',ui_event or 'event']
+        byid={f.id:f for f in defined}
+        for label,signature in zip(ui_names,('', 'ii')):
+            if label not in selected:raise nr.Error('UI handler must be an exported function: '+label)
+            f=byid[selected[label]]
+            if f.test or tuple(f.args)!=tuple(signature) or f.ret!='i':
+                fail(f,'UI handler '+label+' requires signature ('+signature+')i')
+        if any(x.op=='print' for f in defined for x in nr.walk(f.body)):
+            raise nr.Error('--web-ui v1 has no print import; write to a bound text control')
+        ui_metadata=dict(zip(('init','event'),ui_names))
     types=[];type_index={}
     def type_id(args,ret):
         key=(tuple(args),ret)
@@ -530,11 +584,11 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
         import_rows.append(name('cicada.host')+name('print_'+t)+b'\x00'+u(type_id(t,None)))
     for f in fs:
         if f.id not in foreign:continue
-        symbol=foreign[f.id]
-        if symbol not in browser_indices:
-            browser_indices[symbol]=len(import_rows)
-            import_rows.append(name('cicada.browser')+name(symbol)+b'\x00'+u(type_id(f.args,f.ret)))
-        indices[f.id]=browser_indices[symbol]
+        lib,symbol=key=foreign[f.id]
+        if key not in browser_indices:
+            browser_indices[key]=len(import_rows)
+            import_rows.append(name(lib)+name(symbol)+b'\x00'+u(type_id(f.args,f.ret)))
+        indices[f.id]=browser_indices[key]
     for i,f in enumerate(defined):indices[f.id]=len(import_rows)+i
     func_types=[u(type_id(f.args,f.ret)) for f in defined]
     rows=[name(label)+b'\x00'+u(indices[fid]) for label,fid in selected.items()]
@@ -570,6 +624,7 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     if analysis:
         counters={k:sum(g.counters[k] for g in generators) for k in ('loops','bounds','narrow','shifts','selects','casts32')}
         custom+=section(0,name('cicada.web-ranges.v1')+json.dumps(counters,separators=(',',':')).encode())
+    if ui_metadata is not None:custom+=section(0,name(UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
@@ -584,14 +639,21 @@ def main(argv):
     p.add_argument('--web-compact',action='store_true',help='opt in to tagged compact borrowed-array storage (v2, enables --web-arrays)')
     p.add_argument('--web-layout',action='append',default=[],metavar='EXPORT=LAYOUT,...',help='check and specialize compact array storage at a named export')
     p.add_argument('--web-opt-ranges',action='store_true',help='experimental guarded affine loops and proven scalar ranges on compact arrays')
+    p.add_argument('--web-ui',action='store_true',help='permit documented scoped form and event imports (scalar UI target)')
+    p.add_argument('--ui-prelude',action='store_true',help='inject reviewed UI aliases into standalone :names source; requires --web-ui')
+    p.add_argument('--ui-init',metavar='EXPORT',help='UI init handler export (default init)')
+    p.add_argument('--ui-event',metavar='EXPORT',help='UI event handler export (default event)')
     p.add_argument('--export',action='append',default=[],metavar='SYMBOL',help='export only selected alias or @ID; repeat (tests via &ID)')
     p.add_argument('--ownership',choices=('checked',),default='checked',help='Wasm always validates checked ownership')
     args=p.parse_args(argv)
     try:
         if args.file.resolve()==args.output.resolve():raise nr.Error('Wasm output must not overwrite input')
         if args.file.suffix=='.nproj':raise nr.Error('Wasm v1 accepts standalone source or packed .nb; projects unsupported')
-        fs,_=nr.parse_bytes(args.file.read_bytes())
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges)
+        if args.ui_prelude and not args.web_ui:raise nr.Error('--ui-prelude requires --web-ui')
+        data=args.file.read_bytes()
+        if args.ui_prelude:fs=ui_source(data)
+        else:fs,_=nr.parse_bytes(data)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event)
         nr.atomic(args.output,code)
     except (nr.Error,OSError,RecursionError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2

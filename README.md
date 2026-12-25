@@ -93,6 +93,17 @@ from 2.208 ms to 0.975 ms versus 1.225 ms for byte JavaScript in a matched
 desktop-browser test; performance is workload-specific. Try [the compact
 photo lab](examples/web-photo-compact/standalone.html).
 
+### Build an interactive web UI
+
+The [scoped UI target](docs/web-ui.md) adds native HTML control bindings,
+event handlers, literal/decimal output and typed per-instance state, with
+an optional standard UI prelude. Try [Fair Share](examples/web-bill/standalone.html)
+by running `python3 examples/web-bill/build.py` and opening the HTML in a
+browser. Its 1,229-byte compiled controller performs all bill calculation,
+validation, tip restoration and exact paise distribution in Cicada. The
+complete offline page is 18,381 bytes; the measured controller source uses
+635 o200k tokens versus 630 for a matched JS reference (roughly equal).
+
 ## Native 3D graphics
 
 The [3D graphics foundation](docs/graphics-scene.md) combines reusable
