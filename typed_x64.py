@@ -86,6 +86,8 @@ class TypedCompiler(Compiler):
                 from indexed_records import emit as emit_indexed
                 if emit_indexed(self,cond,body):return
             if emit_proved_buffer_loop(self,cond,body):return
+        from affine_streams import emit as emit_affine
+        if emit_affine(self,cond,body):return
         if self.slice_safe_functions is None:
             self.slice_safe_functions=self.find_slice_safe_functions()
         changed=writes(cond)|writes(body)
@@ -140,6 +142,9 @@ class TypedCompiler(Compiler):
         self.slice_cache=old
         self.free(nslots)
     def runtime_expr(self,x):
+        if getattr(self,'_affine_stream_sites',None):
+            from affine_streams import access
+            if access(self,x):return
         if self.direct_fp_memory:
             from direct_fp_memory import emit
             if emit(self,x):return
@@ -405,6 +410,9 @@ class TypedCompiler(Compiler):
         if op=='call':
             self.typed_call(a[0],a[1]);self.fmove(0,dst);return
         if op=='sys':
+            if getattr(self,'_affine_stream_sites',None):
+                from affine_streams import access
+                if access(self,x,dst):return
             if self.direct_fp_memory:
                 from direct_fp_memory import emit
                 if emit(self,x,dst):return
@@ -528,6 +536,9 @@ class TypedCompiler(Compiler):
         # In-place evaluation is allowed only while the old target value
         # cannot be needed by a later subtree. A leftmost variable already
         # in the destination register is a no-op move.
+        # A proved stream load has only a cursor plus displacement. Its
+        # arguments no longer use the old value of the FP destination.
+        if x.op=='sys' and x.a[0]==16 and id(x) in (getattr(self,'_affine_stream_sites',None) or {}):return True
         if not self.fsafe(x):return False
         if slot not in reads(x):return True
         if x.op=='var':return True
@@ -543,7 +554,7 @@ class TypedCompiler(Compiler):
         from fixed_buffer_regions import emit as emit_fixed_region
         i=0
         while i<len(stmts):
-            grouped=emit_fresh_stores(self,stmts,i) or emit_cached_fields(self,stmts,i) or emit_read_group(self,stmts,i) or emit_fixed_region(self,stmts,i)
+            grouped=not getattr(self,'_affine_stream_sites',None) and (emit_fresh_stores(self,stmts,i) or emit_cached_fields(self,stmts,i) or emit_read_group(self,stmts,i) or emit_fixed_region(self,stmts,i))
             if grouped:
                 i+=grouped
                 continue
