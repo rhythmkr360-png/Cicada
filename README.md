@@ -120,7 +120,7 @@ An exact general constant-division optimization also cut an independent 587,776-
 - [Full audit sources, methodology, timings and checks](docs/bounded-reciprocals.md)
 - [Standalone public reproduction instructions](docs/benchmark-repro.md)
 - [3D benchmarks](docs/benchmark-3d.md), [CPU neural inference](docs/independent-dot-rows.md), [training step](docs/checked-array-streams.md), [Vulkan kernels](docs/vulkan-kernels.md)
-- [Native floating-point register allocation](docs/extra-fp-registers.md) · [Persistent SSE2 local lanes](docs/local-lane-simd.md) · [Private floating-point ABI repair](docs/private-fp-preservation.md) · [Proved fresh-buffer initialization](docs/fresh-buffer-stores.md) · [Guarded fixed-buffer regions](docs/fixed-buffer-regions.md) · [Local vector-return helpers](docs/vector-return-helpers.md) · [Small index-dependent loops](docs/small-select-loops.md)
+- [Native floating-point register allocation](docs/extra-fp-registers.md) · [Persistent SSE2 local lanes](docs/local-lane-simd.md) · [Private floating-point ABI repair](docs/private-fp-preservation.md) · [Proved fresh-buffer initialization](docs/fresh-buffer-stores.md) · [Guarded fixed-buffer regions](docs/fixed-buffer-regions.md) · [Local vector-return helpers](docs/vector-return-helpers.md) · [Small index-dependent loops](docs/small-select-loops.md) · [Integer affine sharing](docs/affine-bases.md)
 - [Historical development overview](docs/development-history.md)
 
 ## Maturity and limitations

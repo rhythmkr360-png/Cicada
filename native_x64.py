@@ -856,7 +856,7 @@ def host_target():
     if sys.platform=='win32': return 'windows-x64'
     raise NativeError('direct backend supports Linux and Windows x86-64; use --backend c or --target')
 
-def generate(fs,target=None,tests=False,opt='3',freestanding=False,report=None,*,allow_ffi=(),inline_buffers=True,hoist_buffer_ranges=True,register_arithmetic=True,prove_division_ranges=False, prove_indexed_records=False, bind_reused_args=True, split_slots=True, exact_fp_scales=True, hoist_loop_values=True, eager_buffer_descriptors=True, packed_bytes=True, packed_doubles=True, ordered_dots=True, row_tiles=True, array_streams=True, batch_workers=1, batch_min_records=0, schedule_float_inlines=True, induction_tables=True, polynomial_loops=True, packed_reductions=True, bounded_reciprocals=True, extra_fp_registers=True, local_lane_simd=True, small_select_loops=True):
+def generate(fs,target=None,tests=False,opt='3',freestanding=False,report=None,*,allow_ffi=(),inline_buffers=True,hoist_buffer_ranges=True,register_arithmetic=True,prove_division_ranges=False, prove_indexed_records=False, bind_reused_args=True, split_slots=True, exact_fp_scales=True, hoist_loop_values=True, eager_buffer_descriptors=True, packed_bytes=True, packed_doubles=True, ordered_dots=True, row_tiles=True, array_streams=True, batch_workers=1, batch_min_records=0, schedule_float_inlines=True, induction_tables=True, polynomial_loops=True, packed_reductions=True, bounded_reciprocals=True, extra_fp_registers=True, local_lane_simd=True, small_select_loops=True, integer_affine_sharing=True):
     target=target or host_target()
     if target not in ('linux-x64','windows-x64'): raise NativeError('unsupported native target '+target)
     stats=report if report is not None else {}
@@ -908,7 +908,11 @@ def generate(fs,target=None,tests=False,opt='3',freestanding=False,report=None,*
     if opt=='3' and target=='linux-x64' and not freestanding and small_select_loops and not kernels and batch_workers==1:
         from small_select_loops import apply as specialize_small_loops
         budget=[4096,32768]
-        fs=[specialize_small_loops(f,stats,budget) for f in fs]
+        fs=[specialize_small_loops(f,stats,budget,residual=integer_affine_sharing) for f in fs]
+    if opt=='3' and target=='linux-x64' and not freestanding and integer_affine_sharing and not kernels and batch_workers==1:
+        from affine_bases import apply as share_affine
+        budget=[10,32768]
+        fs=[share_affine(f,stats,budget) for f in fs]
     if opt=='3' and target=='linux-x64' and not freestanding and hoist_loop_values:
         from loop_values import hoist_loop_values as move_loop_values
         fs=[move_loop_values(f,stats) for f in fs]

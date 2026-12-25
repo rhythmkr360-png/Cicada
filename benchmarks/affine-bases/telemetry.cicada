@@ -1,0 +1,22 @@
+:names
+# Audit 8-field signed integer sensor records laid out by day and station.
+@0()i{
+ data:=x5(x11(1));days:=256;stations:=512;
+ ?x1(data)!=days*stations*64{!(-1);^1;}
+ out:=x0(days*stations*8);total:=0;
+ for repeat in 8{for day in days{for station in stations{
+  air:=x7(data,(day*stations+station)*64);
+  ground:=x7(data,(day*stations+station)*64+8);
+  humidity:=x7(data,(day*stations+station)*64+16);
+  pressure:=x7(data,(day*stations+station)*64+24);
+  wind:=x7(data,(day*stations+station)*64+32);
+  gust:=x7(data,(day*stations+station)*64+40);
+  rainfall:=x7(data,(day*stations+station)*64+48);
+  flags:=x7(data,(day*stations+station)*64+56);
+  score:=(air-ground)*3+humidity+pressure/10+wind*2+gust*3+rainfall*5+flags;
+  ?gust>110{score+=100;}?flags!=0{score-=25;}
+  x8(out,(day*stations+station)*8,score);total+=score;
+ }}}
+ ?x10()>2{x6(x11(2),out);}
+ !total;x4(out);x4(data);^0;
+}
