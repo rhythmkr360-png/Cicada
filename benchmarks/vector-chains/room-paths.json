@@ -1,0 +1,54 @@
+[
+  {
+    "cancellation_fallback": 0,
+    "checksum": 9849208606033381310,
+    "color_chains": 1242000,
+    "frames": 6,
+    "height": 200,
+    "lighting_checks": 3842278,
+    "primary_sphere_tests": 2627554,
+    "shift": 0,
+    "uncertain_light_probes": 520779,
+    "weight_chains": 1216153,
+    "width": 320
+  },
+  {
+    "cancellation_fallback": 0,
+    "checksum": 14565675291938545078,
+    "color_chains": 4971388,
+    "frames": 6,
+    "height": 400,
+    "lighting_checks": 15378972,
+    "primary_sphere_tests": 10512028,
+    "shift": 0,
+    "uncertain_light_probes": 2072213,
+    "weight_chains": 4867818,
+    "width": 640
+  },
+  {
+    "cancellation_fallback": 0,
+    "checksum": 5755291723270471521,
+    "color_chains": 1226865,
+    "frames": 6,
+    "height": 200,
+    "lighting_checks": 3790681,
+    "primary_sphere_tests": 2595938,
+    "shift": 0.35,
+    "uncertain_light_probes": 518816,
+    "weight_chains": 1195262,
+    "width": 320
+  },
+  {
+    "cancellation_fallback": 0,
+    "checksum": 2837437538528165456,
+    "color_chains": 4910953,
+    "frames": 6,
+    "height": 400,
+    "lighting_checks": 15173338,
+    "primary_sphere_tests": 10385676,
+    "shift": 0.35,
+    "uncertain_light_probes": 2064021,
+    "weight_chains": 4784252,
+    "width": 640
+  }
+]

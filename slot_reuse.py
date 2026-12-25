@@ -43,7 +43,7 @@ def _split_typed_slots(f, types_by_slot, report):
     report["split_typed_slots"] = report.get("split_typed_slots", 0) + len(mapping)
     return replace(f, body=rename(f.body))
 
-def compact(f,report,*,split_slots=True):
+def compact(f,report,*,split_slots=True,vector_live=False):
     tys={i:{t} for i,t in enumerate(f.args)}
     counts={i:1 for i in range(len(f.args))}
     def profile(x,weight=1):
@@ -60,9 +60,13 @@ def compact(f,report,*,split_slots=True):
         if sum(map(len,tys.values()))<=512:
             # Reuse the existing profile scan; homogeneous functions do not
             # incur another tree walk. Reprofile only after a real split.
-            return compact(_split_typed_slots(f,tys,report),report,split_slots=False)
+            return compact(_split_typed_slots(f,tys,report),report,split_slots=False,vector_live=vector_live)
         key='typed_slot_split_budget_fallbacks'
         report[key]=report.get(key,0)+1
+    # Keep optional liveness in this invocation; never mutate callers' IR.
+    # A shared subtree may have more than one continuation. Use the union.
+    vector_live=vector_live and sum(1 for _ in walk(f.body))<=20000
+    chain_out={}
     edges={v:set() for v in tys}
     def interfere(v,live):
         for w in live-{v}:
@@ -94,6 +98,10 @@ def compact(f,report,*,split_slots=True):
         for s in reversed(b.a[0]):
             op,a=s.op,s.a
             if op in ('decl','set'):
+                if vector_live and a[-1].typ=='d':
+                    # Capture exact live continuations (including inline returns
+                    # and loop back-edges) for an optional straight-line plan.
+                    chain_out.setdefault(id(s),set()).update(live)
                 v=a[0];interfere(v,live)
                 live=expr(a[-1],live-{v})
             elif op=='return':live=expr(a[0],ret)
@@ -131,6 +139,7 @@ def compact(f,report,*,split_slots=True):
         aa=tuple(cv(a) for a in x.a)
         if x.op in ('var','decl','set'):aa=(mapping[aa[0]],*aa[1:])
         y=node(x,x.op,*aa)
+        if id(x) in chain_out:y._chain_out=frozenset(mapping[v] for v in chain_out[id(x)])
         if hasattr(x,'_range'):y._range=x._range
         if hasattr(x,'_division_proof'):y._division_proof=x._division_proof
         if hasattr(x,'_proved_dividend_bounds'):y._proved_dividend_bounds=x._proved_dividend_bounds
@@ -141,5 +150,9 @@ def compact(f,report,*,split_slots=True):
     report['interference_edges']=report.get('interference_edges',0)+sum(map(len,edges.values()))//2
     if saved:
         report['reused_local_slots']=report.get('reused_local_slots',0)+saved
+        return replace(f,body=rename(f.body))
+    if chain_out:
+        # No coloring was performed. Keep the actual original slot IDs.
+        mapping={v:v for v in tys}
         return replace(f,body=rename(f.body))
     return f

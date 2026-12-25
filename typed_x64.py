@@ -37,12 +37,20 @@ class TypedCompiler(Compiler):
         # A worker count alone does not imply a parallel dispatch. Preserve
         # the identical serial code when the existing driver proof admits no
         # function; actual threaded callbacks retain the previous emitter.
-        if (self.direct_fp_memory or self.machine_spill_allocation or self.machine_value_dce) and self.batch_workers>1:
+        self.vector_chains=(self.vector_chains and self.opt=='3' and self.target=='linux-x64'
+                            and not self.freestanding and not self.runtime_ops&{21,22,23}
+                            # The late machine passes do not have precise
+                            # 16-byte frame access semantics for this emitter.
+                            and not (self.machine_spill_allocation or self.machine_value_dce)
+                            and not any(f.body.op=='foreign' for f in self.fs))
+        self._chain_work={}
+        if (self.direct_fp_memory or self.machine_spill_allocation or self.machine_value_dce or self.vector_chains) and self.batch_workers>1:
             from parallel_records import eligible,analyze
             if eligible(self) and any(analyze(f) is not None for f in self.fs):
                 self.direct_fp_memory=False
                 self.machine_spill_allocation=False
                 self.machine_value_dce=False
+                self.vector_chains=False
     def enable_buffer_slices(self):
         return (self.opt=='3' and self.inline_buffers and
                 getattr(self,'hoist_buffer_ranges',True))
@@ -68,6 +76,9 @@ class TypedCompiler(Compiler):
                 todo.append(caller)
         return self.fnmap.keys()-unsafe
     def loop(self,cond,body):
+        if self._chain_work and not getattr(self,'_chain_slow',False):
+            from vector_chains import loop as emit_chain_loop
+            if emit_chain_loop(self,cond,body):return
         if self.opt=='3' and self.local_lane_simd and self.fp_scratch==FP_ARG_REGS and not getattr(self,'_skip_local_lane_simd',False):
             from local_lane_simd import emit as emit_local_lanes
             if emit_local_lanes(self,cond,body):return
@@ -577,6 +588,10 @@ class TypedCompiler(Compiler):
         from fixed_buffer_regions import emit as emit_fixed_region
         i=0
         while i<len(stmts):
+            chain=self._chain_work.get(id(stmts[i])) if self._chain_work else None
+            if chain and not getattr(self,'_chain_slow',False) and len(stmts)-i>=len(chain.source) and all(a is b for a,b in zip(chain.source,stmts[i:i+len(chain.source)])):
+                from vector_chains import emit
+                emit(self,chain);i+=len(chain.source);continue
             grouped=not getattr(self,'_affine_stream_sites',None) and (emit_fresh_stores(self,stmts,i) or emit_cached_fields(self,stmts,i) or emit_read_group(self,stmts,i) or emit_fixed_region(self,stmts,i))
             if grouped:
                 i+=grouped
@@ -669,7 +684,7 @@ class TypedCompiler(Compiler):
         if self.bounded_reciprocals:
             from bounded_reciprocals import annotate
             f=annotate(f,self.report)
-        if self.opt=='3':f=compact(f,self.report,split_slots=self.split_slots)
+        if self.opt=='3':f=compact(f,self.report,split_slots=self.split_slots,vector_live=self.vector_chains)
         allslots=set(range(len(f.args)));self.collect(f.body,allslots)
         tys={i:{t} for i,t in enumerate(f.args)}
         for x in walk(f.body):
@@ -747,6 +762,10 @@ class TypedCompiler(Compiler):
                     self.m.code('49 8b '+('42' if d>=-128 else '82'))
                     self.m.raw(struct.pack('<b',d) if d>=-128 else s32(d));self.gsave(i,0)
         if incoming:self.free(len(incoming))
+        if self.vector_chains:
+            from vector_chains import prepare,guard
+            self._chain_work=prepare(f,self.fp_scratch,self.exact_fp_scales)
+            if self._chain_work:guard(self)
         # Only ordinary scalar Linux functions; foreign adapters, GPU host
         # programs and parallel callbacks have deliberately unchanged ABI.
         if ((self.machine_spill_allocation or self.machine_value_dce) and self.opt=='3' and not self.win

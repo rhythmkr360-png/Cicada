@@ -129,6 +129,7 @@ An exact general constant-division optimization also cut an independent 587,776-
 - [Experimental machine spill allocation](docs/machine-spill-allocation.md): opt-in physical CFG webs, exact output, measured limitations. Off by default.
 - [Machine copy coalescing](docs/machine-copy-coalescing.md): opt-in physical producer retargeting and loop-weighted cost, recovers the earlier experimental ray regression; default unchanged.
 - [Machine value propagation and dead writes](docs/machine-value-dce.md): independent opt-in CFG equality/demand analysis, exact outputs and measured limitations.
+- [Packed vector chains](docs/vector-chains.md): opt-in SSE2 across independent calculations, with measured filter and particle wins, a motion regression, and exact ray-traced pixels.
 - [Historical development overview](docs/development-history.md)
 
 ## Maturity and limitations
