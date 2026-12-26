@@ -225,7 +225,7 @@ function expandSlots(layout,state){
  * state. Bindings are snapshotted at mount and cannot be enlarged by Wasm.
  * No state, listeners or node references are shared between mounts.
  */
-export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,layout,onTextError=()=>{},onError=error=>console.error(error)}={}) {
+export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,layout,canvas,onTextError=()=>{},onError=error=>console.error(error)}={}) {
   if(layout!==undefined){
     if(buffers!==undefined||textBuffers!==undefined||lists!==undefined)throw new TypeError('Cannot mix Cicada layout with explicit plans');
     ({buffers,textBuffers,lists,state}=expandSlots(layout,state));
@@ -244,15 +244,21 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers
   const bindings=bind(root,textMode,listMode),plan=textPlan(bindings,textBuffers,types,buffers);
   const inputText=plan.filter(p=>p.direction==='input'),outputText=plan.filter(p=>p.direction==='output');
   const managed=new Set(plan.map(p=>p.slot)),composing=new Set(),committed=new Map();
-  const owned=[root,...Array.from(bindings.values(),b=>b.el)];
+  const isStage=canvas!==undefined;
+  if(isStage&&(canvas?.localName!=='canvas'||canvas.namespaceURI!==HTML||canvas.hasAttribute('data-ci')||
+      canvas.hasAttribute('is')||canvas===root||!root.contains(canvas)||!canvas.isConnected||buffers!==undefined||listMode||textMode))
+    throw new TypeError('Cicada stage needs one unbound Canvas descendant and scalar state');
+  const owned=[root,...Array.from(bindings.values(),b=>b.el),...(isStage?[canvas]:[])];
   if(owned.some(el=>claims.has(el)))throw new Error('Cicada UI binding is already mounted');
   for(const el of owned)claims.add(el);
-  let alive=false,busy=false,cleaned=false,event,loans,listHost;
+  let alive=false,busy=false,cleaned=false,event,loans,listHost,stage;
   const listeners=[];
   function destroy(){
     if(cleaned)return;
     if(busy&&loans)throw new Error('Cicada UI buffers are borrowed during a handler');
+    if(busy&&stage)throw new Error('Cicada stage is borrowed during a handler');
     cleaned=true;alive=false;event=null;composing.clear();committed.clear();
+    if(stage){stage.destroy();stage=null;}
     if(listHost){listHost.destroy();listHost=null;}
     if(loans){loans.close();loans=null;}
     for(const [el,kind,fn] of listeners)el.removeEventListener(kind,fn);
@@ -338,8 +344,9 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers
     const module=await prepareUIModule(source);
     const classic=WebAssembly.Module.customSections(module,'cicada.ui.v1');
     const compact=WebAssembly.Module.customSections(module,'cicada.ui-buffers.v1');
-    if(classic.length+compact.length!==1)throw new TypeError('Missing or ambiguous Cicada UI ABI');
-    const sections=compact.length?compact:classic;
+    const stages=WebAssembly.Module.customSections(module,'cicada.stage.v1');
+    if(classic.length+compact.length+stages.length!==1||isStage!==Boolean(stages.length))throw new TypeError('Missing or ambiguous Cicada UI ABI');
+    const sections=isStage?stages:compact.length?compact:classic;
     if(listMode&&!compact.length)throw new TypeError('Cicada lists require compact UI');
     if(listMode){
       const {openUILists}=await import('./cicada-ui-lists.mjs');
@@ -348,27 +355,39 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers
     if(textMode&&!compact.length)throw new TypeError('Cicada UTF-8 requires compact UI');
     if(classic.length&&buffers!==undefined)throw new TypeError('Scalar Cicada UI does not accept buffers');
     const meta=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(sections[0]));
-    if(!meta||Object.keys(meta).sort().join(',')!=='event,init'||typeof meta.init!=='string'||typeof meta.event!=='string'||
+    if(!meta||Object.keys(meta).sort().join(',')!==(isStage?'event,frame,init':'event,init')||typeof meta.init!=='string'||typeof meta.event!=='string'||
        !meta.init||!meta.event||meta.init===meta.event)
       throw new TypeError('Invalid Cicada UI event metadata');
+    const approved={'cicada.ui':imports};
+    if(isStage){
+      if(typeof meta.frame!=='string'||!meta.frame||[meta.init,meta.event].includes(meta.frame))throw new TypeError('Invalid Cicada stage metadata');
+      const {openStage}=await import('./cicada-stage.mjs');
+      stage=openStage(root,canvas,active,error=>{destroy();onError(error);});
+      Object.assign(approved,stage.imports);
+    }
     for(const item of WebAssembly.Module.imports(module)){
-      if(item.module!=='cicada.ui'||item.kind!=='function'||!Object.hasOwn(imports,item.name))
+      if(!Object.hasOwn(approved,item.module)||item.kind!=='function'||!Object.hasOwn(approved[item.module],item.name))
         throw new TypeError('Unsupported Cicada UI import: '+item.module+'.'+item.name);
     }
     // Capture exactly the approved names; no user-supplied import object.
-    let init;
+    let init,frame;
     if(compact.length){
       const {openUIBuffers}=await import('./cicada-ui-buffers.mjs');
       loans=await openUIBuffers(module,imports,meta,buffers);
       init=loans.init;event=loans.event;
     }else{
-      const instance=await WebAssembly.instantiate(module,{'cicada.ui':imports});
+      const instance=await WebAssembly.instantiate(module,approved);
       init=instance.exports[meta.init];event=instance.exports[meta.event];
+      if(isStage){
+        frame=instance.exports[meta.frame];
+        if(typeof frame!=='function'||frame.length!==7)throw new TypeError('Invalid Cicada stage frame signature');
+      }
       if(typeof init!=='function'||init.length!==0||typeof event!=='function'||event.length!==2)
         throw new TypeError('Invalid Cicada UI handler signatures');
     }
     if(!root.isConnected)throw new Error('Cicada UI root was detached during mount');
     alive=true;invoke(init,[],true);
+    if(stage)stage.start((...args)=>invoke(frame,args));
     for(const [id,{el,caps}] of bindings){
       const attach=(kind,fn)=>{listeners.push([el,kind,fn]);el.addEventListener(kind,fn);};
       const editable=caps.has('utf8-input');
@@ -384,7 +403,7 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers
       });
       const dispatch=(kind,code)=>{
         if(!alive||busy||composing.size)return;
-        try{ensureBinding(kind);invoke(event,[id,code]);}
+        try{ensureBinding(kind);invoke(event,[id,code]);stage?.invalidate();}
         catch(error){failEvent(error);}
       };
       if(editable){

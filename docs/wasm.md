@@ -234,3 +234,7 @@ Primary platform references: [WebAssembly Core Specification](https://webassembl
 and [WebAssembly JavaScript API](https://webassembly.org/getting-started/js-api/).
 
 For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).
+
+## Canvas and native HTML controls together
+
+The opt-in [scalar stage target](web-stage.md) runs init, UI events and animation frames in a single instance. The original `--browser` Canvas target remains available unchanged.

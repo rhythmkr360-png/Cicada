@@ -127,6 +127,15 @@ authoring metadata, while exact byte caching and minimum-move reconciliation
 speed up repeated list updates. No framework, server or network is needed
 for the downloaded demo.
 
+### Draw and handle controls in one instance
+
+[Light Loom](examples/web-light-loom/standalone.html) lets you adjust the number
+and speed of woven threads, pause them, or bend them with a pointer. The
+[scoped Canvas + UI target](docs/web-stage.md) puts these interactions and
+the drawing loop in one 1,254-byte Wasm module. A reusable browser adapter
+handles frame timing, resize and reduced motion without app-specific JS animation
+code. Download the standalone page to try it offline.
+
 ## Native 3D graphics
 
 The [3D graphics foundation](docs/graphics-scene.md) combines reusable

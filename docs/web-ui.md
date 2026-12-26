@@ -10,7 +10,7 @@ browser API; it does not recreate the application's logic in JavaScript.
 This is a distinct opt-in scalar target, not a complete framework or a new
 JavaScript runtime. The existing scalar, Canvas, borrowed-array and compact
 array binaries retain their exact output. UI v1 remains scalar. To combine controls with compact arrays, select the
-[combined UI and buffers ABI](web-ui-buffers.md). Canvas is separate.
+[combined UI and buffers ABI](web-ui-buffers.md). For scalar controls and Canvas in the same instance, use the explicit [stage ABI](web-stage.md) instead.
 
 ## A tiny reactive app
 

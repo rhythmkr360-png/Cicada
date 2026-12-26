@@ -71,6 +71,8 @@ def ui_source(data):
     used={x.a[0] for f in fs for x in nr.walk(f.body) if x.op=='call'}
     return [f for f in fs if f.id not in ids or f.id in used]
 
+STAGE={'play':('b','i')}
+STAGE_ABI='cicada.stage.v1'
 UI_ABI='cicada.ui.v1'
 UI_BUFFERS_ABI='cicada.ui-buffers.v1'
 MAX_UI_BUFFERS=16
@@ -111,7 +113,7 @@ ARRAY_OPS={'element','element_set','length'}
 WEB_ABI='cicada.web-arrays.v1'
 COMPACT_ABI='cicada.web-arrays.v2'
 
-def checked(fs,browser,web_arrays,web_ui=False):
+def checked(fs,browser,web_arrays,web_ui=False,web_stage=False):
     """Reuse the checked frontend, permitting only an exact scalar host ABI.
 
     Browser imports are shadowed with a typed constant *only for validation*:
@@ -126,7 +128,7 @@ def checked(fs,browser,web_arrays,web_ui=False):
             fail(f,'Wasm supports scalar results and i/d/b arguments (borrowed I/D/B inputs require --web-arrays)')
         if f.body.op=='foreign':
             lib,symbol=f.body.a
-            allowed=BROWSER if lib=='cicada.browser' and browser else UI if lib=='cicada.ui' and web_ui else {}
+            allowed=BROWSER if lib=='cicada.browser' and browser else UI if lib=='cicada.ui' and web_ui else STAGE if lib=='cicada.stage' and web_stage else {}
             if not allowed:fail(f,'host imports require the explicit --browser or --web-ui target; native extern is unsupported')
             if f.id==0 or f.test or symbol not in allowed:
                 fail(f,'only documented '+lib+' imports are permitted')
@@ -549,14 +551,19 @@ def layout_contracts(fs,selected,requests):
     return fixed,contracts,names
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None):
-    if web_ui and (browser or (web_arrays and not web_compact)):
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None,web_stage=False,stage_frame=None):
+    if stage_frame is not None and not web_stage:raise nr.Error('--stage-frame requires --web-stage')
+    if web_stage and (web_arrays or web_compact):
+        raise nr.Error('--web-stage v1 accepts scalar handlers only; arrays and text/list bridges are separate targets')
+    if not web_stage and web_ui and (browser or (web_arrays and not web_compact)):
         raise nr.Error('--web-ui accepts scalar or --web-compact handlers, not Canvas or legacy web-arrays v1')
+    web_ui=web_ui or web_stage
+    browser=browser or web_stage
     if (ui_init is not None or ui_event is not None) and not web_ui:raise nr.Error('--ui-init/--ui-event require --web-ui')
     if web_opt_ranges and not web_compact:raise nr.Error('--web-opt-ranges requires --web-compact')
     if web_layouts and not web_compact:raise nr.Error('--web-layout requires --web-compact')
     web_arrays=web_arrays or web_compact
-    foreign=checked(fs,browser,web_arrays,web_ui)
+    foreign=checked(fs,browser,web_arrays,web_ui,web_stage)
     fs=sorted(fs,key=lambda f:f.id)
     if project_roots is None:
         selected=select_exports(fs,foreign,exports)
@@ -600,6 +607,13 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
         if any(x.op=='print' for f in defined for x in nr.walk(f.body)):
             raise nr.Error('--web-ui v1 has no print import; write to a bound text control')
         ui_metadata=dict(zip(('init','event'),ui_names))
+        if web_stage:
+            frame_name=stage_frame or 'frame'
+            if frame_name not in selected:raise nr.Error('Stage frame handler must be an exported function: '+frame_name)
+            frame=byid[selected[frame_name]]
+            if frame.test or tuple(frame.args)!=tuple('ddddddb') or frame.ret!='i':
+                fail(frame,'stage frame requires signature (ddddddb)i')
+            ui_metadata['frame']=frame_name
     types=[];type_index={}
     def type_id(args,ret):
         key=(tuple(args),ret)
@@ -654,7 +668,7 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     if analysis:
         counters={k:sum(g.counters[k] for g in generators) for k in ('loops','bounds','narrow','shifts','selects','casts32')}
         custom+=section(0,name('cicada.web-ranges.v1')+json.dumps(counters,separators=(',',':')).encode())
-    if ui_metadata is not None:custom+=section(0,name(UI_BUFFERS_ABI if web_compact else UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
+    if ui_metadata is not None:custom+=section(0,name(STAGE_ABI if web_stage else UI_BUFFERS_ABI if web_compact else UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
@@ -666,7 +680,7 @@ def lock_project(path):
     # flags for any browser imports and array types.
     from niral_project import Project
     project=Project(nr,path,refresh_lock=True)
-    checked(project.linked(check=False),True,True,True)
+    checked(project.linked(check=False),True,True,True,True)
     project.packages.write()
     return project.packages.lock_path.name,len(project.packages.pins)
 
@@ -681,6 +695,8 @@ def main(argv):
     p.add_argument('--web-layout',action='append',default=[],metavar='EXPORT=LAYOUT,...',help='check and specialize compact array storage at a named export')
     p.add_argument('--web-opt-ranges',action='store_true',help='experimental guarded affine loops and proven scalar ranges on compact arrays')
     p.add_argument('--web-ui',action='store_true',help='permit documented scoped form and event imports (scalar handlers, or persistent buffer slots with --web-compact)')
+    p.add_argument('--web-stage',action='store_true',help='scoped scalar UI + Canvas animation in one init/event/frame instance')
+    p.add_argument('--stage-frame',metavar='EXPORT',help='stage frame handler export (default frame)')
     p.add_argument('--ui-prelude',action='store_true',help='inject reviewed UI aliases into standalone :names source; requires --web-ui')
     p.add_argument('--ui-init',metavar='EXPORT',help='UI init handler export (default init)')
     p.add_argument('--ui-event',metavar='EXPORT',help='UI event handler export (default event)')
@@ -689,7 +705,7 @@ def main(argv):
     args=p.parse_args(argv)
     try:
         if args.file.resolve()==args.output.resolve():raise nr.Error('Wasm output must not overwrite input')
-        if args.ui_prelude and not args.web_ui:raise nr.Error('--ui-prelude requires --web-ui')
+        if args.ui_prelude and not (args.web_ui or args.web_stage):raise nr.Error('--ui-prelude requires --web-ui')
         roots=None
         if args.file.suffix=='.nproj':
             from niral_project import Project
@@ -702,7 +718,7 @@ def main(argv):
             data=args.file.read_bytes()
             if args.ui_prelude:fs=ui_source(data)
             else:fs,_=nr.parse_bytes(data)
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots,web_stage=args.web_stage,stage_frame=args.stage_frame)
         nr.atomic(args.output,code)
     except (nr.Error,OSError,RecursionError,ValueError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2
