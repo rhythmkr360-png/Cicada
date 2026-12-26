@@ -72,6 +72,8 @@ def ui_source(data):
     return [f for f in fs if f.id not in ids or f.id in used]
 
 UI_ABI='cicada.ui.v1'
+UI_BUFFERS_ABI='cicada.ui-buffers.v1'
+MAX_UI_BUFFERS=16
 SCALAR_EXPR={'int','float','bool','var','call','cast','neg','not','sqrt',*nr.BIN}
 SCALAR_STMT={'decl','set','return','print','if','while','block','callstmt'}
 
@@ -548,8 +550,8 @@ def layout_contracts(fs,selected,requests):
 
 
 def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None):
-    if web_ui and (browser or web_arrays or web_compact or web_opt_ranges or web_layouts):
-        raise nr.Error('--web-ui v1 is a separate scalar target; Canvas and borrowed arrays are not combined yet')
+    if web_ui and (browser or (web_arrays and not web_compact)):
+        raise nr.Error('--web-ui accepts scalar or --web-compact handlers, not Canvas or legacy web-arrays v1')
     if (ui_init is not None or ui_event is not None) and not web_ui:raise nr.Error('--ui-init/--ui-event require --web-ui')
     if web_opt_ranges and not web_compact:raise nr.Error('--web-opt-ranges requires --web-compact')
     if web_layouts and not web_compact:raise nr.Error('--web-layout requires --web-compact')
@@ -562,8 +564,22 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     if web_ui:
         ui_names=[ui_init or 'init',ui_event or 'event']
         byid={f.id:f for f in defined}
-        for label,signature in zip(ui_names,('', 'ii')):
+        for label in ui_names:
             if label not in selected:raise nr.Error('UI handler must be an exported function: '+label)
+        slots=''.join(byid[selected[ui_names[0]]].args)
+        if web_compact:
+            if not 1<=len(slots)<=MAX_UI_BUFFERS or any(t not in WEB_ARRAYS for t in slots):
+                raise nr.Error('compact UI init requires 1–16 borrowed I/D/B array parameters')
+            # The same live buffers are borrowed by both handlers throughout
+            # the mount. A fixed layout on either is a contract for both;
+            # validate and specialize both exported boundaries accordingly.
+            chosen={k:v for k,sep,v in (r.partition('=') for r in web_layouts) if sep and k in ui_names}
+            if len(set(chosen.values()))>1:raise nr.Error('UI handler compact layouts must agree')
+            if chosen:
+                layout=next(iter(chosen.values()))
+                web_layouts=[*web_layouts,*(k+'='+layout for k in ui_names if k not in chosen)]
+        else:slots=''
+        for label,signature in zip(ui_names,(slots, 'ii'+slots)):
             f=byid[selected[label]]
             if f.test or tuple(f.args)!=tuple(signature) or f.ret!='i':
                 fail(f,'UI handler '+label+' requires signature ('+signature+')i')
@@ -624,7 +640,7 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     if analysis:
         counters={k:sum(g.counters[k] for g in generators) for k in ('loops','bounds','narrow','shifts','selects','casts32')}
         custom+=section(0,name('cicada.web-ranges.v1')+json.dumps(counters,separators=(',',':')).encode())
-    if ui_metadata is not None:custom+=section(0,name(UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
+    if ui_metadata is not None:custom+=section(0,name(UI_BUFFERS_ABI if web_compact else UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
@@ -639,7 +655,7 @@ def main(argv):
     p.add_argument('--web-compact',action='store_true',help='opt in to tagged compact borrowed-array storage (v2, enables --web-arrays)')
     p.add_argument('--web-layout',action='append',default=[],metavar='EXPORT=LAYOUT,...',help='check and specialize compact array storage at a named export')
     p.add_argument('--web-opt-ranges',action='store_true',help='experimental guarded affine loops and proven scalar ranges on compact arrays')
-    p.add_argument('--web-ui',action='store_true',help='permit documented scoped form and event imports (scalar UI target)')
+    p.add_argument('--web-ui',action='store_true',help='permit documented scoped form and event imports (scalar handlers, or persistent buffer slots with --web-compact)')
     p.add_argument('--ui-prelude',action='store_true',help='inject reviewed UI aliases into standalone :names source; requires --web-ui')
     p.add_argument('--ui-init',metavar='EXPORT',help='UI init handler export (default init)')
     p.add_argument('--ui-event',metavar='EXPORT',help='UI event handler export (default event)')

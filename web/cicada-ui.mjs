@@ -61,7 +61,7 @@ function bind(root) {
   }
   return result;
 }
-async function codeModule(source) {
+export async function prepareUIModule(source) {
   if(typeof source==='string'||source instanceof URL){
     const url=new URL(source,document.baseURI);
     if(!['http:','https:'].includes(url.protocol)||url.origin!==location.origin)
@@ -77,7 +77,7 @@ async function codeModule(source) {
  * state. Bindings are snapshotted at mount and cannot be enlarged by Wasm.
  * No state, listeners or node references are shared between mounts.
  */
-export async function mountUI(root,source,{texts=[],state=[],onError=error=>console.error(error)}={}) {
+export async function mountUI(root,source,{texts=[],state=[],buffers,onError=error=>console.error(error)}={}) {
   if(!Array.isArray(texts)||texts.length>LIMIT||!Array.isArray(state)||state.length>LIMIT||typeof onError!=='function')
     throw new TypeError('Invalid Cicada UI options');
   const literals=Array.from(texts),slots=Array.from(state),types=slots.map(scalarType);
@@ -85,11 +85,13 @@ export async function mountUI(root,source,{texts=[],state=[],onError=error=>cons
   const bindings=bind(root),owned=[root,...Array.from(bindings.values(),b=>b.el)];
   if(owned.some(el=>claims.has(el)))throw new Error('Cicada UI binding is already mounted');
   for(const el of owned)claims.add(el);
-  let alive=false,busy=false,cleaned=false,event;
+  let alive=false,busy=false,cleaned=false,event,loans;
   const listeners=[];
   function destroy(){
     if(cleaned)return;
-    cleaned=true;alive=false;
+    if(busy&&loans)throw new Error('Cicada UI buffers are borrowed during a handler');
+    cleaned=true;alive=false;event=null;
+    if(loans){loans.close();loans=null;}
     for(const [el,kind,fn] of listeners)el.removeEventListener(kind,fn);
     for(const el of owned)claims.delete(el);
   }
@@ -144,9 +146,12 @@ export async function mountUI(root,source,{texts=[],state=[],onError=error=>cons
     }finally{busy=false;}
   }
   try {
-    const module=await codeModule(source);
-    const sections=WebAssembly.Module.customSections(module,'cicada.ui.v1');
-    if(sections.length!==1)throw new TypeError('Missing or ambiguous Cicada UI v1 ABI');
+    const module=await prepareUIModule(source);
+    const classic=WebAssembly.Module.customSections(module,'cicada.ui.v1');
+    const compact=WebAssembly.Module.customSections(module,'cicada.ui-buffers.v1');
+    if(classic.length+compact.length!==1)throw new TypeError('Missing or ambiguous Cicada UI ABI');
+    const sections=compact.length?compact:classic;
+    if(classic.length&&buffers!==undefined)throw new TypeError('Scalar Cicada UI does not accept buffers');
     const meta=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(sections[0]));
     if(!meta||Object.keys(meta).sort().join(',')!=='event,init'||typeof meta.init!=='string'||typeof meta.event!=='string'||
        !meta.init||!meta.event||meta.init===meta.event)
@@ -156,10 +161,17 @@ export async function mountUI(root,source,{texts=[],state=[],onError=error=>cons
         throw new TypeError('Unsupported Cicada UI import: '+item.module+'.'+item.name);
     }
     // Capture exactly the approved names; no user-supplied import object.
-    const instance=await WebAssembly.instantiate(module,{'cicada.ui':imports});
-    const init=instance.exports[meta.init];event=instance.exports[meta.event];
-    if(typeof init!=='function'||init.length!==0||typeof event!=='function'||event.length!==2)
-      throw new TypeError('Invalid Cicada UI handler signatures');
+    let init;
+    if(compact.length){
+      const {openUIBuffers}=await import('./cicada-ui-buffers.mjs');
+      loans=await openUIBuffers(module,imports,meta,buffers);
+      init=loans.init;event=loans.event;
+    }else{
+      const instance=await WebAssembly.instantiate(module,{'cicada.ui':imports});
+      init=instance.exports[meta.init];event=instance.exports[meta.event];
+      if(typeof init!=='function'||init.length!==0||typeof event!=='function'||event.length!==2)
+        throw new TypeError('Invalid Cicada UI handler signatures');
+    }
     if(!root.isConnected)throw new Error('Cicada UI root was detached during mount');
     alive=true;invoke(init,[]);
     for(const [id,{el,caps}] of bindings){
@@ -175,6 +187,15 @@ export async function mountUI(root,source,{texts=[],state=[],onError=error=>cons
         listeners.push([el,kind,fn]);el.addEventListener(kind,fn);
       }
     }
-    return Object.freeze({destroy,get mounted(){return alive;}});
+    const controller={destroy,get mounted(){return alive;}};
+    if(loans){
+      function slot(i){
+        if(!alive||busy)throw new Error('Cicada UI buffer unavailable during a handler or after destroy');
+        return loans.slot(i);
+      }
+      controller.readBuffer=i=>slot(i).read();
+      controller.writeBuffer=(i,input)=>slot(i).write(input);
+    }
+    return Object.freeze(controller);
   }catch(error){destroy();throw error;}
 }

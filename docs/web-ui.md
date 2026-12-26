@@ -9,8 +9,8 @@ browser API; it does not recreate the application's logic in JavaScript.
 
 This is a distinct opt-in scalar target, not a complete framework or a new
 JavaScript runtime. The existing scalar, Canvas, borrowed-array and compact
-array binaries retain their exact output. UI v1 does not yet combine Canvas
-or borrowed arrays in the same module.
+array binaries retain their exact output. UI v1 remains scalar. To combine controls with compact arrays, select the
+[combined UI and buffers ABI](web-ui-buffers.md). Canvas is separate.
 
 ## A tiny reactive app
 
@@ -87,7 +87,7 @@ with prototypes such as:
 
 Build this with `--web-ui` (without `--ui-prelude`). The exact allowlist
 and signatures are fixed; arbitrary `extern` declarations, print imports
-and target combinations are rejected. Existing parser and native FFI
+and unsupported target combinations are rejected. Existing parser and native FFI
 rules are unchanged.
 
 | Prelude alias | UI import | Signature | Required DOM capability |
@@ -208,7 +208,7 @@ general decimal-string parser. Native HTML labels, inputs, focus styling,
 validation attributes and live status are provided by the markup.
 
 The compiled UI controller is **1,229 bytes**, the complete offline page
-**18,381 bytes**. The [matched JS controller](../benchmarks/web-ui/reference.mjs)
+**19,365 bytes**. The [matched JS controller](../benchmarks/web-ui/reference.mjs)
 is used only in verification, not by the production demo.
 
 | Complete controller source | UTF-8 bytes | o200k tokens | cl100k tokens |

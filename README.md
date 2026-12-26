@@ -101,8 +101,16 @@ an optional standard UI prelude. Try [Fair Share](examples/web-bill/standalone.h
 by running `python3 examples/web-bill/build.py` and opening the HTML in a
 browser. Its 1,229-byte compiled controller performs all bill calculation,
 validation, tip restoration and exact paise distribution in Cicada. The
-complete offline page is 18,381 bytes; the measured controller source uses
+complete offline page is 19,365 bytes; the measured controller source uses
 635 o200k tokens versus 630 for a matched JS reference (roughly equal).
+
+Use [UI with persistent data buffers](docs/web-ui-buffers.md) to let controls
+and batch calculations share one Wasm module. [Frame Budget](examples/web-frame-budget/standalone.html)
+opens a local frame-time file, shows how many frames missed a target FPS,
+and recalculates as you change it. The parser, analysis and event controller
+are all Cicada. Download and open the standalone HTML in a browser or run
+`python3 -m http.server 8000 --bind 127.0.0.1` and visit
+`http://127.0.0.1:8000/examples/web-frame-budget/` from the repository root.
 
 ## Native 3D graphics
 

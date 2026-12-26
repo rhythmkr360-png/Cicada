@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Frame Budget · Cicada Studio</title>
+<style>
+:root{color-scheme:light;--ink:#172c34;--muted:#4e646b;--paper:#f4f6f2;--card:#fff;--line:#ccd7d3;--mint:#abecd3;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}
+body{margin:auto;max-width:1060px;padding:clamp(16px,4vw,44px)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;font-size:.86rem}.brand{font-weight:750;display:flex;align-items:center;gap:8px}.mark{width:21px;height:21px;display:grid;place-content:center;border:2px solid currentColor;border-radius:6px}.mark:after{content:"";width:9px;height:9px;background:currentColor;border-radius:50%}
+.kicker{font:650 .74rem/1.3 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}h1{font:520 clamp(2.8rem,6vw,4.9rem)/1.05 Georgia,serif;letter-spacing:-.055em;margin:27px 0 8px}.intro{color:var(--muted);max-width:63ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(17px,3vw,28px);min-width:0}fieldset{border:0;padding:0;margin:0;min-width:0}h2,legend{font-size:1.15rem;font-weight:710;margin:0 0 14px;padding:0}.source{margin:0 0 13px;font-size:.92rem;color:var(--muted)}.field{font-size:.94rem;font-weight:650}.small{display:block;color:var(--muted);font-size:.84rem;line-height:1.5;margin:7px 0 15px}input,button{font:inherit;color:inherit}input[type=number]{display:block;width:100%;padding:9px 12px;min-height:44px;border:1px solid #96aaa7;background:#fff;border-radius:6px;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border-color:#ac442f;background:#fff3eb}input[type=file]{display:block;width:100%;font-size:.85rem;margin-top:5px}input::file-selector-button,button{border:1px solid #83a29a;background:#edf7f2;padding:8px 13px;border-radius:6px;min-height:42px;cursor:pointer;font-weight:650}.check{display:flex;align-items:center;gap:9px;min-height:45px;margin:5px 0 10px}.check input{width:19px;height:19px;margin:0;accent-color:#25735e}:focus-visible{outline:2px solid #24755d;outline-offset:3px}
+.result{background:var(--ink);color:#f4faf5;border-color:var(--ink)}.result .kicker{color:var(--mint)}.big{font-size:clamp(2.7rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.065em;font-weight:720;margin:8px 0 15px}.big small{font-size:1rem;letter-spacing:0;color:var(--mint);margin-left:.3em}dl{margin:0;font-variant-numeric:tabular-nums}.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.row dt{color:#c1d5d2}.row dd{font-weight:650;margin:0;text-align:right}.status{border-top:1px solid #50656b;padding:12px 0 0;font-size:.87rem;color:#d3eddf;margin:12px 0 0}.hist{margin:16px 0 0}.hist dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.bin{border-top:3px solid #33826b;padding:6px 0 0}.bin:nth-child(2){border-color:#b99040}.bin:nth-child(3){border-color:#b56b39}.bin:nth-child(4){border-color:#b04846}.bin dt{font-size:.8rem;color:var(--muted)}.bin dd{font-size:1.45rem;font-weight:670;margin:3px 0}.load{color:var(--muted);font-size:.83rem}hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.hist dl{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:3.2rem}}
+</style>
+<header><span class="brand"><span class="mark" aria-hidden="true"></span>Cicada Studio</span><span class="kicker">Web experiment 04</span></header>
+<h1>Frame Budget</h1><p class="intro">An animation can average 60 FPS and still stutter. Load frame durations, pick a target and see how often frames actually meet their deadline.</p>
+<main id="app">
+<div class="grid">
+<section class="card"><h2>Trace &amp; target</h2>
+<p class="source" id="source">Using an 18-frame example, not a measurement of this device.</p>
+<label class="field" for="file">Open your frame timings</label>
+<input type="file" id="file" accept=".txt,.csv,text/plain,text/csv" disabled aria-describedby="filehelp">
+<small id="filehelp" class="small">One number per line in milliseconds, like 16.667. Up to three decimal places, 32,768 frames and 256 KiB. The file stays on your device.</small><hr>
+<fieldset id="controls" disabled><legend>Analysis controls</legend>
+<label for="target" class="field">Target frames per second</label><input id="target" type="number" data-ci="1 number write-number invalid input" value="60" min="1" max="240" step="1" inputmode="numeric">
+<label class="check"><input id="skip" type="checkbox" data-ci="2 checked write-checked change">Skip the first 10 warm-up frames</label>
+<button type="button" id="reset" data-ci="3 click">Reset view</button></fieldset></section>
+<section class="card result" aria-label="Analysis"><span class="kicker">Effective frame rate</span>
+<p class="big"><output id="fps" data-ci="10 text">—</output><small>FPS</small></p><dl>
+<div class="row"><dt>Average frame</dt><dd><span id="mean" data-ci="11 text">—</span> ms</dd></div>
+<div class="row"><dt>Slowest frame</dt><dd><span id="worst" data-ci="12 text">—</span> ms</dd></div>
+<div class="row"><dt>Missed deadline</dt><dd><span id="missed" data-ci="13 text">—</span> frames</dd></div>
+<div class="row"><dt>Frames analyzed</dt><dd><span id="count" data-ci="14 text">—</span></dd></div></dl>
+<p id="status" class="status" role="status" data-ci="20 text">Waiting for the compiled app…</p></section>
+</div>
+<section class="card hist"><h2>Time per frame vs. deadline</h2><dl>
+<div class="bin"><dt>Within budget</dt><dd data-ci="15 text" id="b0">—</dd></div>
+<div class="bin"><dt>Over 1× to 2×</dt><dd data-ci="16 text" id="b1">—</dd></div>
+<div class="bin"><dt>Over 2× to 3×</dt><dd data-ci="17 text" id="b2">—</dd></div>
+<div class="bin"><dt>Over 3×</dt><dd data-ci="18 text" id="b3">—</dd></div></dl></section></main>
+<p id="load" class="load" role="status">Starting the Cicada controller…</p><noscript>Enable JavaScript to connect the controls to the compiled WebAssembly app.</noscript>
+<script type="module">
+import {mountUI,prepareUIModule} from "../../web/cicada-ui.mjs";
+const moduleSource = "./frame.wasm";
+const app=document.getElementById('app'),picker=document.getElementById('file'),controls=document.getElementById('controls');
+const note=document.getElementById('load'),sourceLabel=document.getElementById('source');
+const sample='28.3\n24\n18.7\n16\n16\n17\n15\n16.667\n16.5\n17.5\n16\n16\n16.667\n32.2\n40\n16.5\n52\n15.5';
+const texts=['—','Computed from the selected frames.','Invalid trace: use one decimal duration per line, from 0.001 to 1000 ms.','Too many frames. The limit is 32,768.','Enter a whole target from 1 to 240 FPS.','No frames to analyze with this selection.'];
+let controller=null,loading=false,compiled;
+async function openTrace(file){
+ if(loading)return;loading=true;picker.disabled=true;
+ try{
+  if(file&&file.size>262144)throw new RangeError('Maximum file size is 256 KiB. Your previous trace is unchanged.');
+  const data=file?new Uint8Array(await file.arrayBuffer()):new TextEncoder().encode(sample);
+  controls.disabled=true;if(controller)controller.destroy();controller=null;
+  compiled??=await prepareUIModule(moduleSource);
+  controller=await mountUI(app,compiled,{
+    buffers:[{storage:'u8',data},{storage:'u32',length:Math.min(32768,data.length)},{storage:'u32',length:4}],
+    texts,state:[0n],onError:e=>{controls.disabled=true;note.textContent='Analysis stopped: '+e.message;}
+  });
+  sourceLabel.textContent=file?'Local trace: '+file.name:'Using an 18-frame example, not a measurement of this device.';
+  controls.disabled=false;note.textContent='Parsed and analyzed locally in Cicada / WebAssembly.';
+ }catch(e){note.textContent=e.message;}finally{loading=false;picker.disabled=false;}
+}
+picker.addEventListener('change',()=>{const f=picker.files[0];if(f)openTrace(f);});
+window.addEventListener('pagehide',e=>{if(!e.persisted&&controller)controller.destroy();});
+await openTrace(null);
+</script></html>

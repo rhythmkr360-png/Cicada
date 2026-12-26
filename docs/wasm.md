@@ -176,13 +176,14 @@ The experimental [guarded range optimizer](web-ranges.md) improves those
 compact kernels without removing checked fallback paths. Wasm-local owned array allocation, records,
 runtime syscalls, project linking, native FFI, strings, threads, WebGPU,
 general DOM manipulation and the complete native compiler instruction set are
-not yet supported. The separate [scoped UI target](web-ui.md) now supports
+not yet supported. The [scoped UI target](web-ui.md) supports
 number/checkbox controls, literal and numeric output, typed state and
 input/change/click handlers without exposing arbitrary DOM or JS access.
-It rejects unsupported forms; it never silently emits JS or stubbed
-output. This is a reusable Canvas 2D integration, not a full TypeScript
-replacement, and no frame-rate or speed advantage over JavaScript
-has been measured.
+You can combine it with [compact typed buffer slots](web-ui-buffers.md) for
+event-driven numeric applications. Canvas is still a separate integration.
+These targets reject unsupported forms; they never silently emit JS or
+stubbed output. The measurements on individual browser workloads do not
+establish a general advantage over JavaScript or a full TypeScript replacement.
 
 ## Verification
 

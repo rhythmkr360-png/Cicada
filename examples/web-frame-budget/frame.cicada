@@ -1,0 +1,53 @@
+:names
+# Unsigned ASCII decimals: milliseconds per line, up to 3 fractional digits.
+# Store integer microseconds. Codes: -1 invalid entry, -2 too many frames.
+@1:parse(raw:I,us:I)i{
+ n:=l(raw);count:=0;whole:=0;frac:=0;digits:=0;places:=0;point:=F;tail:=F;
+ offset:=0;?n>=3&&raw[0]==239&&raw[1]==187&&raw[2]==191:offset=3;
+ for k in n-offset+1{
+  c:=10;?k+offset<n:c=raw[k+offset];
+  ?c==10||c==13{
+   ?digits>0{
+    ?point&&places==0:^-1;
+    ?places==1:frac=frac*100;:?places==2:frac=frac*10;
+    value:=whole*1000+frac;?value<1||value>1000000:^-1;
+    ?count>=l(us)||count>=32768:^-2;us[count]=value;count=count+1;
+   }
+   whole=0;frac=0;digits=0;places=0;point=F;tail=F;
+  }:?c==9||c==32{?digits>0:tail=T;}
+  :?c>=48&&c<=57{
+   ?tail:^-1;digits=digits+1;
+   ?point{places=places+1;?places>3:^-1;frac=frac*10+c-48;}
+   :{whole=whole*10+c-48;?whole>1000:^-1;}
+  }:?c==46&&digits>0&&!point&&!tail{point=T;}: {^-1;}
+ }
+ ^count;
+}
+@2:clearOutputs(reason)i{
+ for j in 9{label(j+10,0);}^label(20,reason);
+}
+@3:refresh(us:I,bins:I)i{
+ for j in 4{bins[j]=0;}
+ fps:=num(1);bad:=!(fps>=1.0&&fps<=240.0&&d(i(fps))==fps);
+ invalid(1,bad);n:=memory(0);
+ ?n<0{?n==-2:^clearOutputs(3);^clearOutputs(2);}
+ ?bad:^clearOutputs(4);
+ skip:=0;?flag(2):skip=10;
+ ?n<=skip:^clearOutputs(5);
+ total:=0;peak:=0;target:=i(fps);count:=n-skip;
+ for j in count{
+  v:=us[j+skip];total=total+v;?v>peak:peak=v;
+  load:=v*target;bin:=0;?load>3000000:bin=3;:?load>2000000:bin=2;:?load>1000000:bin=1;
+  bins[bin]=bins[bin]+1;
+ }
+ display(10,1000000.0*d(count)/d(total),1);display(11,d(total)/d(count)/1000.0,2);
+ display(12,d(peak)/1000.0,2);display(13,d(count-bins[0]),0);display(14,d(count),0);
+ for j in 4{display(15+j,d(bins[j]),0);}^label(20,1);
+}
+@4:init(raw:I,us:I,bins:I)i{
+ ?l(bins)!=4:^1;remember(0,parse(raw,us));^refresh(us,bins);
+}
+@5:event(id,kind,raw:I,us:I,bins:I)i{
+ ?kind==3&&id==3{setNum(1,60.0);setFlag(2,F);}
+ ^refresh(us,bins);
+}
