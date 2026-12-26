@@ -188,11 +188,48 @@ export async function prepareUIModule(source) {
   return source instanceof WebAssembly.Module?source:WebAssembly.compile(source);
 }
 
+// A compact declaration expands to the same checked plans; its order is the
+// handler's array order and managed state follows any author-provided state.
+function expandSlots(layout,state){
+  if(!Array.isArray(layout)||!layout.length||layout.length>16||!Array.isArray(state)||state.length>LIMIT)
+    throw new TypeError('Invalid Cicada compact slot declaration');
+  const buffers=[],texts=[],lists=[],slots=Array.from(state);
+  const storage=new Map([[Uint8Array,'u8'],[Uint32Array,'u32'],[BigInt64Array,'i64'],[Float64Array,'f64']]);
+  for(const part of layout){
+    const slot=buffers.length,lengthState=slots.length;
+    if(Array.isArray(part)){
+      const [kind,a,b,c,d,e]=part;
+      if((kind==='input'||kind==='output')&&part.length===3){
+        buffers.push({storage:'u8',length:b});slots.push(0n);
+        texts.push({id:a,slot,lengthState,direction:kind});
+      }else if(kind==='list'&&part.length===6){
+        // Validate multiplication operands before constructing capacities.
+        if(!Number.isSafeInteger(b)||b<0||b>512||!Number.isInteger(d)||d<1||d>4)throw new TypeError('Invalid Cicada list slot dimensions');
+        buffers.push({storage:'u32',length:b*(1+2*d)},{storage:'u8',length:c});slots.push(0n,0n,0n,0n);
+        lists.push({id:a,rowsSlot:slot,bytesSlot:slot+1,countState:lengthState,bytesState:lengthState+1,
+          keyState:lengthState+2,actionState:lengthState+3,columns:d,actions:e});
+      }else if(part.length===2&&['u8','u32','i64','f64','bool'].includes(kind)){
+        buffers.push({storage:kind,length:a});
+      }else throw new TypeError('Unknown Cicada compact slot declaration');
+    }else if(ArrayBuffer.isView(part)){
+      const kind=storage.get(part.constructor);
+      if(!kind)throw new TypeError('Cicada slot needs supported typed data');
+      buffers.push({storage:kind,data:part});
+    }else buffers.push(part); // Explicit storage (e.g. bool) remains available.
+    if(buffers.length>16||slots.length>LIMIT)throw new RangeError('Too many Cicada compact slots');
+  }
+  return {buffers,textBuffers:texts.length?texts:undefined,lists:lists.length?lists:undefined,state:slots};
+}
+
 /** The caller supplies trusted markup, literal strings and scalar initial
  * state. Bindings are snapshotted at mount and cannot be enlarged by Wasm.
  * No state, listeners or node references are shared between mounts.
  */
-export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,onTextError=()=>{},onError=error=>console.error(error)}={}) {
+export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,layout,onTextError=()=>{},onError=error=>console.error(error)}={}) {
+  if(layout!==undefined){
+    if(buffers!==undefined||textBuffers!==undefined||lists!==undefined)throw new TypeError('Cannot mix Cicada layout with explicit plans');
+    ({buffers,textBuffers,lists,state}=expandSlots(layout,state));
+  }
   if(!Array.isArray(texts)||texts.length>LIMIT||!Array.isArray(state)||state.length>LIMIT||typeof onError!=='function'||typeof onTextError!=='function')
     throw new TypeError('Invalid Cicada UI options');
   const literals=Array.from(texts),slots=Array.from(state),types=slots.map(scalarType);

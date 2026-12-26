@@ -133,6 +133,13 @@ export async function openCompactArrays(source, imports = {}) {
         output.set(v);
         return output;
       },
+      // Bounded snapshot of logical output, not a persistent Wasm view.
+      readPrefix(count) {
+        idle();
+        if (!live) throw new Error('Cicada buffer was released');
+        if(!Number.isSafeInteger(count)||count<0||count>length)throw new RangeError('Invalid Cicada snapshot length');
+        return new C(memory.buffer,start,count).slice();
+      },
       close() {
         idle(); if (!live) return;
         live=false; owned.delete(buffer); give(start,start+size);

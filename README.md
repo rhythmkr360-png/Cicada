@@ -122,8 +122,10 @@ and UI signatures are unchanged.
 [Reading Queue](examples/web-reading-queue/standalone.html) shows the next
 step: Cicada filters, pins and removes real HTML rows by stable ID. The
 [optional keyed-list binding](docs/web-ui-lists.md) preserves keyboard
-focus when a row moves. No framework, server or network is needed for the
-downloaded demo.
+focus when a row moves. The concise declaration form cuts repetitive
+authoring metadata, while exact byte caching and minimum-move reconciliation
+speed up repeated list updates. No framework, server or network is needed
+for the downloaded demo.
 
 ## Native 3D graphics
 

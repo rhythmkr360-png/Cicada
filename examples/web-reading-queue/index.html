@@ -26,11 +26,8 @@ const source=new TextEncoder().encode(titles),limit=64;
 let app;
 query.addEventListener('input',()=>{notice.textContent='';});
 try{
- app=await mountUI(root,moduleSource,{state:[0n,0n,0n,0n,0n],buffers:[
-  {storage:'u8',data:source},{storage:'u8',length:128},{storage:'u8',length:limit},
-  {storage:'u32',length:limit*5},{storage:'u8',length:source.length+6}],
-  textBuffers:[{id:1,direction:'input',slot:1,lengthState:0}],
-  lists:[{id:3,rowsSlot:3,bytesSlot:4,countState:1,bytesState:2,keyState:3,actionState:4,columns:2,actions:['Pin / unpin','Remove']}],
+ app=await mountUI(root,moduleSource,{
+  layout:[source,['input',1,128],['u8',limit],['list',3,limit,source.length+6,2,['Pin / unpin','Remove']]],
   onTextError(){notice.textContent='Search is limited to 128 UTF-8 bytes. Shorten your query.';},
   onError(){query.disabled=restore.disabled=true;notice.textContent='The shelf stopped. Reload to retry.';}});
  query.disabled=restore.disabled=false;

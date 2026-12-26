@@ -223,3 +223,7 @@ CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-ui-buffers/verify-browser.
 ```
 
 For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).
+
+The optional [compact layout declarations](web-ui-lists.md#concise-declarations)
+expand text and list buffers into ordinary checked plans; explicit plans and
+old Wasm signatures continue to work.

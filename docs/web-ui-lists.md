@@ -77,36 +77,122 @@ Destroy is idempotent; no list-owned nodes or listeners are reused on remount.
 Use trusted modules/markup and do not mutate managed rows from another renderer.
 This is not a security sandbox for hostile code or an untrusted page.
 
+## Concise declarations
+
+The optional `layout` syntax generates the exact same checked slot plan. It is
+mutually exclusive with explicit `buffers`, `textBuffers` and `lists`. Initial
+author state may still be passed as `state`; managed i64 states append to it in
+declaration order. Typed buffers appear in the handler in the same order. For
+example, Reading Queue's app bootstrap now uses this declaration:
+
+```js
+layout: [
+  source,                              // u8 typed initial data; slot 0
+  ['input', 1, 128],                    // slot 1, length state 0
+  ['u8', 64],                          // slot 2
+  ['list', 3, 64, source.length + 6, 2, ['Pin / unpin', 'Remove']]
+  // slots 3/4; count/byte/key/action states 1,2,3,4
+]
+```
+
+A supported typed array creates an owned compact allocation with that data;
+`['u8'|'u32'|'i64'|'f64'|'bool', capacity]` creates a zero-filled array.
+`['input'|'output', bindingId, byteCapacity]` allocates a u8 slot plus an
+i64 length. `['list', bindingId, maximumRows, byteCapacity, columns, actions]`
+allocates both row/pool arrays and four consecutive i64 states. Raw slot
+objects remain available (for example, initial boolean data); inference never
+overrides an explicit compact storage contract. Malformed shorthand or mixed
+plans fail through the same metadata checks as the explicit form.
+
+## Generic reconciliation improvements
+
+- Copy only the logical output prefix, never expose a Wasm memory view.
+  Every current byte is compared exactly with the previous snapshot; unchanged
+  pools reuse validated decoded spans. The per-list cache caps retained span
+  bytes at 1 MiB and entries at 2,048, in addition to the bounded pool snapshot. Changed logical bytes invalidate the cache.
+  Row keys, offsets, lengths and decode-work limits are still checked on
+  every handler, and actual node text is compared before writing.
+- Actual synchronous DOM mutation records (`MutationObserver.takeRecords()`)
+  trigger affected-row or full scope checks, including mutations made before
+  the next microtask or during browser focus/blur. Changes to generated
+  button types, row structure, text and ownership remain checked. Unknown
+  records, a large pending batch, the absence of a browser observer, or
+  heavy insert/remove churn all fall back to the full scope scan. During
+  heavy churn the observer is disconnected only with a mandatory full
+  validation on the next handler. No caller-provided revision flag is trusted.
+- Keep a longest increasing subsequence of surviving row positions when
+  reordering, moving the minimum number of existing row nodes. Clone a
+  privately constructed static template and insert contiguous new rows as
+  a fragment. No HTML string is generated. All 120 permutations of five
+  keys were tested against an independent brute-force move-count oracle.
+
 ## Evidence and comparison
 
-[The receipt](../benchmarks/web-reading-queue/verification.json) records the exact
-files and samples. Reading Queue compiles to 3,133 bytes of Wasm; the complete offline
-page is 42,734 bytes, including generic adapters, markup and styling. Prior Wasm ABIs
-are unchanged. Older standalone **HTML** files that embed the shared UI bridge are
-regenerated; their applications do not load the new list adapter.
+[The demo receipt](../benchmarks/web-reading-queue/verification.json) records
+exact files and samples. Reading Queue retains its byte-identical 3,133-byte
+Wasm module. Its complete offline page is 51,950 bytes including the larger,
+reusable host adapters. Older standalone HTML that embeds the shared UI or
+compact bridge is regenerated; the Wasm ABI and prior Wasm binaries are unchanged.
 
-- Chromium 156 passed the offline and HTTP demo plus the independent JavaScript
-  reference, each at a 1,120px desktop and a 390px touch viewport. Tests cover pin,
-  remove, restore, exact Unicode/markup-looking text, UTF-8 limit recovery, keyboard
-  action/focus and synthetic composition. The offline file made no network requests.
-  No physical Android phone, Safari, Firefox or assistive technology was tested.
-- Cicada and [plain JS](../benchmarks/web-reading-queue/reference.mjs) produced the
-  same visible rows, pinned labels, button labels and counts after **160 seeded actions**
-  on a 64-title shelf. On that shelf, 20 paired timing rounds (12 input events each)
-  measured a median **0.154 ms** per Cicada event and **0.100 ms** for JavaScript
-  (Cicada won 6/20). **JS was faster here.** Includes search, copies/decoding and DOM
-  writes in attached hidden lists, not startup, rendering/paint or physical typing.
-- Counting `o200k_base`, the Cicada controller is 557 tokens and the JS reference
-  controller 815, but their responsibilities differ. A more useful authoring count is
-  **1,020 Cicada** (557 controller + 396 application bootstrap + 67 project manifest)
-  versus **934 JS** (815 controller + 119 bootstrap), including the same initial titles.
-  The generated lock adds another 200 tokens if sent to the model. Shared HTML/CSS,
-  reusable bridge/library code, generated binaries and test code are excluded from
-  that comparison; bridge and alternate-tokenizer counts are listed separately in
-  the receipt. Not a measured AI billing, correctness or edit-cost claim.
+Chromium 156 passed the offline and HTTP demo plus the independent JavaScript
+reference at both a 1,120px desktop and a 390px touch viewport. Checks cover
+pin/remove/restore, exact Unicode/markup-looking text, UTF-8 limit recovery,
+keyboard action/focus and synthetic composition. The offline file made no
+network requests. The list optimization verifier also used an independently
+compiled module to test same-length byte changes, malformed UTF-8, synchronous
+DOM mutations, detached/reinserted rows, focus callback mutations, record
+overflow and the full-scan fallback during churn. No physical Android phone,
+Safari, Firefox or assistive technology was tested.
+
+A separate [instrumented baseline profile](../benchmarks/web-list-optimization/profile.json)
+accumulated about 1,138 ms in scope checks, 976 ms in row decode/validation,
+955 ms in DOM publication, 79 ms copying buffers and 162 ms calling Wasm
+(including its host calls) over 7,822 invocations. Instrumentation adds timing
+overhead; the aggregate breakdown identified the host, not arithmetic in
+Wasm, as the primary optimization opportunity. It is not a release benchmark.
+
+[The paired optimization receipt](../benchmarks/web-list-optimization/verification.json)
+compares the original host at commit `401d1f2`, the optimized host with the
+**same** Wasm, and the ordinary keyed JS reference, alternating timing order in
+the same Chromium session. Values are warm milliseconds per event (24 rounds,
+36 events per timed block) including actual DOM writes into attached hidden
+lists. The benchmark checks exact output after every block; the demo verifier
+additionally checks exact output after 160 seeded mixed actions.
+
+| Titles | Workload | Original | Optimized | JS |
+| --- | --- | ---: | ---: | ---: |
+| 64 | Unchanged result | 0.158 | 0.028 | 0.035 |
+| 64 | Changing search | 0.204 | 0.188 | 0.176 |
+| 64 | Pin/unpin reorder | 0.236 | 0.069 | 0.061 |
+| 256 | Unchanged result | 0.468 | 0.117 | 0.104 |
+| 256 | Changing search | 0.664 | 0.622 | 0.397 |
+| 256 | Pin/unpin reorder | 0.847 | 0.286 | 0.250 |
+
+The improvement is largest where keys stay stable. Search remains slower than
+JS when many nodes are created or removed. Repeated fresh mounts, including
+initial Wasm compilation/instantiation and list creation from preloaded bytes
+and code, were 1.25 → 1.75 ms for 64 rows and 2.05 → 2.20 ms for 256 rows
+(JS 0.55 and 1.55 ms). Those are not cold-network/startup metrics, and browser
+caches may help. Neither experiment includes paint, network or human/device
+input latency. These are measured improvements over the earlier Cicada host,
+not a claim of universal web performance superiority.
+
+For `o200k_base`, the controller plus generated-plan authoring cost changes
+from **1,020 to 914 tokens**: 557 controller + 290 bootstrap + 67 manifest,
+versus **934 JS** (815 controller + 119 bootstrap). The generated lock adds
+200 more tokens if read by the model. Shared HTML/CSS, reusable bridges,
+libraries, binaries and tests are excluded from that app count. The complete
+measured bridge sources add 11,583 o200k tokens
+(`cicada-ui` 5,392, `cicada-ui-lists` 3,405, `cicada-ui-buffers` 958 and
+`cicada-compact` 1,828), plus the 339-token UI package (11,922 total). That is a one-time/library source cost if a model
+needs all implementation details, not a per-app or actual billing estimate.
+Alternate-tokenizer and per-file counts appear in the demo receipt.
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_wasm_ui*.py'
-# Optional: Node with Playwright, Python with tiktoken, and a Chromium executable.
+# Optional: Node with Playwright, Python with tiktoken, and Chromium.
 CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-reading-queue/verify-browser.cjs
+# Requires the pinned earlier public commit in local git history.
+CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-list-optimization/compare.cjs
+# Add --profile to instrument the pinned baseline host, separately from timings.
 ```

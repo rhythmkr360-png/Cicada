@@ -48,6 +48,21 @@ class UIListTests(unittest.TestCase):
  ?id==3{a[0]=3;d[0]=192;}^0;
 }""")
         self.compile(src,'init=u32,u8,u32,u8',w,'--ui-prelude');self.check('both',w)
+    def test_all_five_key_permutations_keep_identity_with_minimum_moves(self):
+        d=Path(self.tmp.name);src=d/'permutations.cicada';w=d/'permutations.wasm'
+        src.write_text(""":names
+@1:init(order:I,rows:I,pool:I)i{
+ for i in l(order){pool[i]=65+i;}
+ n:=0;for i in l(order){
+  key:=order[i];?key>0{rows[n*3]=key;rows[n*3+1]=key-1;rows[n*3+2]=1;n+=1;}
+ }remember(0,n);remember(1,l(order));^0;
+}
+@2:event(id,k,order:I,rows:I,pool:I)i=init(order,rows,pool)""")
+        self.compile(src,'init=u8,u32,u8',w,'--ui-prelude');self.check('permutations',w)
+    def test_layout_creation_same_length_byte_cache_and_managed_reads(self):
+        w=Path(self.tmp.name)/'mutation.wasm'
+        self.compile(ROOT/'tests/ui_list_mutation.cicada','init=u32,u8',w,'--ui-prelude')
+        self.check('layout',w)
     def test_compiled_reading_queue_search_actions_and_literal_utf8(self):
         w=Path(self.tmp.name)/'queue.wasm'
         self.compile(ROOT/'web-reading-queue.nproj','init=u8,u8,u8,u32,u8',w)

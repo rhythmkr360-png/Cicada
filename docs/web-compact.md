@@ -190,3 +190,8 @@ CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-compact/verify-browser.cjs
 ```
 
 See the [raw browser receipt](../benchmarks/web-compact/verification.json).
+
+The compact handle also supports `readPrefix(count)`: a checked independent
+typed snapshot of the logical first `count` elements, up to the allocated
+length. It is unavailable while Wasm borrows the buffer or after release, and
+never returns a view into linear memory. Existing full `readInto` is unchanged.

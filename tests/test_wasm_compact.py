@@ -38,6 +38,18 @@ const span=(tag,offset,len)=>(BigInt(tag)<<62n)|(BigInt(len)<<32n)|BigInt(offset
         return result.stdout
 
     @unittest.skipUnless(NODE,'Node required')
+    def test_logical_snapshot_prefix_checks_and_copies(self):
+        self.build(':names @1:length(a:I)i=l(a)')
+        self.node("""
+const x=await openCompactArrays(m),v=x.allocate('I',4,'u32');v.write(new Uint32Array([1,2,3,4]));
+const a1=v.readPrefix(2);a.deepEqual([...a1],[1,2]);a1[0]=9;a.deepEqual([...v.readPrefix(4)],[1,2,3,4]);
+a.equal(v.readPrefix(0).length,0);
+for(const n of [-1,5,1.5,NaN,Infinity,2n])a.throws(()=>v.readPrefix(n));
+const big=x.allocate('I',200000,'u32');a.deepEqual([...v.readPrefix(2)],[1,2]);big.close();
+v.close();a.throws(()=>v.readPrefix(0));
+""")
+
+    @unittest.skipUnless(NODE,'Node required')
     def test_raw_mixed_width_spans_alignment_ranges_and_effect_order(self):
         self.build(''':names
 @1:rr(v:I,w:I)=v[0]+w[0]

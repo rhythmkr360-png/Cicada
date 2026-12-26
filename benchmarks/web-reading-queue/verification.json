@@ -73,52 +73,52 @@
     "matchedActions": 160,
     "pairedRounds": 20,
     "eventsPerBatch": 12,
-    "cicadaMedianMs": 0.15417,
-    "jsMedianMs": 0.1,
-    "cicadaPairedWins": 6,
+    "cicadaMedianMs": 0.47083,
+    "jsMedianMs": 0.35417,
+    "cicadaPairedWins": 8,
     "cicadaSamplesMs": [
-      0.15833,
-      0.21667,
-      0.13333,
-      0.18333,
-      0.21667,
-      0.14167,
-      0.15,
-      0.15,
-      0.125,
-      0.15833,
-      0.19167,
+      0.55,
+      0.61667,
+      0.44167,
+      0.88333,
+      0.375,
+      0.26667,
+      0.55833,
+      0.575,
+      0.275,
+      0.35833,
+      0.275,
+      0.55833,
+      0.5,
+      0.875,
+      0.53333,
       0.225,
-      0.15,
-      0.125,
-      0.21667,
-      0.15,
-      0.125,
-      0.15833,
-      0.15,
-      0.15833
+      0.38333,
+      0.38333,
+      0.625,
+      0.25833
     ],
     "jsSamplesMs": [
-      0.125,
-      0.08333,
-      0.1,
-      0.1,
-      0.09167,
-      0.1,
-      0.20833,
-      0.09167,
-      0.1,
+      0.21667,
+      0.29167,
+      0.48333,
+      0.33333,
+      0.55,
+      0.34167,
+      0.29167,
+      0.30833,
+      0.55833,
+      0.3,
+      0.40833,
       0.36667,
-      0.13333,
-      0.1,
-      0.15833,
-      0.09167,
-      0.08333,
-      0.09167,
-      0.175,
-      0.08333,
-      0.15833,
-      0.15833
+      0.525,
+      0.525,
+      0.2,
+      0.16667,
+      0.30833,
+      0.425,
+      0.44167,
+      0.59167
     ],
     "scope": "Warm search events including query validation, Cicada encode/copies, filtering, reconciliation and DOM writes into attached hidden lists; ordinary keyed JS reference. Excludes layout, paint, startup, network and human input."
   },
@@ -155,27 +155,27 @@
     },
     {
       "source": "web/cicada-ui-lists.mjs",
-      "bytes": 6062,
-      "o200k_base": 1649,
-      "cl100k_base": 1600
+      "bytes": 12781,
+      "o200k_base": 3405,
+      "cl100k_base": 3329
     },
     {
       "source": "web/cicada-ui.mjs",
-      "bytes": 18610,
-      "o200k_base": 4787,
-      "cl100k_base": 4683
+      "bytes": 20990,
+      "o200k_base": 5392,
+      "cl100k_base": 5277
     },
     {
       "source": "web/cicada-ui-buffers.mjs",
-      "bytes": 3687,
-      "o200k_base": 950,
-      "cl100k_base": 939
+      "bytes": 3717,
+      "o200k_base": 958,
+      "cl100k_base": 947
     },
     {
       "source": "web/cicada-compact.mjs",
-      "bytes": 6627,
-      "o200k_base": 1746,
-      "cl100k_base": 1728
+      "bytes": 6993,
+      "o200k_base": 1828,
+      "cl100k_base": 1810
     },
     {
       "source": "packages/web-ui/ui.cicada",
@@ -185,9 +185,9 @@
     },
     {
       "source": "examples/web-reading-queue/index.html (module script)",
-      "bytes": 1414,
-      "o200k_base": 396,
-      "cl100k_base": 378
+      "bytes": 1135,
+      "o200k_base": 290,
+      "cl100k_base": 272
     }
   ],
   "files": {
@@ -200,12 +200,12 @@
       "sha256": "6dd232c05778865689cd58ec9dc187009fcd9d18a78a3a836e7f20b5261933c6"
     },
     "index.html": {
-      "bytes": 3593,
-      "sha256": "8cecaaf0fdb14796f482499410b50f35460b316ac400ec432b9f3861da7b9e6c"
+      "bytes": 3314,
+      "sha256": "bb0249dc8d071ea946f2769196c93c206e0566f8ecb31879016b27e0871e4448"
     },
     "standalone.html": {
-      "bytes": 42734,
-      "sha256": "3016c64b28aa53c265ebbce88d5c8f38821da124358f19f2c3113a8aa3e3e473"
+      "bytes": 51950,
+      "sha256": "6cf8ae205adec621cad8a20d86ba7fa2e43a09359e6643277aaab970f71aee84"
     }
   }
 }

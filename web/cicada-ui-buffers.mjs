@@ -53,7 +53,7 @@ export async function openUIBuffers(module,imports,meta,specs){
     for(const {C,type,storage,length,data} of plan){
       const h=runtime.allocate(type,length,storage);handles.push(h);
       if(data)h.write(data);
-      slots.push({write(input){localInput(input,C);h.write(input);},read:()=>h.readInto(new C(length))});
+      slots.push({write(input){localInput(input,C);h.write(input);},read:()=>h.readInto(new C(length)),readPrefix:n=>h.readPrefix(n)});
     }
     return {
       init:()=>runtime.run(meta.init,...handles),event:(id,kind)=>runtime.run(meta.event,id,kind,...handles),

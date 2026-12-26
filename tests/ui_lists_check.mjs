@@ -68,6 +68,40 @@ if(mode==='interact'){
   if(how==='moved')assert.equal(a.ul.children[0],row); // never mutate outside root.
   if(how==='foreign')assert.equal(a.ul.children[0],outside);
  }
+}else if(mode==='permutations'){
+ const {root,add}=dom(),ul=add('ul','1 list'),btn=add('button','2 click','button');
+ const app=await mountUI(root,wasm,{layout:[new Uint8Array([1,2,3,4,5]),['list',1,5,5,1,['Mark']]],onError:e=>{throw e;}});
+ const nodes=[...ul.children],labels=['A','B','C','D','E'];
+ let old=[1,2,3,4,5],moves=0;ul.onInsert=()=>moves++;
+ function perms(a){return a.length?a.flatMap((v,i)=>perms(a.filter((_,j)=>j!==i)).map(xs=>[v,...xs])):[[]];}
+ // Independent brute-force retained subsequences, not the host algorithm.
+ function minMoves(a,b){
+  let max=0;for(let mask=0;mask<(1<<a.length);mask++){
+   const subset=a.filter((_,i)=>mask&(1<<i)),positions=subset.map(k=>b.indexOf(k));
+   if(positions.every((v,i)=>i===0||positions[i-1]<v))max=Math.max(max,subset.length);
+  }return a.length-max;
+ }
+ for(const order of perms(old)){
+  moves=0;app.writeBuffer(0,new Uint8Array(order));btn.emit('click');
+  assert.deepEqual(values(ul),order.map(k=>labels[k-1]));assert.deepEqual(ul.children,order.map(k=>nodes[k-1]));
+  assert.equal(moves,minMoves(old,order),old+' -> '+order);old=order;
+ }
+ app.writeBuffer(0,new Uint8Array([0,3,0,2,0]));btn.emit('click');assert.deepEqual(ul.children,[nodes[2],nodes[1]]);
+ app.writeBuffer(0,new Uint8Array([5,3,1,2,4]));btn.emit('click');assert.deepEqual(values(ul),['E','C','A','B','D']);
+ assert.equal(ul.children[1],nodes[2]);assert.equal(ul.children[3],nodes[1]);assert.notEqual(ul.children[0],nodes[4]);app.destroy();
+}else if(mode==='layout'){
+ const a=setup();delete a.opt.buffers;delete a.opt.lists;delete a.opt.state;
+ const options={...a.opt,layout:[['list',1,2,32,1,['Pin']]]};
+ for(const patch of [
+  {buffers:[]},{textBuffers:[]},{lists:[]},{layout:['u8']},{layout:[['list',1,513,32,1,[]]]},
+  {layout:[['list',1,2,32,0,[]]]},{layout:[['list',1,2,1048577,1,[]]]},{layout:[['list',1,2,32,1]]},
+  {layout:[['input',1,2],['list',1,2,32,1,[]]]},{layout:Array.from({length:17},()=>['u8',1])},
+ ])await assert.rejects(mountUI(a.root,wasm,{...options,...patch}));
+ const pending=mountUI(a.root,wasm,options);options.layout[0][5][0]='bad';options.layout[0][2]=0;
+ const app=await pending;assert.deepEqual(values(a.ul),['A','B']);assert.equal(a.ul.children[0].children[1].textContent,'Pin');
+ const row=a.ul.children[0];a.btn[2].emit('click');assert.deepEqual(values(a.ul),['C','B']);assert.equal(a.ul.children[0],row);
+ a.btn[6].emit('click');assert.deepEqual(values(a.ul),['AB']);a.btn[11].emit('click');assert.deepEqual(values(a.ul),['A','B']);
+ a.btn[3].emit('click');assert(!app.mounted);assert.equal(a.errors.length,1);
 }else if(mode==='both'){
  const {root,add}=dom(),a=add('ul','1 list'),b=add('ol','2 list'),btn=add('button','3 click','button'),errors=[];
  const specs=[0,1].map(i=>({id:i+1,columns:1,actions:['Mark'],rowsSlot:2*i,bytesSlot:2*i+1,
