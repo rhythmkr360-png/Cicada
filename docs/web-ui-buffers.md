@@ -7,6 +7,11 @@ typed buffers across events. The compiler, compact allocator, DOM bindings
 and optional range optimizer are the same ones used by the existing web
 targets. Scalar UI v1 and compact-only Wasm artifacts are unchanged.
 
+The optional [live UTF-8 binding layer](web-ui-text.md) uses the same
+checked arrays and UI signatures for editable text and dynamic outputs.
+Older apps that don't opt in retain their original behavior; their rebuilt
+standalone HTML includes the newer shared adapter.
+
 ## Small working example
 
 Count the readings at or above the on-screen threshold:
@@ -196,7 +201,8 @@ the shared DOM adapter, markup, runtime and build tools on both sides.
 Shared sources and review of a new dependency have real cost; this is
 not a model-billing, first-attempt correctness or whole-project win.
 The compiled module increased from 3,378 to **4,193 bytes**, and the offline
-page from 33,481 to **35,126 bytes**. The independent
+page from 33,481 to **35,126 bytes** in that measurement, before the
+shared host gained live text bindings. The independent
 [outline reader](web-text.md) is 359 o200k tokens of application source.
 
 The [UI+buffer regressions](../tests/test_wasm_ui_buffers.py) include

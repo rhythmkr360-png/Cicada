@@ -1,0 +1,13 @@
+:names
+:use ui;
+:use outline;
+@1:init(src:I,dst:I)i{
+ n:=ui.memory(0);used:=outline.outlineSpan(src,n,dst);
+ ?used<0:^1;
+ ui.remember(1,used);
+ ui.display(3,d(n),0);
+ ui.display(4,d(outline.longestSpan(src,n)),0);
+ ui.display(5,d(used),0);
+ ^ui.label(6,0);
+}
+@2:event(id,kind,src:I,dst:I)i=init(src,dst)

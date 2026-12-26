@@ -47,6 +47,12 @@ before modifying the destination; bytes past the returned length stay as
 they were. The native and Wasm tests compare the actual output bytes, not
 just the length.
 
+The same outline functions now accept an explicit logical byte count in
+`longestSpan(bytes,n)` and `outlineSpan(bytes,n,out)`; the original
+whole-buffer functions call them with `n=l(bytes)`. See the real
+[Plain Outline editor and live UTF-8 UI guide](web-ui-text.md) for using
+those functions with fixed-capacity borrowed arrays.
+
 ## Build and use
 
 ```sh

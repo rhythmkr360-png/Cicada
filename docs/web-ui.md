@@ -64,6 +64,10 @@ do not dispatch new events. There is no arbitrary event subscription,
 HTML insertion, CSS selector chosen by Wasm, network, JS evaluation, or
 native FFI in this ABI.
 
+For opt-in live text editing, see [bounded UTF-8 UI slots](web-ui-text.md).
+They reuse compact-buffer UI and scalar length state; legacy literal text
+and scalar bindings remain unchanged.
+
 ## Standard bindings and concise source
 
 `--ui-prelude` injects only the reviewed built-in declarations into
@@ -214,8 +218,9 @@ integer total exactly, including ₹0.01 among three people. This is not a
 general decimal-string parser. Native HTML labels, inputs, focus styling,
 validation attributes and live status are provided by the markup.
 
-The compiled UI controller is **1,229 bytes**, the complete offline page
-**19,365 bytes**. The [matched JS controller](../benchmarks/web-ui/reference.mjs)
+The compiled UI controller is **1,229 bytes**. At the time of its original
+measurement, the offline page was **19,365 bytes**; the shared host was
+later extended and rebuilt without changing that Wasm controller. The [matched JS controller](../benchmarks/web-ui/reference.mjs)
 is used only in verification, not by the production demo.
 
 | Complete controller source | UTF-8 bytes | o200k tokens | cl100k tokens |

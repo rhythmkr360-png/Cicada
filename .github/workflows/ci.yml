@@ -39,6 +39,7 @@ jobs:
           .venv/bin/python examples/web-photo-compact/build.py
           .venv/bin/python examples/web-bill/build.py
           .venv/bin/python examples/web-frame-budget/build.py
-          git diff --exit-code -- examples/browser-animation/orbits.wasm examples/browser-animation/standalone.html examples/web-photo/grade.wasm examples/web-photo/standalone.html examples/web-photo-compact/grade.wasm examples/web-photo-compact/index.html examples/web-photo-compact/standalone.html examples/web-bill/split.wasm examples/web-bill/standalone.html examples/web-frame-budget/frame.wasm examples/web-frame-budget/standalone.html
+          .venv/bin/python examples/web-outline/build.py
+          git diff --exit-code -- examples/browser-animation/orbits.wasm examples/browser-animation/standalone.html examples/web-photo/grade.wasm examples/web-photo/standalone.html examples/web-photo-compact/grade.wasm examples/web-photo-compact/index.html examples/web-photo-compact/standalone.html examples/web-bill/split.wasm examples/web-bill/standalone.html examples/web-frame-budget/frame.wasm examples/web-frame-budget/standalone.html examples/web-outline/outline.wasm examples/web-outline/standalone.html
       - name: Verify the public audit without historical checkout
         run: .venv/bin/python benchmarks/bounded-reciprocals/reproduce.py --verify-only

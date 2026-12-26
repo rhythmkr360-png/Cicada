@@ -101,7 +101,7 @@ an optional standard UI prelude. Try [Fair Share](examples/web-bill/standalone.h
 by running `python3 examples/web-bill/build.py` and opening the HTML in a
 browser. Its 1,229-byte compiled controller performs all bill calculation,
 validation, tip restoration and exact paise distribution in Cicada. The
-complete offline page is 19,365 bytes; the measured controller source uses
+measured controller source uses
 635 o200k tokens versus 630 for a matched JS reference (roughly equal).
 
 Use [UI with persistent data buffers](docs/web-ui-buffers.md) to let controls
@@ -112,6 +112,12 @@ analysis and event controller are all Cicada. Its [reusable text package](docs/w
 also powers an independent Unicode outline cleaner on CPU and in Wasm. Download and open the standalone HTML in a browser or run
 `python3 -m http.server 8000 --bind 127.0.0.1` and visit
 `http://127.0.0.1:8000/examples/web-frame-budget/` from the repository root.
+
+[Plain Outline](examples/web-outline/standalone.html) extends the same
+checked UI bridge to live UTF-8 input and output. It cleans heading and
+quote prefixes locally while you type, including multilingual text.
+[Build and use text bindings](docs/web-ui-text.md); legacy Wasm binaries
+and UI signatures are unchanged.
 
 ## Native 3D graphics
 

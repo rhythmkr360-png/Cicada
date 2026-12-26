@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Plain Outline · Cicada Studio</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#183237;background:#f5f5ee;--line:#cdd8d1;--muted:#52665f;--paper:#fffdf8}
+*{box-sizing:border-box}body{max-width:1168px;margin:auto;padding:clamp(16px,4vw,44px)}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;font-size:.85rem}.brand{font-weight:750;display:flex;align-items:center;gap:9px}.mark{width:21px;height:21px;border:2px solid currentColor;border-radius:6px;display:grid;place-items:center}.mark:after{content:"";background:currentColor;width:8px;height:8px;border-radius:50%}.kicker{text-transform:uppercase;letter-spacing:.07em;font-size:.75rem;color:var(--muted);font-weight:700}
+h1{font:520 clamp(2.8rem,6vw,4.7rem)/1.06 Georgia,serif;letter-spacing:-.05em;margin:28px 0 8px}.intro{color:var(--muted);max-width:68ch;margin:0 0 24px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.metric{padding:12px 16px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric dt{font-size:.79rem;color:var(--muted)}.metric dd{font-size:1.45rem;font-weight:670;margin:0;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0;padding:clamp(14px,3vw,25px)}h2,label.title{margin:0;font-size:1.13rem;font-weight:720}.small{font-size:.84rem;color:var(--muted);margin:5px 0 12px}.editor,.preview{width:100%;height:clamp(240px,40vh,480px);border:1px solid var(--line);border-radius:7px;padding:12px;background:white;font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;overflow:auto;margin:0;white-space:pre-wrap;color:#183237}.editor{min-height:240px;resize:vertical}.preview{background:#eef4ec}.editor:focus-visible,.preview:focus-visible{outline:2px solid #327558;outline-offset:3px}.status{font-size:.88rem;color:var(--muted);margin:16px 0}.status[data-error]{color:#9f3926}footer{font-size:.82rem;color:var(--muted)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.metric{padding:9px 7px}.metric dt{font-size:.73rem}.metric dd{font-size:1.18rem}}
+</style>
+<header><span class="brand"><span class="mark" aria-hidden="true"></span>Cicada Studio</span><span class="kicker">Web experiment 05</span></header>
+<h1>Plain Outline</h1><p class="intro">Turn heading and quote markers into clean lines while you type. Your text stays in this browser. Other punctuation, scripts and combining marks remain unchanged.</p>
+<main id="app">
+<dl class="metrics"><div class="metric"><dt>Input UTF-8 bytes</dt><dd id="bytes" data-ci="3 text">—</dd></div><div class="metric"><dt>Longest line (scalars)</dt><dd id="longest" data-ci="4 text">—</dd></div><div class="metric"><dt>Output UTF-8 bytes</dt><dd id="outbytes" data-ci="5 text">—</dd></div></dl>
+<div class="grid">
+<section class="panel"><label class="title" for="document">Document</label><p class="small" id="help">Edit or paste up to 64 KiB UTF-8. No account or upload.</p>
+<textarea id="document" class="editor" data-ci="1 utf8-input input" aria-describedby="help" autocomplete="off" spellcheck="false" disabled></textarea></section>
+<section class="panel"><h2>Plain text</h2><p class="small" id="previewhelp">One heading or quote prefix removed per line. No Markdown rendering.</p>
+<pre class="preview" id="preview" data-ci="2 utf8-output" tabindex="0" role="region" aria-label="Plain text preview" aria-describedby="previewhelp"></pre></section>
+</div>
+<p id="status" class="status" data-ci="6 text" role="status">Starting Cicada…</p>
+</main><footer>Counts use Unicode scalar values, not visual characters. IME edits update on composition commit.</footer>
+<noscript>Enable JavaScript to connect the editor to its compiled WebAssembly controller.</noscript>
+<script type="module">
+import {mountUI} from "../../web/cicada-ui.mjs";
+const moduleSource = "./outline.wasm";
+const root=document.getElementById('app'),source=document.getElementById('document'),status=document.getElementById('status');
+source.value='\uFEFF# Title\n\n> 字 — ₹50 🐍 e\u0301\nRoom #7, 2 * 3.\nLast line';
+const ready='Preview updated locally in Cicada / WebAssembly.';
+let app;
+try{
+ app=await mountUI(root,moduleSource,{
+  buffers:[{storage:'u8',length:65536},{storage:'u8',length:65536}],
+  textBuffers:[{id:1,slot:0,lengthState:0,direction:'input'},{id:2,slot:1,lengthState:1,direction:'output'}],
+  state:[0n,0n],texts:[ready],
+  onTextError(){status.textContent='Text exceeds 64 KiB or contains an invalid Unicode sequence. Last valid preview kept.';},
+  onError(){source.disabled=true;status.textContent='Analysis stopped. Reload to start again.';}
+ });
+ source.disabled=false;
+}catch(error){status.textContent='The compiled editor could not start.';console.error(error);}
+window.addEventListener('pagehide',e=>{if(!e.persisted&&app)app.destroy();});
+</script></html>

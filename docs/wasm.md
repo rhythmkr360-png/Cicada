@@ -180,7 +180,8 @@ not yet supported. The [scoped UI target](web-ui.md) supports
 number/checkbox controls, literal and numeric output, typed state and
 input/change/click handlers without exposing arbitrary DOM or JS access.
 You can combine it with [compact typed buffer slots](web-ui-buffers.md) for
-event-driven numeric applications. Canvas is still a separate integration.
+event-driven numeric applications or opt-in [bounded UTF-8 text editing](web-ui-text.md).
+Canvas is still a separate integration.
 These targets reject unsupported forms; they never silently emit JS or
 stubbed output. The measurements on individual browser workloads do not
 establish a general advantage over JavaScript or a full TypeScript replacement.

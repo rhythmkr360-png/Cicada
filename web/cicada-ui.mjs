@@ -7,20 +7,30 @@ const claims = new WeakSet();
 const events = new Map([['input',1n],['change',2n],['click',3n]]);
 const textTags = new Set(['span','p','output','strong','small','div','dd','dt','h1','h2','h3']);
 const hiddenTags = new Set([...textTags,'section','fieldset','label','input','button']);
-const capabilities = new Set(['number','write-number','checked','write-checked','text','hidden','enabled','invalid',...events.keys()]);
+const utf8Caps=['utf8-input','utf8-output'];
+const MAX_TEXT_BYTES=1<<20; // per slot; slot and state counts remain bounded.
+const capabilities = new Set(['number','write-number','checked','write-checked','text','hidden','enabled','invalid',...utf8Caps,...events.keys()]);
 
 const numeric = el => el.localName==='input' && (el.type==='number'||el.type==='range');
 const checkbox = el => el.localName==='input' && el.type==='checkbox';
 const button = el => el.localName==='button' && el.type==='button';
-function allowed(el,cap) {
+// Text bindings are intentionally explicit, plain non-form fields. HTML
+// cannot identify all sensitive text; the page author must never bind it.
+const plain = el => (el.localName==='textarea'||(el.localName==='input'&&el.type==='text'))&&
+  !el.form&&!el.hasAttribute('name')&&!el.hasAttribute('form')&&!el.hasAttribute('contenteditable')&&
+  (!el.hasAttribute('autocomplete')||el.getAttribute('autocomplete')==='off');
+function allowed(el,cap,textMode=false) {
   if(el.namespaceURI!==HTML||el.hasAttribute('is'))return false;
   switch(cap){
+    case 'utf8-input':return textMode&&plain(el);
+    case 'utf8-output':return textMode&&(textTags.has(el.localName)||el.localName==='pre')&&el.childElementCount===0;
     case 'number':case 'write-number':return numeric(el);
     case 'checked':case 'write-checked':return checkbox(el);
     case 'text':return textTags.has(el.localName)&&el.childElementCount===0;
     case 'hidden':return hiddenTags.has(el.localName);
     case 'enabled':return numeric(el)||checkbox(el)||button(el);
-    case 'invalid':case 'input':case 'change':return numeric(el)||checkbox(el);
+    case 'invalid':return numeric(el)||checkbox(el);
+    case 'input':case 'change':return numeric(el)||checkbox(el)||(textMode&&plain(el));
     case 'click':return button(el);
     default:return false;
   }
@@ -47,20 +57,65 @@ function scalarType(value) {
   if(typeof value==='boolean')return 'b';
   throw new TypeError('Cicada UI state slots must be BigInt, Number or boolean');
 }
-function bind(root) {
+function bind(root,textMode) {
   if(!root||root.nodeType!==1||root.namespaceURI!==HTML||!root.isConnected||root.hasAttribute('data-ci'))
     throw new TypeError('Cicada UI root must be a connected, unbound HTML element');
   const result=new Map();
   for(const el of root.querySelectorAll('[data-ci]')){
     const [key,...caps]=el.getAttribute('data-ci').trim().split(/\s+/);
     if(!/^[1-9][0-9]{0,9}$/.test(key)||BigInt(key)>MAX_ID||result.has(BigInt(key))||
-        !caps.length||new Set(caps).size!==caps.length||caps.some(c=>!capabilities.has(c)||!allowed(el,c)))
+        !caps.length||new Set(caps).size!==caps.length||caps.some(c=>!capabilities.has(c)||!allowed(el,c,textMode)))
       throw new TypeError('Invalid or duplicate Cicada UI binding: '+key);
+    if((caps.includes('utf8-input')&&(!caps.includes('input')||caps.includes('utf8-output')) )||
+       (caps.includes('utf8-output')&&(caps.includes('text')||caps.some(c=>events.has(c))) )||
+       (plain(el)&&caps.some(c=>events.has(c))&&!caps.includes('utf8-input')))
+      throw new TypeError('Invalid Cicada UTF-8 binding capabilities');
     if(result.size>=LIMIT)throw new RangeError('Too many Cicada UI bindings');
     result.set(BigInt(key),{el,caps:new Set(caps)});
   }
   return result;
 }
+// Each managed byte slot is mapped once to a binding and signed length
+// state. Plans are copied at mount; JS/DOM strings never enter Wasm itself.
+function textPlan(bindings,specs,types,buffers){
+  if(specs===undefined)return [];
+  if(!Array.isArray(specs)||!specs.length||specs.length>16||!Array.isArray(buffers))
+    throw new TypeError('Invalid Cicada text buffer plan');
+  const ids=new Set(),used=new Set(),lengths=new Set();
+  const plan=Array.from(specs,s=>{
+    if(!s||typeof s!=='object'||!Number.isSafeInteger(s.id)||s.id<1||BigInt(s.id)>MAX_ID||
+        !Number.isInteger(s.slot)||s.slot<0||s.slot>=buffers.length||
+        !Number.isInteger(s.lengthState)||s.lengthState<0||types[s.lengthState]!=='i'||
+        !['input','output'].includes(s.direction)||ids.has(s.id)||used.has(s.slot)||lengths.has(s.lengthState))
+      throw new TypeError('Invalid or duplicate Cicada UTF-8 slot');
+    const id=BigInt(s.id),cap='utf8-'+s.direction,binding=bindings.get(id),buffer=buffers[s.slot];
+    if(!binding?.caps.has(cap)||!buffer||buffer.storage!=='u8'||Object.hasOwn(buffer,'data')||
+        !Number.isSafeInteger(buffer.length)||buffer.length<0||buffer.length>MAX_TEXT_BYTES)
+      throw new TypeError('Cicada UTF-8 needs a matching binding and bounded u8 slot');
+    ids.add(s.id);used.add(s.slot);lengths.add(s.lengthState);
+    return {id,cap,slot:s.slot,lengthState:s.lengthState,capacity:buffer.length,direction:s.direction,el:binding.el};
+  });
+  for(const [id,{caps}] of bindings)
+    if(utf8Caps.some(c=>caps.has(c))&&!ids.has(Number(id)))throw new TypeError('Unmapped Cicada UTF-8 binding');
+  return plan;
+}
+class TextInputError extends RangeError{
+  constructor(id,reason){super('Cicada text input '+id+': '+reason);this.binding=Number(id);}
+}
+function encodeField(value,id,capacity){
+  if(typeof value!=='string')throw new TypeError('Cicada UTF-8 input must be a DOM string');
+  if(value.length>capacity)throw new TextInputError(id,'byte limit exceeded');
+  // TextEncoder alone silently substitutes lone surrogates. Reject them.
+  for(let i=0;i<value.length;i++){
+    const c=value.charCodeAt(i);
+    if(c>=0xd800&&c<=0xdbff){const d=value.charCodeAt(++i);if(!(d>=0xdc00&&d<=0xdfff))throw new TextInputError(id,'unpaired surrogate');}
+    else if(c>=0xdc00&&c<=0xdfff)throw new TextInputError(id,'unpaired surrogate');
+  }
+  const bytes=new Uint8Array(capacity),{read,written}=new TextEncoder().encodeInto(value,bytes);
+  if(read!==value.length)throw new TextInputError(id,'byte limit exceeded');
+  return {bytes,length:BigInt(written)};
+}
+
 export async function prepareUIModule(source) {
   if(typeof source==='string'||source instanceof URL){
     const url=new URL(source,document.baseURI);
@@ -77,12 +132,17 @@ export async function prepareUIModule(source) {
  * state. Bindings are snapshotted at mount and cannot be enlarged by Wasm.
  * No state, listeners or node references are shared between mounts.
  */
-export async function mountUI(root,source,{texts=[],state=[],buffers,onError=error=>console.error(error)}={}) {
-  if(!Array.isArray(texts)||texts.length>LIMIT||!Array.isArray(state)||state.length>LIMIT||typeof onError!=='function')
+export async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,onTextError=()=>{},onError=error=>console.error(error)}={}) {
+  if(!Array.isArray(texts)||texts.length>LIMIT||!Array.isArray(state)||state.length>LIMIT||typeof onError!=='function'||typeof onTextError!=='function')
     throw new TypeError('Invalid Cicada UI options');
   const literals=Array.from(texts),slots=Array.from(state),types=slots.map(scalarType);
   if(literals.some(v=>typeof v!=='string'||v.length>4096))throw new TypeError('Invalid Cicada UI literal table');
-  const bindings=bind(root),owned=[root,...Array.from(bindings.values(),b=>b.el)];
+  const textMode=textBuffers!==undefined;
+  if(textMode&&Array.isArray(buffers))buffers=Array.from(buffers,b=>b&&{...b});
+  const bindings=bind(root,textMode),plan=textPlan(bindings,textBuffers,types,buffers);
+  const inputText=plan.filter(p=>p.direction==='input'),outputText=plan.filter(p=>p.direction==='output');
+  const managed=new Set(plan.map(p=>p.slot)),composing=new Set(),committed=new Map();
+  const owned=[root,...Array.from(bindings.values(),b=>b.el)];
   if(owned.some(el=>claims.has(el)))throw new Error('Cicada UI binding is already mounted');
   for(const el of owned)claims.add(el);
   let alive=false,busy=false,cleaned=false,event,loans;
@@ -90,7 +150,7 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,onError=err
   function destroy(){
     if(cleaned)return;
     if(busy&&loans)throw new Error('Cicada UI buffers are borrowed during a handler');
-    cleaned=true;alive=false;event=null;
+    cleaned=true;alive=false;event=null;composing.clear();committed.clear();
     if(loans){loans.close();loans=null;}
     for(const [el,kind,fn] of listeners)el.removeEventListener(kind,fn);
     for(const el of owned)claims.delete(el);
@@ -101,7 +161,7 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,onError=err
   function target(id,cap){
     active();
     const binding=bindings.get(id);
-    if(!binding||!binding.caps.has(cap)||!root.isConnected||!root.contains(binding.el)||!allowed(binding.el,cap))
+    if(!binding||!binding.caps.has(cap)||!root.isConnected||!root.contains(binding.el)||!allowed(binding.el,cap,textMode))
       throw new Error('Cicada UI denied '+cap+' on binding '+String(id));
     return binding.el;
   }
@@ -137,12 +197,35 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,onError=err
     put_d(id,v){const i=stateAt(id,'d');if(typeof v!=='number')throw new TypeError('Expected f64 state');slots[i]=v;return 0n;},
     put_b(id,v){slots[stateAt(id,'b')]=bool(v);return 0n;},
   };
-  function invoke(fn,args){
+  function invoke(fn,args,initial=false){
     if(!alive||busy)throw new Error('Cicada UI handler is unavailable or already running');
     busy=true;
     try{
+      if(!textMode){
+        const result=fn(...args);
+        if(result!==0n)throw new Error('Cicada UI handler failed with status '+String(result));
+        return true;
+      }
+      // Validate every field before mutating any slot or length. Empty the
+      // tail on each successful refresh; shorter text cannot read stale bytes.
+      let incoming;
+      try{incoming=inputText.map(p=>encodeField(target(p.id,p.cap).value,p.id,p.capacity));}
+      catch(error){if(initial||!(error instanceof TextInputError))throw error;onTextError(error);return false;}
+      for(let i=0;i<inputText.length;i++){
+        const p=inputText[i],value=incoming[i];loans.slot(p.slot).write(value.bytes);slots[p.lengthState]=value.length;
+      }
+      for(const p of outputText)slots[p.lengthState]=-1n;
       const result=fn(...args);
       if(result!==0n)throw new Error('Cicada UI handler failed with status '+String(result));
+      // The compact invocation has returned. Validate/decode the complete
+      // output set before publishing any dynamic DOM text.
+      const outgoing=outputText.map(p=>{
+        const el=target(p.id,p.cap),n=slots[p.lengthState];
+        if(typeof n!=='bigint'||n<0n||n>BigInt(p.capacity))throw new RangeError('Invalid Cicada UTF-8 output length');
+        return [el,new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(loans.slot(p.slot).read().subarray(0,Number(n)))];
+      });
+      for(const [el,value] of outgoing)el.textContent=value;
+      return true;
     }finally{busy=false;}
   }
   try {
@@ -151,6 +234,7 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,onError=err
     const compact=WebAssembly.Module.customSections(module,'cicada.ui-buffers.v1');
     if(classic.length+compact.length!==1)throw new TypeError('Missing or ambiguous Cicada UI ABI');
     const sections=compact.length?compact:classic;
+    if(textMode&&!compact.length)throw new TypeError('Cicada UTF-8 requires compact UI');
     if(classic.length&&buffers!==undefined)throw new TypeError('Scalar Cicada UI does not accept buffers');
     const meta=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(sections[0]));
     if(!meta||Object.keys(meta).sort().join(',')!=='event,init'||typeof meta.init!=='string'||typeof meta.event!=='string'||
@@ -173,18 +257,45 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,onError=err
         throw new TypeError('Invalid Cicada UI handler signatures');
     }
     if(!root.isConnected)throw new Error('Cicada UI root was detached during mount');
-    alive=true;invoke(init,[]);
+    alive=true;invoke(init,[],true);
     for(const [id,{el,caps}] of bindings){
+      const attach=(kind,fn)=>{listeners.push([el,kind,fn]);el.addEventListener(kind,fn);};
+      const editable=caps.has('utf8-input');
+      const ensureBinding=kind=>{
+        if(!root.isConnected||!root.contains(el)||!allowed(el,kind,textMode)||
+           (editable&&!allowed(el,'utf8-input',textMode)))throw new Error('Cicada UI event binding no longer valid');
+      };
+      const failEvent=error=>{destroy();onError(error);};
+      const dispatch=(kind,code)=>{
+        if(!alive||busy||composing.size)return;
+        try{ensureBinding(kind);invoke(event,[id,code]);}
+        catch(error){failEvent(error);}
+      };
+      if(editable){
+        attach('compositionstart',()=>{if(alive&&!busy){composing.add(id);committed.delete(id);}});
+        attach('compositionend',()=>{
+          if(!alive||busy)return;
+          // Recheck eligibility *before* reading the field, including if
+          // a trusted page repurposed a text control during composition.
+          try{ensureBinding('input');composing.delete(id);committed.set(id,el.value);}
+          catch(error){failEvent(error);return;}
+          dispatch('input',1n);
+        });
+      }
       for(const [kind,code] of events){
         if(!caps.has(kind))continue;
-        const fn=()=>{
+        const fn=e=>{
           if(!alive||busy)return;
-          try{
-            if(!root.isConnected||!root.contains(el)||!allowed(el,kind))throw new Error('Cicada UI event binding no longer valid');
-            invoke(event,[id,code]);
-          }catch(error){destroy();onError(error);}
+          if(editable&&e?.isComposing)return;
+          if(editable&&kind==='input'&&committed.has(id)){
+            let duplicate;
+            try{ensureBinding(kind);duplicate=committed.get(id)===el.value;committed.delete(id);}
+            catch(error){failEvent(error);return;}
+            if(duplicate)return;
+          }
+          dispatch(kind,code);
         };
-        listeners.push([el,kind,fn]);el.addEventListener(kind,fn);
+        attach(kind,fn);
       }
     }
     const controller={destroy,get mounted(){return alive;}};
@@ -194,7 +305,7 @@ export async function mountUI(root,source,{texts=[],state=[],buffers,onError=err
         return loans.slot(i);
       }
       controller.readBuffer=i=>slot(i).read();
-      controller.writeBuffer=(i,input)=>slot(i).write(input);
+      controller.writeBuffer=(i,input)=>{const dest=slot(i);if(managed.has(i))throw new Error('Cicada UTF-8 slot is managed by its binding');dest.write(input);};
     }
     return Object.freeze(controller);
   }catch(error){destroy();throw error;}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "packages": {
+    "text": {
+      "files": {
+        "packages/text/text.cicada": "a84b113ecd64f50e3ce040856a02b8393d88b5673d95b3c3cf09d9ba6db312ce",
+        "packages/text/text.nmod": "f4dbd00187f2c37e0d6b6195f5560c5dc61427ea4c3c91e0c4750c73532119dd",
+        "packages/text/text.npkg": "ba6f3a020c970d25bc6d98281d083346747e213efd96e72daaee591af88ce7f3"
+      },
+      "path": "packages/text/text.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    },
+    "web-ui": {
+      "files": {
+        "packages/web-ui/ui.cicada": "98d6b47bb195c0776c1f7631c2ff196b692207ceb3e442109750cfa770831e26",
+        "packages/web-ui/ui.nmod": "342c3e7018009c287beb36889fa00f0a165279822abd7cec9c179b02c1a92b82",
+        "packages/web-ui/ui.npkg": "8168e1c228275e89f20fe88e1963cf80079c2e1a7aedd9d2d66894c49fb5cf75"
+      },
+      "path": "packages/web-ui/ui.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

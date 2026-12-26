@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "modules": {
+    "app": {"id": 0, "file": "examples/web-outline/outline.cicada"},
+    "outline": {"id": 1, "file": "packages/apps/text-inspect.cicada", "exports": {"longestSpan": 3, "outlineSpan": 4}}
+  },
+  "packages": {
+    "text": {"path": "packages/text/text.npkg", "version": "0.1.0"},
+    "web-ui": {"path": "packages/web-ui/ui.npkg", "version": "0.1.0"}
+  }
+}
