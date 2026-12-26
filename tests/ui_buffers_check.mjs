@@ -74,7 +74,7 @@ if(mode==='raw'){
   function dom(){
     const root=main(),node=new Map();
     for(const [id,t,k,cap] of [[1,'input','number','number write-number invalid input'],[2,'input','checkbox','checked write-checked change'],
-        [3,'button','button','click'],...[10,11,12,13,14,15,16,17,18,20].map(i=>[i,'span','','text'])]){
+        [3,'button','button','click'],...[10,11,12,13,14,15,16,17,18,19,20,21].map(i=>[i,'span','','text'])]){
       const e=new Elem(t,k,id+' '+cap);root.append(e);node.set(id,e);
     }
     node.get(1).value='60';return {root,node};

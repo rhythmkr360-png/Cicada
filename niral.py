@@ -1529,6 +1529,7 @@ def cli(language_name='Niral'):
     p.add_argument('--version',action='version',version=f'{language_name} 0.7')
     sub = p.add_subparsers(dest='cmd',required=True)
     a=sub.add_parser('lock', help='snapshot exact vendored dependencies after review; never downloads or installs')
+    a.add_argument('--target',choices=('native','wasm'),default='native',help='target declaration checks before writing a package lock (no host access is granted)')
     a.add_argument('file', help='an .nproj project with an explicit packages object')
     for name in ('check','index','stats'):
         a=sub.add_parser(name); a.add_argument('file')
@@ -1713,6 +1714,12 @@ def cli(language_name='Niral'):
     project=None
     if args.cmd == 'lock' and Path(args.file).suffix != '.nproj':
         raise Error('lock requires a .nproj project manifest')
+    if args.cmd=='lock' and args.target=='wasm':
+        import wasm_backend
+        try: name,count=wasm_backend.lock_project(args.file)
+        except wasm_backend.nr.Error as exc: raise Error(str(exc)) from None
+        print(f'{name}: locked {count} local package(s)')
+        return 0
     inputs={Path(path).resolve() for path in (args.file,*libs)}
     if any(Path(p).suffix=='.nproj' for p in libs):raise Error('a project cannot be added with --lib')
     if Path(args.file).suffix=='.nproj':

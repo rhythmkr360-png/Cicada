@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "packages": {
+    "text": {
+      "files": {
+        "text/text.cicada": "a84b113ecd64f50e3ce040856a02b8393d88b5673d95b3c3cf09d9ba6db312ce",
+        "text/text.nmod": "f4dbd00187f2c37e0d6b6195f5560c5dc61427ea4c3c91e0c4750c73532119dd",
+        "text/text.npkg": "ba6f3a020c970d25bc6d98281d083346747e213efd96e72daaee591af88ce7f3"
+      },
+      "path": "text/text.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

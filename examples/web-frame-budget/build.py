@@ -13,8 +13,8 @@ def once(text,old,new):
 
 def build():
     wasm=HERE/'frame.wasm'
-    subprocess.run([sys.executable,ROOT/'cicada.py','wasm',HERE/'frame.cicada',
-                    '--web-ui','--ui-prelude','--web-compact','--web-layout','init=u8,u32,u32',
+    subprocess.run([sys.executable,ROOT/'cicada.py','wasm',ROOT/'web-frame-budget.nproj',
+                    '--web-ui','--web-compact','--web-layout','init=u8,u32,u32',
                     '--web-opt-ranges','--export','init','--export','event','-o',wasm],check=True)
     page=(HERE/'index.html').read_text(encoding='utf-8')
     def host(name):return (ROOT/'web'/name).read_text(encoding='utf-8')

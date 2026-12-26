@@ -33,6 +33,12 @@ These are [ordinary Niral source modules](../packages/std/), without new opcodes
 
 `telemetry` is a separate *example* application-domain library, not part of std. `readings.count_at_least_sorted` borrows sorted readings and counts those above or at a threshold. `readings.clamp_in_place` takes a writable borrow and returns the number changed. The examples do not claim a general binary-search speedup, a full standard library, or performance parity with another language.
 
+The independent [text 0.1.0](web-text.md) package also runs as ordinary
+checked native code or as a linked Wasm dependency. Wasm projects with
+host-only declarations can validate and refresh a reviewed lock using
+`python3 cicada.py lock app.nproj --target wasm`; actual builds still
+require explicit target capabilities.
+
 ## Add a local dependency
 
 1. Put the package files in a dedicated directory **below** your project manifest, e.g. copy the repository's `packages/std/` to `vendor/std/` in your project. Location is explicit; there is no global installation.

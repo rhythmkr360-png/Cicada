@@ -1,0 +1,34 @@
+:names
+:use text;
+# Longest line measured in Unicode scalar values; -1 for invalid UTF-8.
+@1:longestLine(bytes:I)i{
+ pos:=text.afterBom(bytes);n:=l(bytes);best:=0;
+ ~pos<n{
+  end:=text.lineEnd(bytes,pos,n);count:=text.scalars(bytes,pos,end);
+  ?count<0:^-1;?count>best:best=count;
+  pos=text.nextLine(bytes,end,n);
+ }^best;
+}
+# Plain outline: remove one Markdown-style heading or quote prefix at the
+# start of each line, normalize line endings, and preserve other UTF-8 bytes.
+@2:plainOutline(bytes:I,out:I)i{
+ start:=text.afterBom(bytes);n:=l(bytes);
+ ?text.scalars(bytes,start,n)<0:^-1;
+ for pass in 2{
+  p:=start;used:=0;
+  ~p<n{
+   end:=text.lineEnd(bytes,p,n);body:=p;
+   ?end-p>=2&&bytes[p]==62&&bytes[p+1]==32{body+=2;}:
+   {
+    j:=p;~j<end&&j-p<6&&bytes[j]==35{j+=1;}
+    ?j>p&&j<end&&bytes[j]==32:body=j+1;
+   }
+   size:=end-body;
+   ?pass==1{text.copy(bytes,body,end,out,used);}
+   used+=size;
+   ?end<n{?pass==1:out[used]=10;used+=1;}
+   p=text.nextLine(bytes,end,n);
+  }
+  ?used>l(out):^-2;?pass==1:^used;
+ }^0;
+}

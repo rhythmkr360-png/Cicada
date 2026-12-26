@@ -549,7 +549,7 @@ def layout_contracts(fs,selected,requests):
     return fixed,contracts,names
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None):
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None):
     if web_ui and (browser or (web_arrays and not web_compact)):
         raise nr.Error('--web-ui accepts scalar or --web-compact handlers, not Canvas or legacy web-arrays v1')
     if (ui_init is not None or ui_event is not None) and not web_ui:raise nr.Error('--ui-init/--ui-event require --web-ui')
@@ -558,7 +558,21 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     web_arrays=web_arrays or web_compact
     foreign=checked(fs,browser,web_arrays,web_ui)
     fs=sorted(fs,key=lambda f:f.id)
-    selected=select_exports(fs,foreign,exports)
+    if project_roots is None:
+        selected=select_exports(fs,foreign,exports)
+    else:
+        # Only explicit root exports form the public WebAssembly surface. The
+        # entire linked graph above passed the target checker; prune unreachable
+        # functions/imports without changing their checked IDs, bodies or ABI.
+        if not exports:raise nr.Error('Wasm projects require at least one explicit --export from the root module')
+        selected=select_exports([f for f in fs if f.id in project_roots],foreign,exports)
+        byid={f.id:f for f in fs};live=set();todo=list(selected.values())
+        while todo:
+            fid=todo.pop()
+            if fid in live:continue
+            live.add(fid)
+            todo.extend(x.a[0] for x in nr.walk(byid[fid].body) if x.op=='call')
+        fs=[f for f in fs if f.id in live]
     defined=[f for f in fs if f.id not in foreign]
     ui_metadata=None
     if web_ui:
@@ -646,6 +660,17 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
 
 
+def lock_project(path):
+    # Use the backend's own AST and Error types even under "python niral.py".
+    # The lock only pins reviewed files. Actual builds still require explicit
+    # flags for any browser imports and array types.
+    from niral_project import Project
+    project=Project(nr,path,refresh_lock=True)
+    checked(project.linked(check=False),True,True,True)
+    project.packages.write()
+    return project.packages.lock_path.name,len(project.packages.pins)
+
+
 def main(argv):
     p=argparse.ArgumentParser(prog='cicada wasm',description='Compile checked scalar source directly to standard WebAssembly')
     p.add_argument('file',type=Path)
@@ -664,13 +689,21 @@ def main(argv):
     args=p.parse_args(argv)
     try:
         if args.file.resolve()==args.output.resolve():raise nr.Error('Wasm output must not overwrite input')
-        if args.file.suffix=='.nproj':raise nr.Error('Wasm v1 accepts standalone source or packed .nb; projects unsupported')
         if args.ui_prelude and not args.web_ui:raise nr.Error('--ui-prelude requires --web-ui')
-        data=args.file.read_bytes()
-        if args.ui_prelude:fs=ui_source(data)
-        else:fs,_=nr.parse_bytes(data)
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event)
+        roots=None
+        if args.file.suffix=='.nproj':
+            from niral_project import Project
+            if args.ui_prelude:raise nr.Error('Wasm projects use explicit UI declarations or :use ui; not --ui-prelude')
+            project=Project(nr,args.file)
+            if args.output.resolve() in {p.resolve() for p in project.paths}:raise nr.Error('Wasm output must not overwrite a project input')
+            fs=project.linked(check=False)
+            roots=next(set(unit.fs) for unit in project.units.values() if unit.ns==0)
+        else:
+            data=args.file.read_bytes()
+            if args.ui_prelude:fs=ui_source(data)
+            else:fs,_=nr.parse_bytes(data)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots)
         nr.atomic(args.output,code)
-    except (nr.Error,OSError,RecursionError) as exc:
+    except (nr.Error,OSError,RecursionError,ValueError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2
     return 0

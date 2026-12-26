@@ -15,8 +15,8 @@ export function reference({num,setNum,flag,setFlag,label,display,invalid,memory,
     return count;
   }
   function clear(reason){
-    for(let id=10;id<=18;id++)label(id,0);
-    return label(20,reason);
+    for(let id=10;id<=19;id++)label(id,0);
+    label(21,0);return label(20,reason);
   }
   function refresh(us,bins){
     bins.fill(0);
@@ -26,16 +26,17 @@ export function reference({num,setNum,flag,setFlag,label,display,invalid,memory,
     if(bad)return clear(4);
     const skip=flag(2)?10:0,count=n-skip;
     if(count<=0)return clear(5);
-    let sum=0,peak=0;
+    let sum=0,peak=0,near=0,late=0;
     for(let i=skip;i<n;i++){
       const v=us[i],load=v*fps;
       sum+=v;if(v>peak)peak=v;
+      if(load>1e6+fps)late++;else if(load>=1e6-fps)near++;
       bins[load>3000000?3:load>2000000?2:load>1000000?1:0]++;
     }
     display(10,1e6*count/sum,1);display(11,sum/count/1000,2);
     display(12,peak/1000,2);display(13,count-bins[0],0);display(14,count,0);
     for(let i=0;i<4;i++)display(15+i,bins[i],0);
-    return label(20,1);
+    display(19,near,0);display(21,late,0);return label(20,1);
   }
   return {
     init(raw,us,bins){

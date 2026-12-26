@@ -23,9 +23,9 @@ const url=()=>`http://127.0.0.1:${server.address().port}`,route='/examples/web-f
 function expected(values,fps){
   const b=[0,0,0,0];for(const value of values)b[Math.min(3,Math.ceil(value*fps/1e6)-1)]++;
   const sum=values.reduce((a,v)=>a+v,0),n=values.length;
-  return [(1e6*n/sum).toFixed(1),(sum/n/1000).toFixed(2),(Math.max(...values)/1000).toFixed(2),n-b[0],n,...b].map(String);
+  return [(1e6*n/sum).toFixed(1),(sum/n/1000).toFixed(2),(Math.max(...values)/1000).toFixed(2),n-b[0],n,...b,values.filter(v=>Math.abs(v*fps-1e6)<=fps).length,values.filter(v=>v*fps>1e6+fps).length].map(String);
 }
-const snap=p=>p.evaluate(()=>['fps','mean','worst','missed','count','b0','b1','b2','b3'].map(id=>document.getElementById(id).textContent));
+const snap=p=>p.evaluate(()=>['fps','mean','worst','missed','count','b0','b1','b2','b3','near','late'].map(id=>document.getElementById(id).textContent));
 async function testPage(browser,offline,mobile){
   const p=await browser.newPage(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1120,height:820}});
   const requests=[],errors=[],mode=offline?'offline':'served';
@@ -52,11 +52,24 @@ async function testPage(browser,offline,mobile){
     const values=[1,19999,20000,20001,39999,40000,40001,59999,60000,60001,1000000];
     await upload('edges.txt','\uFEFF'+values.map(v=>(v/1000).toFixed(3)).join('\r\n'));
     await target.fill('50');assert.deepEqual(await snap(p),expected(values,50));
-    await target.fill('1.5');assert.equal(await target.getAttribute('aria-invalid'),'true');assert.deepEqual(await snap(p),Array(9).fill('—'));
+    // A rounded timestamp difference is not necessarily a dropped refresh.
+    for(const [name,fps,values,want] of [
+      ['steady60',60,Array(600).fill(16667),[600,600,0]],
+      ['steady120',120,Array.from({length:1200},(_,i)=>[8333,8334,8333][i%3]),[400,1200,0]],
+      ['slow60',60,[16667,33333],[2,1,1]],['slow120',120,[8333,16667],[1,1,1]],
+      ['inclusive',50,[19998,19999,20000,20001,20002],[2,3,1]]
+    ]){
+      await upload(name+'.txt',values.map(v=>(v/1000).toFixed(3)).join('\n'));await target.fill(String(fps));
+      const actual=await snap(p);assert.deepEqual(actual,expected(values,fps));
+      assert.deepEqual([actual[3],actual[9],actual[10]],want.map(String));
+    }
+    await upload('edges-again.txt',values.map(v=>(v/1000).toFixed(3)).join('\n'));
+    await target.fill('1.5');assert.equal(await target.getAttribute('aria-invalid'),'true');assert.deepEqual(await snap(p),Array(11).fill('—'));
     await target.fill('');assert.equal(await target.getAttribute('aria-invalid'),'true');
     await target.fill('240');assert.deepEqual(await snap(p),expected(values,240));
     await upload('broken.txt','16.5\n1e3');assert.match(await p.locator('#status').innerText(),/Invalid trace/);
-    assert.deepEqual(await snap(p),Array(9).fill('—'));
+    assert.deepEqual(await snap(p),Array(11).fill('—'));
+    await upload('bad-utf8.txt',Uint8Array.of(49,10,192,128));assert.match(await p.locator('#status').innerText(),/Invalid trace/);
     await upload('small.txt','16.666');await skip.check();assert.match(await p.locator('#status').innerText(),/No frames/);await reset.click();
     await upload('limit.txt','1\n'.repeat(32769));assert.match(await p.locator('#status').innerText(),/Too many frames/);
     const large=Array.from({length:32768},(_,i)=>1000+((i*12347+57)%80000));
@@ -72,7 +85,7 @@ async function testPage(browser,offline,mobile){
     assert.deepEqual(errors,[]);const paths=requests.map(s=>new URL(s).pathname);
     assert.deepEqual(paths.sort(),offline?[]:[route,route+'frame.wasm','/web/cicada-ui.mjs','/web/cicada-ui-buffers.mjs','/web/cicada-compact.mjs'].sort());
     return {mode,mobile,seedFrames:18,boundaryCases:11,maxFrames:32768,maxFrameTargets:7,largeFileRejectedWithoutDataLoss:true,
-      realFileImport:true,invalidAndRecovery:true,keyboardAndPointer:true,unexpectedRequests:0};
+      roundedClockFixtures:5,realFileImport:true,invalidAndRecovery:true,keyboardAndPointer:true,unexpectedRequests:0};
   }finally{await p.close();}
 }
 async function timing(browser){
@@ -99,7 +112,7 @@ async function timing(browser){
     const fire=()=>js.event(1,1,source,us,bins);
     j.dom.get(1).addEventListener('input',fire);
     const run=(which,fps)=>{const t=which.dom.get(1);t.value=String(fps);t.dispatchEvent(new Event('input',{bubbles:true}));};
-    function same(){for(const id of [10,11,12,13,14,15,16,17,18,20])if(w.dom.get(id).textContent!==j.dom.get(id).textContent)throw new Error('benchmark outputs differ');}
+    function same(){for(const id of [10,11,12,13,14,15,16,17,18,19,20,21])if(w.dom.get(id).textContent!==j.dom.get(id).textContent)throw new Error('benchmark outputs differ');}
     const targets=[30,45,60,75,90,120,144,240];
     for(let i=0;i<64;i++){const v=targets[i%8];run(w,v);run(j,v);same();}
     function batch(which,k){const start=performance.now();for(let i=0;i<32;i++)run(which,targets[(i+k)%8]);return (performance.now()-start)/32;}
@@ -115,17 +128,47 @@ async function timing(browser){
   });
  }finally{await p.close();}
 }
+async function timeFile(browser){
+ const p=await browser.newPage();
+ try{
+  await p.goto(url()+route);await p.waitForFunction(()=>!document.getElementById('controls').disabled);
+  return await p.evaluate(async()=>{
+    const n=32768,data=new TextEncoder().encode(Array.from({length:n},(_,i)=>((1000+(i*12347+57)%80000)/1000).toFixed(3)).join('\n')),
+      picker=document.getElementById('file'),label=document.getElementById('source'),samples=[];
+    for(let i=0;i<15;i++){
+      const name='in-memory-'+i+'.txt',dt=new DataTransfer();
+      dt.items.add(new File([data],name,{type:'text/plain'}));picker.files=dt.files;
+      const elapsed=await new Promise((resolve,reject)=>{
+        const ob=new MutationObserver(()=>{
+          if(label.textContent!=='Local trace: '+name)return;
+          const delta=performance.now()-start;
+          clearTimeout(timer);ob.disconnect();
+          if(picker.disabled||document.getElementById('controls').disabled||document.getElementById('count').textContent!==String(n))reject(new Error('file result not ready'));
+          else resolve(delta);
+        });
+        const timer=setTimeout(()=>{ob.disconnect();reject(new Error('file analysis timed out'));},10000);
+        ob.observe(label,{childList:true});const start=performance.now();picker.dispatchEvent(new Event('change'));
+      });
+      if(i>=3)samples.push(elapsed);
+    }
+    const sorted=samples.slice().sort((a,b)=>a-b),round=x=>Number(x.toFixed(3));
+    return {frames:n,fileBytes:data.length,warmups:3,measured:samples.length,medianMs:round((sorted[5]+sorted[6])/2),samplesMs:samples.map(round),
+      scope:'Synthetic in-memory File change event to first checked DOM result. Includes File.arrayBuffer, controller teardown, new Wasm instance, input copies, Cicada parsing, analysis and DOM writes. Excludes initial compile, picker, disk I/O, layout, paint and real-device performance. No JS comparator.'};
+  });
+ }finally{await p.close();}
+}
 async function main(){
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
  try{
   browser=await chromium.launch({executablePath:process.env.CICADA_CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
   const checks=[];for(const offline of [true,false])for(const mobile of [false,true])checks.push(await testPage(browser,offline,mobile));
-  const perf=await timing(browser),sources=[path.join(demo,'frame.cicada'),path.join(__dirname,'reference.mjs')];
+  const perf=await timing(browser),fileOpen=await timeFile(browser),sources=[path.join(demo,'frame.cicada'),path.join(__dirname,'reference.mjs'),...['web-frame-budget.nproj','packages/text/text.cicada','packages/web-ui/ui.cicada','web-frame-budget.nlock','packages/apps/text-inspect.cicada','packages/text-inspect.nproj'].map(f=>path.join(root,f))];
   const tokens=JSON.parse(cp.execFileSync(process.env.PYTHON||'python3',['-c',
     'import json,pathlib,sys,tiktoken;print(json.dumps([{enc:len(tiktoken.get_encoding(enc).encode(pathlib.Path(p).read_text())) for enc in ("o200k_base","cl100k_base")} for p in sys.argv[1:]]))',...sources],{encoding:'utf8'}));
   const files=Object.fromEntries(['frame.cicada','frame.wasm','index.html','standalone.html'].map(f=>{const data=read(path.join(demo,f));return [f,{bytes:data.length,sha256:sha(data)}];}));
-  const receipt={browser:await browser.version(),tests:checks,files,controllerSource:sources.map((p,i)=>({path:path.relative(root,p),bytes:read(p).length,...tokens[i]})),performance:perf};
+  const counts=sources.map((p,i)=>({path:path.relative(root,p),bytes:read(p).length,...tokens[i]}));
+  const receipt={browser:await browser.version(),tests:checks,files,controllerSource:counts.slice(0,2),otherSource:counts.slice(2),performance:perf,fileOpen};
   console.log(JSON.stringify(receipt,null,2));if(process.env.CICADA_RECEIPT)fs.writeFileSync(process.env.CICADA_RECEIPT,JSON.stringify(receipt,null,2)+'\n');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 }

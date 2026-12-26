@@ -74,6 +74,13 @@ omitted. The prelude is source-only; a prepacked AST must already contain
 explicit declarations. Ordinary native `pack` does not grant permission
 to the UI foreign namespace.
 
+For a multi-module project, pin the reviewed [UI declaration
+package](../packages/web-ui/) instead and write `:use ui;` and
+`ui.display(...)`. This is the same allowlisted host ABI. It only works when
+the Wasm build explicitly enables `--web-ui`; do not add `--ui-prelude` to
+a project. The [Frame Budget manifest](../web-frame-budget.nproj) is a
+working example combined with the [text package](web-text.md).
+
 For programs that prefer explicit declarations, replace the prelude aliases
 with prototypes such as:
 

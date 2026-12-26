@@ -65,15 +65,17 @@ class UIBufferTests(unittest.TestCase):
     def test_source_packed_and_unoptimized_match_reference(self):
         import niral as nr
         import wasm_backend as wb
-        source=FRAME.read_text()
-        self.build(source,'--ui-prelude',*FLAGS)
+        from niral_project import Project
+        project=ROOT/'web-frame-budget.nproj'
+        def build(*flags):
+            subprocess.run([sys.executable,CLI,'wasm',project,*BRIDGE,*flags,'-o',self.out],check=True)
+        build(*FLAGS)
         self.assertEqual(self.out.read_bytes(),FRAME.with_suffix('.wasm').read_bytes())
-        original=self.out.read_bytes()
-        self.build(source,'--ui-prelude',*(x for x in FLAGS if x!='--web-opt-ranges'))
+        original=self.out.read_bytes();build(*(x for x in FLAGS if x!='--web-opt-ranges'))
         plain=self.d/'plain.wasm';plain.write_bytes(self.out.read_bytes());self.out.write_bytes(original)
-        # Use the target checker/serializer; ordinary native FFI is not granted
-        # a DOM namespace by the unqualified pack command.
-        ast=wb.ui_source(source.encode());wb.checked(ast,False,True,True)
+        # Pack linked numeric IDs, not a JS text parser. Target-only UI
+        # declarations never become native FFI grants.
+        ast=Project(nr,project).linked(check=False);wb.checked(ast,False,True,True)
         packed=self.d/'frame.nb';packed.write_bytes(nr.pack(ast));out=self.d/'packed.wasm'
         subprocess.run([sys.executable,CLI,'wasm',packed,*BRIDGE,'--ui-init','f4','--ui-event','f5',
             '--export','@4','--export','@5','--web-layout','f4=u8,u32,u32','--web-opt-ranges','-o',out],check=True)

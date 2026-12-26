@@ -1,0 +1,17 @@
+:names
+# The trusted page chooses bindings. A package never authorizes host access.
+@1:num(p0:i)d=extern("cicada.ui","get_number")
+@2:setNum(p0:i,p1:d)i=extern("cicada.ui","set_number")
+@3:flag(p0:i)b=extern("cicada.ui","get_checked")
+@4:setFlag(p0:i,p1:b)i=extern("cicada.ui","set_checked")
+@5:label(p0:i,p1:i)i=extern("cicada.ui","set_text")
+@6:display(p0:i,p1:d,p2:i)i=extern("cicada.ui","format_number")
+@7:hide(p0:i,p1:b)i=extern("cicada.ui","set_hidden")
+@8:enable(p0:i,p1:b)i=extern("cicada.ui","set_enabled")
+@9:invalid(p0:i,p1:b)i=extern("cicada.ui","set_invalid")
+@10:memory(p0:i)i=extern("cicada.ui","state_i")
+@11:remember(p0:i,p1:i)i=extern("cicada.ui","put_i")
+@12:memoryD(p0:i)d=extern("cicada.ui","state_d")
+@13:rememberD(p0:i,p1:d)i=extern("cicada.ui","put_d")
+@14:memoryB(p0:i)b=extern("cicada.ui","state_b")
+@15:rememberB(p0:i,p1:b)i=extern("cicada.ui","put_b")

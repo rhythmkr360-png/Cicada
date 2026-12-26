@@ -10,7 +10,7 @@ body{margin:auto;max-width:1060px;padding:clamp(16px,4vw,44px)}header{display:fl
 @media(max-width:680px){.grid{grid-template-columns:1fr}.hist dl{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:3.2rem}}
 </style>
 <header><span class="brand"><span class="mark" aria-hidden="true"></span>Cicada Studio</span><span class="kicker">Web experiment 04</span></header>
-<h1>Frame Budget</h1><p class="intro">An animation can average 60 FPS and still stutter. Load frame durations, pick a target and see how often frames actually meet their deadline.</p>
+<h1>Frame Budget</h1><p class="intro">An animation can average 60 FPS and still stutter. Load frame durations, pick a target and separate clearly slow frames from timings that round to the deadline.</p>
 <main id="app">
 <div class="grid">
 <section class="card"><h2>Trace &amp; target</h2>
@@ -26,11 +26,13 @@ body{margin:auto;max-width:1060px;padding:clamp(16px,4vw,44px)}header{display:fl
 <p class="big"><output id="fps" data-ci="10 text">—</output><small>FPS</small></p><dl>
 <div class="row"><dt>Average frame</dt><dd><span id="mean" data-ci="11 text">—</span> ms</dd></div>
 <div class="row"><dt>Slowest frame</dt><dd><span id="worst" data-ci="12 text">—</span> ms</dd></div>
-<div class="row"><dt>Missed deadline</dt><dd><span id="missed" data-ci="13 text">—</span> frames</dd></div>
+<div class="row"><dt>Strictly over budget</dt><dd><span id="missed" data-ci="13 text">—</span> frames</dd></div>
+<div class="row"><dt>Near deadline (±1 µs)</dt><dd><span id="near" data-ci="19 text">—</span> frames</dd></div>
+<div class="row"><dt>Clearly over budget</dt><dd><span id="late" data-ci="21 text">—</span> frames</dd></div>
 <div class="row"><dt>Frames analyzed</dt><dd><span id="count" data-ci="14 text">—</span></dd></div></dl>
 <p id="status" class="status" role="status" data-ci="20 text">Waiting for the compiled app…</p></section>
 </div>
-<section class="card hist"><h2>Time per frame vs. deadline</h2><dl>
+<section class="card hist"><h2>Time per frame vs. deadline</h2><p class="source">The four buckets and strict count use your exact numbers. A frame within 0.001 ms of the deadline on either side is “near”; only longer overruns are “clearly over.” This allowance models timestamps rounded to microseconds, not dropped frames or an actual display measurement.</p><dl>
 <div class="bin"><dt>Within budget</dt><dd data-ci="15 text" id="b0">—</dd></div>
 <div class="bin"><dt>Over 1× to 2×</dt><dd data-ci="16 text" id="b1">—</dd></div>
 <div class="bin"><dt>Over 2× to 3×</dt><dd data-ci="17 text" id="b2">—</dd></div>

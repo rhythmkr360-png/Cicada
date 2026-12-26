@@ -174,7 +174,7 @@ measured results](web-arrays.md). The opt-in [compact v2 target](web-compact.md)
 adds byte/u32 integer storage, byte booleans and checked layout specialization.
 The experimental [guarded range optimizer](web-ranges.md) improves those
 compact kernels without removing checked fallback paths. Wasm-local owned array allocation, records,
-runtime syscalls, project linking, native FFI, strings, threads, WebGPU,
+runtime syscalls, native FFI, managed strings, threads, WebGPU,
 general DOM manipulation and the complete native compiler instruction set are
 not yet supported. The [scoped UI target](web-ui.md) supports
 number/checkbox controls, literal and numeric output, typed state and
@@ -184,6 +184,24 @@ event-driven numeric applications. Canvas is still a separate integration.
 These targets reject unsupported forms; they never silently emit JS or
 stubbed output. The measurements on individual browser workloads do not
 establish a general advantage over JavaScript or a full TypeScript replacement.
+
+## Linked Cicada projects
+
+A Wasm build now accepts a local `.nproj` in addition to standalone source
+and packed ASTs. Package hashes, module exports and input boundaries use the
+existing [project/lock rules](local-packages.md). Select at least one
+application-root `--export`; the compiler checks every linked body before
+omitting unreachable functions and host imports. Dependencies are *not*
+standalone Wasm exports; expose a root wrapper if needed. The output cannot
+overwrite a manifest, lock, application source, module declaration or pinned
+dependency used by that build. If a reviewed package changes, run
+`python3 cicada.py lock your.nproj --target wasm` to refresh it deliberately.
+This does not grant Canvas, UI or buffer permissions to the subsequent build.
+Standalone programs keep their original export/ABI behavior.
+
+See the [text package guide](web-text.md) for a build command and a working
+Unicode outline reader, and [Frame Budget](web-ui-buffers.md) for a real UI
+using both locked text and UI bindings.
 
 ## Verification
 

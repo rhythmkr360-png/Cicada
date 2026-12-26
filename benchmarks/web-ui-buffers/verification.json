@@ -9,6 +9,7 @@
       "maxFrames": 32768,
       "maxFrameTargets": 7,
       "largeFileRejectedWithoutDataLoss": true,
+      "roundedClockFixtures": 5,
       "realFileImport": true,
       "invalidAndRecovery": true,
       "keyboardAndPointer": true,
@@ -22,6 +23,7 @@
       "maxFrames": 32768,
       "maxFrameTargets": 7,
       "largeFileRejectedWithoutDataLoss": true,
+      "roundedClockFixtures": 5,
       "realFileImport": true,
       "invalidAndRecovery": true,
       "keyboardAndPointer": true,
@@ -35,6 +37,7 @@
       "maxFrames": 32768,
       "maxFrameTargets": 7,
       "largeFileRejectedWithoutDataLoss": true,
+      "roundedClockFixtures": 5,
       "realFileImport": true,
       "invalidAndRecovery": true,
       "keyboardAndPointer": true,
@@ -48,6 +51,7 @@
       "maxFrames": 32768,
       "maxFrameTargets": 7,
       "largeFileRejectedWithoutDataLoss": true,
+      "roundedClockFixtures": 5,
       "realFileImport": true,
       "invalidAndRecovery": true,
       "keyboardAndPointer": true,
@@ -56,88 +60,148 @@
   ],
   "files": {
     "frame.cicada": {
-      "bytes": 1920,
-      "sha256": "1aca516fa854e94d089630f3c7ae450146038f554e3fe86903a1600d1050f66b"
+      "bytes": 1235,
+      "sha256": "690ee6cfecc751deef977c6f6f1ed3ba8a65d1940bb8a42150f02990b91658fc"
     },
     "frame.wasm": {
-      "bytes": 3378,
-      "sha256": "7a14b6d031f648c0a4232096b25ad7fe0761724682960f16cfe7231c132e902b"
+      "bytes": 4193,
+      "sha256": "13f8f5b7c00c5b94eb3dd13686b05013f4696de2ee795410eb61efc0e78518f6"
     },
     "index.html": {
-      "bytes": 8233,
-      "sha256": "e9905ad561b78aa637b219a1deef47ec4a1c1f5f1fa5640ca50ef4c69ec06f87"
+      "bytes": 8790,
+      "sha256": "d5c1fe026ec31fb7f185758b014f95abbfea1f52e546e1aebe46d88aa8c0d794"
     },
     "standalone.html": {
-      "bytes": 33481,
-      "sha256": "03680100b4413837fd0f376ebd81045c2b153ac18f756390e56d86b2419edb4c"
+      "bytes": 35126,
+      "sha256": "41af34f4e937e3f9804cd7b4436531f1a09389d0bf9ecf26bbb45c9255b38321"
     }
   },
   "controllerSource": [
     {
       "path": "examples/web-frame-budget/frame.cicada",
-      "bytes": 1920,
-      "o200k_base": 809,
-      "cl100k_base": 801
+      "bytes": 1235,
+      "o200k_base": 524,
+      "cl100k_base": 523
     },
     {
       "path": "benchmarks/web-ui-buffers/reference.mjs",
-      "bytes": 1731,
-      "o200k_base": 592,
-      "cl100k_base": 591
+      "bytes": 1854,
+      "o200k_base": 646,
+      "cl100k_base": 645
+    }
+  ],
+  "otherSource": [
+    {
+      "path": "web-frame-budget.nproj",
+      "bytes": 261,
+      "o200k_base": 92,
+      "cl100k_base": 92
+    },
+    {
+      "path": "packages/text/text.cicada",
+      "bytes": 2380,
+      "o200k_base": 1114,
+      "cl100k_base": 1113
+    },
+    {
+      "path": "packages/web-ui/ui.cicada",
+      "bytes": 881,
+      "o200k_base": 339,
+      "cl100k_base": 339
+    },
+    {
+      "path": "web-frame-budget.nlock",
+      "bytes": 930,
+      "o200k_base": 385,
+      "cl100k_base": 386
+    },
+    {
+      "path": "packages/apps/text-inspect.cicada",
+      "bytes": 1028,
+      "o200k_base": 359,
+      "cl100k_base": 356
+    },
+    {
+      "path": "packages/text-inspect.nproj",
+      "bytes": 159,
+      "o200k_base": 61,
+      "cl100k_base": 60
     }
   ],
   "performance": {
     "frames": 32768,
     "pairedRounds": 20,
     "eventsPerBatch": 32,
-    "cicadaMedianMs": 0.08594,
-    "jsMedianMs": 0.09375,
-    "pairedMedianJSOverCicada": 1.09402,
-    "cicadaPairedWins": 16,
+    "cicadaMedianMs": 0.14219,
+    "jsMedianMs": 0.17656,
+    "pairedMedianJSOverCicada": 1.14815,
+    "cicadaPairedWins": 14,
     "cicadaSamplesMs": [
-      0.10313,
-      0.10313,
-      0.09063,
-      0.08437,
-      0.08438,
+      0.14688,
+      0.24375,
       0.09375,
-      0.09375,
-      0.07813,
-      0.0875,
-      0.08125,
-      0.09063,
-      0.08437,
-      0.09062,
       0.1,
-      0.08437,
-      0.07813,
-      0.08437,
-      0.09375,
       0.08125,
-      0.08437
+      0.15313,
+      0.14375,
+      0.09063,
+      0.17812,
+      0.15,
+      0.13438,
+      0.12188,
+      0.15313,
+      0.15,
+      0.15312,
+      0.08437,
+      0.14063,
+      0.08438,
+      0.17188,
+      0.125
     ],
     "jsSamplesMs": [
-      0.11875,
-      0.09062,
-      0.09375,
-      0.09687,
-      0.09062,
-      0.09688,
-      0.10938,
-      0.09375,
-      0.09063,
-      0.0875,
-      0.10938,
+      0.20313,
+      0.22187,
+      0.20313,
+      0.26875,
+      0.21875,
+      0.21562,
+      0.14375,
+      0.19375,
+      0.10313,
+      0.10312,
+      0.19375,
+      0.11562,
+      0.16563,
+      0.15625,
+      0.19063,
       0.1,
-      0.0875,
-      0.09687,
-      0.09062,
-      0.09063,
-      0.1,
-      0.08437,
-      0.1,
-      0.09375
+      0.15625,
+      0.1875,
+      0.10312,
+      0.12188
     ],
     "scope": "Warm synchronous input dispatch, array analysis and text writes to attached hidden panels. Excludes parsing, paint/layout, startup, and real-device performance."
+  },
+  "fileOpen": {
+    "frames": 32768,
+    "fileBytes": 225687,
+    "warmups": 3,
+    "measured": 12,
+    "medianMs": 2.3,
+    "samplesMs": [
+      2.1,
+      3,
+      3.3,
+      2.2,
+      2.4,
+      2.2,
+      3.5,
+      1.9,
+      2,
+      2.1,
+      3.4,
+      3.1
+    ],
+    "scope": "Synthetic in-memory File change event to first checked DOM result. Includes File.arrayBuffer, controller teardown, new Wasm instance, input copies, Cicada parsing, analysis and DOM writes. Excludes initial compile, picker, disk I/O, layout, paint and real-device performance. No JS comparator."
   }
 }

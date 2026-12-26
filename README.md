@@ -106,9 +106,10 @@ complete offline page is 19,365 bytes; the measured controller source uses
 
 Use [UI with persistent data buffers](docs/web-ui-buffers.md) to let controls
 and batch calculations share one Wasm module. [Frame Budget](examples/web-frame-budget/standalone.html)
-opens a local frame-time file, shows how many frames missed a target FPS,
-and recalculates as you change it. The parser, analysis and event controller
-are all Cicada. Download and open the standalone HTML in a browser or run
+opens a local frame-time file, separates rounded near-deadline frames from
+clearly slow ones, and recalculates as you change the target FPS. The parser,
+analysis and event controller are all Cicada. Its [reusable text package](docs/web-text.md)
+also powers an independent Unicode outline cleaner on CPU and in Wasm. Download and open the standalone HTML in a browser or run
 `python3 -m http.server 8000 --bind 127.0.0.1` and visit
 `http://127.0.0.1:8000/examples/web-frame-budget/` from the repository root.
 

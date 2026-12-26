@@ -120,62 +120,98 @@ browser, not a source-file preview. It doesn't need a network connection.
 Load a file containing one **duration in milliseconds per line**, like
 `16.667` (not timestamps, FPS values or a general multi-column profiler
 CSV). The [Cicada controller](../examples/web-frame-budget/frame.cicada)
-parses unsigned ASCII decimals into integer microseconds, checks
-0.001–1000 ms and up to three decimal places, validates the target FPS and
-computes effective FPS, mean, worst duration, missed frames and four deadline
-buckets. Blank lines, CR/LF, leading/trailing horizontal whitespace and a
-single initial UTF-8 BOM are accepted. Other formats and invalid/truncated
-numbers get an error instead of a partial report. The file limit is
-256 KiB and the trace limit is 32,768 frames. No general string library
-is implied by this numeric byte parser.
+calls the [ordinary text package](web-text.md) to parse unsigned ASCII
+decimals into integer microseconds. Its parser accepts 0.001–1000 ms,
+at most three decimal places, blank lines, CR/LF/CRLF, surrounding
+ASCII spaces/tabs and one initial UTF-8 BOM. Invalid or truncated numbers
+show an error, not a partial report. File limit: 256 KiB; trace limit:
+32,768 frames.
 
-Three slots hold the source bytes, parsed microseconds and four bucket
-counts (`u8,u32,u32`). Source bytes are parsed once per load, then later
-target/skip/reset events operate on the persistent numeric data. There
-is **one Wasm instance per mounted trace**, not separate UI and compute
-modules. Trusted page JS opens only the file the user selected and mounts
-the controller; it does not parse durations, count frames or compute the
-statistics. Files are neither sent nor saved.
+Three slots hold source bytes, parsed microseconds and four bucket
+counts (`u8,u32,u32`). Source bytes are parsed once per load. Subsequent
+target/skip/reset events use the persistent numeric data. There is one
+Wasm instance per mounted trace. Page JS opens the selected file and
+mounts the controller; it does not parse numbers or compute statistics.
+Files are neither sent nor saved.
 
-The included 18-frame **synthetic** example averages 46.1 effective FPS.
-At a 60 FPS target it missed 10 deadlines; its four bucket counts are
-8, 8, 1 and 1. Actual device FPS isn't measured by this example. Equality
-with the exact deadline counts as within budget; the comparison uses
-integer microseconds × target FPS rather than rounded displayed decimals.
+### A strict overrun isn't necessarily a skipped refresh
+
+Effective FPS comes from frame count divided by total time. The four
+histogram counts and “strictly over budget” use the input decimals exactly:
+a frame is over if `duration_in_μs × target_FPS > 1,000,000`. If you
+subtract two timestamps each rounded to the nearest microsecond, the
+duration can differ by up to **one** microsecond, not just half. So the UI
+also reports **near deadline** (within ±1 µs, including the endpoints)
+and **clearly over budget** (more than 1 µs past the deadline). Near
+includes both slightly early and slightly late frames; these labels are
+*not* three counts to add together. Refresh target, rather than the
+display/compositor, defines these budgets.
+
+| Synthetic trace | Strictly over | Near | Clearly over |
+|---|---:|---:|---:|
+| 600 × 16.667 ms at 60 FPS | 600 | 600 | 0 |
+| 8.333 / 8.334 / 8.333 ms repeated 400 times at 120 FPS | 400 | 1,200 | 0 |
+| 16.667 / 33.333 ms at 60 FPS (one two-refresh interval) | 2 | 1 | 1 |
+| 8.333 / 16.667 ms at 120 FPS (one two-refresh interval) | 1 | 1 | 1 |
+
+The included **synthetic** 18-frame example averages 46.1 effective FPS.
+At 60 FPS it has 10 strictly over, 2 near and 8 clearly over, with histogram
+counts 8, 8, 1 and 1. It's not a measurement of your device. Traces from
+coarser clocks or other sampling schemes have different uncertainty; no
+duration-only test proves what the display actually presented.
 
 ## What was measured
 
-In the [Chromium receipt](../benchmarks/web-ui-buffers/verification.json),
-changing the target on 32,768 readings took **0.086 ms** per warm event in
-Cicada and **0.094 ms** in the [matched typed-array JS controller](../benchmarks/web-ui-buffers/reference.mjs).
-This is a small difference (Cicada lower in 16/20 paired batches), not a
-claim about whole-site or all-JS speed. The JS version uses the same
-indexed loop and integer bucket comparisons. Event dispatch, numeric
-processing and DOM text writes to attached hidden panels are included;
-file parsing, initial compilation, layout and paint are **not**.
+In the [headless Chromium receipt](../benchmarks/web-ui-buffers/verification.json),
+32,768 durations (225,687 bytes) went from an in-memory File change
+event to the first verified DOM result in **2.3 ms median**, 12 measured
+loads after three warmups. This includes File.arrayBuffer(), destroying
+the old controller, mounting a fresh Wasm instance, copies, parsing,
+analysis and writing results. It excludes the OS picker, actual storage
+I/O, first module compilation, layout and paint; there is no matched JS
+file-load benchmark.
 
-The Wasm module is 3,378 bytes, and the complete offline page is 33,481
-bytes. Cicada controller source is **809 o200k tokens** versus **592** for
-JS (801 versus 591 with cl100k). JS gets a shorter parser using built-in
-text decoding, regular expressions and string operations. The benchmark
-doesn't show a token win for Cicada on this text-heavy program. Counts
-include comments and formatting; shared host adapters and markup are
-excluded on both sides. These are not model billing numbers.
+After loading, switching the target on 32,768 frames took **0.142 ms** per
+warm input event in Cicada and **0.177 ms** in the [matched typed-array JS
+controller](../benchmarks/web-ui-buffers/reference.mjs), Cicada lower in
+14 of 20 paired batches. Both compute the same values and update attached
+hidden panels. These are small desktop timing samples, not whole-page
+latency, physical phone performance or a universal speed comparison.
 
-Six new [Node/Wasm tests](../tests/test_wasm_ui_buffers.py) compare source,
-unoptimized and packed modules to JS on valid and invalid traces, including
-the frame-count limit. They check contracts and alias rejection before any
-handler store, slot copying/type/lifetime, reentrant event suppression,
-failure cleanup and the original bill splitter's binary identity. The
-[browser verifier](../benchmarks/web-ui-buffers/verify-browser.cjs) opens
-real files in Chromium, compares deadline boundaries and seven targets at
-32,768 frames, rejects oversized files without replacing the previous trace,
-and checks invalid/recovery, keyboard/touch and no external requests.
-It covers offline and HTTP pages at desktop and mobile viewport sizes,
-not physical Android/iOS hardware, Safari or Firefox.
+| Counted source | o200k_base | cl100k_base |
+|---|---:|---:|
+| Current Cicada controller, including its two import lines | 524 | 523 |
+| Matched JS controller with parser, same outputs | 646 | 645 |
+| Cicada app-specific project manifest (in addition to controller) | 92 | 92 |
+| Shared text package source (not per app) | 1,114 | 1,113 |
+| Shared UI declaration source (not per app) | 339 | 339 |
+| Machine-generated lock (not handwritten) | 385 | 386 |
+
+This controller uses **122 fewer o200k tokens** than JS (18.9%); counting
+its application-specific manifest as well gives 616 versus 646. The old
+hand-parsed controller took 809 tokens versus its then-equivalent
+592-token JS version; neither reported the new uncertainty counts. Token
+counts are whole source files including whitespace and comments, excluding
+the shared DOM adapter, markup, runtime and build tools on both sides.
+Shared sources and review of a new dependency have real cost; this is
+not a model-billing, first-attempt correctness or whole-project win.
+The compiled module increased from 3,378 to **4,193 bytes**, and the offline
+page from 33,481 to **35,126 bytes**. The independent
+[outline reader](web-text.md) is 359 o200k tokens of application source.
+
+The [UI+buffer regressions](../tests/test_wasm_ui_buffers.py) include
+packed and unoptimized comparisons and cover contracts, alias rejection,
+slot lifetimes, recovery and the original bill splitter's binary identity.
+[Text regressions](../tests/test_web_text.py) add real UTF-8, fixed
+point, native O0/O3, wasm, lock and capacity checks. The [browser verifier](../benchmarks/web-ui-buffers/verify-browser.cjs) opens valid/invalid local
+files, tests the frame limit and deadline fixtures, seven targets,
+recovery, keyboard/touch and no unexpected network requests. Desktop and
+390 px touch layouts passed in Chromium, offline and over HTTP. Physical
+Android/iOS, Safari and Firefox were not tested.
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_wasm_ui*.py'
-# Playwright + Chromium + tiktoken for the timing/real-browser verifier:
+python3 -m unittest discover -s tests -p 'test_web_text.py'
+# Playwright + Chromium + tiktoken for the browser verifier:
 CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-ui-buffers/verify-browser.cjs
 ```

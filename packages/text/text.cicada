@@ -1,0 +1,74 @@
+:names
+# Text v0.1: offsets and ends are byte indexes in a checked borrowed I.
+@1:afterBom(a:I)i{
+ ?l(a)>=3&&a[0]==239&&a[1]==187&&a[2]==191:^3;^0;
+}
+@2:lineEnd(a:I,lo,hi)i{
+ ?lo<0||hi<lo||hi>l(a):^-1;
+ ~lo<hi{c:=a[lo];?c==10||c==13:^lo;?c<0||c>255:^-1;lo+=1;}^hi;
+}
+@3:nextLine(a:I,pos,hi)i{
+ ?pos<0||hi<pos||hi>l(a):^-1;
+ ?pos==hi:^hi;c:=a[pos];?c!=10&&c!=13:^-1;
+ pos+=1;?c==13&&pos<hi&&a[pos]==10:pos+=1;^pos;
+}
+# Strict UTF-8: no overlong forms, surrogate scalar values or values > U+10FFFF.
+@4:scalar(a:I,pos,hi)i{
+ ?pos<0||pos>=hi||hi>l(a):^-1;c:=a[pos];
+ ?c>=0&&c<128:^c;?c<194||c>244:^-1;
+ n:=2;v:=c-192;low:=128;
+ ?c>=240{n=4;v=c-240;low=65536;}:?c>=224{n=3;v=c-224;low=2048;}
+ ?hi-pos<n:^-1;
+ for j in 1,n{b:=a[pos+j];?b<128||b>191:^-1;v=v*64+b-128;}
+ ?v<low||v>1114111||(v>=55296&&v<=57343):^-1;^v;
+}
+@5:scalars(a:I,lo,hi)i{
+ ?lo<0||hi<lo||hi>l(a):^-1;count:=0;
+ ~lo<hi{v:=scalar(a,lo,hi);?v<0:^-1;
+  step:=1;?v>=65536:step=4;:?v>=2048:step=3;:?v>=128:step=2;
+  lo+=step;count+=1;
+ }^count;
+}
+# Internal sentinel -3 distinguishes blank fields from broken ones.
+@9:field(a:I,lo,hi,places)i{
+ ~lo<hi&&(a[lo]==9||a[lo]==32){lo+=1;}
+ ~hi>lo&&(a[hi-1]==9||a[hi-1]==32){hi-=1;}
+ ?lo==hi:^-3;v:=0;point:=F;frac:=0;
+ for j in lo,hi{c:=a[j];
+  ?c==46{
+   ?point||j==lo||j+1==hi:^-1;point=T;
+  }:{
+   ?c<48||c>57:^-1;digit:=c-48;
+   ?v>922337203685477580||(v==922337203685477580&&digit>7):^-1;
+   v=v*10+digit;?point{frac+=1;?frac>places:^-1;}
+  }
+ }
+ for j in places-frac{?v>922337203685477580:^-1;v=v*10;}
+ ^v;
+}
+@6:fixed(a:I,lo,hi,places)i{
+ ?lo<0||hi<lo||hi>l(a)||places<0||places>18:^-1;
+ v:=field(a,lo,hi,places);?v<0:^-1;^v;
+}
+# Return record count, -1 for grammar/range/configuration, -2 for capacity.
+@7:fixedLines(a:I,out:I,places,min,max,limit)i{
+ ?places<0||places>18||min<0||max<min||limit<0:^-1;
+ lo:=afterBom(a);n:=l(a);count:=0;
+ ~lo<n{
+  hi:=lineEnd(a,lo,n);?hi<0:^-1;
+  v:=field(a,lo,hi,places);
+  ?v!=-3{
+   ?v<min||v>max:^-1;?count>=limit||count>=l(out):^-2;
+   out[count]=v;count+=1;
+  }
+  lo=nextLine(a,hi,n);
+ }^count;
+}
+# Copy one byte span without allocating. Empty ranges are valid. The output
+# is unchanged on a bad span/non-byte (-1) or insufficient destination (-2).
+@8:copy(a:I,lo,hi,out:I,at)i{
+ ?lo<0||hi<lo||hi>l(a)||at<0||at>l(out):^-1;
+ n:=hi-lo;?n>l(out)-at:^-2;
+ for k in n{b:=a[lo+k];?b<0||b>255:^-1;}
+ for k in n{out[at+k]=a[lo+k];}^n;
+}
