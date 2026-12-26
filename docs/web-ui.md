@@ -263,3 +263,5 @@ CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-ui/verify-browser.cjs
 ```
 
 See the [browser and tokenizer receipt](../benchmarks/web-ui/verification.json).
+
+For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).

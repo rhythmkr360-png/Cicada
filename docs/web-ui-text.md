@@ -197,3 +197,5 @@ python3 -m unittest discover -s tests -p 'test_wasm_ui_text.py'
 # Browser verifier requires Playwright, Chromium and tiktoken:
 CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-outline/verify-browser.cjs
 ```
+
+For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).

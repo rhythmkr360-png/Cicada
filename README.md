@@ -119,6 +119,12 @@ quote prefixes locally while you type, including multilingual text.
 [Build and use text bindings](docs/web-ui-text.md); legacy Wasm binaries
 and UI signatures are unchanged.
 
+[Reading Queue](examples/web-reading-queue/standalone.html) shows the next
+step: Cicada filters, pins and removes real HTML rows by stable ID. The
+[optional keyed-list binding](docs/web-ui-lists.md) preserves keyboard
+focus when a row moves. No framework, server or network is needed for the
+downloaded demo.
+
 ## Native 3D graphics
 
 The [3D graphics foundation](docs/graphics-scene.md) combines reusable

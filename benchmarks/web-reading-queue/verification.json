@@ -1,0 +1,211 @@
+{
+  "browser": "156.0.8078.159",
+  "checks": [
+    {
+      "mode": "offline",
+      "viewport": "1120x820",
+      "unicodeSearch": true,
+      "literalMarkup": true,
+      "keyIdentity": true,
+      "keyboardFocus": true,
+      "oversizeRecovery": true,
+      "imeEventSequence": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "offline",
+      "viewport": "390x844 touch",
+      "unicodeSearch": true,
+      "literalMarkup": true,
+      "keyIdentity": true,
+      "keyboardFocus": true,
+      "oversizeRecovery": true,
+      "imeEventSequence": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "http",
+      "viewport": "1120x820",
+      "unicodeSearch": true,
+      "literalMarkup": true,
+      "keyIdentity": true,
+      "keyboardFocus": true,
+      "oversizeRecovery": true,
+      "imeEventSequence": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "http",
+      "viewport": "390x844 touch",
+      "unicodeSearch": true,
+      "literalMarkup": true,
+      "keyIdentity": true,
+      "keyboardFocus": true,
+      "oversizeRecovery": true,
+      "imeEventSequence": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "js",
+      "viewport": "1120x820",
+      "unicodeSearch": true,
+      "literalMarkup": true,
+      "keyIdentity": true,
+      "keyboardFocus": true,
+      "oversizeRecovery": true,
+      "imeEventSequence": true,
+      "unexpectedRequests": 0
+    },
+    {
+      "mode": "js",
+      "viewport": "390x844 touch",
+      "unicodeSearch": true,
+      "literalMarkup": true,
+      "keyIdentity": true,
+      "keyboardFocus": true,
+      "oversizeRecovery": true,
+      "imeEventSequence": true,
+      "unexpectedRequests": 0
+    }
+  ],
+  "performance": {
+    "rows": 64,
+    "matchedActions": 160,
+    "pairedRounds": 20,
+    "eventsPerBatch": 12,
+    "cicadaMedianMs": 0.15417,
+    "jsMedianMs": 0.1,
+    "cicadaPairedWins": 6,
+    "cicadaSamplesMs": [
+      0.15833,
+      0.21667,
+      0.13333,
+      0.18333,
+      0.21667,
+      0.14167,
+      0.15,
+      0.15,
+      0.125,
+      0.15833,
+      0.19167,
+      0.225,
+      0.15,
+      0.125,
+      0.21667,
+      0.15,
+      0.125,
+      0.15833,
+      0.15,
+      0.15833
+    ],
+    "jsSamplesMs": [
+      0.125,
+      0.08333,
+      0.1,
+      0.1,
+      0.09167,
+      0.1,
+      0.20833,
+      0.09167,
+      0.1,
+      0.36667,
+      0.13333,
+      0.1,
+      0.15833,
+      0.09167,
+      0.08333,
+      0.09167,
+      0.175,
+      0.08333,
+      0.15833,
+      0.15833
+    ],
+    "scope": "Warm search events including query validation, Cicada encode/copies, filtering, reconciliation and DOM writes into attached hidden lists; ordinary keyed JS reference. Excludes layout, paint, startup, network and human input."
+  },
+  "sourceTokens": [
+    {
+      "source": "examples/web-reading-queue/queue.cicada",
+      "bytes": 1365,
+      "o200k_base": 557,
+      "cl100k_base": 550
+    },
+    {
+      "source": "web-reading-queue.nproj",
+      "bytes": 185,
+      "o200k_base": 67,
+      "cl100k_base": 67
+    },
+    {
+      "source": "web-reading-queue.nlock",
+      "bytes": 485,
+      "o200k_base": 200,
+      "cl100k_base": 200
+    },
+    {
+      "source": "benchmarks/web-reading-queue/reference.mjs",
+      "bytes": 3145,
+      "o200k_base": 815,
+      "cl100k_base": 791
+    },
+    {
+      "source": "benchmarks/web-reading-queue/reference-bootstrap.mjs",
+      "bytes": 480,
+      "o200k_base": 119,
+      "cl100k_base": 111
+    },
+    {
+      "source": "web/cicada-ui-lists.mjs",
+      "bytes": 6062,
+      "o200k_base": 1649,
+      "cl100k_base": 1600
+    },
+    {
+      "source": "web/cicada-ui.mjs",
+      "bytes": 18610,
+      "o200k_base": 4787,
+      "cl100k_base": 4683
+    },
+    {
+      "source": "web/cicada-ui-buffers.mjs",
+      "bytes": 3687,
+      "o200k_base": 950,
+      "cl100k_base": 939
+    },
+    {
+      "source": "web/cicada-compact.mjs",
+      "bytes": 6627,
+      "o200k_base": 1746,
+      "cl100k_base": 1728
+    },
+    {
+      "source": "packages/web-ui/ui.cicada",
+      "bytes": 881,
+      "o200k_base": 339,
+      "cl100k_base": 339
+    },
+    {
+      "source": "examples/web-reading-queue/index.html (module script)",
+      "bytes": 1414,
+      "o200k_base": 396,
+      "cl100k_base": 378
+    }
+  ],
+  "files": {
+    "queue.cicada": {
+      "bytes": 1365,
+      "sha256": "00d4bc2506cc8ac071f31e071f21cf517c45fc2af17654ca5a3f1ca3957da4e5"
+    },
+    "queue.wasm": {
+      "bytes": 3133,
+      "sha256": "6dd232c05778865689cd58ec9dc187009fcd9d18a78a3a836e7f20b5261933c6"
+    },
+    "index.html": {
+      "bytes": 3593,
+      "sha256": "8cecaaf0fdb14796f482499410b50f35460b316ac400ec432b9f3861da7b9e6c"
+    },
+    "standalone.html": {
+      "bytes": 42734,
+      "sha256": "3016c64b28aa53c265ebbce88d5c8f38821da124358f19f2c3113a8aa3e3e473"
+    }
+  }
+}

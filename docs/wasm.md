@@ -232,3 +232,5 @@ benchmarks.
 
 Primary platform references: [WebAssembly Core Specification](https://webassembly.github.io/spec/core/)
 and [WebAssembly JavaScript API](https://webassembly.org/getting-started/js-api/).
+
+For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).

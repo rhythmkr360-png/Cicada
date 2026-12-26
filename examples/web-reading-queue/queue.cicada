@@ -1,0 +1,43 @@
+:names
+:use ui;
+@1:fold(c)i{?c>=65&&c<=90:^c+32;^c;}
+# ASCII letters ignore case. All other UTF-8 bytes must match exactly.
+@2:matches(pool:I,start,end,query:I,n)i{
+ ?n==0:^1;
+ j:=start;~j+n<=end{
+  k:=0;~k<n&&fold(pool[j+k])==fold(query[k]){k+=1;}
+  ?k==n:^1;j+=1;
+ }^0;
+}
+@3:refresh(src:I,query:I,flags:I,rows:I,pool:I)i{
+ q:=ui.memory(0);out:=0;size:=l(src);
+ for pass in 2{
+  pos:=0;index:=0;
+  ~pos<size{
+   end:=pos;~end<size&&src[end]!=10{end+=1;}
+   ?index>=l(flags):^1;
+   flag:=flags[index];
+   ?flag==1-pass&&matches(src,pos,end,query,q)==1{
+    at:=out*5;rows[at]=index+1;rows[at+1]=pos;rows[at+2]=end-pos;
+    rows[at+3]=size;rows[at+4]=flag*6;out+=1;
+   }
+   pos=end+1;index+=1;
+  }
+ }
+ ui.remember(1,out);ui.remember(2,size+6);^ui.display(4,d(out),0);
+}
+@4:init(src:I,query:I,flags:I,rows:I,pool:I)i{
+ size:=l(src);?l(pool)<size+6||l(rows)<5*l(flags):^1;
+ for i in size{pool[i]=src[i];}
+ pool[size]=80;pool[size+1]=105;pool[size+2]=110;pool[size+3]=110;pool[size+4]=101;pool[size+5]=100;
+ ^refresh(src,query,flags,rows,pool);
+}
+@5:event(id,kind,src:I,query:I,flags:I,rows:I,pool:I)i{
+ ?id==3&&kind==4{
+  index:=ui.memory(3)-1;op:=ui.memory(4);
+  ?index<0||index>=l(flags)||flags[index]==2:^1;
+  ?op==1:flags[index]=1-flags[index];:?op==2:flags[index]=2;:^1;
+ }
+ ?id==2&&kind==3{for k in l(flags){flags[k]=0;}}
+ ^refresh(src,query,flags,rows,pool);
+}

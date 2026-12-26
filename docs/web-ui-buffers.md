@@ -221,3 +221,5 @@ python3 -m unittest discover -s tests -p 'test_web_text.py'
 # Playwright + Chromium + tiktoken for the browser verifier:
 CICADA_CHROMIUM=/path/to/chromium node benchmarks/web-ui-buffers/verify-browser.cjs
 ```
+
+For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).

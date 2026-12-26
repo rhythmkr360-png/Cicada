@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "packages": {
+    "web-ui": {
+      "files": {
+        "packages/web-ui/ui.cicada": "98d6b47bb195c0776c1f7631c2ff196b692207ceb3e442109750cfa770831e26",
+        "packages/web-ui/ui.nmod": "342c3e7018009c287beb36889fa00f0a165279822abd7cec9c179b02c1a92b82",
+        "packages/web-ui/ui.npkg": "8168e1c228275e89f20fe88e1963cf80079c2e1a7aedd9d2d66894c49fb5cf75"
+      },
+      "path": "packages/web-ui/ui.npkg",
+      "requires": {},
+      "version": "0.1.0"
+    }
+  }
+}

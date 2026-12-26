@@ -51,7 +51,7 @@ const textTags = new Set(['span','p','output','strong','small','div','dd','dt','
 const hiddenTags = new Set([...textTags,'section','fieldset','label','input','button']);
 const utf8Caps=['utf8-input','utf8-output'];
 const MAX_TEXT_BYTES=1<<20; // per slot; slot and state counts remain bounded.
-const capabilities = new Set(['number','write-number','checked','write-checked','text','hidden','enabled','invalid',...utf8Caps,...events.keys()]);
+const capabilities = new Set(['list','number','write-number','checked','write-checked','text','hidden','enabled','invalid',...utf8Caps,...events.keys()]);
 
 const numeric = el => el.localName==='input' && (el.type==='number'||el.type==='range');
 const checkbox = el => el.localName==='input' && el.type==='checkbox';
@@ -61,9 +61,10 @@ const button = el => el.localName==='button' && el.type==='button';
 const plain = el => (el.localName==='textarea'||(el.localName==='input'&&el.type==='text'))&&
   !el.form&&!el.hasAttribute('name')&&!el.hasAttribute('form')&&!el.hasAttribute('contenteditable')&&
   (!el.hasAttribute('autocomplete')||el.getAttribute('autocomplete')==='off');
-function allowed(el,cap,textMode=false) {
+function allowed(el,cap,textMode=false,listMode=false) {
   if(el.namespaceURI!==HTML||el.hasAttribute('is'))return false;
   switch(cap){
+    case 'list':return listMode&&(el.localName==='ul'||el.localName==='ol');
     case 'utf8-input':return textMode&&plain(el);
     case 'utf8-output':return textMode&&(textTags.has(el.localName)||el.localName==='pre')&&el.childElementCount===0;
     case 'number':case 'write-number':return numeric(el);
@@ -99,16 +100,17 @@ function scalarType(value) {
   if(typeof value==='boolean')return 'b';
   throw new TypeError('Cicada UI state slots must be BigInt, Number or boolean');
 }
-function bind(root,textMode) {
+function bind(root,textMode,listMode) {
   if(!root||root.nodeType!==1||root.namespaceURI!==HTML||!root.isConnected||root.hasAttribute('data-ci'))
     throw new TypeError('Cicada UI root must be a connected, unbound HTML element');
   const result=new Map();
   for(const el of root.querySelectorAll('[data-ci]')){
     const [key,...caps]=el.getAttribute('data-ci').trim().split(/\s+/);
     if(!/^[1-9][0-9]{0,9}$/.test(key)||BigInt(key)>MAX_ID||result.has(BigInt(key))||
-        !caps.length||new Set(caps).size!==caps.length||caps.some(c=>!capabilities.has(c)||!allowed(el,c,textMode)))
+        !caps.length||new Set(caps).size!==caps.length||caps.some(c=>!capabilities.has(c)||!allowed(el,c,textMode,listMode)))
       throw new TypeError('Invalid or duplicate Cicada UI binding: '+key);
-    if((caps.includes('utf8-input')&&(!caps.includes('input')||caps.includes('utf8-output')) )||
+    if((caps.includes('list')&&caps.length!==1)||
+       (caps.includes('utf8-input')&&(!caps.includes('input')||caps.includes('utf8-output')) )||
        (caps.includes('utf8-output')&&(caps.includes('text')||caps.some(c=>events.has(c))) )||
        (plain(el)&&caps.some(c=>events.has(c))&&!caps.includes('utf8-input')))
       throw new TypeError('Invalid Cicada UTF-8 binding capabilities');
@@ -174,25 +176,31 @@ async function prepareUIModule(source) {
  * state. Bindings are snapshotted at mount and cannot be enlarged by Wasm.
  * No state, listeners or node references are shared between mounts.
  */
-async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,onTextError=()=>{},onError=error=>console.error(error)}={}) {
+async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,onTextError=()=>{},onError=error=>console.error(error)}={}) {
   if(!Array.isArray(texts)||texts.length>LIMIT||!Array.isArray(state)||state.length>LIMIT||typeof onError!=='function'||typeof onTextError!=='function')
     throw new TypeError('Invalid Cicada UI options');
   const literals=Array.from(texts),slots=Array.from(state),types=slots.map(scalarType);
   if(literals.some(v=>typeof v!=='string'||v.length>4096))throw new TypeError('Invalid Cicada UI literal table');
-  const textMode=textBuffers!==undefined;
-  if(textMode&&Array.isArray(buffers))buffers=Array.from(buffers,b=>b&&{...b});
-  const bindings=bind(root,textMode),plan=textPlan(bindings,textBuffers,types,buffers);
+  const textMode=textBuffers!==undefined,listMode=lists!==undefined;
+  if(listMode){
+    if(!Array.isArray(lists)||!lists.length||lists.length>8||lists.some(s=>!Array.isArray(s?.actions)||s.actions.length>4))
+      throw new TypeError('Invalid Cicada list plan');
+    lists=Array.from(lists,s=>({...s,actions:Array.from(s.actions)}));
+  }
+  if((textMode||listMode)&&Array.isArray(buffers))buffers=Array.from(buffers,b=>b&&{...b});
+  const bindings=bind(root,textMode,listMode),plan=textPlan(bindings,textBuffers,types,buffers);
   const inputText=plan.filter(p=>p.direction==='input'),outputText=plan.filter(p=>p.direction==='output');
   const managed=new Set(plan.map(p=>p.slot)),composing=new Set(),committed=new Map();
   const owned=[root,...Array.from(bindings.values(),b=>b.el)];
   if(owned.some(el=>claims.has(el)))throw new Error('Cicada UI binding is already mounted');
   for(const el of owned)claims.add(el);
-  let alive=false,busy=false,cleaned=false,event,loans;
+  let alive=false,busy=false,cleaned=false,event,loans,listHost;
   const listeners=[];
   function destroy(){
     if(cleaned)return;
     if(busy&&loans)throw new Error('Cicada UI buffers are borrowed during a handler');
     cleaned=true;alive=false;event=null;composing.clear();committed.clear();
+    if(listHost){listHost.destroy();listHost=null;}
     if(loans){loans.close();loans=null;}
     for(const [el,kind,fn] of listeners)el.removeEventListener(kind,fn);
     for(const el of owned)claims.delete(el);
@@ -239,11 +247,11 @@ async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,onText
     put_d(id,v){const i=stateAt(id,'d');if(typeof v!=='number')throw new TypeError('Expected f64 state');slots[i]=v;return 0n;},
     put_b(id,v){slots[stateAt(id,'b')]=bool(v);return 0n;},
   };
-  function invoke(fn,args,initial=false){
+  function invoke(fn,args,initial=false,hit=null){
     if(!alive||busy)throw new Error('Cicada UI handler is unavailable or already running');
     busy=true;
     try{
-      if(!textMode){
+      if(!textMode&&!listMode){
         const result=fn(...args);
         if(result!==0n)throw new Error('Cicada UI handler failed with status '+String(result));
         return true;
@@ -257,6 +265,7 @@ async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,onText
         const p=inputText[i],value=incoming[i];loans.slot(p.slot).write(value.bytes);slots[p.lengthState]=value.length;
       }
       for(const p of outputText)slots[p.lengthState]=-1n;
+      listHost?.start(slots,hit);
       const result=fn(...args);
       if(result!==0n)throw new Error('Cicada UI handler failed with status '+String(result));
       // The compact invocation has returned. Validate/decode the complete
@@ -266,7 +275,9 @@ async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,onText
         if(typeof n!=='bigint'||n<0n||n>BigInt(p.capacity))throw new RangeError('Invalid Cicada UTF-8 output length');
         return [el,new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(loans.slot(p.slot).read().subarray(0,Number(n)))];
       });
+      const updates=listHost?.staged(slots,loans);
       for(const [el,value] of outgoing)el.textContent=value;
+      listHost?.publish(updates);
       return true;
     }finally{busy=false;}
   }
@@ -276,6 +287,11 @@ async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,onText
     const compact=WebAssembly.Module.customSections(module,'cicada.ui-buffers.v1');
     if(classic.length+compact.length!==1)throw new TypeError('Missing or ambiguous Cicada UI ABI');
     const sections=compact.length?compact:classic;
+    if(listMode&&!compact.length)throw new TypeError('Cicada lists require compact UI');
+    if(listMode){
+      const {openUILists}=await import('./cicada-ui-lists.mjs');
+      listHost=openUILists(root,bindings,lists,types,buffers,plan,managed);
+    }
     if(textMode&&!compact.length)throw new TypeError('Cicada UTF-8 requires compact UI');
     if(classic.length&&buffers!==undefined)throw new TypeError('Scalar Cicada UI does not accept buffers');
     const meta=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(sections[0]));
@@ -513,6 +529,11 @@ return openUIBuffers;
            (editable&&!allowed(el,'utf8-input',textMode)))throw new Error('Cicada UI event binding no longer valid');
       };
       const failEvent=error=>{destroy();onError(error);};
+      if(caps.has('list'))attach('click',e=>{
+        if(!alive||busy||composing.size)return;
+        try{const hit=listHost.action(id,e.target);if(hit)invoke(event,[id,4n],false,hit);}
+        catch(error){failEvent(error);}
+      });
       const dispatch=(kind,code)=>{
         if(!alive||busy||composing.size)return;
         try{ensureBinding(kind);invoke(event,[id,code]);}
@@ -552,7 +573,7 @@ return openUIBuffers;
         return loans.slot(i);
       }
       controller.readBuffer=i=>slot(i).read();
-      controller.writeBuffer=(i,input)=>{const dest=slot(i);if(managed.has(i))throw new Error('Cicada UTF-8 slot is managed by its binding');dest.write(input);};
+      controller.writeBuffer=(i,input)=>{const dest=slot(i);if(managed.has(i))throw new Error('Cicada UI slot is managed by its binding');dest.write(input);};
     }
     return Object.freeze(controller);
   }catch(error){destroy();throw error;}
