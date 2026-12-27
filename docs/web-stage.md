@@ -51,6 +51,8 @@ from separate Cicada modules; only the root's requested exports are exposed.
 Source prelude aliases are optional. No signatures or bytes change in previous
 Wasm targets. `--browser --web-ui` by itself still does **not** mix them.
 Stage v1 intentionally excludes compact/legacy arrays, text buffers and lists.
+An optional [exact math cache](web-stage-math.md) recognizes repeated trig
+arguments in bounded counted loops and leaves changing arguments alone.
 
 ## What each part owns
 

@@ -1,0 +1,277 @@
+{
+  "chromium": "156.0.8078.159",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "wasmSha256": "1787b0fed4f73007c82af653ec03e5d9e7f56ed2eb2319f501ba9da585f0185b",
+  "wasmBytes": 1777,
+  "standaloneBytes": 42476,
+  "cases": [
+    {
+      "where": "served",
+      "mobile": false,
+      "states": [
+        [
+          948,
+          355,
+          "12",
+          "1.0",
+          "408160207342187d6dd572ee7c8609b1fd43c59122eaa385e81e7a93051eee8b"
+        ],
+        [
+          948,
+          355,
+          "12",
+          "1.0",
+          "1bbd26d2d39124fb67ba1e4ecba39540cf3a51f65587d3246f4f085f015c5e7d"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "1a701270c3814a27fc77df51c186c7ba8c2765a65bec3f321c37a8f835d51a23"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "1a701270c3814a27fc77df51c186c7ba8c2765a65bec3f321c37a8f835d51a23"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "56bc8df11c197594910527fdf328526bdca1d97e6647424f19ee4edcb84e6d25"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "e563bed5c5269936825fa1feb049112042402c399da19bbf7045ade859fd69df"
+        ],
+        [
+          948,
+          355,
+          "6",
+          "1.7",
+          "7032f85024fc5f22e6c7f52b278625ddab098eef6b15ed7ed804b4c6dc33423f"
+        ],
+        [
+          828,
+          355,
+          "6",
+          "1.7",
+          "23975dffb64321ecbc09fd1f27e4cc52b081f9880d21fe0de28fe65cb802132b"
+        ]
+      ],
+      "unexpectedRequests": 0
+    },
+    {
+      "where": "offline",
+      "mobile": false,
+      "states": [
+        [
+          948,
+          355,
+          "12",
+          "1.0",
+          "408160207342187d6dd572ee7c8609b1fd43c59122eaa385e81e7a93051eee8b"
+        ],
+        [
+          948,
+          355,
+          "12",
+          "1.0",
+          "1bbd26d2d39124fb67ba1e4ecba39540cf3a51f65587d3246f4f085f015c5e7d"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "1a701270c3814a27fc77df51c186c7ba8c2765a65bec3f321c37a8f835d51a23"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "1a701270c3814a27fc77df51c186c7ba8c2765a65bec3f321c37a8f835d51a23"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "56bc8df11c197594910527fdf328526bdca1d97e6647424f19ee4edcb84e6d25"
+        ],
+        [
+          948,
+          355,
+          "17",
+          "1.7",
+          "e563bed5c5269936825fa1feb049112042402c399da19bbf7045ade859fd69df"
+        ],
+        [
+          948,
+          355,
+          "6",
+          "1.7",
+          "7032f85024fc5f22e6c7f52b278625ddab098eef6b15ed7ed804b4c6dc33423f"
+        ],
+        [
+          828,
+          355,
+          "6",
+          "1.7",
+          "23975dffb64321ecbc09fd1f27e4cc52b081f9880d21fe0de28fe65cb802132b"
+        ]
+      ],
+      "unexpectedRequests": 0
+    },
+    {
+      "where": "served",
+      "mobile": true,
+      "states": [
+        [
+          696,
+          490,
+          "12",
+          "1.0",
+          "6a78f95abd2bde68262359482d36ad705f7b18df51d986080bcc622694263dac"
+        ],
+        [
+          696,
+          490,
+          "12",
+          "1.0",
+          "3615a0822d0e60dab6e1486db1a063c9f0d6084d33a4e3a53a56fcb00d86f89d"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "a54db27480d5f217ee3d99e35ee299e85b46c56c9738fc500f20d987172b1c5b"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "a54db27480d5f217ee3d99e35ee299e85b46c56c9738fc500f20d987172b1c5b"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "4920fec10a3a5c03c1148c46944773987af89ef700f0ee4bb8ead09264375f69"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "77f732eabfa959f81a1370b76fb8fd679b92c1682e0b3b08630551bec4531f1a"
+        ],
+        [
+          696,
+          490,
+          "6",
+          "1.7",
+          "e7b06b6e18d611230e8f2c66a5237a6d0eee626487f55a6ffc00b39c593fca87"
+        ],
+        [
+          776,
+          490,
+          "6",
+          "1.7",
+          "192f973acb960a178b8448cd58d9c18c31647e612aa88a2946c136efd196e524"
+        ]
+      ],
+      "unexpectedRequests": 0
+    },
+    {
+      "where": "offline",
+      "mobile": true,
+      "states": [
+        [
+          696,
+          490,
+          "12",
+          "1.0",
+          "6a78f95abd2bde68262359482d36ad705f7b18df51d986080bcc622694263dac"
+        ],
+        [
+          696,
+          490,
+          "12",
+          "1.0",
+          "3615a0822d0e60dab6e1486db1a063c9f0d6084d33a4e3a53a56fcb00d86f89d"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "a54db27480d5f217ee3d99e35ee299e85b46c56c9738fc500f20d987172b1c5b"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "a54db27480d5f217ee3d99e35ee299e85b46c56c9738fc500f20d987172b1c5b"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "4920fec10a3a5c03c1148c46944773987af89ef700f0ee4bb8ead09264375f69"
+        ],
+        [
+          696,
+          490,
+          "17",
+          "1.7",
+          "77f732eabfa959f81a1370b76fb8fd679b92c1682e0b3b08630551bec4531f1a"
+        ],
+        [
+          696,
+          490,
+          "6",
+          "1.7",
+          "e7b06b6e18d611230e8f2c66a5237a6d0eee626487f55a6ffc00b39c593fca87"
+        ],
+        [
+          776,
+          490,
+          "6",
+          "1.7",
+          "192f973acb960a178b8448cd58d9c18c31647e612aa88a2946c136efd196e524"
+        ]
+      ],
+      "unexpectedRequests": 0
+    }
+  ],
+  "nativeScheduler": [
+    {
+      "mobile": false,
+      "observedChangingPictures": true,
+      "noFramesDuringPause": true,
+      "resumed": true
+    },
+    {
+      "mobile": true,
+      "observedChangingPictures": true,
+      "noFramesDuringPause": true,
+      "resumed": true
+    }
+  ],
+  "target": "--web-stage-batch --web-cache-math",
+  "timingReceipt": "benchmarks/web-stage-math/primary.json"
+}

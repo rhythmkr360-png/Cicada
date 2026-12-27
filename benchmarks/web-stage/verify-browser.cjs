@@ -5,7 +5,8 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..'),dir='/examples/web-light-loom/',read=f=>fs.readFileSync(path.join(root,f)),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 // --batch selects the exact generated bundle and its served Wasm, without
 // modifying the normal fixture or comparing a hand-recreated scene.
-const batchTarget=process.argv.includes('--batch'),wasmFile=batchTarget?'loom-batch.wasm':'loom.wasm',offlineFile=batchTarget?'batch.html':'standalone.html';
+const cached=process.argv.includes('--cache-math'),batchTarget=cached||process.argv.includes('--batch'),
+ wasmFile=cached?'loom-math.wasm':batchTarget?'loom-batch.wasm':'loom.wasm',offlineFile=cached?'math.html':batchTarget?'batch.html':'standalone.html';
 const page=read(dir+'index.html').toString().replace('"./loom.wasm"','"./'+wasmFile+'"'),script=/<script type="module">[\s\S]*?<\/script>/;
 const jsPage=page.replace(script,'<script type="module" src="/benchmarks/web-stage/reference-bootstrap.mjs"></script>');
 const served=new Map([[dir,[page,'text/html']],['/reference/',[jsPage,'text/html']],['/empty/',['<!doctype html><html lang="en"><title>check</title>','text/html']]]);
@@ -83,6 +84,6 @@ async function timing(browser){
  try{browser=await chromium.launch({headless:true,executablePath:process.env.CICADA_CHROMIUM||undefined,args:['--no-sandbox']});
  const cases=[];for(const mobile of [false,true]){const reference=await test(browser,'js',mobile);for(const experiment of ['served','offline']){
  const run=await test(browser,experiment,mobile);assert.deepEqual(run.states,reference.states);cases.push(run);}}
- const result={chromium:browser.version(),cpu:os.cpus()[0]?.model,wasmSha256:hash(read(dir+wasmFile)),wasmBytes:read(dir+wasmFile).length,standaloneBytes:read(dir+offlineFile).length,cases,nativeScheduler:[await nativeClock(browser,false),await nativeClock(browser,true)],...(batchTarget?{target:'--web-stage-batch',timingReceipt:'benchmarks/web-stage-batch/primary.json'}:{timing:await timing(browser)})};
+ const result={chromium:browser.version(),cpu:os.cpus()[0]?.model,wasmSha256:hash(read(dir+wasmFile)),wasmBytes:read(dir+wasmFile).length,standaloneBytes:read(dir+offlineFile).length,cases,nativeScheduler:[await nativeClock(browser,false),await nativeClock(browser,true)],...(batchTarget?{target:cached?'--web-stage-batch --web-cache-math':'--web-stage-batch',timingReceipt:cached?'benchmarks/web-stage-math/primary.json':'benchmarks/web-stage-batch/primary.json'}:{timing:await timing(browser)})};
  process.stdout.write(JSON.stringify(result,null,2)+'\n');
  }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

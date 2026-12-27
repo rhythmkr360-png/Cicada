@@ -1,0 +1,530 @@
+{
+  "browser": "156.0.8078.159",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": "7",
+  "scope": "Warm per-frame callback and checked Canvas2D submission including packet replay. Not startup, GPU completion, display, or a physical phone.",
+  "labels": [
+    "packet",
+    "cached-packet",
+    "JavaScript"
+  ],
+  "hashes": {
+    "loom": {
+      "source": "cbc3e6a67e4e893cc167219b76c2019d6ce773e7d7f16667d54266e31e00bbc9",
+      "packet": {
+        "bytes": 1711,
+        "sha256": "74ad1da81b091ffa63ab5f2c849faed0836481a25a0f20e04fb360f64c587026"
+      },
+      "cached": {
+        "bytes": 1777,
+        "sha256": "1787b0fed4f73007c82af653ec03e5d9e7f56ed2eb2319f501ba9da585f0185b"
+      }
+    },
+    "dial": {
+      "source": "f51c71d9f4088d79fe22657eb78aa96007a0d9319e3bc387029dabf316bec4fd",
+      "packet": {
+        "bytes": 922,
+        "sha256": "bd80350c3d0d69448d31d7be0dc586e27f0a074056a9312d2bc8fb4422164f32"
+      },
+      "cached": {
+        "bytes": 1054,
+        "sha256": "111f22e0f19f844833d23b5334d515e38c57287b4e0b10e592fce920355b7c1c"
+      }
+    },
+    "sweep": {
+      "source": "d9d21be1c6407667b4a4ada8c725e433699e19208a05a3d68891819edd1e6fed",
+      "packet": {
+        "bytes": 949,
+        "sha256": "2d7359c04c2f8ed289785a6ce9f16aa1ad700330e6701833ab14b4e070809186"
+      },
+      "cached": {
+        "bytes": 949,
+        "sha256": "2d7359c04c2f8ed289785a6ce9f16aa1ad700330e6701833ab14b4e070809186"
+      }
+    }
+  },
+  "data": [
+    {
+      "mobileLayout": false,
+      "dpr": 1,
+      "rounds": 30,
+      "batch": 18,
+      "warm": 12,
+      "results": [
+        {
+          "scene": "loom",
+          "threads": 3,
+          "initial": "94c2c6d3668d13ee989780784f4a31cb6188af4a1f639f4b25e38a3d43b6651f",
+          "samples": [
+            [0.09639,0.095,0.10639,0.08972,0.11611,0.12333,0.0925,0.09306,0.10361,0.10167,0.09917,0.08806,0.08722,0.10083,0.08917,0.12139,0.08028,0.09,0.10389,0.08028,0.09972,0.08111,0.09111,0.11389,0.09639,0.09667,0.10139,0.11778,0.11917,0.07944],
+            [0.20528,0.09722,0.14722,0.08944,0.11972,0.08556,0.08222,0.08667,0.09972,0.1,0.08278,0.085,0.10556,0.09194,0.08556,0.14833,0.09472,0.08333,0.09194,0.08722,0.08778,0.08833,0.09806,0.08722,0.09333,0.1075,0.09806,0.09611,0.10111,0.32444],
+            [0.10194,0.09806,0.08333,0.08083,0.10389,0.11306,0.09028,0.08667,0.10222,0.09472,0.0825,0.09,0.11556,0.10806,0.09417,0.11028,0.09222,0.11306,0.10139,0.08056,0.07833,0.09306,0.09139,0.09389,0.09861,0.09389,0.095,0.08667,0.08667,0.07889]
+          ],
+          "medians": [0.09653,0.09403,0.09389],
+          "pairedDeltaMs": 0.00306,
+          "cacheWins": 18,
+          "final": "72e22213134b77be787bde15342285a8fab33ab97b9e38d60d7eac6252f2a0e0",
+          "dragged": "13df10c30e8298651879a3b5320578b4f070d780d787a91ff036407f65ec73c7",
+          "imports": [
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 294,
+                "cicada.browser.cos": 147
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 294,
+                "cicada.browser.cos": 147
+              }
+            },
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 196,
+                "cicada.browser.cos": 147
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 147,
+                "cicada.browser.cos": 147
+              }
+            }
+          ]
+        },
+        {
+          "scene": "loom",
+          "threads": 12,
+          "initial": "8995e246858612da99adad1ad45211c913c187c497d6aa08a518d3b045d116b7",
+          "samples": [
+            [0.36194,0.385,0.41722,0.38583,0.40389,0.3725,0.66028,0.47111,0.41611,0.37278,0.51333,0.44278,0.42306,0.39611,0.40083,0.42694,0.37222,0.41722,0.52222,0.39056,0.43556,0.39528,0.39806,0.39833,0.38944,0.46083,0.37528,0.38028,0.415,0.40056],
+            [0.39778,0.42861,0.39472,0.38472,0.39861,0.36889,0.51,0.42889,0.41556,0.38361,0.53889,0.46278,0.38917,0.35056,0.37611,0.40861,0.36278,0.51139,0.37722,0.39472,0.38806,0.40556,0.37417,0.38222,0.39639,0.41056,0.35861,0.35972,0.39222,0.42528],
+            [0.39778,0.38,0.37444,0.35639,0.37917,0.51028,0.42361,0.3975,0.38722,0.44806,0.48694,0.35417,0.39806,0.36278,0.40111,0.38389,0.37139,0.55194,0.45167,0.39333,0.40306,0.38361,0.34306,0.38139,0.36472,0.3775,0.38528,0.42583,0.36667,0.35556]
+          ],
+          "medians": [0.40069,0.39472,0.38458],
+          "pairedDeltaMs": 0.01278,
+          "cacheWins": 20,
+          "final": "3178bccdc068788b363c3c7e6d5e84e574967acb3aacd40dc649bedcf462d9a8",
+          "dragged": "13df10c30e8298651879a3b5320578b4f070d780d787a91ff036407f65ec73c7",
+          "imports": [
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1176,
+                "cicada.browser.cos": 588
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1176,
+                "cicada.browser.cos": 588
+              }
+            },
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 637,
+                "cicada.browser.cos": 588
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 588,
+                "cicada.browser.cos": 588
+              }
+            }
+          ]
+        },
+        {
+          "scene": "loom",
+          "threads": 22,
+          "initial": "2c05320c3727e4ef7ee6624007a7b74ef98e4c54567532f6a97eb9a094f8ad9c",
+          "samples": [
+            [0.69778,0.72944,0.78944,0.79111,0.78528,0.70583,0.79611,0.79833,0.77,0.74861,0.77028,0.81278,0.8,0.70194,0.73972,0.76861,0.87111,0.73306,0.74,0.75306,0.68194,0.7375,0.81556,0.71583,0.72806,0.67972,0.66833,0.66,0.6725,0.75861],
+            [0.69083,0.69667,0.76056,0.74194,0.66972,0.72139,0.70861,0.705,0.71611,0.755,0.78083,0.66333,0.70306,0.67889,0.74972,0.64944,0.8475,0.76222,0.69444,0.70306,0.68833,0.70639,0.67361,0.75278,0.69472,0.65889,0.63917,0.65917,0.70833,0.725],
+            [0.655,0.63889,0.68306,0.69833,0.74417,0.66778,0.63083,0.69778,0.63333,0.68139,0.6875,0.68,0.65694,0.69194,0.65861,0.77472,0.77917,0.67361,0.6575,0.6825,0.67944,0.7275,0.62917,0.6425,0.63722,0.71556,0.65611,0.65389,0.69944,0.77917]
+          ],
+          "medians": [0.74431,0.70403,0.67972],
+          "pairedDeltaMs": 0.03014,
+          "cacheWins": 22,
+          "final": "55bfc4ff4e2146bbd8d2fbf55bf338bc404ce86e4f354a3e6d454b760fdf9438",
+          "dragged": "13df10c30e8298651879a3b5320578b4f070d780d787a91ff036407f65ec73c7",
+          "imports": [
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 2156,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 2156,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              }
+            },
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1127,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1078,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              }
+            }
+          ]
+        },
+        {
+          "scene": "dial",
+          "threads": null,
+          "initial": "2a0eaf1364fa7c933433a9fb7f7b89cb18dce1c22d8aa03fe7fe6c70c72ebaf9",
+          "samples": [
+            [0.19417,0.23111,0.20861,0.23583,0.21972,0.20806,0.22278,0.21917,0.20028,0.195,0.18556,0.21861,0.21667,0.24111,0.22167,0.21222,0.19694,0.21111,0.205,0.22972,0.24083,0.22139,0.23111,0.19222,0.22639,0.22,0.20694,0.20778,0.22,0.21083],
+            [0.18306,0.17333,0.22667,0.20472,0.2025,0.18944,0.18139,0.1825,0.19806,0.19278,0.18028,0.18306,0.17333,0.22139,0.19528,0.195,0.21833,0.2,0.19389,0.20611,0.23,0.1875,0.20583,0.21444,0.21306,0.20278,0.21222,0.18833,0.2175,0.21361],
+            [0.20694,0.20028,0.21111,0.195,0.20917,0.21444,0.20472,0.19778,0.2025,0.19417,0.20306,0.21361,0.205,0.20056,0.25694,0.20028,0.20917,0.22222,0.23222,0.2275,0.20139,0.22611,0.2025,0.20806,0.20639,0.23583,0.23917,0.22083,0.22889,0.21694]
+          ],
+          "medians": [0.21764,0.19903,0.20861],
+          "pairedDeltaMs": 0.01722,
+          "cacheWins": 25,
+          "final": "c73436cd93d94e817d00a6fd88410535724cf945a3a094a8a76f70b70e57250f",
+          "imports": [
+            {
+              "cold": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              },
+              "warm": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              }
+            },
+            {
+              "cold": {
+                "cicada.browser.sin": 480,
+                "cicada.browser.cos": 80
+              },
+              "warm": {
+                "cicada.browser.sin": 400
+              }
+            }
+          ]
+        },
+        {
+          "scene": "sweep",
+          "threads": null,
+          "initial": "1d7976c0228abfb63f0ee5b0d515b5c2aea57c869102ebb58edf9dafa23ceff6",
+          "samples": [
+            [0.20833,0.18444,0.20222,0.21333,0.21861,0.22444,0.21417,0.21139,0.20417,0.22278,0.21194,0.2025,0.235,0.2025,0.21639,0.19278,0.23833,0.22972,0.21444,0.21917,0.22083,0.20306,0.2075,0.21611,0.20444,0.21611,0.24111,0.23417,0.25056,0.21472],
+            [0.19056,0.20528,0.19333,0.18833,0.20417,0.21222,0.20306,0.23194,0.1975,0.24639,0.21778,0.20583,0.1925,0.21917,0.21722,0.19611,0.20778,0.19111,0.20389,0.21583,0.22472,0.195,0.19111,0.22139,0.20639,0.2075,0.21167,0.20083,0.20111,0.21028],
+            [0.19472,0.18167,0.19083,0.19472,0.20111,0.19833,0.19778,0.20028,0.20306,0.20306,0.20556,0.17972,0.23306,0.19944,0.19361,0.18056,0.18667,0.21806,0.21278,0.19194,0.2075,0.18222,0.17944,0.22528,0.23278,0.2425,0.18667,0.19083,0.19778,0.20778]
+          ],
+          "medians": [0.21458,0.20556,0.19806],
+          "pairedDeltaMs": 0.00833,
+          "cacheWins": 19,
+          "final": "7b21a72db239c746134a231d43ca2ac930bb769f6a4f1d5959245bcb699e3801",
+          "imports": [
+            {
+              "cold": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              },
+              "warm": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              }
+            },
+            {
+              "cold": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              },
+              "warm": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mobileLayout": true,
+      "dpr": 2,
+      "rounds": 30,
+      "batch": 18,
+      "warm": 12,
+      "results": [
+        {
+          "scene": "loom",
+          "threads": 3,
+          "initial": "14edb109b255389f7d279c83573487d60df1fc8846f59fcef827e5b2633c002f",
+          "final": "6d8becc06a5db7e298ab40393fe515cd8294d8840cbd237e9028aa26ff543e13",
+          "dragged": "e9c0d237fd896c564fe860fb27634617a86a9896e442b0e1f68134f09c3334d8",
+          "imports": [
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 294,
+                "cicada.browser.cos": 147
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 294,
+                "cicada.browser.cos": 147
+              }
+            },
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 196,
+                "cicada.browser.cos": 147
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 147,
+                "cicada.browser.cos": 147
+              }
+            }
+          ]
+        },
+        {
+          "scene": "loom",
+          "threads": 12,
+          "initial": "c5bb08a80ee3cd6eb615317ef53652d2ef4f4a0c6ea0d058197758a5e9d4fc36",
+          "final": "ee899ade7d18325bd9899a11a9461e7f2aa8e1808c2c2552210fb0a593489390",
+          "dragged": "e9c0d237fd896c564fe860fb27634617a86a9896e442b0e1f68134f09c3334d8",
+          "imports": [
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1176,
+                "cicada.browser.cos": 588
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1176,
+                "cicada.browser.cos": 588
+              }
+            },
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 637,
+                "cicada.browser.cos": 588
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 588,
+                "cicada.browser.cos": 588
+              }
+            }
+          ]
+        },
+        {
+          "scene": "loom",
+          "threads": 22,
+          "initial": "f51bc5bfa609fb3c72e0c9ad48aad6b68d4a34a8774bcbf2b9f6c6582e71c148",
+          "final": "764348848aa0604b0002e13ca98e801fac2dfa861c0ac9fb9b4cdb32a3f2f9e5",
+          "dragged": "e9c0d237fd896c564fe860fb27634617a86a9896e442b0e1f68134f09c3334d8",
+          "imports": [
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 2156,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 2156,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              }
+            },
+            {
+              "cold": {
+                "cicada.ui.get_number": 2,
+                "cicada.ui.put_i": 1,
+                "cicada.ui.put_d": 2,
+                "cicada.ui.format_number": 2,
+                "cicada.ui.get_checked": 1,
+                "cicada.stage.play": 1,
+                "cicada.ui.state_d": 2,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1127,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              },
+              "warm": {
+                "cicada.ui.state_d": 2,
+                "cicada.ui.put_d": 1,
+                "cicada.ui.state_i": 1,
+                "cicada.browser.sin": 1078,
+                "cicada.browser.cos": 1078,
+                "cicada.packet.flush": 1
+              }
+            }
+          ]
+        },
+        {
+          "scene": "dial",
+          "threads": null,
+          "initial": "53a607720065ca1deea7b612a602997f15e790df8ff111a7c37b3772b741be78",
+          "final": "a78b0f8754becc4a1fb3e822b373115c2f267b548b338822f4c0e53df317e108",
+          "imports": [
+            {
+              "cold": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              },
+              "warm": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              }
+            },
+            {
+              "cold": {
+                "cicada.browser.sin": 480,
+                "cicada.browser.cos": 80
+              },
+              "warm": {
+                "cicada.browser.sin": 400
+              }
+            }
+          ]
+        },
+        {
+          "scene": "sweep",
+          "threads": null,
+          "initial": "be3f3bbea33ee62a1ca1850d50ffaf55af575d8f728753548d3131a64427b3ec",
+          "final": "a62f74f40de77803c21d7a3a4aff1916cc846c154a56470fffdb7f238e6cbd8e",
+          "imports": [
+            {
+              "cold": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              },
+              "warm": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              }
+            },
+            {
+              "cold": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              },
+              "warm": {
+                "cicada.browser.sin": 800,
+                "cicada.browser.cos": 400
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+:names
+@80:wash(r:d,g:d,b:d,a:d)i=extern("cicada.browser","clear")
+@81:mark(x:d,y:d,w:d,h:d,r:d,g:d,b:d,a:d)i=extern("cicada.browser","rect")
+@82:sin(x:d)d=extern("cicada.browser","sin")
+@83:cos(x:d)d=extern("cicada.browser","cos")
+@1:init()i=0
+@2:event(id,kind)i=0
+@3:frame(t:d,dt:d,w:d,h:d,px:d,py:d,down:b)i{
+ wash(13.0,20.0,30.0,1.0);
+ for ring in 5{
+  for j in 80{
+   angle:=6.283185307179586*d(j)/80.0;
+   pulse:=sin(angle*3.0+t*2.0+d(ring)*0.8);
+   radius:=h*(0.09+d(ring)*0.07)+3.0*pulse;
+   mark(w*0.5+radius*cos(angle),h*0.5+radius*sin(angle),2.0,2.0,45.0+35.0*d(ring),146.0,190.0,0.9);
+  }
+ }
+ ^0;
+}

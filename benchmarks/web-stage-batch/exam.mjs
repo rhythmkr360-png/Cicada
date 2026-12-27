@@ -69,3 +69,6 @@ export async function run(mobile){
  }
  return out;
 }
+
+// Shared deterministic RAF / Canvas pixel fixture for stage transport comparisons.
+export {panel,same,must,fail};

@@ -141,6 +141,9 @@ An [optional ordered drawing buffer](docs/web-stage-batch.md) reduces 589
 individual draw imports to one replay for the same default frame. It reduced
 submission time on the denser Loom scenes, but not on the small or mixed-shape
 scenes; the scalar path remains the default. [Try the batch edition](examples/web-light-loom/batch.html).
+The optional [exact math cache](docs/web-stage-math.md) reuses the repeated
+column angles: 1,176 math calls per warm frame instead of 1,764 at 12 threads,
+with identical pixels. This does not make all animations faster.
 
 ## Native 3D graphics
 

@@ -11,9 +11,9 @@ def once(s,a,b):
     if s.count(a)!=1:raise ValueError('unexpected bundling marker '+a)
     return s.replace(a,b)
 
-def build(batch=False):
-    wasm=HERE/('loom-batch.wasm' if batch else 'loom.wasm')
-    subprocess.run([sys.executable,ROOT/'cicada.py','wasm',HERE/'loom.cicada','--web-stage-batch' if batch else '--web-stage','--ui-prelude',
+def build(batch=False,cache=False):
+    wasm=HERE/('loom-math.wasm' if cache else 'loom-batch.wasm' if batch else 'loom.wasm')
+    subprocess.run([sys.executable,ROOT/'cicada.py','wasm',HERE/'loom.cicada','--web-stage-batch' if batch else '--web-stage',*(['--web-cache-math'] if cache else []),'--ui-prelude',
                     '--export','init','--export','event','--export','frame','-o',wasm],check=True)
     def host(name):return (ROOT/'web'/name).read_text(encoding='utf-8')
     # Only the primitive factory is used, not the separate legacy mount.
@@ -31,7 +31,7 @@ def build(batch=False):
     page=once(page,'import {mountUI} from "../../web/cicada-ui.mjs";',ui)
     page=once(page,'const moduleSource = "./loom.wasm";','const moduleSource = Uint8Array.from(atob("'+
               base64.b64encode(wasm.read_bytes()).decode('ascii')+'"),c=>c.charCodeAt(0));')
-    (HERE/('batch.html' if batch else 'standalone.html')).write_bytes(page.encode('utf-8'))
+    (HERE/('math.html' if cache else 'batch.html' if batch else 'standalone.html')).write_bytes(page.encode('utf-8'))
 
 if __name__=='__main__':
-    build();build(batch=True)
+    build();build(batch=True);build(batch=True,cache=True)
