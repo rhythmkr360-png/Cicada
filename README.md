@@ -134,7 +134,9 @@ and speed of woven threads, pause them, or bend them with a pointer. The
 [scoped Canvas + UI target](docs/web-stage.md) puts these interactions and
 the drawing loop in one 1,254-byte Wasm module. A reusable browser adapter
 handles frame timing, resize and reduced motion without app-specific JS animation
-code. Download the standalone page to try it offline.
+code. Download the standalone page to try it offline. The [measured drawing
+update](docs/web-stage-costs.md) cut the default animation’s CPU submission
+time by about 37–39% against the previous host without changing its Wasm or pixels.
 
 ## Native 3D graphics
 

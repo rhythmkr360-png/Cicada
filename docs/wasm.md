@@ -225,8 +225,8 @@ offline document and the module served from an ephemeral loopback
 server, blocks external requests, compares actual Canvas pixel
 fingerprints at different times and pointer presses, tests DPR resize
 and verifies pause/resume/cleanup. The [browser receipt](../benchmarks/wasm/browser-verification.json)
-records a passing Chromium 156.0.8078.79 run with both deployment modes.
-The generated Wasm is 1,090 bytes; the self-contained HTML is 11,598
+records a passing Chromium 156.0.8078.159 run with both deployment modes.
+The generated Wasm is 1,090 bytes; the self-contained HTML is 13,417
 bytes. These are file sizes and correctness measurements, not performance
 benchmarks.
 

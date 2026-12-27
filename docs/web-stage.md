@@ -87,7 +87,7 @@ Stage v1 intentionally excludes compact/legacy arrays, text buffers and lists.
 ## Evidence and limits
 
 The shipped kernel is **1,254 bytes**. The entire self-contained page,
-including UI adapter, styling and Wasm, is **35,667 bytes**. Tests run the
+including UI adapter, styling and Wasm, is **37,350 bytes**. Tests run the
 shipped CLI on named source, packed AST and a separate linked render module,
 preserve legacy binaries, exercise scopes, draw bounds, clock restart,
 resize, pointer cancellation, duplicate mounts, reentry, status/trap cleanup
@@ -101,11 +101,13 @@ Separate native-RAF checks observed moving, stopped and resumed frames on
 both layouts. No unexpected network requests. This is emulation, not an
 Android phone, Safari, Firefox or GPU frame-rate measurement.
 
-On this setup the warmed 12-thread, 360×184 fixture took **0.675 ms Cicada vs
-0.5375 ms JavaScript** per frame submission (median of 20 paired rounds,
-four frames each; Cicada faster in one pair). This counts the callback and
-Canvas commands, not display/GPU completion. It is a new capability, not a
-speed win. Using `o200k_base`, authored controller + bootstrap + common binding
+On this setup the warmed 12-thread, 360×184 fixture took **0.425 ms Cicada vs
+0.350 ms JavaScript** per frame submission (median of 20 paired rounds,
+four frames each; Cicada faster in five pairs). This counts the callback and
+Canvas commands, not display/GPU completion. Faster than the old host does
+not mean faster than JavaScript: both use the improved adapter.
+A [paired host-cost comparison](web-stage-costs.md) measures the actual
+speedup against the old release and tests an independent overlap scene. Using `o200k_base`, authored controller + bootstrap + common binding
 markup use **905 tokens Cicada, 856 JavaScript** (controller alone 576/560).
 These particular source counts exclude shared runtime/build code and do not
 measure model accuracy, billing or edit cost.

@@ -32,20 +32,18 @@ export function openStage(root,canvas,active,fail) {
     ctx.setTransform(w/width,0,0,h/height,0,0);
     px=touched?clamp(px,0,width):width/2;py=touched?clamp(py,0,height):height/2;
   }
-  const methods=canvasImports(ctx,()=>({width,height}))['cicada.browser'];
-  const browser=Object.create(null);
-  for(const name of ['clear','circle','line','rect','sin','cos','atan2']){
-    const math=['sin','cos','atan2'].includes(name);
-    browser[name]=(...args)=>{
-      active();if(math)return methods[name](...args);
-      if(!drawing)throw new Error('Cicada stage drawing outside frame');
-      scope();
-      if(--budget<0)throw new RangeError('Cicada draw limit exceeded');
-      // Existing primitive validation also checks dimensions, colors and widths.
-      if(args.some(v=>!Number.isFinite(v)||Math.abs(v)>1e6))return -1n;
-      return methods[name](...args);
-    };
+  function guardDraw(){
+    active();
+    if(!drawing)throw new Error('Cicada stage drawing outside frame');
+    scope(); // Each attempt, including invalid inputs. Never hoist out of a frame.
+    if(--budget<0)throw new RangeError('Cicada draw limit exceeded');
   }
+  const ops=canvasImports(ctx,()=>({width,height}),undefined,guardDraw)['cicada.browser'];
+  const browser=Object.assign(Object.create(null),ops,{
+    sin(x){active();return ops.sin(x);},
+    cos(x){active();return ops.cos(x);},
+    atan2(y,x){active();return ops.atan2(y,x);},
+  });
   const live=()=>wants&&!mql.matches&&!doc.hidden;
   function paint(at){
     if(dead||!render||doc.hidden)return;

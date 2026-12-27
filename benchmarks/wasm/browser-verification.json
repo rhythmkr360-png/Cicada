@@ -1,11 +1,11 @@
 {
-  "browser": "156.0.8078.79",
+  "browser": "156.0.8078.159",
   "wasm_sha256": "e9bb78066060ab271af1bf5a08a656f14c0d178a38073ec9b3eaa627f32f3a9b",
-  "standalone_sha256": "7539be4e8e342771b00d64fe1fb268babe0903a1c9eaefba850dd4776f20fbdb",
+  "standalone_sha256": "1bcd555866dc72a56f21612474c629a99f0fc6b2ccdf26a42a544e1ae566d281",
   "checks": {
     "offline": {
       "initial": {
-        "time": 0.19990000000000002,
+        "time": 0.15000000000000002,
         "size": {
           "width": 900,
           "height": 571.203125
@@ -47,7 +47,7 @@
     },
     "served": {
       "initial": {
-        "time": 0.13329999999999997,
+        "time": 0.15000000000000002,
         "size": {
           "width": 900,
           "height": 571.203125
@@ -88,5 +88,5 @@
       "external": []
     }
   },
-  "screenshot_sha256": "eb670975660352dcf5d21e013361cbae87fac3c83f3ad5f2984c243f32c8f05b"
+  "screenshot_sha256": null
 }

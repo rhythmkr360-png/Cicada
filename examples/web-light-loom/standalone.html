@@ -328,12 +328,37 @@ const canvasImports=(()=>{/** Local Canvas 2D host for the explicitly enabled Ci
 const ok = 0n, invalid = -1n;
 const finite = (...xs) => xs.every(Number.isFinite);
 const limit = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-function rgba(red, green, blue, alpha) {
-  if (!finite(red, green, blue, alpha)) return null;
-  return `rgba(${limit(red,0,255)}, ${limit(green,0,255)}, ${limit(blue,0,255)}, ${limit(alpha,0,1)})`;
+// A canvas can change styles outside this module (or be resized). Cache only
+// the exact CSS string, never context state: every assignment and draw remains.
+function formatColor(number,r,g,b,a) {
+  if (!number(r) || !number(g) || !number(b) || !number(a)) return null;
+  return `rgba(${limit(r,0,255)}, ${limit(g,0,255)}, ${limit(b,0,255)}, ${limit(a,0,1)})`;
 }
-
-function canvasImports(ctx, dimensions, log = console.log) {
+function lastColor(number) {
+  let probe, lr, lg, lb, la, last = null;
+  return (r,g,b,a) => {
+    // Avoid saving a four-channel tuple after every miss in color-churn scenes.
+    // Red is only an admission hint; a hit still compares all four components.
+    const warm = r === probe;
+    if (warm && last !== null && r === lr && g === lg && b === lb && a === la) return last;
+    const css=formatColor(number,r,g,b,a);
+    if (css!==null) {
+      if (warm) { lr=r; lg=g; lb=b; la=a; last=css; }
+      else probe=r;
+    }
+    return css;
+  };
+}
+const stageNumber = x => typeof x === 'number' && x >= -1e6 && x <= 1e6;
+// Wasm imports have fixed arity. Preserve checking of surplus arguments in
+// the JavaScript reference surface, without allocating an array on every draw.
+function validTail(args,n) {
+  for (let i=n;i<args.length;i++) if (!stageNumber(args[i])) return false;
+  return true;
+}
+function canvasImports(ctx, dimensions, log = console.log, guardDraw = null) {
+  const number=guardDraw?stageNumber:Number.isFinite;
+  const fillColor=lastColor(number), strokeColor=lastColor(number);
   return {
     'cicada.host': {
       print_i: value => log(value.toString()),
@@ -342,8 +367,9 @@ function canvasImports(ctx, dimensions, log = console.log) {
     },
     'cicada.browser': {
       clear(red,green,blue,alpha) {
-        const color = rgba(red,green,blue,alpha);
-        if (color === null) return invalid;
+        if (guardDraw) { guardDraw(); if (arguments.length>4 && !validTail(arguments,4)) return invalid; }
+        const color=fillColor(red,green,blue,alpha);
+        if (color===null) return invalid;
         const { width, height } = dimensions();
         ctx.clearRect(0,0,width,height);
         ctx.fillStyle = color;
@@ -351,19 +377,25 @@ function canvasImports(ctx, dimensions, log = console.log) {
         return ok;
       },
       circle(x,y,radius,red,green,blue,alpha) {
-        const color = rgba(red,green,blue,alpha);
-        if (color === null || !finite(x,y,radius) || radius < 0) return invalid;
+        if (guardDraw) { guardDraw(); if (arguments.length>7 && !validTail(arguments,7)) return invalid; }
+        if (!number(x) || !number(y) || !number(radius) || radius < 0) return invalid;
+        const color=fillColor(red,green,blue,alpha);
+        if (color===null) return invalid;
         ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2);
         ctx.fillStyle = color; ctx.fill(); return ok;
       },
       rect(x,y,width,height,red,green,blue,alpha) {
-        const color = rgba(red,green,blue,alpha);
-        if (color === null || !finite(x,y,width,height) || width < 0 || height < 0) return invalid;
+        if (guardDraw) { guardDraw(); if (arguments.length>8 && !validTail(arguments,8)) return invalid; }
+        if (!number(x) || !number(y) || !number(width) || !number(height) || width < 0 || height < 0) return invalid;
+        const color=fillColor(red,green,blue,alpha);
+        if (color===null) return invalid;
         ctx.fillStyle = color; ctx.fillRect(x,y,width,height); return ok;
       },
       line(x1,y1,x2,y2,width,red,green,blue,alpha) {
-        const color = rgba(red,green,blue,alpha);
-        if (color === null || !finite(x1,y1,x2,y2,width) || width <= 0) return invalid;
+        if (guardDraw) { guardDraw(); if (arguments.length>9 && !validTail(arguments,9)) return invalid; }
+        if (!number(x1) || !number(y1) || !number(x2) || !number(y2) || !number(width) || width <= 0) return invalid;
+        const color=strokeColor(red,green,blue,alpha);
+        if (color===null) return invalid;
         ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
         ctx.lineWidth = width; ctx.strokeStyle = color; ctx.stroke(); return ok;
       },
@@ -405,20 +437,18 @@ function openStage(root,canvas,active,fail) {
     ctx.setTransform(w/width,0,0,h/height,0,0);
     px=touched?clamp(px,0,width):width/2;py=touched?clamp(py,0,height):height/2;
   }
-  const methods=canvasImports(ctx,()=>({width,height}))['cicada.browser'];
-  const browser=Object.create(null);
-  for(const name of ['clear','circle','line','rect','sin','cos','atan2']){
-    const math=['sin','cos','atan2'].includes(name);
-    browser[name]=(...args)=>{
-      active();if(math)return methods[name](...args);
-      if(!drawing)throw new Error('Cicada stage drawing outside frame');
-      scope();
-      if(--budget<0)throw new RangeError('Cicada draw limit exceeded');
-      // Existing primitive validation also checks dimensions, colors and widths.
-      if(args.some(v=>!Number.isFinite(v)||Math.abs(v)>1e6))return -1n;
-      return methods[name](...args);
-    };
+  function guardDraw(){
+    active();
+    if(!drawing)throw new Error('Cicada stage drawing outside frame');
+    scope(); // Each attempt, including invalid inputs. Never hoist out of a frame.
+    if(--budget<0)throw new RangeError('Cicada draw limit exceeded');
   }
+  const ops=canvasImports(ctx,()=>({width,height}),undefined,guardDraw)['cicada.browser'];
+  const browser=Object.assign(Object.create(null),ops,{
+    sin(x){active();return ops.sin(x);},
+    cos(x){active();return ops.cos(x);},
+    atan2(y,x){active();return ops.atan2(y,x);},
+  });
   const live=()=>wants&&!mql.matches&&!doc.hidden;
   function paint(at){
     if(dead||!render||doc.hidden)return;

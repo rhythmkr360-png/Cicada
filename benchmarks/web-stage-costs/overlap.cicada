@@ -1,0 +1,19 @@
+:names
+@90:clear(r:d,g:d,b:d,a:d)i=extern("cicada.browser","clear")
+@91:line(x:d,y:d,u:d,v:d,w:d,r:d,g:d,b:d,a:d)i=extern("cicada.browser","line")
+@92:circle(x:d,y:d,z:d,r:d,g:d,b:d,a:d)i=extern("cicada.browser","circle")
+@93:rect(x:d,y:d,w:d,h:d,r:d,g:d,b:d,a:d)i=extern("cicada.browser","rect")
+@1:init()i=0
+@2:event(id,k)i=0
+@3:frame(t:d,dt:d,w:d,h:d,px:d,py:d,down:b)i{
+ clear(18.0,17.0,31.0,1.0);
+ step:=i(t*60.0);n:=144;
+ for j in n {
+  x:=w*d(8+(j*13+step*2)%80)/100.0;y:=h*d(7+(j*41+step)%80)/100.0;
+  r:=d((j*71+step*13)%280);g:=d((j*29+step*5)%256);b:=d((j*23+step*17)%256);
+  rect(x,y,17.0,11.0,r,g,b,0.32);
+  circle(x+6.0,y+5.0,7.0,b,r,g,0.47);
+  line(x-5.0,y+2.0,x+23.0,y+13.0,1.75,g,b,r,0.68);
+ }
+ ^0;
+}
