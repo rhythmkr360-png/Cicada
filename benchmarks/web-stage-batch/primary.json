@@ -1,0 +1,294 @@
+{
+  "browser": "156.0.8078.159",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": "3-4",
+  "scope": "Paired warm JS/Wasm frame callbacks through Canvas2D submission, including command construction, validation and final replay. No presentation/GPU completion, startup or phone FPS.",
+  "data": [
+    {
+      "mobileViewport": false,
+      "dpr": 1,
+      "labels": [
+        "scalar-wasm",
+        "packet-wasm",
+        "javascript"
+      ],
+      "rounds": 24,
+      "batch": 16,
+      "scenes": [
+        {
+          "scene": "loom",
+          "threads": 3,
+          "initial": "94c2c6d3668d13ee989780784f4a31cb6188af4a1f639f4b25e38a3d43b6651f",
+          "medians": [0.17812,0.21375,0.27984],
+          "samples": [
+            [0.43625,0.39219,0.48406,0.57094,0.30469,0.21656,0.39125,0.09656,0.6625,0.49844,0.29656,0.10437,0.245,0.15062,0.12031,0.20563,0.10875,0.09813,0.14,0.11375,0.10812,0.10781,0.09438,0.12437],
+            [0.54437,0.68406,0.8825,0.58156,0.49531,0.29969,0.21313,1.12219,0.16437,0.1725,0.10344,0.26688,0.21437,0.09625,0.1,0.22281,0.08906,0.12625,0.18594,0.31969,0.12719,0.09813,0.14188,0.23719],
+            [0.27812,0.69094,0.48406,0.54594,0.28156,0.25063,0.20812,0.38281,0.11562,0.32438,0.19625,0.19156,0.45938,0.08906,0.54562,0.08094,0.54688,0.29375,0.13437,0.37656,0.34625,0.085,0.27031,0.27188]
+          ],
+          "packetWins": 9,
+          "final": "79cbf25c1b2ffdb7e03eb11f17e544ed03ca91fe22c24cdfe107b57598f2c618",
+          "controls": "700b81437bcfe2c989645a54171f281390b228fbc20c52ac8618d52006155da2",
+          "scalar": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.browser.clear": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 294,
+              "cicada.browser.cos": 147,
+              "cicada.browser.line": 144,
+              "cicada.browser.circle": 3
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 294,
+              "cicada.browser.cos": 147
+            },
+            "groups": [
+              148
+            ]
+          }
+        },
+        {
+          "scene": "loom",
+          "threads": 12,
+          "initial": "8995e246858612da99adad1ad45211c913c187c497d6aa08a518d3b045d116b7",
+          "medians": [0.92828,0.82656,0.79812],
+          "samples": [
+            [1.04281,0.71094,0.73625,1.18687,1.0375,1.07063,0.69813,0.68156,0.63875,0.92937,1.00375,0.99844,1.00188,1.18813,0.92719,0.905,0.84094,1.32437,0.84375,0.8875,0.89219,0.96156,0.76406,1.05219],
+            [0.79781,0.99719,0.89719,0.89188,0.67438,0.97063,0.815,0.81125,0.95125,0.9325,0.77781,0.62062,0.7825,0.92594,0.98438,0.42469,1.0325,1.26594,0.7775,0.83813,0.76656,0.84531,0.60625,0.68188],
+            [1.03656,0.46125,0.93188,0.63844,0.93312,0.38312,0.90875,0.995,0.79906,0.57531,0.54656,0.985,0.525,0.41687,0.65219,0.92313,1.01469,0.89406,0.70531,0.71375,0.61937,0.79719,0.94531,1.02344]
+          ],
+          "packetWins": 16,
+          "final": "324c433aee5c03a5191f873d612ab7bcfd260b676338de94d23951dfdbc8eff2",
+          "controls": "700b81437bcfe2c989645a54171f281390b228fbc20c52ac8618d52006155da2",
+          "scalar": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.browser.clear": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 1176,
+              "cicada.browser.cos": 588,
+              "cicada.browser.line": 576,
+              "cicada.browser.circle": 12
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 1176,
+              "cicada.browser.cos": 588
+            },
+            "groups": [
+              589
+            ]
+          }
+        },
+        {
+          "scene": "loom",
+          "threads": 22,
+          "initial": "2c05320c3727e4ef7ee6624007a7b74ef98e4c54567532f6a97eb9a094f8ad9c",
+          "medians": [1.68016,1.58328,1.28062],
+          "samples": [
+            [1.61344,1.59813,1.77469,1.46344,2.79094,1.47125,1.84187,1.39313,1.64313,1.6275,1.79844,1.76844,2.22375,1.68187,1.62969,1.4,1.61469,1.90375,3.60562,1.97125,1.67844,1.80281,1.84875,1.59406],
+            [1.72937,1.40781,1.76625,1.66812,1.38344,1.69375,1.7075,1.66125,1.9325,1.43312,1.60875,1.22219,1.39969,1.41156,1.55781,1.47906,1.29688,1.44531,2.69969,1.995,1.82125,1.75125,1.31375,1.54875],
+            [1.28625,1.66031,1.31563,1.275,1.2575,1.49125,1.05906,1.41437,1.23906,1.46406,1.2025,1.71844,1.47469,1.03937,1.27281,1.15875,1.25969,1.29531,1.83344,1.23094,1.54875,1.27437,1.15531,1.34]
+          ],
+          "packetWins": 16,
+          "final": "a007ee670d6b675c6b56f9bab47496684b24c6439a974bb49663e01878dad5d7",
+          "controls": "700b81437bcfe2c989645a54171f281390b228fbc20c52ac8618d52006155da2",
+          "scalar": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.browser.clear": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 2156,
+              "cicada.browser.cos": 1078,
+              "cicada.browser.line": 1056,
+              "cicada.browser.circle": 22
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 2156,
+              "cicada.browser.cos": 1078,
+              "cicada.packet.flush": 1
+            },
+            "groups": [768,311]
+          }
+        },
+        {
+          "scene": "overlap",
+          "threads": null,
+          "initial": "aa300f67e29942a6959c5ded9dc00db8580dd7519fd1b5abaaad3fa69146091e",
+          "medians": [1.18516,1.23656,1.21672],
+          "samples": [
+            [2.68813,1.60719,1.20813,1.18594,0.76656,1.15438,1.29,1.07344,1.14594,1.47813,2.06062,1.18438,1.35031,1.06313,1.06656,1.52125,1.09563,1.24031,1.07375,1.15281,1.07437,1.55563,0.93813,3.35],
+            [1.18031,1.90375,1.22,0.94,1.46938,0.97031,1.45938,1.30313,1.23563,0.9975,1.38812,0.98125,1.29,1.47,0.92969,0.92094,1.46719,1.2375,1.36812,1.00875,1.28594,1.08156,1.2675,1.0875],
+            [1.36625,1.28281,1.85313,1.08438,1.3775,1.39313,1.07844,0.94437,1.32188,0.95281,5.80313,1.84438,0.91,1.13937,1.225,1.25281,0.72094,3.95688,1.02594,0.98375,1.20844,0.53,1.16156,1.32031]
+          ],
+          "packetWins": 13,
+          "final": "9dc46408d1c482ac473a8282b5e42bf51f473387d323fa6a03fd841ef85cec30",
+          "scalar": {
+            "imports": {
+              "cicada.browser.clear": 1,
+              "cicada.browser.rect": 144,
+              "cicada.browser.circle": 144,
+              "cicada.browser.line": 144
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {},
+            "groups": [
+              433
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mobileViewport": true,
+      "dpr": 2,
+      "labels": [
+        "scalar-wasm",
+        "packet-wasm",
+        "javascript"
+      ],
+      "rounds": 24,
+      "batch": 16,
+      "scenes": [
+        {
+          "scene": "loom",
+          "threads": 3,
+          "initial": "14edb109b255389f7d279c83573487d60df1fc8846f59fcef827e5b2633c002f",
+          "final": "6d8becc06a5db7e298ab40393fe515cd8294d8840cbd237e9028aa26ff543e13",
+          "controls": "e9c0d237fd896c564fe860fb27634617a86a9896e442b0e1f68134f09c3334d8",
+          "scalar": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.browser.clear": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 294,
+              "cicada.browser.cos": 147,
+              "cicada.browser.line": 144,
+              "cicada.browser.circle": 3
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 294,
+              "cicada.browser.cos": 147
+            },
+            "groups": [
+              148
+            ]
+          }
+        },
+        {
+          "scene": "loom",
+          "threads": 12,
+          "initial": "c5bb08a80ee3cd6eb615317ef53652d2ef4f4a0c6ea0d058197758a5e9d4fc36",
+          "final": "ee899ade7d18325bd9899a11a9461e7f2aa8e1808c2c2552210fb0a593489390",
+          "controls": "e9c0d237fd896c564fe860fb27634617a86a9896e442b0e1f68134f09c3334d8",
+          "scalar": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.browser.clear": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 1176,
+              "cicada.browser.cos": 588,
+              "cicada.browser.line": 576,
+              "cicada.browser.circle": 12
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 1176,
+              "cicada.browser.cos": 588
+            },
+            "groups": [
+              589
+            ]
+          }
+        },
+        {
+          "scene": "loom",
+          "threads": 22,
+          "initial": "f51bc5bfa609fb3c72e0c9ad48aad6b68d4a34a8774bcbf2b9f6c6582e71c148",
+          "final": "764348848aa0604b0002e13ca98e801fac2dfa861c0ac9fb9b4cdb32a3f2f9e5",
+          "controls": "e9c0d237fd896c564fe860fb27634617a86a9896e442b0e1f68134f09c3334d8",
+          "scalar": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.browser.clear": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 2156,
+              "cicada.browser.cos": 1078,
+              "cicada.browser.line": 1056,
+              "cicada.browser.circle": 22
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {
+              "cicada.ui.state_d": 2,
+              "cicada.ui.put_d": 1,
+              "cicada.ui.state_i": 1,
+              "cicada.browser.sin": 2156,
+              "cicada.browser.cos": 1078,
+              "cicada.packet.flush": 1
+            },
+            "groups": [768,311]
+          }
+        },
+        {
+          "scene": "overlap",
+          "threads": null,
+          "initial": "1ecb1174733448de06c1a64b88e906c9c4971cd9a80f6ef1cfd5fcb43af3bfcb",
+          "final": "e4403b359bedcf240a852265fbae89dc167343255d3845ca09c1abcbef71ff67",
+          "scalar": {
+            "imports": {
+              "cicada.browser.clear": 1,
+              "cicada.browser.rect": 144,
+              "cicada.browser.circle": 144,
+              "cicada.browser.line": 144
+            },
+            "groups": []
+          },
+          "packet": {
+            "imports": {},
+            "groups": [
+              433
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

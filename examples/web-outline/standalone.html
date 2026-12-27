@@ -313,8 +313,9 @@ async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,
     const classic=WebAssembly.Module.customSections(module,'cicada.ui.v1');
     const compact=WebAssembly.Module.customSections(module,'cicada.ui-buffers.v1');
     const stages=WebAssembly.Module.customSections(module,'cicada.stage.v1');
-    if(classic.length+compact.length+stages.length!==1||isStage!==Boolean(stages.length))throw new TypeError('Missing or ambiguous Cicada UI ABI');
-    const sections=isStage?stages:compact.length?compact:classic;
+    const packets=WebAssembly.Module.customSections(module,'cicada.stage-batch.v1');
+    if(classic.length+compact.length+stages.length+packets.length!==1||isStage!==Boolean(stages.length||packets.length))throw new TypeError('Missing or ambiguous Cicada UI ABI');
+    const sections=packets.length?packets:isStage?stages:compact.length?compact:classic;
     if(listMode&&!compact.length)throw new TypeError('Cicada lists require compact UI');
     if(listMode){
       const {openUILists}=await import('./cicada-ui-lists.mjs');
@@ -326,12 +327,25 @@ async function mountUI(root,source,{texts=[],state=[],buffers,textBuffers,lists,
     if(!meta||Object.keys(meta).sort().join(',')!==(isStage?'event,frame,init':'event,init')||typeof meta.init!=='string'||typeof meta.event!=='string'||
        !meta.init||!meta.event||meta.init===meta.event)
       throw new TypeError('Invalid Cicada UI event metadata');
-    const approved={'cicada.ui':imports};
+    const approved={'cicada.ui':imports};let packet;
     if(isStage){
       if(typeof meta.frame!=='string'||!meta.frame||[meta.init,meta.event].includes(meta.frame))throw new TypeError('Invalid Cicada stage metadata');
       const {openStage}=await import('./cicada-stage.mjs');
       stage=openStage(root,canvas,active,error=>{destroy();onError(error);});
       Object.assign(approved,stage.imports);
+      if(packets.length){
+        const {openDrawPacket}=await import('./cicada-stage-batch.mjs');
+        const ink=approved['cicada.browser'];
+        packet=openDrawPacket(ink,active);
+        // No scalar draw escape hatch in a packet module. Math is pure.
+        approved['cicada.browser']={sin:ink.sin,cos:ink.cos,atan2:ink.atan2};
+        approved['cicada.packet']={flush:packet.flush};
+        // Private scalar state cannot inspect the canvas, change its scope,
+        // or be observed outside the active mount. DOM effects remain barriers.
+        approved['cicada.ui']=Object.fromEntries(Object.entries(imports).map(([key,fn])=>
+          [key,/^(state|put)_[idb]$/.test(key)?fn:packet.before(fn)]));
+        approved['cicada.stage']={play:packet.before(approved['cicada.stage'].play)};
+      }
     }
     for(const item of WebAssembly.Module.imports(module)){
       if(!Object.hasOwn(approved,item.module)||item.kind!=='function'||!Object.hasOwn(approved[item.module],item.name))
@@ -561,6 +575,7 @@ return openUIBuffers;
       if(isStage){
         frame=instance.exports[meta.frame];
         if(typeof frame!=='function'||frame.length!==7)throw new TypeError('Invalid Cicada stage frame signature');
+        if(packet){packet.bind(instance.exports['cicada.draw-memory']);frame=packet.around(frame);}
       }
       if(typeof init!=='function'||init.length!==0||typeof event!=='function'||event.length!==2)
         throw new TypeError('Invalid Cicada UI handler signatures');

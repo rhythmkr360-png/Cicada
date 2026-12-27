@@ -237,4 +237,4 @@ For dynamic, actionable HTML rows see [bounded keyed lists](web-ui-lists.md).
 
 ## Canvas and native HTML controls together
 
-The opt-in [scalar stage target](web-stage.md) runs init, UI events and animation frames in a single instance. The original `--browser` Canvas target remains available unchanged.
+The opt-in [scalar stage target](web-stage.md) runs init, UI events and animation frames in a single instance. Use the optional [ordered drawing transport](web-stage-batch.md) to buffer those same Canvas calls without changing the Cicada source. The original `--browser` Canvas target remains available unchanged.

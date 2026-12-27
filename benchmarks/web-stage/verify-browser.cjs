@@ -3,10 +3,13 @@
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),crypto=require('node:crypto'),
   {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..'),dir='/examples/web-light-loom/',read=f=>fs.readFileSync(path.join(root,f)),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-const page=read(dir+'index.html').toString(),script=/<script type="module">[\s\S]*?<\/script>/;
+// --batch selects the exact generated bundle and its served Wasm, without
+// modifying the normal fixture or comparing a hand-recreated scene.
+const batchTarget=process.argv.includes('--batch'),wasmFile=batchTarget?'loom-batch.wasm':'loom.wasm',offlineFile=batchTarget?'batch.html':'standalone.html';
+const page=read(dir+'index.html').toString().replace('"./loom.wasm"','"./'+wasmFile+'"'),script=/<script type="module">[\s\S]*?<\/script>/;
 const jsPage=page.replace(script,'<script type="module" src="/benchmarks/web-stage/reference-bootstrap.mjs"></script>');
 const served=new Map([[dir,[page,'text/html']],['/reference/',[jsPage,'text/html']],['/empty/',['<!doctype html><html lang="en"><title>check</title>','text/html']]]);
-for(const f of [dir+'loom.wasm','/web/cicada-ui.mjs','/web/cicada-stage.mjs','/web/cicada-canvas.mjs','/benchmarks/web-stage/reference.mjs','/benchmarks/web-stage/reference-bootstrap.mjs'])
+for(const f of [dir+wasmFile,...(batchTarget?['/web/cicada-stage-batch.mjs']:[]),'/web/cicada-ui.mjs','/web/cicada-stage.mjs','/web/cicada-canvas.mjs','/benchmarks/web-stage/reference.mjs','/benchmarks/web-stage/reference-bootstrap.mjs'])
   served.set(f,[read(f),f.endsWith('.wasm')?'application/wasm':'text/javascript']);
 const server=http.createServer((req,res)=>{if(!served.has(req.url)){res.writeHead(404);return res.end();}const [b,t]=served.get(req.url);res.writeHead(200,{'Content-Type':t,'Cache-Control':'no-store'});res.end(b);});
 const base=()=>'http://127.0.0.1:'+server.address().port;
@@ -17,7 +20,7 @@ async function test(browser,where,mobile){
  const errors=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.url().startsWith('http'))requests.push(r.url());});
  await p.addInitScript(clock);
  try{
-  const url=where==='offline'?pathToFileURL(path.join(root,dir,'standalone.html')).href:base()+(where==='js'?'/reference/':dir);
+  const url=where==='offline'?pathToFileURL(path.join(root,dir,offlineFile)).href:base()+(where==='js'?'/reference/':dir);
   await p.goto(url);await p.waitForFunction(()=>document.querySelector('canvas').width!==300,{},{timeout:10000,polling:25});
   const state=async()=>p.evaluate(async()=>{const c=document.querySelector('canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
    return [c.width,c.height,...[...document.querySelectorAll('output')].map(x=>x.textContent),[...new Uint8Array(await crypto.subtle.digest('SHA-256',d))].map(v=>v.toString(16).padStart(2,'0')).join('')];});
@@ -37,7 +40,7 @@ async function test(browser,where,mobile){
   await p.setViewportSize(mobile?{width:430,height:850}:{width:900,height:700});await p.waitForTimeout(80);await frame(12002);states.push(await state());
   assert.notEqual(states.at(-1)[0],states[0][0]);assert.equal(await p.locator('#notice').isHidden(),true);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
-  const paths=[...new Set(requests.map(u=>new URL(u).pathname))].sort(),expect=where==='offline'?[]:where==='js'?['/reference/','/benchmarks/web-stage/reference-bootstrap.mjs','/benchmarks/web-stage/reference.mjs','/web/cicada-stage.mjs','/web/cicada-canvas.mjs']:[dir,dir+'loom.wasm','/web/cicada-ui.mjs','/web/cicada-stage.mjs','/web/cicada-canvas.mjs'];
+  const paths=[...new Set(requests.map(u=>new URL(u).pathname))].sort(),expect=where==='offline'?[]:where==='js'?['/reference/','/benchmarks/web-stage/reference-bootstrap.mjs','/benchmarks/web-stage/reference.mjs','/web/cicada-stage.mjs','/web/cicada-canvas.mjs']:[dir,dir+wasmFile,...(batchTarget?['/web/cicada-stage-batch.mjs']:[]),'/web/cicada-ui.mjs','/web/cicada-stage.mjs','/web/cicada-canvas.mjs'];
   assert(requests.every(x=>x.startsWith(base()+'/')));assert.deepEqual(paths,expect.sort());return {where,mobile,states,unexpectedRequests:0};
  }finally{await p.close();}
 }
@@ -80,6 +83,6 @@ async function timing(browser){
  try{browser=await chromium.launch({headless:true,executablePath:process.env.CICADA_CHROMIUM||undefined,args:['--no-sandbox']});
  const cases=[];for(const mobile of [false,true]){const reference=await test(browser,'js',mobile);for(const experiment of ['served','offline']){
  const run=await test(browser,experiment,mobile);assert.deepEqual(run.states,reference.states);cases.push(run);}}
- const result={chromium:browser.version(),cpu:os.cpus()[0]?.model,wasmSha256:hash(read(dir+'loom.wasm')),wasmBytes:read(dir+'loom.wasm').length,standaloneBytes:read(dir+'standalone.html').length,cases,nativeScheduler:[await nativeClock(browser,false),await nativeClock(browser,true)],timing:await timing(browser)};
+ const result={chromium:browser.version(),cpu:os.cpus()[0]?.model,wasmSha256:hash(read(dir+wasmFile)),wasmBytes:read(dir+wasmFile).length,standaloneBytes:read(dir+offlineFile).length,cases,nativeScheduler:[await nativeClock(browser,false),await nativeClock(browser,true)],...(batchTarget?{target:'--web-stage-batch',timingReceipt:'benchmarks/web-stage-batch/primary.json'}:{timing:await timing(browser)})};
  process.stdout.write(JSON.stringify(result,null,2)+'\n');
  }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

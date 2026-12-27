@@ -137,6 +137,10 @@ handles frame timing, resize and reduced motion without app-specific JS animatio
 code. Download the standalone page to try it offline. The [measured drawing
 update](docs/web-stage-costs.md) cut the default animation’s CPU submission
 time by about 37–39% against the previous host without changing its Wasm or pixels.
+An [optional ordered drawing buffer](docs/web-stage-batch.md) reduces 589
+individual draw imports to one replay for the same default frame. It reduced
+submission time on the denser Loom scenes, but not on the small or mixed-shape
+scenes; the scalar path remains the default. [Try the batch edition](examples/web-light-loom/batch.html).
 
 ## Native 3D graphics
 

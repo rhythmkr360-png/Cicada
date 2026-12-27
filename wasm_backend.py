@@ -73,6 +73,8 @@ def ui_source(data):
 
 STAGE={'play':('b','i')}
 STAGE_ABI='cicada.stage.v1'
+STAGE_BATCH_ABI='cicada.stage-batch.v1'
+DRAW_OPS={'clear':1,'circle':2,'rect':3,'line':4}
 UI_ABI='cicada.ui.v1'
 UI_BUFFERS_ABI='cicada.ui-buffers.v1'
 MAX_UI_BUFFERS=16
@@ -369,7 +371,10 @@ class Function:
             elif op=='set':out.append(e(a[1])+indexed(0x21,env[a[0]]))
             elif op=='return':out.append(e(a[0])+b'\x0f')
             elif op=='print':out.append(e(a[0])+indexed(0x10,self.prints[a[0].typ]))
-            elif op=='callstmt':out.append(e(a[0])+b'\x1a')
+            elif op=='callstmt':
+                call=a[0];writer=self.helpers.get(('batch-discard',call.a[0]))
+                if writer is None:out.append(e(call)+b'\x1a')
+                else:out.append(b''.join(e(v) for v in call.a[1])+indexed(0x10,writer))
             elif op=='block':out.append(self.block(y,env))
             elif op=='if':
                 selected=self.select_assignment(a,env)
@@ -551,7 +556,43 @@ def layout_contracts(fs,selected,requests):
     return fixed,contracts,names
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None,web_stage=False,stage_frame=None):
+def batch_writer(symbol,args,flush,discard=False):
+    """Private fixed-layout D payload: one 64 KiB memory, 768 ten-word
+    records at byte 16. Header u32s: count, in-frame, remaining, reserved.
+    A rejected primitive is an attempted draw with tag 0 and result -1.
+    The host checks all records again and retains exact Canvas call order.
+    """
+    n=len(args);g=lambda k:indexed(0x20,k);c=lambda v:b'\x41'+s(v)
+    load=lambda off:c(0)+b'\x28\x02'+u(off)
+    store=lambda off,val:c(0)+val+b'\x36\x02'+u(off)
+    notify=lambda why:c(why)+indexed(0x10,flush)
+    then=lambda code:b'\x04\x40'+code+END
+    out=load(4)+b'\x45'+then(notify(1)+b'\x00')
+    out+=load(8)+b'\x45'+then(notify(2)+b'\x00')
+    out+=load(0)+c(768)+b'\x4f'+then(notify(0))
+    # Never address an unchecked index, even when used outside the adapter.
+    out+=load(0)+c(768)+b'\x4f'+then(b'\x00')
+    # local n is the single i32 record byte address.
+    out+=load(0)+c(80)+b'\x6c'+c(16)+b'\x6a'+indexed(0x21,n)
+    out+=store(0,load(0)+c(1)+b'\x6a')+store(8,load(8)+c(1)+b'\x6b')
+    good=b''
+    for i in range(n):
+        # abs(x) <= 1e6 excludes both NaNs and infinities.
+        good+=g(i)+b'\x99'+floatconst(1e6)+b'\x65'+(b'\x71' if i else b'')
+    for i in {'line':[4],'circle':[2],'rect':[2,3],'clear':[]}[symbol]:
+        good+=g(i)+floatconst(0)+bytes([0x64 if symbol=='line' else 0x66,0x71])
+    if not discard:
+        out+=good+b'\x45'+then(g(n)+c(0)+b'\x36\x02\x00'+intconst(-1)+b'\x0f')
+    # When the source ignores the status, the checked host can perform all
+    # numeric checks exactly once during replay. Invalid attempts still count.
+    out+=g(n)+c(DRAW_OPS[symbol]+(4 if discard else 0))+b'\x36\x02\x00'
+    for i in range(n):out+=g(n)+g(i)+b'\x39\x03'+u(8*(i+1))
+    body=b'\x01\x01\x7f'+out+(b'' if discard else intconst(0))+END
+    return u(len(body))+body
+
+
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None,web_stage=False,stage_frame=None,web_stage_batch=False):
+    web_stage=web_stage or web_stage_batch
     if stage_frame is not None and not web_stage:raise nr.Error('--stage-frame requires --web-stage')
     if web_stage and (web_arrays or web_compact):
         raise nr.Error('--web-stage v1 accepts scalar handlers only; arrays and text/list bridges are separate targets')
@@ -626,18 +667,43 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     for t in sorted(used_print):
         prints[t]=len(import_rows)
         import_rows.append(name('cicada.host')+name('print_'+t)+b'\x00'+u(type_id(t,None)))
+    batch_syms={}
     for f in fs:
         if f.id not in foreign:continue
         lib,symbol=key=foreign[f.id]
+        if web_stage_batch and lib=='cicada.browser' and symbol in DRAW_OPS:
+            batch_syms.setdefault(symbol,[]).append(f.id);continue
         if key not in browser_indices:
             browser_indices[key]=len(import_rows)
             import_rows.append(name(lib)+name(symbol)+b'\x00'+u(type_id(f.args,f.ret)))
         indices[f.id]=browser_indices[key]
+    if web_stage_batch:
+        flush=len(import_rows)
+        import_rows.append(name('cicada.packet')+name('flush')+b'\x00'+u(type_id('b',None)))
     for i,f in enumerate(defined):indices[f.id]=len(import_rows)+i
     func_types=[u(type_id(f.args,f.ret)) for f in defined]
     rows=[name(label)+b'\x00'+u(indices[fid]) for label,fid in selected.items()]
     enabled=web_arrays and any(t in WEB_ARRAYS for f in defined for t in f.args)
     helpers={};writers=set();memory=b'';custom=b'';helper_bodies=[];fixed={};contracts={};layout_names={}
+    if web_stage_batch:
+        if 'cicada.draw-memory' in selected:raise nr.Error('Reserved batch memory export name')
+        memory=section(5,vec([b'\x01\x01\x01']))  # private, fixed min/max = one Wasm page
+        rows.append(name('cicada.draw-memory')+b'\x02\x00')
+        discarded={id(x.a[0]) for f in defined for x in nr.walk(f.body) if x.op=='callstmt'}
+        consumers={x.a[0] for f in defined for x in nr.walk(f.body) if x.op=='call' and id(x) not in discarded}
+        ignored={x.a[0] for f in defined for x in nr.walk(f.body) if x.op=='call' and id(x) in discarded}
+        for symbol,ids in batch_syms.items():
+            args,res=BROWSER[symbol]
+            if any(fid in ignored for fid in ids):
+                k=len(import_rows)+len(defined)+len(helper_bodies)
+                for fid in ids:helpers['batch-discard',fid]=k
+                func_types.append(u(type_id(args,None)))
+                helper_bodies.append(batch_writer(symbol,args,flush,True))
+            if not any(fid in consumers for fid in ids):continue
+            index=len(import_rows)+len(defined)+len(helper_bodies)
+            for fid in ids:indices[fid]=index
+            args,res=BROWSER[symbol];func_types.append(u(type_id(args,res)))
+            helper_bodies.append(batch_writer(symbol,args,flush))
     if enabled:
         # One local non-shared linear memory per module instance. The JS side
         # owns allocation. 1 initial page, at most 4096 (256 MiB).
@@ -668,7 +734,7 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     if analysis:
         counters={k:sum(g.counters[k] for g in generators) for k in ('loops','bounds','narrow','shifts','selects','casts32')}
         custom+=section(0,name('cicada.web-ranges.v1')+json.dumps(counters,separators=(',',':')).encode())
-    if ui_metadata is not None:custom+=section(0,name(STAGE_ABI if web_stage else UI_BUFFERS_ABI if web_compact else UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
+    if ui_metadata is not None:custom+=section(0,name(STAGE_BATCH_ABI if web_stage_batch else STAGE_ABI if web_stage else UI_BUFFERS_ABI if web_compact else UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
             +section(3,vec(func_types))+memory+section(7,vec(rows))+section(10,vec(bodies))+custom)
@@ -696,6 +762,7 @@ def main(argv):
     p.add_argument('--web-opt-ranges',action='store_true',help='experimental guarded affine loops and proven scalar ranges on compact arrays')
     p.add_argument('--web-ui',action='store_true',help='permit documented scoped form and event imports (scalar handlers, or persistent buffer slots with --web-compact)')
     p.add_argument('--web-stage',action='store_true',help='scoped scalar UI + Canvas animation in one init/event/frame instance')
+    p.add_argument('--web-stage-batch',action='store_true',help='opt in to bounded ordered Canvas packets from unchanged scalar stage source')
     p.add_argument('--stage-frame',metavar='EXPORT',help='stage frame handler export (default frame)')
     p.add_argument('--ui-prelude',action='store_true',help='inject reviewed UI aliases into standalone :names source; requires --web-ui')
     p.add_argument('--ui-init',metavar='EXPORT',help='UI init handler export (default init)')
@@ -705,7 +772,7 @@ def main(argv):
     args=p.parse_args(argv)
     try:
         if args.file.resolve()==args.output.resolve():raise nr.Error('Wasm output must not overwrite input')
-        if args.ui_prelude and not (args.web_ui or args.web_stage):raise nr.Error('--ui-prelude requires --web-ui')
+        if args.ui_prelude and not (args.web_ui or args.web_stage or args.web_stage_batch):raise nr.Error('--ui-prelude requires --web-ui')
         roots=None
         if args.file.suffix=='.nproj':
             from niral_project import Project
@@ -718,7 +785,7 @@ def main(argv):
             data=args.file.read_bytes()
             if args.ui_prelude:fs=ui_source(data)
             else:fs,_=nr.parse_bytes(data)
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots,web_stage=args.web_stage,stage_frame=args.stage_frame)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots,web_stage=args.web_stage,stage_frame=args.stage_frame,web_stage_batch=args.web_stage_batch)
         nr.atomic(args.output,code)
     except (nr.Error,OSError,RecursionError,ValueError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2

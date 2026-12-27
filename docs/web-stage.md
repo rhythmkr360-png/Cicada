@@ -9,7 +9,8 @@ compiled module to one canvas and a few native controls.
 - Download and open [the standalone HTML](../examples/web-light-loom/standalone.html) in a browser. It works without a server or external assets.
 - Or run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository and open
   `http://127.0.0.1:8000/examples/web-light-loom/`.
-- Rebuild both versions: `python3 examples/web-light-loom/build.py`.
+- Try the [opt-in batched drawing comparison](web-stage-batch.md) or download the [batch offline edition](../examples/web-light-loom/batch.html). The scalar edition remains the default.
+- Rebuild the modules and offline pages: `python3 examples/web-light-loom/build.py`.
 
 ## Compile and mount
 
@@ -87,7 +88,7 @@ Stage v1 intentionally excludes compact/legacy arrays, text buffers and lists.
 ## Evidence and limits
 
 The shipped kernel is **1,254 bytes**. The entire self-contained page,
-including UI adapter, styling and Wasm, is **37,350 bytes**. Tests run the
+including UI adapter, styling and Wasm, is **38,409 bytes**. Tests run the
 shipped CLI on named source, packed AST and a separate linked render module,
 preserve legacy binaries, exercise scopes, draw bounds, clock restart,
 resize, pointer cancellation, duplicate mounts, reentry, status/trap cleanup
