@@ -1,0 +1,31 @@
+{
+  "encoding": "o200k_base",
+  "method": "File-token sums including all authored comments; browser logic excludes shared host and HTML/CSS. Shared view counted once per version in cold sum. Build scripts and artifacts excluded.",
+  "kernel": {
+    "cicada": 308,
+    "js": 236
+  },
+  "pageScript": {
+    "cicadaHostGlueAndCommonUI": 1481,
+    "jsAndCommonUI": 1367
+  },
+  "logic": {
+    "cicada": 1789,
+    "js": 1603
+  },
+  "fullPageAndKernel": {
+    "cicada": 3586,
+    "js": 3400
+  },
+  "shared": {
+    "viewBoth": 374,
+    "compactHostCicada": 1828
+  },
+  "coldFullSources": {
+    "cicada": 5788,
+    "js": 3774
+  },
+  "wasmBytes": 2056,
+  "offlineBytes": 21562,
+  "matchedJSOfflineBytes": 12178
+}

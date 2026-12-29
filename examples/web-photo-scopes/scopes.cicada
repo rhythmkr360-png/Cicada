@@ -1,0 +1,25 @@
+:names
+# One pass over graded RGBA bytes. Alpha does not change the encoded RGB luma.
+# bins[0:256] is the histogram; later groups of 256 are waveform columns.
+# mode: 0 off, 1 histogram, 2 waveform, 3 both. Reject before clearing.
+@1:scope(rgba:I,bins:I,width,height,columns,mode)i{
+ ?width<1||width>8192||height<1||height>8192:^-1;
+ ?columns<1||columns>128||columns>width||mode<0||mode>3:^-1;
+ pixels:=width*height;
+ ?l(rgba)!=pixels*4||l(bins)!=(columns+1)*256:^-1;
+ for j in l(bins){bins[j]=0;}
+ ?mode==0:^0;
+ histogram:=mode!=2;wave:=mode!=1;
+ phase,column:=0;
+ for j in pixels{
+  k:=4*j;
+  y:=(54*rgba[k]+183*rgba[k+1]+19*rgba[k+2]+128)/256;
+  ?histogram:bins[y]=bins[y]+1;
+  ?wave{
+   z:=(column+1)*256+y;bins[z]=bins[z]+1;
+   phase=phase+columns;
+   ?phase>=width{phase=phase-width;column=column+1;?column==columns:column=0;}
+  }
+ }
+ ^pixels;
+}

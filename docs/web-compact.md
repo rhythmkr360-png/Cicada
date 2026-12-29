@@ -195,3 +195,7 @@ The compact handle also supports `readPrefix(count)`: a checked independent
 typed snapshot of the logical first `count` elements, up to the allocated
 length. It is unavailable while Wasm borrows the buffer or after release, and
 never returns a view into linear memory. Existing full `readInto` is unchanged.
+
+## Checked unsigned counter updates (opt-in)
+
+With a fixed u8/u32 layout, `--web-opt-updates` can share one checked address for an in-place constant increment/decrement with an identical local or literal index. Values that do not fit still trap before writing. No image-specific operation or ABI is introduced; unsupported patterns keep their original code. It does not enable `--web-opt-ranges`. See [exact rules, mixed benchmark outcomes and the Signal Room demo](web-photo-scopes.md).

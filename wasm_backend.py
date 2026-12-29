@@ -186,7 +186,7 @@ class Function:
         self.compact=compact;self.fixed=fixed or {};self.contract=contract or {};self.scratch={};self.array_parts={}
         self.ranges=ranges or {};self.plans=plans or {};self.proven=set();self.counters={'loops':0,'bounds':0,'narrow':0,'shifts':0,'selects':0,'casts32':0}
         self.f=f;self.indices=indices;self.prints=prints;self.locals=[]
-        self.helpers=helpers;self.writers=writers;self.exported=exported;self.math_sites={}
+        self.helpers=helpers;self.writers=writers;self.exported=exported;self.math_sites={};self.compact_updates=False;self.update_count=0
     def local(self,t):
         idx=len(self.f.args)+len(self.locals);self.locals.append(t);return idx
 
@@ -210,9 +210,41 @@ class Function:
         return (self.expr(j,env)+indexed(0x21,idx)+check
                 +g(base)+g(idx)+b'\xa7'+(b'\x41'+s(stride)+b'\x74' if stride else b'')+b'\x6a')
 
+    def counter_update(self,a,env,stride):
+        """Exact unsigned compact RMW for a[i]=a[i]+/-positive immediate.
+        Only repeated local/literal indices are pure. All other RHS shapes,
+        signed storage, dynamic layouts and overflowing literals fall back.
+        An out-of-range index or unrepresentable result must trap before the
+        store. Earlier observable writes are unaffected.
+        """
+        h,j,v=a
+        if stride not in (0,2) or v.typ!='i' or j.op not in ('var','int') or v.op not in ('+','-'):return None
+        old,step=v.a
+        if old.op!='element' or step.op!='int':return None
+        oh,oj=old.a
+        if oh.a!=h.a or oj.op!=j.op or oj.a!=j.a:return None
+        cap=255 if stride==0 else 0xffffffff
+        n=step.a[0]
+        if not 0<n<=cap:return None
+        addr=self.temp('update-addr','b');value=self.temp('update-old','b')
+        # i32.const uses a signed immediate; comparisons and storage below
+        # are unsigned even for immediates above 2**31-1.
+        c=lambda i:b'\x41'+s(i if i<1<<31 else i-(1<<32))
+        # Perform the original RHS read (full i64 check before narrowing).
+        # Keep the same checked address. No intervening calls or writes.
+        prefix=(self.fixed_address(oh,oj,env,stride)+indexed(0x22,addr)
+                +(b'\x2d\x00\x00' if stride==0 else b'\x28\x02\x00')+indexed(0x22,value))
+        guard=(c(cap-n)+b'\x4b' if v.op=='+' else c(n)+b'\x49')+b'\x04\x40\x00\x0b'
+        self.update_count+=1
+        return (prefix+guard+indexed(0x20,addr)+indexed(0x20,value)+c(n)
+                +(b'\x6a' if v.op=='+' else b'\x6b')+(b'\x3a\x00\x00' if stride==0 else b'\x36\x02\x00'))
+
     def fixed_store(self,a,env,stride):
         # Preserve reference/index/value evaluation order; reserve an
         # independent pending index across evaluation of a nested RHS.
+        if self.compact_updates:
+            update=self.counter_update(a,env,stride)
+            if update is not None:return update
         h,j,v=a;idx=self.temp('store_index','i');g=lambda k:indexed(0x20,k);length,base=self.parts(h.a[0])
         t=v.typ;val=self.temp('store_value_'+t,t)
         head=self.expr(j,env)+indexed(0x21,idx)+self.expr(v,env)+indexed(0x21,val)
@@ -606,7 +638,7 @@ def batch_writer(symbol,args,flush,discard=False):
     return u(len(body))+body
 
 
-def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None,web_stage=False,stage_frame=None,web_stage_batch=False,web_cache_math=False):
+def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=False,web_layouts=(),web_opt_ranges=False,web_ui=False,ui_init=None,ui_event=None,project_roots=None,web_stage=False,stage_frame=None,web_stage_batch=False,web_cache_math=False,web_opt_updates=False):
     web_stage=web_stage or web_stage_batch
     if web_cache_math and not web_stage:raise nr.Error('--web-cache-math requires --web-stage or --web-stage-batch')
     if stage_frame is not None and not web_stage:raise nr.Error('--stage-frame requires --web-stage')
@@ -617,6 +649,7 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     web_ui=web_ui or web_stage
     browser=browser or web_stage
     if (ui_init is not None or ui_event is not None) and not web_ui:raise nr.Error('--ui-init/--ui-event require --web-ui')
+    if web_opt_updates and not web_compact:raise nr.Error('--web-opt-updates requires --web-compact')
     if web_opt_ranges and not web_compact:raise nr.Error('--web-opt-ranges requires --web-compact')
     if web_layouts and not web_compact:raise nr.Error('--web-layout requires --web-compact')
     web_arrays=web_arrays or web_compact
@@ -746,6 +779,7 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
         analysis=Analyzer(defined,fixed)
     generators=[Function(f,indices,prints,helpers,writers,f.id in public,web_compact and enabled,fixed.get(f.id),contracts.get(f.id),
                          analysis.ranges.get(f.id) if analysis else None,analysis.plans.get(f.id) if analysis else None) for f in defined]
+    for g in generators:g.compact_updates=web_opt_updates
     if web_cache_math:
         from wasm_stage_math import plan
         sites=plan(defined,foreign)
@@ -756,6 +790,8 @@ def compile_wasm(fs,*,browser=False,exports=(),web_arrays=False,web_compact=Fals
     if analysis:
         counters={k:sum(g.counters[k] for g in generators) for k in ('loops','bounds','narrow','shifts','selects','casts32')}
         custom+=section(0,name('cicada.web-ranges.v1')+json.dumps(counters,separators=(',',':')).encode())
+    if web_opt_updates and any(g.update_count for g in generators):
+        custom+=section(0,name('cicada.web-updates.v1')+str(sum(g.update_count for g in generators)).encode())
     if ui_metadata is not None:custom+=section(0,name(STAGE_BATCH_ABI if web_stage_batch else STAGE_ABI if web_stage else UI_BUFFERS_ABI if web_compact else UI_ABI)+json.dumps(ui_metadata,separators=(',',':')).encode())
     return (b'\0asm\x01\0\0\0'+section(1,vec(types))
             +(section(2,vec(import_rows)) if import_rows else b'')
@@ -781,6 +817,7 @@ def main(argv):
     p.add_argument('--web-arrays',action='store_true',help='accept checked host-borrowed I/D/B array parameters in linear memory')
     p.add_argument('--web-compact',action='store_true',help='opt in to tagged compact borrowed-array storage (v2, enables --web-arrays)')
     p.add_argument('--web-layout',action='append',default=[],metavar='EXPORT=LAYOUT,...',help='check and specialize compact array storage at a named export')
+    p.add_argument('--web-opt-updates',action='store_true',help='use checked single-address unsigned compact counter updates')
     p.add_argument('--web-opt-ranges',action='store_true',help='experimental guarded affine loops and proven scalar ranges on compact arrays')
     p.add_argument('--web-ui',action='store_true',help='permit documented scoped form and event imports (scalar handlers, or persistent buffer slots with --web-compact)')
     p.add_argument('--web-stage',action='store_true',help='scoped scalar UI + Canvas animation in one init/event/frame instance')
@@ -808,7 +845,7 @@ def main(argv):
             data=args.file.read_bytes()
             if args.ui_prelude:fs=ui_source(data)
             else:fs,_=nr.parse_bytes(data)
-        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots,web_stage=args.web_stage,stage_frame=args.stage_frame,web_stage_batch=args.web_stage_batch,web_cache_math=args.web_cache_math)
+        code=compile_wasm(fs,browser=args.browser,exports=args.export,web_arrays=args.web_arrays,web_compact=args.web_compact,web_layouts=args.web_layout,web_opt_ranges=args.web_opt_ranges,web_ui=args.web_ui,ui_init=args.ui_init,ui_event=args.ui_event,project_roots=roots,web_stage=args.web_stage,stage_frame=args.stage_frame,web_stage_batch=args.web_stage_batch,web_cache_math=args.web_cache_math,web_opt_updates=args.web_opt_updates)
         nr.atomic(args.output,code)
     except (nr.Error,OSError,RecursionError,ValueError) as exc:
         print('error: '+str(exc),file=sys.stderr);return 2

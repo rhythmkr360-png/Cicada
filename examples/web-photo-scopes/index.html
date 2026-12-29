@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Signal Room · Cicada Studio</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#eff4ed;background:#111713;--line:#35423b;--muted:#a8b7ac;--mint:#99ecd1;--amber:#ffd085}
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:18px clamp(15px,4vw,50px) 32px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:740}.badge,.eyebrow,figcaption,.axes,legend,.tag{font:600 .71rem/1.4 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}.badge,.eyebrow{color:var(--mint)}.eyebrow{margin:28px 0 4px}.intro{color:#bdc8bd;margin:0 0 22px;max-width:64ch}h1{font:500 clamp(3rem,7vw,5.3rem)/1.04 Georgia,serif;letter-spacing:-.06em;margin:0 0 10px}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr);gap:16px;align-items:start}figure,aside{margin:0;background:#19201b;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}figure canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#090e0b}figcaption{padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted)}#caption{overflow-wrap:anywhere}aside{padding:16px 18px 8px}.scope+.scope{margin-top:17px}.scope h2{font-size:1rem;line-height:1.3;margin:0}.scope p,.note{margin:4px 0 8px;font-size:.8rem;color:var(--muted)}
+.plot{border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,#27352c 0 1px,transparent 1px 25%),#101711}.plot canvas{display:block;width:100%;height:85px}#wave{height:110px;image-rendering:pixelated}.axes{display:flex;justify-content:space-between;color:var(--muted);margin:5px 0}.controls{padding:16px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;border:0;margin:0}label.control,.file{display:inline-flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:600}.file,button,select{border:1px solid #647369;color:inherit;background:#1a241d;font:inherit;padding:8px 12px;border-radius:5px;min-height:42px}.file{position:relative;display:inline-flex;background:var(--mint);border-color:var(--mint);color:#12231b;justify-content:center;font-weight:720;overflow:hidden}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.exposure{min-width:155px;flex:1;max-width:240px}input[type=range]{height:34px;accent-color:var(--amber);width:100%;margin:0}output{color:var(--amber)}
+:focus-visible,.file:focus-within{outline:2px solid var(--amber);outline-offset:3px}.status{min-height:1.5em;color:var(--mint);font-size:.85rem}.note{max-width:68ch}[hidden]{display:none!important}button,select{cursor:pointer}@media(max-width:740px){main{grid-template-columns:1fr}.eyebrow{margin-top:20px}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.scope+.scope{margin:0}.plot canvas,#wave{height:88px}.scope p{min-height:2.5em}.controls{gap:8px}.exposure{order:4;max-width:none;flex-basis:100%}.badge{font-size:.63rem}}
+</style></head><body>
+<header><span class="brand"><svg width="27" height="22" viewBox="0 0 27 22" aria-hidden="true"><path d="M1 14h4l3-10 4 16 4-13 3 9 3-6h4" fill="none" stroke="#99ecd1" stroke-width="2" stroke-linejoin="round"/></svg>Cicada Studio</span><span class="badge">Image instruments / 01</span></header>
+<p class="eyebrow">Luma analysis</p><h1>Signal Room</h1><p class="intro">See how light spreads across an image. Move exposure and watch the same pixels appear in two different views.</p>
+<main><figure><canvas id="preview" width="720" height="405" role="img" aria-label="Edited local preview"></canvas><figcaption><span id="caption">Field study: Last light</span><span id="size"></span></figcaption></figure>
+<aside aria-label="Live photo scopes"><div id="histPanel" class="scope"><h2>Histogram</h2><p>How many pixels have each brightness?</p><div class="plot"><canvas id="hist" width="256" height="128" aria-label="Luma histogram" role="img"></canvas></div><div class="axes"><span>Black</span><span>White</span></div></div>
+<div id="wavePanel" class="scope"><h2>Waveform</h2><p>Where are the bright areas in the photo?</p><div class="plot"><canvas id="wave" width="128" height="256" aria-label="Brightness by horizontal position; lighter pixels appear higher" role="img"></canvas></div><div class="axes"><span>Left</span><span>Right</span></div></div><p id="offNote" hidden>Scopes are off.</p></aside></main>
+<fieldset id="controls" class="controls" disabled aria-label="Photo controls"><label class="file">Open photo<input id="file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Open local JPEG, PNG or WebP"></label>
+<label class="control">Scopes<select id="mode"><option value="3">Both</option><option value="1">Histogram</option><option value="2">Waveform</option><option value="0">Off</option></select></label>
+<label class="control">Preview limit<select id="limit"><option value="720">720 × 405</option><option value="1280">1280 × 720</option></select></label>
+<label class="control exposure" for="exposure"><span>Exposure · <output id="ev">0 EV</output></span><input id="exposure" type="range" min="-2" max="2" step="0.25" value="0"></label><button type="button" id="reset">Reset sample</button></fieldset>
+<p class="status" id="status" role="status">Starting the compiled scope…</p><p class="note">Local only. Images are scaled to fit the preview limit. The histogram uses a linear count scale; waveform intensity uses a log count scale. This is encoded-byte luma, not a calibrated video monitor.</p><noscript>Enable JavaScript and WebAssembly to use these instruments.</noscript>
+<script type="module">
+import {openCompactArrays} from "../../web/cicada-compact.mjs";
+import {latestFrame,makePlots} from "./view.mjs";
+const kernelSource="./scopes.wasm";
+const $=id=>document.getElementById(id),screen=$('preview'),ctx=screen.getContext('2d',{willReadFrequently:true}),plot=makePlots($('hist'),$('wave'));
+const sample=document.createElement('canvas');sample.width=1280;sample.height=720;
+function drawSample(){
+  const p=sample.getContext('2d'),w=sample.width,h=sample.height;
+  const sky=p.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#2e5364');sky.addColorStop(.47,'#e1bba9');sky.addColorStop(.64,'#f2cc9c');sky.addColorStop(1,'#576761');p.fillStyle=sky;p.fillRect(0,0,w,h);
+  p.fillStyle='#ffeeaa';p.beginPath();p.arc(925,280,69,0,Math.PI*2);p.fill();
+  function ridge(base,amp,freq,color,shift){p.fillStyle=color;p.beginPath();p.moveTo(0,h);
+    for(let x=0;x<=w;x+=2){const n=Math.sin(x*freq+shift)+.32*Math.sin(x*freq*2.9+shift)+.12*Math.sin(x*freq*7.1);p.lineTo(x,base+amp*n);}
+    p.lineTo(w,h);p.closePath();p.fill();}
+  ridge(369,55,.0054,'#8e9096',4);ridge(417,49,.0064,'#677d77',.7);
+  const lake=p.createLinearGradient(0,438,0,h);lake.addColorStop(0,'#c6bbb1');lake.addColorStop(1,'#668187');p.fillStyle=lake;p.fillRect(0,438,w,h-438);
+  for(let i=0;i<180;i++){const y=440+i*1.5;p.fillStyle=i%3?'#cfbda4':'#a2acac';const x=895+Math.sin(i*1.79)*(16+i*.39);p.fillRect(x-i*.16,y,3+i*.5,1);}
+  ridge(700,100,.0028,'#314b49',2.3);ridge(735,67,.007,'#213432',3.4);
+}
+drawSample();
+let source=sample,label='Field study: Last light',generation=0,app,pixels,bins,counts;
+let last=null,inputFresh=false,available=0,revision=0;
+function render(){
+  const limit=+$('limit').value, sw=source.naturalWidth||source.width, sh=source.naturalHeight||source.height,
+    scale=Math.min(1,limit/sw,(limit*9/16)/sh),w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale)),cols=Math.min(128,w),mode=+$('mode').value,ev=+$('exposure').value;
+  // Changing scope visibility does not change the photo. Reuse only an exact
+  // (source identity, dimensions, exposure) match; reset both caches otherwise.
+  if(!last||last.source!==source||last.w!==w||last.h!==h||last.ev!==ev){
+    if(screen.width!==w||screen.height!==h){screen.width=w;screen.height=h;}
+    ctx.filter='none';ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+    ctx.filter='brightness('+2**ev+')';ctx.drawImage(source,0,0,w,h);ctx.filter='none';
+    last={source,w,h,ev};inputFresh=false;available=0;
+  }
+  $('ev').textContent=(ev>0?'+':'')+ev+' EV';$('caption').textContent=label;$('size').textContent=w+' × '+h;
+  $('histPanel').hidden=!(mode&1);$('wavePanel').hidden=!(mode&2);$('offNote').hidden=!!mode;
+  if(mode){
+    if(!pixels||pixels.length!==w*h*4||!counts||counts.length!==(cols+1)*256){
+      pixels?.close();bins?.close();pixels=app.allocate('I',w*h*4,'u8');bins=app.allocate('I',(cols+1)*256,'u32');counts=new Uint32Array(bins.length);
+    }
+    if(!inputFresh){
+      const rgba=ctx.getImageData(0,0,w,h).data;
+      pixels.write(new Uint8Array(rgba.buffer,rgba.byteOffset,rgba.byteLength));inputFresh=true;
+    }
+    if((available&mode)!==mode){
+      if(app.run('scope',pixels,bins,BigInt(w),BigInt(h),BigInt(cols),BigInt(mode))!==BigInt(w*h))throw Error('Unexpected buffer shape.');
+      bins.readInto(counts);available=mode;
+    }
+    plot(counts,cols,mode);
+    $('status').textContent=(w*h).toLocaleString()+' pixels analyzed in one pass.';
+  }else{$('status').textContent='Preview only. No pixel readback or scope calculation.';}
+  screen.dataset.revision=String(++revision);
+}
+const schedule=latestFrame(()=>{try{render();}catch(e){$('status').textContent='Unable to update: '+e.message;}});
+for(const id of ['exposure','mode','limit'])$(id).addEventListener(id==='exposure'?'input':'change',schedule);
+$('reset').onclick=()=>{++generation;source=sample;label='Field study: Last light';$('file').value='';$('exposure').value=0;$('mode').value=3;$('limit').value=720;schedule();};
+$('file').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return;const request=++generation;let url;
+ try{if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>12*1024*1024)throw Error('Choose a JPEG, PNG or WebP up to 12 MiB.');
+   const img=new Image();url=URL.createObjectURL(f);img.src=url;await img.decode();
+   if(generation!==request)return;source=img;label=f.name;$('exposure').value=0;schedule();
+ }catch(e){if(generation===request)$('status').textContent='Photo not opened. '+e.message;}
+ finally{if(url)URL.revokeObjectURL(url);}
+};
+try{app=await openCompactArrays(kernelSource);render();$('controls').disabled=false;}
+catch(e){$('status').textContent='Could not start the Cicada scope. Open the standalone page in a browser with WebAssembly. '+e.message;}
+</script></body></html>

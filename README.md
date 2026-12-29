@@ -93,6 +93,8 @@ from 2.208 ms to 0.975 ms versus 1.225 ms for byte JavaScript in a matched
 desktop-browser test; performance is workload-specific. Try [the compact
 photo lab](examples/web-photo-compact/standalone.html).
 
+[Signal Room](examples/web-photo-scopes/standalone.html) shows a live histogram (how many pixels at each brightness) and waveform (where they are in the photo). Both update from one Cicada pass. At 1280×720 the count took 3.08–3.22 ms versus 3.72–3.75 ms for tuned JavaScript in two desktop-browser runs; a complete graded update was much closer. [Methods, compiler option and results](docs/web-photo-scopes.md).
+
 ### Build an interactive web UI
 
 The [scoped UI target](docs/web-ui.md) adds native HTML control bindings,

@@ -1,0 +1,8 @@
+:names
+# Independent workload: counts keyed by event codes rather than image brightness.
+@1:tally(codes:I,counts:I)i{
+ ?l(counts)!=256:^-1;
+ for j in l(counts){counts[j]=0;}
+ for j in l(codes){key:=codes[j];counts[key]=counts[key]+1;}
+ ^l(codes);
+}
