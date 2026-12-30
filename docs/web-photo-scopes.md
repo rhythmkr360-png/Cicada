@@ -12,9 +12,11 @@ The [kernel](../examples/web-photo-scopes/scopes.cicada) reads the **graded, com
 
 For black, white, red, green / blue, gray 128, yellow, cyan (two rows), the occupied histogram bins are **0, 19, 54, 128, 182, 201, 236 and 255**, each exactly once. Four waveform columns contain respectively (0,19), (255,128), (54,236), (182,201). Independent direct-column reference tests also cover unequal bucket widths, all modes, invalid dimensions and two consecutive flat frames.
 
+The current demo uses the optional [reusable buffer pass](web-buffer-pass.md) to manage resident RGBA input and the counts buffer. The app, not the runtime, decides whether one scope mode can reuse another. The compiled kernel and its raw ABI are unchanged.
+
 ## Where the time goes
 
-Two fresh launches of desktop headless Chromium 156 on one pinned Xeon Platinum 8573C CPU, both scopes enabled. Values are **warmed median milliseconds per update: run 1 / run 2**, lower is better. New passes use the same deterministic synthetic RGBA pattern; all variants clear the outputs and produce exactly the same 33,024 bins, compared per round outside the timer. JavaScript is not charged for copies it does not need.
+The original manual-binding benchmark ([source revision](https://github.com/rhythmkr360-png/Cicada/commit/233126b50ad4ecf643c619b8aa22226882cce2df)) used two fresh launches of desktop headless Chromium 156 on one pinned Xeon Platinum 8573C CPU, both scopes enabled. Values are **warmed median milliseconds per update: run 1 / run 2**, lower is better. New passes use the same deterministic synthetic RGBA pattern; all variants clear the outputs and produce exactly the same 33,024 bins, compared per round outside the timer. JavaScript is not charged for copies it does not need.
 
 | Preview | Stage | Cicada, existing compiler | Cicada, checked updates | JavaScript, same loop | JavaScript, row/column lookup |
 |---|---|---:|---:|---:|---:|
@@ -55,7 +57,7 @@ The output contains a `cicada.web-updates.v1` custom section with an ASCII count
 
 Linear memory is per newly mounted instance at this resolution; it does not include JS arrays, decoder, Canvas backing stores or browser memory. The matching JS needs the same logical input/output; the tuned comparator also stores 2,880 / 5,120 bytes of x offsets.
 
-`o200k_base`, including authored comments: Cicada kernel **308** vs matching JavaScript **236**; page scripts including shared UI logic and app-specific glue **1,481** vs **1,367**. Together **1,789 vs 1,603** (~12% more for the Cicada variant). Full page + kernel 3,586 vs 3,400; counting all shared runtime sources too, 5,788 vs 3,774. The shipped offline HTML is 21,562 bytes versus a generated 12,178-byte matched JS twin. These are source-token/byte counts, not model comprehension, billing or correctness measures.
+Original manual bindings, `o200k_base`, including authored comments: Cicada kernel **308** vs matching JavaScript **236**; page scripts including shared UI logic and app-specific glue **1,481** vs **1,367**. Together **1,789 vs 1,603** (~12% more for the Cicada variant). Full page + kernel 3,586 vs 3,400; counting all shared runtime sources too, 5,788 vs 3,774. That offline HTML was 21,562 bytes versus a generated 12,178-byte matched JS twin. The [current binding comparison](web-buffer-pass.md) measures 1,687 app-logic tokens and a 25,644-byte offline HTML with the adapter. The matched JS twin is unchanged. These are source-token/byte counts, not model comprehension, billing or correctness measures.
 
 ## Reproduce
 

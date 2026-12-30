@@ -1,7 +1,7 @@
 /** Verify the shipped offline file and served modular entry in real Chromium. */
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),os=require('node:os'),cp=require('node:child_process'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..'),prefix='/examples/web-photo-scopes/',assets=new Map();
-for(const [name,mime] of [[prefix+'index.html','text/html'],[prefix+'view.mjs','text/javascript'],[prefix+'scopes.wasm','application/wasm'],['/web/cicada-compact.mjs','text/javascript']])assets.set(name,[fs.readFileSync(path.join(root,name)),mime]);
+for(const [name,mime] of [[prefix+'index.html','text/html'],[prefix+'view.mjs','text/javascript'],[prefix+'scopes.wasm','application/wasm'],['/web/cicada-compact.mjs','text/javascript'],['/web/cicada-pass.mjs','text/javascript']])assets.set(name,[fs.readFileSync(path.join(root,name)),mime]);
 const server=http.createServer((req,res)=>{const v=assets.get(req.url);if(!v){res.writeHead(404);return res.end();}res.setHeader('Content-Type',v[1]);res.end(v[0]);});
 async function check(browser,url,which,mobile){
  const p=await browser.newPage(mobile?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1080,height:840}});

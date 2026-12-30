@@ -18,7 +18,7 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr);gap:16
 <label class="control exposure" for="exposure"><span>Exposure · <output id="ev">0 EV</output></span><input id="exposure" type="range" min="-2" max="2" step="0.25" value="0"></label><button type="button" id="reset">Reset sample</button></fieldset>
 <p class="status" id="status" role="status">Starting the compiled scope…</p><p class="note">Local only. Images are scaled to fit the preview limit. The histogram uses a linear count scale; waveform intensity uses a log count scale. This is encoded-byte luma, not a calibrated video monitor.</p><noscript>Enable JavaScript and WebAssembly to use these instruments.</noscript>
 <script type="module">
-import {openCompactArrays} from "../../web/cicada-compact.mjs";
+import {openBufferPass} from "../../web/cicada-pass.mjs";
 import {latestFrame,makePlots} from "./view.mjs";
 const kernelSource="./scopes.wasm";
 const $=id=>document.getElementById(id),screen=$('preview'),ctx=screen.getContext('2d',{willReadFrequently:true}),plot=makePlots($('hist'),$('wave'));
@@ -36,8 +36,8 @@ function drawSample(){
   ridge(700,100,.0028,'#314b49',2.3);ridge(735,67,.007,'#213432',3.4);
 }
 drawSample();
-let source=sample,label='Field study: Last light',generation=0,app,pixels,bins,counts;
-let last=null,inputFresh=false,available=0,revision=0;
+let source=sample,label='Field study: Last light',generation=0,pass,counts;
+let last=null,available=0,revision=0;
 function render(){
   const limit=+$('limit').value, sw=source.naturalWidth||source.width, sh=source.naturalHeight||source.height,
     scale=Math.min(1,limit/sw,(limit*9/16)/sh),w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale)),cols=Math.min(128,w),mode=+$('mode').value,ev=+$('exposure').value;
@@ -47,21 +47,15 @@ function render(){
     if(screen.width!==w||screen.height!==h){screen.width=w;screen.height=h;}
     ctx.filter='none';ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
     ctx.filter='brightness('+2**ev+')';ctx.drawImage(source,0,0,w,h);ctx.filter='none';
-    last={source,w,h,ev};inputFresh=false;available=0;
+    last={source,w,h,ev};available=0;
   }
   $('ev').textContent=(ev>0?'+':'')+ev+' EV';$('caption').textContent=label;$('size').textContent=w+' × '+h;
   $('histPanel').hidden=!(mode&1);$('wavePanel').hidden=!(mode&2);$('offNote').hidden=!!mode;
   if(mode){
-    if(!pixels||pixels.length!==w*h*4||!counts||counts.length!==(cols+1)*256){
-      pixels?.close();bins?.close();pixels=app.allocate('I',w*h*4,'u8');bins=app.allocate('I',(cols+1)*256,'u32');counts=new Uint32Array(bins.length);
-    }
-    if(!inputFresh){
-      const rgba=ctx.getImageData(0,0,w,h).data;
-      pixels.write(new Uint8Array(rgba.buffer,rgba.byteOffset,rgba.byteLength));inputFresh=true;
-    }
     if((available&mode)!==mode){
-      if(app.run('scope',pixels,bins,BigInt(w),BigInt(h),BigInt(cols),BigInt(mode))!==BigInt(w*h))throw Error('Unexpected buffer shape.');
-      bins.readInto(counts);available=mode;
+      pass.input(0,last,()=>ctx.getImageData(0,0,w,h).data);
+      [,counts]=pass.update([(cols+1)*256],[w,h,cols,mode].map(BigInt),BigInt(w*h));
+      available=mode;
     }
     plot(counts,cols,mode);
     $('status').textContent=(w*h).toLocaleString()+' pixels analyzed in one pass.';
@@ -79,6 +73,7 @@ $('file').onchange=async e=>{
  }catch(e){if(generation===request)$('status').textContent='Photo not opened. '+e.message;}
  finally{if(url)URL.revokeObjectURL(url);}
 };
-try{app=await openCompactArrays(kernelSource);render();$('controls').disabled=false;}
+window.addEventListener('pagehide',e=>{if(!e.persisted)pass?.close();});
+try{pass=await openBufferPass(kernelSource,'scope',['u8'],['u32']);render();$('controls').disabled=false;}
 catch(e){$('status').textContent='Could not start the Cicada scope. Open the standalone page in a browser with WebAssembly. '+e.message;}
 </script></body></html>

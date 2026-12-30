@@ -143,7 +143,8 @@ a.write(Uint8Array.from({length:a.length},(_,i)=>(i*59+5)%256));app.run('f1',a,b
         src=SRC.parent;dst=self.d/'examples/web-photo-scopes';dst.mkdir(parents=True)
         # Mirror the deterministic packager into a temporary tree, never rewrite repository files.
         for p in ('build.py','index.html','scopes.cicada','view.mjs'):shutil.copy2(src/p,dst/p)
-        (self.d/'web').mkdir();shutil.copy2(ROOT/'web/cicada-compact.mjs',self.d/'web/cicada-compact.mjs')
+        (self.d/'web').mkdir()
+        for host in ('cicada-compact.mjs','cicada-pass.mjs','bundle_pass.py'):shutil.copy2(ROOT/'web'/host,self.d/'web'/host)
         (self.d/'cicada.py').write_text('import os,sys\nos.execv(sys.executable,[sys.executable,'+repr(str(ROOT/'cicada.py'))+',*sys.argv[1:]])\n')
         subprocess.run([sys.executable,dst/'build.py'],check=True,capture_output=True)
         for p in ('standalone.html','scopes.wasm'):self.assertEqual((src/p).read_bytes(),(dst/p).read_bytes())

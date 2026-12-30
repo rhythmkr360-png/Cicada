@@ -1,0 +1,72 @@
+{
+  "encoding": "o200k_base",
+  "method": "Exact authored source file sums incl. comments. App logic = browser module script + active kernel. Sensor JS kernel is inline in its browser script; Cicada uses existing condition/calibrate definitions. Cold includes entire kernel input file (including unused average) and shared dependencies. Build scripts/generated files excluded. Offline bytes shown separately. Photo manual baseline from 233126b50ad4ecf643c619b8aa22226882cce2df; corresponding plain JS twin unchanged.",
+  "sharedTokens": {
+    "compact": 1828,
+    "adapter": 1150,
+    "photoView": 374
+  },
+  "photo": {
+    "appLogic": {
+      "manualWasm": 1789,
+      "bufferPass": 1687,
+      "js": 1603
+    },
+    "browserScript": {
+      "manualWasm": 1481,
+      "bufferPass": 1379,
+      "js": 1367
+    },
+    "fullPageAndKernel": {
+      "manualWasm": 3586,
+      "bufferPass": 3484,
+      "js": 3400
+    },
+    "coldFullSource": {
+      "manualWasm": 5788,
+      "bufferPass": 6836,
+      "js": 3774
+    },
+    "offlineBytes": {
+      "manualWasm": 21562,
+      "bufferPass": 25644,
+      "js": 12178
+    },
+    "wasmBytes": 2056
+  },
+  "sensor": {
+    "appLogic": {
+      "manualWasm": 986,
+      "bufferPass": 908,
+      "js": 772
+    },
+    "browserScript": {
+      "manualWasm": 859,
+      "bufferPass": 781,
+      "js": 772
+    },
+    "fullPageAndKernel": {
+      "manualWasm": 2243,
+      "bufferPass": 2165,
+      "js": 2029
+    },
+    "coldFullSource": {
+      "manualWasm": 4125,
+      "bufferPass": 5197,
+      "js": 2029
+    },
+    "offlineBytes": {
+      "manualWasm": 15865,
+      "bufferPass": 20000,
+      "js": 6538
+    },
+    "wasmBytes": 1479,
+    "activeCicadaKernel": 127,
+    "fullExistingCicadaInputFile": 181
+  },
+  "twoAppsColdSharedCountedOnce": {
+    "manualWasm": 8085,
+    "bufferPass": 9055,
+    "js": 5803
+  }
+}

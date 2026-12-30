@@ -26,6 +26,10 @@ For a program whose values fit, its ordinary native I array and browser
 compact I array give the same values. Choosing a narrow buffer is a new
 explicit constraint, not an unconditional equivalence for arbitrary programs.
 
+For an ordinary browser pass with resident inputs, output arrays and trailing
+scalars, see the [optional high-level buffer bindings](web-buffer-pass.md).
+Use the lower-level API below for other signatures or direct control of loans.
+
 ## Reusable API and optional layout specialization
 
 ```text

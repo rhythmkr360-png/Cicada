@@ -16,15 +16,25 @@ def once(s,old,new):
 def sources():
     page=(DEMO/'index.html').read_text()
     script=page.split('<script type="module">')[1].split('</script>')[0]
-    j=once(script,'import {openCompactArrays} from "../../web/cicada-compact.mjs";','import {reference} from "./reference.mjs";')
+    j=once(script,'import {openBufferPass} from "../../web/cicada-pass.mjs";','import {reference} from "./reference.mjs";')
     j=once(j,'const kernelSource="./scopes.wasm";\n','')
-    j=once(j,'app,pixels,bins,counts','pixels,counts')
-    j=once(j,"if(!pixels||pixels.length!==w*h*4||!counts||counts.length!==(cols+1)*256){\n      pixels?.close();bins?.close();pixels=app.allocate('I',w*h*4,'u8');bins=app.allocate('I',(cols+1)*256,'u32');counts=new Uint32Array(bins.length);\n    }",
-            "if(!counts||counts.length!==(cols+1)*256)counts=new Uint32Array((cols+1)*256);")
-    j=once(j,'pixels.write(new Uint8Array(rgba.buffer,rgba.byteOffset,rgba.byteLength));','pixels=rgba;')
-    j=once(j,"app.run('scope',pixels,bins,BigInt(w),BigInt(h),BigInt(cols),BigInt(mode))!==BigInt(w*h)","reference(pixels,counts,w,h,cols,mode)!==w*h")
-    j=once(j,'bins.readInto(counts);available=mode;','available=mode;')
-    j=once(j,'app=await openCompactArrays(kernelSource);','')
+    j=once(j,'generation=0,pass,counts','generation=0,pixels,counts')
+    j=once(j,'last=null,available=0','last=null,inputFresh=false,available=0')
+    j=once(j,'last={source,w,h,ev};available=0;','last={source,w,h,ev};inputFresh=false;available=0;')
+    start=j.index('    if((available&mode)!==mode){')
+    end=j.index('    plot(counts',start)
+    j=once(j,j[start:end],"""    if(!counts||counts.length!==(cols+1)*256)counts=new Uint32Array((cols+1)*256);
+    if(!inputFresh){
+      const rgba=ctx.getImageData(0,0,w,h).data;
+      pixels=rgba;inputFresh=true;
+    }
+    if((available&mode)!==mode){
+      if(reference(pixels,counts,w,h,cols,mode)!==w*h)throw Error('Unexpected buffer shape.');
+      available=mode;
+    }
+""")
+    j=once(j,"window.addEventListener('pagehide',e=>{if(!e.persisted)pass?.close();});\n",'')
+    j=once(j,"pass=await openBufferPass(kernelSource,'scope',['u8'],['u32']);",'')
     js=once(page,script,j)
     reference=(HERE/'reference.mjs').read_text()
     common=(DEMO/'view.mjs').read_text()
@@ -39,10 +49,11 @@ def main():
     import tiktoken
     t=tiktoken.get_encoding('o200k_base')
     n=lambda v:len(t.encode(v))
+    adapter=(ROOT/'web/cicada-pass.mjs').read_text()
     # File sums use independent encodes, not an invented concatenation boundary.
     print(json.dumps({'encoding':'o200k_base','method':'File-token sums including all authored comments; browser logic excludes shared host and HTML/CSS. Shared view counted once per version in cold sum. Build scripts and artifacts excluded.',
        'kernel':{'cicada':n(s),'js':n(ref)},'pageScript':{'cicadaHostGlueAndCommonUI':n(c),'jsAndCommonUI':n(j)},
        'logic':{'cicada':n(c)+n(s),'js':n(j)+n(ref)},'fullPageAndKernel':{'cicada':n(p)+n(s),'js':n(pj)+n(ref)},
-       'shared':{'viewBoth':n(view),'compactHostCicada':n(bridge)},'coldFullSources':{'cicada':n(p)+n(s)+n(view)+n(bridge),'js':n(pj)+n(ref)+n(view)},
+       'shared':{'viewBoth':n(view),'compactHostCicada':n(bridge),'passAdapter':n(adapter)},'coldFullSources':{'cicada':n(p)+n(s)+n(view)+n(bridge)+n(adapter),'js':n(pj)+n(ref)+n(view)},
        'wasmBytes':(DEMO/'scopes.wasm').stat().st_size,'offlineBytes':(DEMO/'standalone.html').stat().st_size,'matchedJSOfflineBytes':len(off.encode())},indent=2))
 if __name__=='__main__':main()

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>Signal Bench · Cicada Studio</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#162b2b;background:#f6f7f0;--teal:#165c51;--line:#bdcdc2}*{box-sizing:border-box}body{max-width:900px;margin:0 auto;padding:clamp(14px,4vw,40px)}header,.row,.meter-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px}header{padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:650}.kicker,header small,.meter-label{font:.72rem/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}.kicker{margin:28px 0 4px}h1{font:520 clamp(3.1rem,8vw,5rem)/1 Georgia,serif;letter-spacing:-.055em;margin:0}h2{font-size:1rem;margin:0 0 12px}.lead{max-width:62ch;color:#43595a}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}fieldset,article{border:1px solid var(--line);border-radius:8px;margin:0;padding:18px;min-width:0;background:#fff}legend{font-weight:650;padding:0 5px}label,summary{display:block;font-size:.88rem;font-weight:650}input,textarea,select,button{font:inherit}select,textarea,button{border:1px solid #889b92;border-radius:4px;background:white;color:inherit;padding:8px;max-width:100%}select,textarea,input[type=range]{width:100%;margin:4px 0 12px}input[type=range]{min-height:34px;accent-color:var(--teal)}button,summary{cursor:pointer;min-height:40px}button{background:var(--teal);color:#fff;padding:8px 14px}textarea{resize:vertical;font:14px/1.4 ui-monospace,monospace}summary{padding-top:7px}article{align-self:start}dl{margin:0}.row{padding:6px 0;border-bottom:1px solid #dae3db}.row dd{font-variant-numeric:tabular-nums;font-weight:690;margin:0}canvas{display:block;width:100%;height:100px;background:#e7eee7;margin:16px 0 4px}.note{color:#4c625d;font-size:.82rem}.status{min-height:1.6em;color:var(--teal)}:focus-visible{outline:2px solid #884900;outline-offset:2px}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><span>Cicada Studio</span><small>Data instruments / 02</small></header>
+<p class="kicker">Numeric calibration</p><h1>Signal Bench</h1><p class="lead">Adjust a sensor's gain and offset. Each reading is rounded to the nearest whole unit and kept between 0 and 65,535.</p>
+<main class="grid"><fieldset id="controls" disabled><legend>Input trace</legend>
+<label for="preset">Example readings</label><select id="preset"><option value="16">16 · quick check</option><option value="2048">2,048 · short sweep</option><option value="32768">32,768 · long sweep</option></select>
+<label for="gain">Gain · <output id="gainLabel">1</output>×</label><input id="gain" type="range" min="0.25" max="4" step="0.25" value="1">
+<label for="offset">Offset · <output id="offsetLabel">0</output></label><input id="offset" type="range" min="-500" max="500" step="5" value="0">
+<details><summary>Use your own readings</summary><label for="custom">Comma or whitespace-separated numbers</label><textarea id="custom" rows="3" maxlength="262144" placeholder="-0.5, 10.25, 24.75"></textarea><button type="button" id="apply">Apply trace</button><p class="note">Up to 32,768 finite readings. Processed here, never uploaded.</p></details>
+</fieldset><article><h2>Calibrated readings</h2><dl><div class="row"><dt>Samples</dt><dd id="count">…</dd></div><div class="row"><dt>Mean</dt><dd id="mean">…</dd></div><div class="row"><dt>Range</dt><dd id="range">…</dd></div></dl>
+<canvas id="plot" width="256" height="90" role="img" aria-label="Minimum and maximum calibrated reading in each time bucket"></canvas><div class="meter-label"><span>First reading</span><span>Last reading</span></div><p id="first" class="note"></p></article></main>
+<p id="status" class="status" role="status">Loading the local analyzer…</p><noscript>Enable JavaScript and WebAssembly to use Signal Bench.</noscript>
+<script type="module">
+/** Opt-in adapter for a trusted compact export: input arrays, output arrays,
+ * then scalars. Reuses private loans, not Wasm views. No implicit result cache.
+ */
+/** Checked, instance-local loans over the Cicada web-arrays v2 ABI.
+ * No permanent views into linear memory escape, including across memory.grow.
+ * The trusted host controls allocation. One run() is a synchronous Wasm call.
+ */
+const types = new Map([['D', 'f64'], ['I', 'i64'], ['B', 'bool']]);
+const layouts = new Map([
+  ['u8', [Uint8Array, 0, 'I']], ['u32', [Uint32Array, 2, 'I']],
+  ['i64', [BigInt64Array, 3, 'I']], ['f64', [Float64Array, 3, 'D']],
+  ['bool', [Uint8Array, 0, 'B']],
+]);
+const PAGE = 65536, MAX_ARRAY_BYTES = 64 * 1024 * 1024, MAX_MEMORY = 256 * 1024 * 1024;
+
+// Wasm data is little-endian. Do not silently reinterpret it on a big-endian host.
+const littleEndian = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+
+export async function openCompactArrays(source, imports = {}) {
+  if (!littleEndian) throw new Error('The Cicada typed-array bridge needs a little-endian host');
+  if (typeof source === 'string' || source instanceof URL) {
+    const url = new URL(source, document.baseURI);
+    if (url.origin !== location.origin) throw new Error('Wasm URL must be same-origin; pass bytes for another source');
+    const response = await fetch(url, {redirect: 'error'});
+    if (!response.ok) throw new Error(`Wasm load failed: ${response.status}`);
+    source = await response.arrayBuffer();
+  }
+  const module = source instanceof WebAssembly.Module ? source : await WebAssembly.compile(source);
+  const sections = WebAssembly.Module.customSections(module, 'cicada.web-arrays.v2');
+  if (sections.length !== 1) throw new TypeError('Missing or ambiguous Cicada web-arrays v2 ABI');
+  const entries = JSON.parse(new TextDecoder().decode(sections[0]));
+  const instance = await WebAssembly.instantiate(module, imports);
+  const memory = instance.exports['cicada.memory'], api = new Map(), owned = new WeakMap();
+  if (!(memory instanceof WebAssembly.Memory)) throw new TypeError('Missing Cicada linear memory');
+  for (const [name, signature, result, contract] of entries) {
+    const fn = instance.exports[name];
+    if (typeof name !== 'string' || api.has(name) || typeof fn !== 'function' ||
+        typeof signature !== 'string' || !/^[ibdIBD]*$/.test(signature) ||
+        fn.length !== signature.length || !['i','b','d'].includes(result))
+      throw new TypeError('Invalid Cicada export signature');
+    if (contract!==undefined && (!Array.isArray(contract) || contract.length!==signature.length ||
+       contract.some((v,i)=>types.has(signature[i]) ? layouts.get(v)?.[2]!==signature[i] : v!==null)))
+      throw new TypeError('Invalid Cicada compact storage contract');
+    api.set(name, {fn, signature, result, contract});
+  }
+
+  let high = 0, busy = false;
+  const holes = []; // Sorted, disjoint, coalesced byte ranges [start, end).
+  function idle() {
+    if (busy) throw new Error('Cicada arrays are borrowed during a synchronous call');
+  }
+  function take(size) {
+    if (!size) return 0;
+    for (let i=0; i<holes.length; i++) {
+      const h = holes[i];
+      if (h[1]-h[0] < size) continue;
+      const at = h[0]; h[0] += size;
+      if (h[0] === h[1]) holes.splice(i,1);
+      return at;
+    }
+    const at = high, end = at + size;
+    if (end > MAX_MEMORY) throw new RangeError('Cicada array arena exceeds 256 MiB');
+    const extra = end - memory.buffer.byteLength;
+    if (extra > 0) memory.grow(Math.ceil(extra / PAGE)); // Commit only after successful growth.
+    high = end;
+    return at;
+  }
+  function give(start,end) {
+    if (start === end) return;
+    let i = 0; while (i<holes.length && holes[i][0] < start) i++;
+    if (i>0 && holes[i-1][1]===start) start=holes.splice(--i,1)[0][0];
+    if (i<holes.length && holes[i][0]===end) end=holes.splice(i,1)[0][1];
+    if (end===high) high=start;
+    else holes.splice(i,0,[start,end]);
+  }
+  function allocate(type, length, storage=types.get(type)) {
+    idle();
+    const layout = layouts.get(storage);
+    if (!layout || layout[2]!==type) throw new TypeError('Invalid Cicada array type or compact storage');
+    const [C, tag] = layout, stride = 1<<tag;
+    if (!Number.isSafeInteger(length) || length<0 || length>MAX_ARRAY_BYTES/stride)
+      throw new RangeError('Invalid Cicada array length');
+    // Reserve to the next 8-byte boundary: no misaligned starts, even when
+    // differently sized allocations are adjacent. Padding is not addressable.
+    const size = Math.ceil(length*stride/8)*8;
+    const start=take(size), span=(BigInt(tag)<<62n)|(BigInt(length)<<32n)|BigInt(start);
+    let live = true;
+    const view=()=>new C(memory.buffer,start,length);
+    view().fill(storage==='i64' ? 0n : 0);
+    function check(array) {
+      idle();
+      if (!live) throw new Error('Cicada buffer was released');
+      if (!(array instanceof C) || array.length!==length) throw new TypeError(`Expected ${C.name} of length ${length}`);
+    }
+    const buffer = Object.freeze({
+      type, length, storage, byteLength:length*stride,
+      write(input) {
+        check(input);
+        if (type==='B') for (const x of input) if(x>1) throw new RangeError('Cicada B inputs must contain 0 or 1');
+        view().set(input);
+      },
+      readInto(output) {
+        check(output);
+        const v=view();
+        output.set(v);
+        return output;
+      },
+      // Bounded snapshot of logical output, not a persistent Wasm view.
+      readPrefix(count) {
+        idle();
+        if (!live) throw new Error('Cicada buffer was released');
+        if(!Number.isSafeInteger(count)||count<0||count>length)throw new RangeError('Invalid Cicada snapshot length');
+        return new C(memory.buffer,start,count).slice();
+      },
+      close() {
+        idle(); if (!live) return;
+        live=false; owned.delete(buffer); give(start,start+size);
+      },
+    });
+    owned.set(buffer,{type,span,storage});
+    return buffer;
+  }
+  function run(name,...args) {
+    idle();
+    const entry=api.get(name);
+    if (!entry || args.length!==entry.signature.length) throw new TypeError('Unknown Cicada export or wrong argument count');
+    const raw=args.map((value,i)=>{
+      const t=entry.signature[i];
+      if(types.has(t)) {
+        const found=owned.get(value);
+        if (!found || t!==found.type) throw new TypeError('Expected live, same-instance Cicada '+t+' buffer');
+        if (entry.contract && entry.contract[i]!==found.storage) throw new TypeError('Cicada storage contract requires '+entry.contract[i]);
+        return found.span;
+      }
+      if (t==='d' && typeof value==='number') return value;
+      if (t==='i' && typeof value==='bigint' && BigInt.asIntN(64,value)===value) return value;
+      if (t==='b' && (typeof value==='boolean' || value===0 || value===1)) return value?1:0;
+      throw new TypeError('Invalid Cicada scalar '+t);
+    });
+    busy=true;
+    try { const result=entry.fn(...raw); return entry.result==='b' ? Boolean(result) : result; }
+    finally { busy=false; }
+  }
+  return Object.freeze({allocate,run,get reservedBytes(){return memory.buffer.byteLength;}});
+}
+
+
+const passLayouts=new Map([
+  ['u8',[Uint8Array,'I']],['u32',[Uint32Array,'I']],['i64',[BigInt64Array,'I']],
+  ['f64',[Float64Array,'D']],['bool',[Uint8Array,'B']]
+]);
+
+export async function openBufferPass(source,name,inputs,outputs,imports={}) {
+  if(typeof name!=='string'||!name||!Array.isArray(inputs)||!Array.isArray(outputs)||
+      !inputs.length||!outputs.length||inputs.length+outputs.length>16)throw new TypeError('Expected input and output slots (16 total maximum)');
+  function slot(storage) {
+    const info=passLayouts.get(storage);
+    if(!info)throw new TypeError('Unknown compact storage');
+    return {storage,C:info[0],type:info[1],loan:null};
+  }
+  const ins=Array.from(inputs,slot),outs=Array.from(outputs,slot);
+  let rt=await openCompactArrays(source,imports);
+  let closed=false,busy=false;
+  function idle() {
+    if(closed||busy)throw new Error(closed?'Cicada pass is closed':'Cicada pass is busy');
+  }
+  const alloc=(s,n)=>rt.allocate(s.type,n,s.storage);
+  // Expected, when supplied, is the exact JS scalar representation. A trap or
+  // mismatch leaves the last JS output alone but does NOT undo Wasm writes.
+  function call(reuse,lengths,args,expected){
+    idle();busy=true;
+    try{
+      if(!Array.isArray(lengths)||lengths.length!==outs.length||!Array.isArray(args)||ins.some(s=>!s.loan))
+        throw new TypeError('Missing inputs or invalid compact pass arguments');
+      const sizes=Array.from(lengths,(n,i)=>{
+        if(!Number.isSafeInteger(n)||n<0||n>(64<<20)/outs[i].C.BYTES_PER_ELEMENT)throw new RangeError('Invalid output length');
+        return n;
+      });
+      const fresh=[];
+      try{
+        for(let i=0;i<outs.length;i++)if(outs[i].loan?.length!==sizes[i])fresh.push([outs[i],alloc(outs[i],sizes[i])]);
+      }catch(e){for(const [,h] of fresh)h.close();throw e;}
+      for(const [s,h] of fresh){s.loan?.close();s.loan=h;}
+      const value=rt.run(name,...ins.map(s=>s.loan),...outs.map(s=>s.loan),...args);
+      if(expected!==undefined&&!Object.is(expected,value))throw new RangeError('Unexpected Cicada pass result');
+      const views=outs.map(s=>{
+        const n=s.loan.length,bytes=n*s.C.BYTES_PER_ELEMENT;
+        // Keep the backing store, not a caller-visible typed array object.
+        // A transferred/detached or wrong-size result is replaced.
+        return reuse&&bytes&&s.scratch?.byteLength===bytes?new s.C(s.scratch):new s.C(n);
+      });
+      for(let i=0;i<outs.length;i++){
+        outs[i].loan.readInto(views[i]);if(reuse)outs[i].scratch=views[i].buffer;
+      }
+      return [value,...views];
+    }finally{busy=false;}
+  }
+  return Object.freeze({
+    // A matching key explicitly asks to KEEP the resident input, including
+    // any prior kernel writes. Use a new key after editing in-place JS data.
+    input(i,key,load) {
+      idle();
+      if(!Number.isInteger(i)||i<0||i>=ins.length||typeof load!=='function')throw new TypeError('Invalid input slot or reader');
+      const s=ins[i];if(s.loan&&Object.is(key,s.key))return;
+      busy=true;
+      try{
+        const data=load();
+        if(!ArrayBuffer.isView(data)||!(data.buffer instanceof ArrayBuffer)||
+            !(data instanceof s.C||(s.storage==='u8'&&data instanceof Uint8ClampedArray)))throw new TypeError('Expected local non-shared typed input');
+        // Also checks for a detached backing store; preserve subarray offsets.
+        const v=new s.C(data.buffer,data.byteOffset,data.length);
+        if(s.loan&&s.loan.length===v.length)s.loan.write(v);
+        else{
+          const fresh=alloc(s,v.length);
+          try{fresh.write(v);}catch(e){fresh.close();throw e;}
+          s.loan?.close();s.loan=fresh;
+        }
+        s.key=key;
+      }finally{busy=false;}
+    },
+    // Independent JS snapshots. Neither method exposes Wasm memory.
+    run(lengths,args=[],expected){return call(false,lengths,args,expected);},
+    // Reuse JS backing stores for live previews, overwritten on the next
+    // successful update of that shape. A plain run() leaves those stores alone.
+    update(lengths,args=[],expected){return call(true,lengths,args,expected);},
+    close() {
+      if(closed)return;idle();closed=true;
+      for(const s of [...ins,...outs]){s.loan?.close();s.loan=null;delete s.key;delete s.scratch;}
+      rt=null;
+    }
+  });
+}
+
+const kernelSource=Uint8Array.from(atob("AGFzbQEAAAABPgpgA3x8fAF+YAR+fnx8AX5gA35+fgF+YAF+AGACfn4AYAJ+fgF/YAJ+fgF+YAN+fn4AYAN+fn8AYAN+fnwAAw0MAAECAwMDBAUGBwgJBQUBAQGAIAcdAgljb25kaXRpb24AAQ1jaWNhZGEubWVtb3J5AgAKowkMUAEEfCAAIAGiIAKgIQMgAyEERAAAAAAAAAAAIQVEAAAAAOD/70AhBiAFIAQgBCAFYxshBCAGIAQgBCAGZBshBCAERAAAAAAAAOA/oKqsDwAL+gIFAX4BfwJ+AX8KfiAAEAQgARADIABCPohCA1IEQAALIAFCPohCAlIEQAALIAAgARAGIABCIIhC/////wODIQQgAKchBSABQiCIQv////8DgyEHIAGnIQggBCEGIAYgB1IEQEIAQgF9DwULQgAhCUIAIQogBiELIAtQRSALQoCAgCBYcQR/QgAgBFQgC0IBfUIBfkIAfCAEVHFCACAHVHEgC0IBfUIBfkIAfCAHVHEFQQALBEACQANAIAogC1NFDQEgCiEMIApCAXwhCiAMIQ0gBSANp0EDdGorAwAgAiADEAAhDiAMIQ8gDiEQIAggD6dBAnRqIBA+AgAgCSAOfCEJDAALCwUCQANAIAogC1NFDQEgCiERIApCAXwhCiARIQ0gDSAEWgRAAAsgBSANp0EDdGorAwAgAiADEAAhEiARIQ8gEiEQIA8gB1oEQAALIAggD6dBAnRqIBBC/////w9WBEAACyAQPgIAIAkgEnwhCQwACwsLIAkPAAtTAQN+IAJCAFMEQEIAQgF9DwULQgAhAyACIQQCQANAIAMgBFNFDQEgAyEFIANCAXwhAyABIAUgACAFEAggACAFQgF8EAh8QgJ/EAkMAAsLIAIPAAtsACAAQj6IQgFRBEAACyAAQv////8Pg0IBIABCPoiGQgF9g1BFBEAACyAAQiCIQv////8DgyAAQj6IhkKAgIAgVgRAAAsgAEL/////D4MgAEIgiEL/////A4MgAEI+iIZ8PwCtQhCGVgRAAAsLbAAgAEI+iEIDUgRAAAsgAEL/////D4NCASAAQj6IhkIBfYNQRQRAAAsgAEIgiEL/////A4MgAEI+iIZCgICAIFYEQAALIABC/////w+DIABCIIhC/////wODIABCPoiGfD8ArUIQhlYEQAALC2wAIABCPohCAFIEQAALIABC/////w+DQgEgAEI+iIZCAX2DUEUEQAALIABCIIhC/////wODIABCPoiGQoCAgCBWBEAACyAAQv////8PgyAAQiCIQv////8DgyAAQj6Ihnw/AK1CEIZWBEAACwtyACAAQiCIQv////8Dg1AgAUIgiEL/////A4NQcgRADwsgAEL/////D4MgAUL/////D4MgAUIgiEL/////A4MgAUI+iIZ8VCABQv////8PgyAAQv////8PgyAAQiCIQv////8DgyAAQj6IhnxUcQRAAAsLIwAgASAAQiCIQv////8Dg1oEQAALIACnIAGnIABCPoindGoLNQAgAEI+iEIAUQR+IAAgARAHMQAABSAAQj6IQgJRBH4gACABEAc1AgAFIAAgARAHKQMACwsLUAEBfyAAIAEQByEDIABCPohCAFEEQCACQv8BVgRAAAsgAyACPAAABSAAQj6IQgJRBEAgAkL/////D1YEQAALIAMgAj4CAAUgAyACNwMACwsLDQAgACABEAcgAjoAAAsNACAAIAEQByACOQMACwBHFGNpY2FkYS53ZWItYXJyYXlzLnYyW1siY29uZGl0aW9uIiwiRElkZCIsImkiLFsiZjY0IiwidTMyIixudWxsLG51bGxdXV0AWRRjaWNhZGEud2ViLXJhbmdlcy52MXsibG9vcHMiOjEsImJvdW5kcyI6MiwibmFycm93IjoxLCJzaGlmdHMiOjAsInNlbGVjdHMiOjIsImNhc3RzMzIiOjF9"),c=>c.charCodeAt(0));
+const $=id=>document.getElementById(id);
+let trace,pass;
+function measure(src,gain,offset){
+  pass.input(0,src,()=>src);
+  return pass.update([src.length],[gain,offset]);
+}
+function series(n){
+  return Float64Array.from({length:n},(_,i)=>i%257===0?-3.75:i%521===0?71000.25:240+180*Math.sin(i/13)+30*Math.cos(i/7));
+}
+function paint(values,lo,hi){
+  const c=$('plot'),p=c.getContext('2d'),w=c.width,h=c.height,span=hi-lo||1;
+  p.clearRect(0,0,w,h);p.fillStyle='#267063';
+  for(let x=0;x<w;x++){
+    const a=Math.floor(x*values.length/w),b=Math.max(a+1,Math.floor((x+1)*values.length/w));let low=values[a],high=low;
+    for(let j=a+1;j<b;j++){low=Math.min(low,values[j]);high=Math.max(high,values[j]);}
+    const top=Math.round((h-1)*(hi-high)/span),bottom=Math.round((h-1)*(hi-low)/span);
+    p.fillRect(x,top,1,bottom-top+1);
+  }
+}
+function show(){
+  const gain=+$('gain').value,offset=+$('offset').value;
+  const [total,values]=measure(trace,gain,offset);
+  let lo=65535,hi=0;for(const v of values){lo=Math.min(lo,v);hi=Math.max(hi,v);}
+  $('gainLabel').textContent=gain;$('offsetLabel').textContent=offset;
+  $('count').textContent=trace.length;$('mean').textContent=(Number(total)/trace.length).toFixed(2);$('range').textContent=lo+' to '+hi;
+  $('first').textContent='First readings: '+values.subarray(0,6).join(', ');
+  paint(values,lo,hi);$('status').textContent='Trace updated.';
+}
+function parse(text){
+  if(!text.trim()||text.length>262144)throw Error('Enter a trace of up to 256 Ki characters.');
+  const parts=text.trim().split(/[\s,]+/);
+  if(parts.length>32768)throw Error('Maximum 32,768 readings.');
+  return Float64Array.from(parts,s=>{
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)||!Number.isFinite(+s))throw Error('Use finite decimal numbers.');
+    return +s;
+  });
+}
+function edit(action){try{action();show();}catch(e){$('status').textContent='Trace not updated. '+e.message;}}
+$('apply').onclick=()=>edit(()=>{const next=parse($('custom').value);trace=next;$('preset').selectedIndex=-1;});
+$('preset').onchange=()=>edit(()=>{trace=series(+$('preset').value);});
+for(const id of ['gain','offset'])$(id).oninput=()=>edit(()=>{});
+window.addEventListener('pagehide',e=>{if(!e.persisted)pass?.close();});
+try{
+  pass=await openBufferPass(kernelSource,'condition',['f64'],['u32']);
+  trace=series(16);show();$('controls').disabled=false;
+}catch(e){$('status').textContent='Could not start Signal Bench. '+e.message;}
+</script></body></html>

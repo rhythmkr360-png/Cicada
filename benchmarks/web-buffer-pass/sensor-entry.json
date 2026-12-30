@@ -1,0 +1,281 @@
+{
+  "browser": "156.0.8078.159",
+  "runs": [
+    {
+      "kind": "served",
+      "mobile": false,
+      "initial": {
+        "n": 16,
+        "mean": "326.63",
+        "lo": 0,
+        "hi": 388,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "long": {
+        "n": 32768,
+        "mean": "362.63",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "custom": {
+        "n": 12,
+        "mean": "16413.67",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "sameSize": {
+        "n": 12,
+        "mean": "16496.58",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "recovered": {
+        "n": 3,
+        "mean": "18.00",
+        "lo": 5,
+        "hi": 43,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "invalidKeptPrior": 3,
+      "unexpectedRequests": 0
+    },
+    {
+      "kind": "served",
+      "mobile": true,
+      "initial": {
+        "n": 16,
+        "mean": "326.63",
+        "lo": 0,
+        "hi": 388,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "long": {
+        "n": 32768,
+        "mean": "362.63",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "custom": {
+        "n": 12,
+        "mean": "16451.33",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "sameSize": {
+        "n": 12,
+        "mean": "16649.75",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "recovered": {
+        "n": 3,
+        "mean": "35.33",
+        "lo": 4,
+        "hi": 95,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "invalidKeptPrior": 3,
+      "unexpectedRequests": 0
+    },
+    {
+      "kind": "offline",
+      "mobile": false,
+      "initial": {
+        "n": 16,
+        "mean": "326.63",
+        "lo": 0,
+        "hi": 388,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "long": {
+        "n": 32768,
+        "mean": "362.63",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "custom": {
+        "n": 12,
+        "mean": "16413.67",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "sameSize": {
+        "n": 12,
+        "mean": "16496.58",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "recovered": {
+        "n": 3,
+        "mean": "18.00",
+        "lo": 5,
+        "hi": 43,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "invalidKeptPrior": 3,
+      "unexpectedRequests": 0
+    },
+    {
+      "kind": "offline",
+      "mobile": true,
+      "initial": {
+        "n": 16,
+        "mean": "326.63",
+        "lo": 0,
+        "hi": 388,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "long": {
+        "n": 32768,
+        "mean": "362.63",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "custom": {
+        "n": 12,
+        "mean": "16451.33",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "sameSize": {
+        "n": 12,
+        "mean": "16649.75",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "recovered": {
+        "n": 3,
+        "mean": "35.33",
+        "lo": 4,
+        "hi": 95,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "invalidKeptPrior": 3,
+      "unexpectedRequests": 0
+    },
+    {
+      "kind": "sensor-manual",
+      "mobile": false,
+      "initial": {
+        "n": 16,
+        "mean": "326.63",
+        "lo": 0,
+        "hi": 388,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "long": {
+        "n": 32768,
+        "mean": "362.63",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "custom": {
+        "n": 12,
+        "mean": "16413.67",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "sameSize": {
+        "n": 12,
+        "mean": "16496.58",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "recovered": {
+        "n": 3,
+        "mean": "18.00",
+        "lo": 5,
+        "hi": 43,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "invalidKeptPrior": 3,
+      "unexpectedRequests": 0
+    },
+    {
+      "kind": "sensor-js",
+      "mobile": false,
+      "initial": {
+        "n": 16,
+        "mean": "326.63",
+        "lo": 0,
+        "hi": 388,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "long": {
+        "n": 32768,
+        "mean": "362.63",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "custom": {
+        "n": 12,
+        "mean": "16413.67",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "sameSize": {
+        "n": 12,
+        "mean": "16496.58",
+        "lo": 0,
+        "hi": 65535,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "recovered": {
+        "n": 3,
+        "mean": "18.00",
+        "lo": 5,
+        "hi": 43,
+        "pixelsChecked": 23040,
+        "noOverflow": true
+      },
+      "invalidKeptPrior": 3,
+      "unexpectedRequests": 0
+    }
+  ]
+}
